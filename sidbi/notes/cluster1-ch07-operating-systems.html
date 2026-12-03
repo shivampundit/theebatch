@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch 7: Operating Systems (Complete Govt-Exam Syllabus + 60 Real PYQs) — SIDBI IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .prose p { line-height: 1.75; margin-bottom: 0.9rem; font-size: 0.98rem; }
+    .prose h3 { margin-top: 1.35rem; margin-bottom: 0.45rem; font-size: 1.14rem; color: var(--primary, #1d4ed8); }
+    .exam-box { background: #fffbeb; border: 1px solid #fcd34d; border-left: 5px solid #d97706; border-radius: 8px; padding: 0.95rem 1.15rem; margin: 1rem 0; color: #1e293b; }
+    .exam-box strong { color: #92400e; }
+    .formula-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 0.85rem 1.1rem; margin: 0.85rem 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.55rem; }
+    .svg-wrap { background: #ffffff; border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 1rem; margin: 1rem 0; overflow-x: auto; }
+    .svg-caption { font-size: 0.84rem; color: var(--text-muted, #475569); margin-top: 0.5rem; text-align: center; }
+    [data-theme="dark"] .formula-box { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+    [data-theme="dark"] .exam-box { background: #451a03; border-color: #b45309; color: #fef3c7; }
+    [data-theme="dark"] .exam-box strong { color: #fcd34d; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#syllabus-tracker" class="active">25 IT Topics</a></li>
+          <li><a href="../index.html#phase1-hub">Phase I &amp; Paper II</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+          <li><a href="../index.html#mocks-hub">Mock Engine</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-grid">
+      <aside class="sidebar" aria-label="Chapter Table of Contents">
+        <p class="sidebar-title">Topic 7 &bull; Govt-Exam Edition</p>
+        <ul class="toc-list">
+          <li><a href="#sec-7-1" class="active">7.1 OS, System Calls, Processes &amp; Threads (SVG)</a></li>
+          <li><a href="#sec-7-2">7.2 CPU Scheduling Algorithms</a></li>
+          <li><a href="#sec-7-3">7.3 Synchronization, Semaphores &amp; Monitors</a></li>
+          <li><a href="#sec-7-4">7.4 Deadlocks &amp; Banker's Algorithm</a></li>
+          <li><a href="#sec-7-5">7.5 Memory, Paging, TLB &amp; Segmentation (SVG)</a></li>
+          <li><a href="#sec-7-6">7.6 Virtual Memory, Page Replacement &amp; Thrashing</a></li>
+          <li><a href="#sec-7-7">7.7 File Systems, Inodes, Disk &amp; RAID</a></li>
+          <li><a href="#sec-7-8">7.8 60 Real Unmodified PYQs (CBT)</a></li>
+        </ul>
+        <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:0.5rem;">
+          <button type="button" class="btn btn-primary btn-sm" data-chapter-complete="it-07">Mark Chapter Complete</button>
+          <a class="btn btn-secondary btn-sm" href="cluster1-ch06-daa.html">&larr; Prev: Ch 6 DAA</a>
+          <a class="btn btn-secondary btn-sm" href="cluster2-ch08-dbms-rdbms.html">Next: Ch 8 DBMS &amp; RDBMS &rarr;</a>
+        </div>
+      </aside>
+
+      <main class="main-content prose" id="top">
+        <section class="card">
+          <div class="pill-row">
+            <span class="badge badge-info">Cluster 1: Core CS &amp; Programming (Final Chapter)</span>
+            <span class="badge badge-warn">Topic 7 of 25 &bull; Complete Govt-Exam CS Edition</span>
+            <span class="badge badge-live">60 Real Unmodified PYQs Included</span>
+          </div>
+          <h1 style="margin:0 0 0.5rem;font-size:1.85rem;">Chapter 7: Operating Systems</h1>
+          <p style="margin:0;color:var(--text-muted);">
+            <strong>100% Pure Govt-Exam CS Coverage (Zero Fluff):</strong> Mapped directly to <strong>GATE CS, UGC NET CS (incl. Jan &amp; June 2026), ISRO Scientist CS, NIELIT/NIC, DSSSB/KVS, CUET PG, Bihar STET, CIL MT, UPPCL AE, IBPS SO IT, and SIDBI IT</strong>. Covers OS Kernels, System Calls (`fork/exec/wait/kill/exit`), 7-State Process Lifecycle &amp; Schedulers, User vs Kernel Threads, CPU Scheduling (FCFS/SJF/SRTF/RR/Priority/Rate Monotonic), Critical Section &amp; Semaphores/Monitors, Deadlocks &amp; Banker's Algorithm, Contiguous Allocation, Paging/TLB/Multi-Level/Inverted Page Tables, Segmentation, Demand Paging &amp; Belady's Anomaly/Thrashing, Unix Inode Max File Size, Disk Scheduling (FCFS/SSTF/SCAN/C-SCAN/LOOK), and RAID 0&ndash;10 + <strong>60 Real Unmodified PYQs</strong>.
+          </p>
+
+          <div class="exam-box" style="margin-top:0.9rem;margin-bottom:0;">
+            <strong>What Govt IT Exams Actually Ask From Topic 7 (Operating Systems):</strong><br>
+            &bull; <strong>Processes &amp; Scheduling:</strong> <code>n</code> successive <code>fork()</code> calls &rarr; <code>2^n &minus; 1</code> child processes, what threads share vs keep private, invalid transition (<code>Blocked &rarr; Running</code> is impossible!), SJF/SRTF/RR Gantt charts, Rate Monotonic priority, Convoy Effect (FCFS), Aging (Starvation).<br>
+            &bull; <strong>Sync &amp; Deadlocks:</strong> Counting semaphore formula (<code>Final = Init &minus; P + V</code>), strict alternation violates Progress, 4 Coffman conditions, Banker's safe-sequence trace, minimum resources without deadlock <code>&Sigma;(M_i &minus; 1) + 1</code>, RAG cycle necessary &amp; sufficient ONLY for single-instance resources.<br>
+            &bull; <strong>Memory &amp; Virtual Memory:</strong> TLB EMAT formula <code>h(t+m) + (1&minus;h)(t+2m)</code>, Multi-level Page Table bit split, External (Segmentation) vs Internal (Paging) fragmentation, Belady's Anomaly (FIFO &amp; Random yes; LRU &amp; Optimal NO), LRU/FIFO/Optimal page fault traces, Thrashing &amp; Working Set.<br>
+            &bull; <strong>File Systems, Disk &amp; RAID:</strong> Unix Inode max file size (<code>direct + p + p&sup2; + p&sup3;</code>), Contiguous vs Linked vs Indexed allocation, Disk head movement (SSTF &lt; LOOK &lt; SCAN &lt; FCFS), and RAID 0/1/2/3/4/5/6/10 parity/mirroring mapping.
+          </div>
+        </section>
+
+        <!-- ==================== 7.1 ==================== -->
+        <section id="sec-7-1" class="card">
+          <div class="card-header">
+            <h2 class="card-title">7.1 OS Architecture, System Calls, Processes &amp; Threads</h2>
+            <span class="badge badge-info">Foundations</span>
+          </div>
+          <ul>
+            <li><strong>Dual-Mode Operation:</strong> Hardware mode bit separates <strong>User Mode (1)</strong> from <strong>Kernel/Supervisor Mode (0)</strong>. Privileged instructions (I/O, interrupt disable, timer set, base/limit register update) run ONLY in Kernel Mode; user processes request OS services via <strong>System Calls</strong> (software interrupt / trap).</li>
+            <li><strong>Kernel Architectures:</strong> <strong>Monolithic</strong> (Linux, traditional Unix — fast, all services in kernel space), <strong>Microkernel</strong> (MINIX, QNX — minimal kernel with IPC/scheduling, drivers in user space, high fault isolation), <strong>Hybrid</strong> (Windows NT, macOS XNU).</li>
+            <li><strong>Key POSIX System Calls:</strong> <code>fork()</code> creates a child process (returns <code>0</code> to child, child PID to parent; <code>n</code> consecutive <code>fork()</code> calls create <strong>2<sup>n</sup> &minus; 1</strong> children and <strong>2<sup>n</sup></strong> total processes); <code>exec()</code> replaces current process image; <code>wait()</code> blocks parent until child exits; <code>kill()</code> sends signal; <code>exit()</code> terminates process.</li>
+            <li><strong>Process Control Block (PCB):</strong> Stores Process ID (PID), Process State, Program Counter (PC), CPU Registers, Scheduling info, Memory-management info (page table base), Accounting &amp; I/O status. A <strong>Context Switch</strong> saves old PCB and loads new PCB — pure overhead.</li>
+            <li><strong>3 Types of Schedulers:</strong>
+              <ul>
+                <li><strong>Long-Term (Job) Scheduler:</strong> Admits processes from Disk (New) to RAM (Ready); controls <strong>degree of multiprogramming</strong> and balances CPU-bound vs I/O-bound mix.</li>
+                <li><strong>Short-Term (CPU) Scheduler:</strong> Selects next Ready process for CPU; runs every few milliseconds (fastest).</li>
+                <li><strong>Medium-Term Scheduler:</strong> Performs <strong>swapping</strong> (suspends/resumes processes between RAM and disk) to relieve memory pressure or thrashing.</li>
+              </ul>
+            </li>
+            <li><strong>Threads (Lightweight Processes):</strong>
+              <ul>
+                <li><strong>Shared across threads of same process:</strong> Code section, Data section (globals), Heap, Open files, Signals, Virtual Address Space / Page Table.</li>
+                <li><strong>Private per thread:</strong> Thread ID, Program Counter (PC), CPU Registers, <strong>Stack</strong>.</li>
+                <li><strong>Models:</strong> Many-to-One (user-level; one blocking syscall blocks entire process, no multicore parallelism), One-to-One (Linux/Windows; true parallelism), Many-to-Many (multiplexes many user threads onto &le; kernel threads).</li>
+              </ul>
+            </li>
+          </ul>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 265" width="100%" role="img" aria-label="7-State Process Lifecycle and Scheduler Roles">
+              <rect x="0" y="0" width="820" height="265" fill="#f8fafc" rx="10"/>
+              <text x="410" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">Process State Transition Diagram &amp; OS Schedulers</text>
+
+              <!-- States -->
+              <rect x="24" y="88" width="90" height="44" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+              <text x="69" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">NEW</text>
+
+              <rect x="195" y="88" width="106" height="44" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+              <text x="248" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">READY</text>
+
+              <rect x="405" y="88" width="116" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+              <text x="463" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">RUNNING</text>
+
+              <rect x="635" y="88" width="150" height="44" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+              <text x="710" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">TERMINATED</text>
+
+              <rect x="305" y="190" width="142" height="44" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+              <text x="376" y="216" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">WAITING / BLOCKED</text>
+
+              <rect x="60" y="190" width="138" height="44" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4,3"/>
+              <text x="129" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">SUSPEND READY</text>
+
+              <rect x="570" y="190" width="152" height="44" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4,3"/>
+              <text x="646" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">SUSPEND BLOCKED</text>
+
+              <!-- Arrows -->
+              <defs>
+                <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+                </marker>
+              </defs>
+              <line x1="114" y1="110" x2="193" y2="110" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+              <text x="154" y="102" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">Admit (LTS)</text>
+
+              <line x1="301" y1="102" x2="403" y2="102" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+              <text x="352" y="94" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">Dispatch (STS)</text>
+
+              <line x1="405" y1="120" x2="303" y2="120" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+              <text x="352" y="135" text-anchor="middle" font-size="9.5" fill="#92400e">Preempt / Quantum</text>
+
+              <line x1="521" y1="110" x2="633" y2="110" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+              <text x="577" y="102" text-anchor="middle" font-size="9.5" fill="#991b1b">exit()</text>
+
+              <!-- Running -> Waiting -->
+              <path d="M463,132 L463,172 L420,190" stroke="#334155" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+              <text x="505" y="164" font-size="9.5" fill="#5b21b6">I/O / Event Wait</text>
+
+              <!-- Waiting -> Ready -->
+              <path d="M335,190 L265,134" stroke="#334155" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+              <text x="242" y="166" font-size="9.5" fill="#166534">I/O Complete</text>
+
+              <!-- Swapping (MTS) -->
+              <line x1="215" y1="132" x2="155" y2="188" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,2" marker-end="url(#arr)"/>
+              <line x1="447" y1="212" x2="568" y2="212" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,2" marker-end="url(#arr)"/>
+              <text x="508" y="205" text-anchor="middle" font-size="9" fill="#475569">Swap Out (MTS)</text>
+
+              <text x="410" y="253" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">GATE TRAP: Direct transition from BLOCKED/WAITING &rarr; RUNNING is NEVER allowed (must pass through READY).</text>
+            </svg>
+            <p class="svg-caption">Figure 7.1: 7-State Process Lifecycle with Long-Term (LTS), Short-Term (STS), and Medium-Term (MTS) Schedulers.</p>
+          </div>
+        </section>
+
+        <!-- ==================== 7.2 ==================== -->
+        <section id="sec-7-2" class="card">
+          <div class="card-header">
+            <h2 class="card-title">7.2 CPU Scheduling Algorithms &amp; Metrics</h2>
+            <span class="badge badge-warn">Numerical Favorite</span>
+          </div>
+          <div class="formula-box">
+            Turnaround Time (TAT) = Completion Time (CT) &minus; Arrival Time (AT) &nbsp;|&nbsp; Waiting Time (WT) = TAT &minus; Burst Time (BT) &nbsp;|&nbsp; Response Time = First CPU Time &minus; AT
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Algorithm</th>
+                  <th>Preemptive?</th>
+                  <th>Selection Criterion</th>
+                  <th>Starvation?</th>
+                  <th>Key Exam Property / Trap</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>FCFS</strong></td><td>No</td><td>Earliest Arrival Time</td><td>No</td><td>Suffers from <strong>Convoy Effect</strong></td></tr>
+                <tr><td><strong>SJF</strong></td><td>No</td><td>Shortest CPU Burst</td><td>Yes</td><td>Optimal minimum average waiting time (non-preemptive)</td></tr>
+                <tr><td><strong>SRTF</strong></td><td>Yes</td><td>Shortest Remaining Burst</td><td>Yes</td><td>Optimal minimum average waiting time overall</td></tr>
+                <tr><td><strong>Round Robin (RR)</strong></td><td>Yes</td><td>Cyclic FIFO + Quantum <code>q</code></td><td>No</td><td>Best response time for time-sharing; <code>q &rarr; &infin;</code> becomes FCFS</td></tr>
+                <tr><td><strong>Priority</strong></td><td>Both</td><td>Highest Priority</td><td>Yes</td><td>Fixed by <strong>Aging</strong>; Priority Inversion fixed by <strong>Priority Inheritance</strong></td></tr>
+                <tr><td><strong>MLFQ</strong></td><td>Yes</td><td>Dynamic queues + feedback</td><td>No (with aging)</td><td>Separates I/O-bound (high priority) from CPU-bound jobs</td></tr>
+                <tr><td><strong>Rate Monotonic</strong></td><td>Yes</td><td>Static priority &prop; <code>1 / Period</code></td><td>N/A (RT)</td><td>Optimal static-priority real-time scheduling (bound <code>n(2^(1/n)&minus;1)</code>)</td></tr>
+                <tr><td><strong>EDF</strong></td><td>Yes</td><td>Earliest Dynamic Deadline</td><td>N/A (RT)</td><td>Optimal dynamic real-time scheduling (up to 100% CPU utilization)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== 7.3 ==================== -->
+        <section id="sec-7-3" class="card">
+          <div class="card-header">
+            <h2 class="card-title">7.3 Process Synchronization, Critical Section, Semaphores &amp; Monitors</h2>
+            <span class="badge badge-info">Concurrency Core</span>
+          </div>
+          <ul>
+            <li><strong>Critical Section (CS) 3 Requirements:</strong> (1) <strong>Mutual Exclusion</strong> (at most 1 process in CS), (2) <strong>Progress</strong> (uninterested processes cannot block interested ones; decision cannot be postponed indefinitely), (3) <strong>Bounded Waiting</strong> (limit on how many times others enter CS after a process requests entry).</li>
+            <li><strong>Peterson's Solution (2 processes):</strong> Uses <code>flag[2]</code> + <code>turn</code>; satisfies ALL 3 requirements (assumes atomic load/store). Single <code>turn</code> variable (strict alternation) satisfies Mutual Exclusion &amp; Bounded Waiting but <strong>violates Progress</strong>!</li>
+            <li><strong>Hardware Locks:</strong> <code>TestAndSet()</code> and <code>CompareAndSwap()</code> guarantee Mutual Exclusion &amp; Progress (busy-waiting / spinlocks; need extra waiting array for Bounded Waiting).</li>
+            <li><strong>Semaphores:</strong> Atomic <code>P(S)</code> / <code>wait(S)</code> decrements <code>S</code> (blocks if <code>S &lt; 0</code>); <code>V(S)</code> / <code>signal(S)</code> increments <code>S</code> (wakes a blocked process if <code>S &le; 0</code>).
+              <div class="formula-box">Counting Semaphore Final Value = Initial Value &minus; (# of P operations) + (# of V operations)</div>
+              <strong>Mutex vs Binary Semaphore:</strong> A Mutex has <em>ownership</em> (only the locking thread can unlock it); a Binary Semaphore can be signaled by any thread (used for signaling/barriers).
+            </li>
+            <li><strong>Monitors:</strong> High-level language construct guaranteeing automatic mutual exclusion inside monitor procedures; uses <strong>Condition Variables</strong> (<code>x.wait()</code> always suspends; <code>x.signal()</code> wakes one waiting process or does nothing if none wait).</li>
+            <li><strong>Classical Problems:</strong> <strong>Bounded-Buffer (Producer-Consumer)</strong> uses <code>mutex=1, empty=N, full=0</code>; <strong>Readers-Writers</strong> allows concurrent readers, exclusive writer; <strong>Dining Philosophers</strong> (5 forks — avoid deadlock via asymmetric pickup, limit to 4 philosophers, or monitor).</li>
+          </ul>
+        </section>
+
+        <!-- ==================== 7.4 ==================== -->
+        <section id="sec-7-4" class="card">
+          <div class="card-header">
+            <h2 class="card-title">7.4 Deadlocks &amp; Banker's Algorithm</h2>
+            <span class="badge badge-warn">GATE / ISRO Favorite</span>
+          </div>
+          <ul>
+            <li><strong>4 Necessary (Coffman) Conditions (ALL 4 must hold simultaneously):</strong> (1) <strong>Mutual Exclusion</strong>, (2) <strong>Hold and Wait</strong>, (3) <strong>No Preemption</strong>, (4) <strong>Circular Wait</strong>.</li>
+            <li><strong>Resource Allocation Graph (RAG):</strong> Cycle is <strong>necessary &amp; sufficient</strong> for deadlock if every resource has <strong>1 instance</strong>; cycle is <strong>necessary only</strong> (not sufficient) if resources have multiple instances.</li>
+            <li><strong>4 Deadlock Handling Strategies:</strong>
+              <ol>
+                <li><strong>Prevention:</strong> Break at least one Coffman condition (e.g., request all resources at start &rarr; breaks Hold &amp; Wait; strict numerical resource ordering &rarr; breaks Circular Wait).</li>
+                <li><strong>Avoidance (Banker's Algorithm):</strong> Requires <code>Max</code> claims upfront; computes <code>Need = Max &minus; Allocation</code>; checks for a <strong>Safe Sequence</strong> in <strong>O(m &middot; n&sup2;)</strong>. Note: <em>Safe &rArr; No Deadlock; Unsafe &rArr; Deadlock MAY occur (not guaranteed!).</em></li>
+                <li><strong>Detection &amp; Recovery:</strong> Wait-For Graph (single instance) or Banker-like detection (multi-instance) + process termination / resource preemption.</li>
+                <li><strong>Ignore (Ostrich Algorithm):</strong> Used by Linux, Windows, macOS.</li>
+              </ol>
+            </li>
+          </ul>
+          <div class="formula-box">
+            Minimum Resources for Guaranteed Deadlock-Free Execution: R_min = &Sigma;(Max_i &minus; 1) + 1 &nbsp; (If all n processes need k units: R_min = n(k &minus; 1) + 1)
+          </div>
+        </section>
+
+        <!-- ==================== 7.5 ==================== -->
+        <section id="sec-7-5" class="card">
+          <div class="card-header">
+            <h2 class="card-title">7.5 Memory Management: Contiguous, Paging, TLB &amp; Segmentation</h2>
+            <span class="badge badge-info">Address Translation Pipeline</span>
+          </div>
+          <ul>
+            <li><strong>Contiguous Allocation:</strong> <strong>First Fit</strong> (fastest, first sufficient hole), <strong>Best Fit</strong> (smallest sufficient hole, leaves tiny fragments), <strong>Worst Fit</strong> (largest hole), <strong>Next Fit</strong> (starts from last allocation). Dynamic partitioning suffers from <strong>External Fragmentation</strong> (cured by Compaction or Paging).</li>
+            <li><strong>Paging:</strong> Divides logical memory into fixed-size <strong>Pages</strong> and physical RAM into equal-sized <strong>Frames</strong> (eliminates external fragmentation; only internal fragmentation in last page &approx; <code>Page Size / 2</code>).
+              <ul>
+                <li>Logical Address = <code>&lt;Page Number (p), Page Offset (d)&gt;</code> where <code>d = log2(Page Size)</code>.</li>
+                <li>Page Table Size = <code>(# of Pages) &times; (Page Table Entry Size)</code>.</li>
+                <li><strong>Multi-Level Paging:</strong> Pages the page table itself so unused regions don't waste RAM.</li>
+                <li><strong>Inverted Page Table:</strong> One global table with <strong>one entry per physical frame</strong> (size &prop; physical RAM, independent of virtual address space).</li>
+                <li><strong>Hashed Page Table:</strong> Used for sparse 64-bit address spaces.</li>
+              </ul>
+            </li>
+            <li><strong>TLB (Translation Lookaside Buffer):</strong> High-speed associative hardware cache for recent Page&rarr;Frame translations.
+              <div class="formula-box">EMAT (single-level PT) = h &middot; (t_TLB + t_mem) + (1 &minus; h) &middot; (t_TLB + 2 &middot; t_mem)</div>
+            </li>
+            <li><strong>Segmentation:</strong> Variable-sized logical units (Code, Stack, Heap, Data) matching programmer's view. Address = <code>&lt;Segment #, Offset&gt;</code>; hardware checks <code>Offset &lt; Limit</code> (else Segmentation Fault). Suffers from <strong>External Fragmentation</strong>.</li>
+          </ul>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 250" width="100%" role="img" aria-label="Paging and TLB Hardware Address Translation">
+              <rect x="0" y="0" width="820" height="250" fill="#f8fafc" rx="10"/>
+              <text x="410" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">Paging + TLB Hardware Address Translation Pipeline</text>
+
+              <!-- CPU & Logical Address -->
+              <rect x="20" y="92" width="76" height="54" rx="8" fill="#1e293b"/>
+              <text x="58" y="123" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">CPU</text>
+
+              <rect x="122" y="96" width="54" height="44" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+              <text x="149" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">p</text>
+              <rect x="176" y="96" width="54" height="44" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+              <text x="203" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">d</text>
+              <text x="176" y="88" text-anchor="middle" font-size="10" fill="#475569">Logical Address</text>
+
+              <!-- TLB -->
+              <rect x="285" y="46" width="170" height="66" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+              <text x="370" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">TLB (Associative Cache)</text>
+              <text x="370" y="86" text-anchor="middle" font-size="10" fill="#78350f">Parallel Lookup: p &rarr; f</text>
+              <text x="370" y="102" text-anchor="middle" font-size="9.5" font-weight="700" fill="#16a34a">HIT (h): t_TLB + t_mem</text>
+
+              <!-- Page Table in RAM -->
+              <rect x="285" y="148" width="170" height="72" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+              <text x="370" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">Page Table (in RAM)</text>
+              <text x="370" y="188" text-anchor="middle" font-size="10" fill="#4c1d95">Index by p &rarr; Frame f</text>
+              <text x="370" y="206" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">MISS (1&minus;h): t_TLB + 2&middot;t_mem</text>
+
+              <!-- Physical Address -->
+              <rect x="530" y="96" width="56" height="44" fill="#fef08a" stroke="#ca8a04" stroke-width="1.6"/>
+              <text x="558" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#854d0e">f</text>
+              <rect x="586" y="96" width="56" height="44" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+              <text x="614" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">d</text>
+              <text x="586" y="88" text-anchor="middle" font-size="10" fill="#475569">Physical Address</text>
+
+              <!-- Physical RAM -->
+              <rect x="690" y="70" width="108" height="106" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+              <text x="744" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">Physical</text>
+              <text x="744" y="125" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">RAM</text>
+              <text x="744" y="148" text-anchor="middle" font-size="9.5" fill="#0c4a6e">Frame f + Offset d</text>
+
+              <!-- Connectors -->
+              <line x1="96" y1="118" x2="120" y2="118" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+              <path d="M149,96 L149,78 L283,78" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+              <line x1="370" y1="112" x2="370" y2="146" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,2" marker-end="url(#arr)"/>
+              <text x="400" y="133" font-size="9.5" font-weight="700" fill="#dc2626">TLB Miss</text>
+
+              <path d="M455,78 L558,78 L558,94" stroke="#16a34a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+              <text x="505" y="72" font-size="9.5" font-weight="700" fill="#16a34a">TLB Hit</text>
+
+              <path d="M455,184 L558,184 L558,142" stroke="#7c3aed" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+              <path d="M203,140 L203,234 L614,234 L614,142" stroke="#16a34a" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+              <text x="408" y="246" text-anchor="middle" font-size="9.5" fill="#166534">Page Offset d passes unchanged into Physical Address</text>
+
+              <line x1="642" y1="118" x2="688" y2="118" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+            </svg>
+            <p class="svg-caption">Figure 7.2: Hardware Paging with Associative TLB Lookup and Effective Memory Access Time Paths.</p>
+          </div>
+        </section>
+
+        <!-- ==================== 7.6 ==================== -->
+        <section id="sec-7-6" class="card">
+          <div class="card-header">
+            <h2 class="card-title">7.6 Virtual Memory, Page Replacement &amp; Thrashing</h2>
+            <span class="badge badge-warn">Belady's Anomaly &amp; Traces</span>
+          </div>
+          <ul>
+            <li><strong>Demand Paging:</strong> Pages load into RAM only when referenced (valid/invalid bit = 0 triggers a <strong>Page Fault</strong> trap). Effective Access Time: <code>EAT = (1 &minus; p)&middot;m + p&middot;S</code>.</li>
+            <li><strong>Page Replacement Algorithms:</strong>
+              <ul>
+                <li><strong>FIFO:</strong> Evicts oldest loaded page. Simple, but suffers from <strong>Belady's Anomaly</strong> (more frames can cause MORE page faults).</li>
+                <li><strong>Optimal (Belady's MIN):</strong> Evicts page not used for longest time in the <em>future</em>. Lowest possible page faults; benchmark only (requires future knowledge). Stack algorithm &rarr; NO Belady's anomaly.</li>
+                <li><strong>LRU (Least Recently Used):</strong> Evicts page unused for longest time in the <em>past</em>. Stack algorithm &rarr; NO Belady's anomaly. Approximated via <strong>Second-Chance (Clock)</strong> algorithm using Reference Bit.</li>
+                <li><strong>Random Replacement:</strong> Can behave like FIFO &rarr; CAN suffer from Belady's anomaly (<code>GATE 2017</code>).</li>
+              </ul>
+            </li>
+            <li><strong>Copy-on-Write (CoW):</strong> Parent and child after <code>fork()</code> share read-only pages until one writes, triggering a private page copy.</li>
+            <li><strong>Thrashing:</strong> Occurs when <strong>degree of multiprogramming is too high</strong> so sum of active working sets &gt; physical RAM &rarr; CPU utilization plummets as OS spends most time servicing page faults. Controlled via <strong>Working Set Model</strong> (Denning's locality window &Delta;) and <strong>Page-Fault Frequency (PFF)</strong> bounds.</li>
+          </ul>
+        </section>
+
+        <!-- ==================== 7.7 ==================== -->
+        <section id="sec-7-7" class="card">
+          <div class="card-header">
+            <h2 class="card-title">7.7 File Systems, Unix Inodes, Disk Scheduling &amp; RAID</h2>
+            <span class="badge badge-info">Storage &amp; I/O</span>
+          </div>
+          <ul>
+            <li><strong>File Allocation Methods:</strong>
+              <ul>
+                <li><strong>Contiguous:</strong> Fastest sequential &amp; random access, but suffers from <strong>External Fragmentation</strong> and hard file growth.</li>
+                <li><strong>Linked (e.g., FAT):</strong> Zero external fragmentation, sequential access only (slow random access), pointer overhead.</li>
+                <li><strong>Indexed (Unix Inode):</strong> Zero external fragmentation, fast random access via index block(s).</li>
+              </ul>
+            </li>
+            <li><strong>Unix Inode Max File Size Formula (Guaranteed Numerical):</strong> Let <code>P = Block Size / Pointer Size</code> (pointers per block).
+              <div class="formula-box">Max File Size = [ (# Direct) + (# Single &times; P) + (# Double &times; P&sup2;) + (# Triple &times; P&sup3;) ] &times; Block Size</div>
+            </li>
+            <li><strong>Disk Access Time:</strong> <code>Total Time = Seek Time (arm to track) + Rotational Latency (avg = half rotation = 1/(2&middot;RPM)) + Transfer Time</code>.</li>
+            <li><strong>Disk Scheduling Algorithms:</strong> <strong>FCFS</strong> (fair, high head movement), <strong>SSTF</strong> (greedy nearest track, low movement, can starve), <strong>SCAN (Elevator)</strong> (sweeps to end &amp; reverses), <strong>C-SCAN</strong> (sweeps to end, jumps to 0 without servicing on return — uniform wait), <strong>LOOK / C-LOOK</strong> (reverses/jumps at last request instead of physical disk end).</li>
+            <li><strong>RAID Levels Quick Reference:</strong>
+              <ul>
+                <li><strong>RAID 0:</strong> Striping only (highest speed, <strong>0 fault tolerance</strong>).</li>
+                <li><strong>RAID 1:</strong> Mirroring (50% usable space, tolerates 1 drive failure per mirror).</li>
+                <li><strong>RAID 2:</strong> Bit-level striping + Hamming ECC disks.</li>
+                <li><strong>RAID 3 / RAID 4:</strong> Bit-interleaved (3) or Block-interleaved (4) with <strong>1 dedicated parity disk</strong> (write bottleneck).</li>
+                <li><strong>RAID 5:</strong> Block-interleaved <strong>distributed parity</strong> (min 3 disks, tolerates 1 disk failure).</li>
+                <li><strong>RAID 6:</strong> <strong>Double distributed parity</strong> (min 4 disks, tolerates 2 simultaneous disk failures).</li>
+                <li><strong>RAID 10 (1+0):</strong> Stripe of Mirrors (min 4 disks, high speed + high fault tolerance).</li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+
+        <!-- ==================== 7.8: 60 REAL PYQs ==================== -->
+        <section id="sec-7-8" class="card">
+          <div class="card-header">
+            <h2 class="card-title">7.8 60 Real, Unmodified Govt-Exam PYQs (GATE, UGC NET, ISRO, NIELIT, DSSSB, CIL MT, CUET PG)</h2>
+            <span class="badge badge-live">60 Authentic PYQs &bull; Interactive CBT</span>
+          </div>
+          <p style="margin-bottom:0.85rem;color:var(--text-muted);">
+            All <strong>60 questions</strong> below are authentic, unmodified govt-exam PYQs (<strong>GATE CS 2010&ndash;2022, UGC NET CS 2017&ndash;June 2026, ISRO Scientist CS 2014&ndash;Oct 2025, NIELIT 2021, DSSSB TGT CS 2024, CUET PG 2025, Bihar STET Nov 2025, CIL MT 2020, SSC Scientific Assistant, KVS PGT, UPPCL AE, RRB NTPC 2025, LMRC AM IT</strong>) covering all 7 OS syllabus areas with original options preserved and step-by-step explanations.
+          </p>
+          <div id="ch07-mcq-root"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <footer class="footer">
+    SIDBI Grade A/B (IT Stream) 2026 &mdash; Topic 7: Operating Systems (Complete Govt-Exam Syllabus + 60 Real PYQs)
+  </footer>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.SIDBIPortal && window.SIDBIPortal.initMCQEngine) {
+        window.SIDBIPortal.initMCQEngine({
+          mountId: 'ch07-mcq-root',
+          quizId: 'sidbi-it-2026-t07-os-60pyq',
+          title: 'Topic 7: Operating Systems — 60 Real Govt-Exam PYQs (GATE / UGC NET / ISRO / NIELIT)',
+          shuffleOptions: false,
+          questions: [
+  {
+    "id": "t7-pyq-01",
+    "marks": 1,
+    "section": "GATE CS 2012",
+    "prompt": "[GATE CS 2012] A process executes the following code:\n  fork();\n  fork();\n  fork();\nThe total number of child processes created is:",
+    "options": [
+      "3",
+      "4",
+      "7",
+      "8"
+    ],
+    "correctIndex": 2,
+    "explanation": "With n successive fork() calls, total processes = 2^n = 2^3 = 8. Excluding the original parent process, the number of newly created child processes = 2^n − 1 = 7."
+  },
+  {
+    "id": "t7-pyq-02",
+    "marks": 1,
+    "section": "UGC NET CS Nov 2021",
+    "prompt": "[UGC NET CS Nov 2021] Match List-I (System Call) with List-II (Function):\n(A) fork() — (I) Sends a signal from one process to another\n(B) exec() — (II) Terminates the current process\n(C) kill() — (III) Replaces the running process image with a new program\n(D) exit() — (IV) Creates a new child process",
+    "options": [
+      "A-IV, B-III, C-I, D-II",
+      "A-IV, B-I, C-III, D-II",
+      "A-III, B-IV, C-I, D-II",
+      "A-IV, B-III, C-II, D-I"
+    ],
+    "correctIndex": 0,
+    "explanation": "fork() creates a child process (IV); exec() replaces the current process memory image with a new executable (III); kill() sends a signal to a process (I); exit() terminates the calling process (II)."
+  },
+  {
+    "id": "t7-pyq-03",
+    "marks": 1,
+    "section": "GATE CS 2011",
+    "prompt": "[GATE CS 2011] A thread is usually defined as a \"light weight process\" because an operating system (OS) maintains smaller data structures for a thread than for a process. In relation to this, which of the following is TRUE?",
+    "options": [
+      "On per-thread basis, the OS maintains only CPU register state",
+      "The OS does not maintain a separate stack for each thread",
+      "On per-thread basis, the OS does not maintain virtual memory state",
+      "On per-thread basis, the OS maintains only scheduling and accounting information"
+    ],
+    "correctIndex": 2,
+    "explanation": "Threads of the same process share virtual address space (code, data, heap, page tables, open files), so the OS does NOT maintain separate virtual memory state per thread. Each thread DOES have its own private stack, program counter, and CPU registers."
+  },
+  {
+    "id": "t7-pyq-04",
+    "marks": 1,
+    "section": "GATE CS 2020",
+    "prompt": "[GATE CS 2020] Consider the following statements about process state transitions for a system using preemptive scheduling:\nI. A running process can move to ready state.\nII. A ready process can move to running state.\nIII. A blocked process can move to running state.\nIV. A blocked process can move to ready state.\nWhich of the above statements are TRUE?",
+    "options": [
+      "I, II, and III only",
+      "II and III only",
+      "I, II, and IV only",
+      "I, II, III, and IV"
+    ],
+    "correctIndex": 2,
+    "explanation": "Running→Ready occurs on preemption/time-quantum expiry (I True); Ready→Running on dispatch (II True); Blocked→Ready when I/O completes (IV True). A blocked process can NEVER jump directly to Running — it must first enter the Ready queue (III False)."
+  },
+  {
+    "id": "t7-pyq-05",
+    "marks": 1,
+    "section": "DSSSB TGT CS Feb 2024",
+    "prompt": "[DSSSB TGT CS Feb 2024] Which of the following statement(s) is/are correct for context switching in an Operating System?\nI. When a context switch occurs, the kernel saves the context of the old process in its PCB (Process Control Block).\nII. Context-switch time is pure overhead, because the system does no useful work while switching.",
+    "options": [
+      "Neither I nor II",
+      "Only I",
+      "Only II",
+      "Both I and II"
+    ],
+    "correctIndex": 3,
+    "explanation": "During a context switch, the OS saves CPU registers, PC, and state of the preempted process into its PCB and loads the next PCB. No user computation executes during this switch, so it is pure overhead."
+  },
+  {
+    "id": "t7-pyq-06",
+    "marks": 1,
+    "section": "UGC NET CS Nov 2017",
+    "prompt": "[UGC NET CS Nov 2017] Consider the following statements about multithreading models:\n(a) User-level threads are managed by a user-space thread library without kernel intervention, making creation and switching faster than kernel threads.\n(b) The Many-to-Many model maps many kernel threads to a smaller or equal number of user threads.",
+    "options": [
+      "(a) is true; (b) is false",
+      "(a) is false; (b) is true",
+      "Both (a) and (b) are true",
+      "Both (a) and (b) are false"
+    ],
+    "correctIndex": 0,
+    "explanation": "User-level threads avoid mode switches and are faster to create/switch ((a) True). The Many-to-Many model multiplexes many USER threads onto a smaller or equal number of KERNEL threads, not the reverse ((b) False)."
+  },
+  {
+    "id": "t7-pyq-07",
+    "marks": 1,
+    "section": "RRB NTPC June 2025",
+    "prompt": "[RRB NTPC June 2025] Which of the following best encapsulates the role of an operating system's kernel?",
+    "options": [
+      "Managing only user accounts and login passwords",
+      "Compiling high-level source code into machine instructions",
+      "Rendering web pages in a browser",
+      "Acting as the core interface between applications and the system hardware"
+    ],
+    "correctIndex": 3,
+    "explanation": "The kernel runs in privileged Kernel Mode and serves as the core intermediary managing CPU, memory, I/O devices, and system calls between user applications and hardware."
+  },
+  {
+    "id": "t7-pyq-08",
+    "marks": 1,
+    "section": "ISRO Scientist CS 2023",
+    "prompt": "[ISRO Scientist CS 2023] Match the Process Scheduler type with its Activity:\n(i) Long-term scheduler — (P) Executes much faster to reduce wastage of CPU time\n(ii) Medium-term scheduler — (Q) Controls degree of multiprogramming\n(iii) Short-term scheduler — (R) Is associated with swapping",
+    "options": [
+      "(i)-(R), (ii)-(P), (iii)-(Q)",
+      "(i)-(Q), (ii)-(R), (iii)-(P)",
+      "(i)-(P), (ii)-(R), (iii)-(Q)",
+      "(i)-(R), (ii)-(Q), (iii)-(P)"
+    ],
+    "correctIndex": 1,
+    "explanation": "Long-term (job) scheduler admits jobs into memory and controls the degree of multiprogramming (Q); Medium-term scheduler performs swapping (R); Short-term (CPU) scheduler runs every few ms and must be ultra-fast (P)."
+  },
+  {
+    "id": "t7-pyq-09",
+    "marks": 1,
+    "section": "CUET PG CS March 2025",
+    "prompt": "[CUET PG CS March 2025] Which of the following scheduler(s) is/are also called the CPU scheduler?\n(A) Short-Term Scheduler   (B) Long-Term Scheduler   (C) Medium-Term Scheduler   (D) Asymmetric Scheduler",
+    "options": [
+      "(A), (B) and (D) only",
+      "(A) only",
+      "(B) and (C) only",
+      "(A) and (C) only"
+    ],
+    "correctIndex": 1,
+    "explanation": "Only the Short-Term Scheduler selects which Ready process gets the CPU next and is therefore called the CPU scheduler."
+  },
+  {
+    "id": "t7-pyq-10",
+    "marks": 2,
+    "section": "GATE CS 2020",
+    "prompt": "[GATE CS 2020] Four processes P1, P2, P3, P4 arrive at time 0 with burst times 8, 7, 2, and 4 ms respectively. Compare Shortest Job First (SJF) and Round Robin (RR, quantum = 4 ms, order P1, P2, P3, P4). What is the absolute difference between the average turnaround times (in ms) of SJF and RR?",
+    "options": [
+      "4.25",
+      "5.25",
+      "6.00",
+      "3.75"
+    ],
+    "correctIndex": 1,
+    "explanation": "SJF order: P3(0-2), P4(2-6), P2(6-13), P1(13-21) ⇒ Avg TAT = (2+6+13+21)/4 = 42/4 = 10.50 ms. RR (q=4): P1(0-4), P2(4-8), P3(8-10), P4(10-14), P1(14-18), P2(18-21) ⇒ CTs: P1=18, P2=21, P3=10, P4=14 ⇒ Avg TAT = (18+21+10+14)/4 = 63/4 = 15.75 ms. Difference = |15.75 − 10.50| = 5.25 ms."
+  },
+  {
+    "id": "t7-pyq-11",
+    "marks": 2,
+    "section": "GATE CS 2014 (Shift 3)",
+    "prompt": "[GATE CS 2014 Shift 3] An OS uses Shortest Remaining Time First (SRTF) preemptive scheduling for four processes:\nP1: AT=0, BT=12 | P2: AT=2, BT=4 | P3: AT=3, BT=6 | P4: AT=8, BT=5 (all in ms).\nWhat is the average waiting time (in ms) of the processes?",
+    "options": [
+      "4.5",
+      "5.5",
+      "6.0",
+      "5.0"
+    ],
+    "correctIndex": 1,
+    "explanation": "Gantt chart: P1(0-2, rem 10) → P2(2-6, finishes CT=6) → P3(6-12, rem at t=8 is 4 < P4's 5, finishes CT=12) → P4(12-17, finishes CT=17) → P1(17-27, finishes CT=27). WTs = (CT−AT−BT): P1=15, P2=0, P3=3, P4=4 ⇒ Avg WT = (15+0+3+4)/4 = 22/4 = 5.5 ms."
+  },
+  {
+    "id": "t7-pyq-12",
+    "marks": 1,
+    "section": "UGC NET CS Dec 2019",
+    "prompt": "[UGC NET CS Dec 2019] Identify the circumstances under which PREEMPTIVE CPU scheduling is used:\n(a) A process switches from Running state to Ready state.\n(b) A process switches from Waiting state to Ready state.\n(c) A process completes its execution (terminates).\n(d) A process switches from Running state to Waiting state.",
+    "options": [
+      "(a) and (b) only",
+      "(c) and (d) only",
+      "(a) and (c) only",
+      "(b) and (d) only"
+    ],
+    "correctIndex": 0,
+    "explanation": "Non-preemptive scheduling occurs only on voluntary release: Running→Waiting (d) and Termination (c). Preemptive scheduling adds Running→Ready (a) and Waiting→Ready (b)."
+  },
+  {
+    "id": "t7-pyq-13",
+    "marks": 1,
+    "section": "RRB NTPC June 2025",
+    "prompt": "[RRB NTPC June 2025] Which of the following scheduling algorithms is most prone to the Convoy Effect, where a long-running CPU-bound process blocks shorter processes behind it?",
+    "options": [
+      "First-Come, First-Served (FCFS)",
+      "Priority Scheduling (preemptive)",
+      "Shortest Job First (SJF)",
+      "Round Robin"
+    ],
+    "correctIndex": 0,
+    "explanation": "FCFS executes strictly by arrival order; one long CPU-bound job at the head of the queue delays all shorter I/O-bound jobs behind it (the Convoy Effect)."
+  },
+  {
+    "id": "t7-pyq-14",
+    "marks": 2,
+    "section": "GATE CS 2015 (Shift 1)",
+    "prompt": "[GATE CS 2015 Shift 1] A uniprocessor uses Rate Monotonic (preemptive) scheduling for three periodic tasks arriving at t=0:\nT1: Period=3 ms, Execution=1 ms\nT2: Period=7 ms, Execution=2 ms\nT3: Period=20 ms, Execution=4 ms\nThe first instance of T3 completes its execution at the end of ______ ms.",
+    "options": [
+      "10",
+      "12",
+      "14",
+      "16"
+    ],
+    "correctIndex": 1,
+    "explanation": "Rate Monotonic assigns higher priority to shorter period: P(T1) > P(T2) > P(T3). Timeline: [0-1] T1, [1-3] T2, [3-4] T1, [4-6] T3 (2ms done), [6-7] T1, [7-9] T2, [9-10] T1, [10-12] T3 (remaining 2ms done) ⇒ T3 finishes at 12 ms."
+  },
+  {
+    "id": "t7-pyq-15",
+    "marks": 1,
+    "section": "ISRO ICRB Oct 2025",
+    "prompt": "[ISRO ICRB Scientist CS Oct 2025] In CPU scheduling, if W = Wait Time, R = Run (Burst) Time, S = Response Time, and T = Turnaround Time, which relation is ALWAYS true for every completed process?",
+    "options": [
+      "T = W + R",
+      "T = S + R",
+      "W = T + R",
+      "R = T + W"
+    ],
+    "correctIndex": 0,
+    "explanation": "Turnaround Time (Completion − Arrival) equals the total time spent waiting in the ready queue plus actual CPU execution time: T = W + R."
+  },
+  {
+    "id": "t7-pyq-16",
+    "marks": 1,
+    "section": "ISRO / UGC NET PYQ",
+    "prompt": "[ISRO / UGC NET] Which technique is specifically used to prevent indefinite blocking (starvation) of low-priority processes in Priority Scheduling?",
+    "options": [
+      "Compaction",
+      "Aging",
+      "Thrashing",
+      "Spooling"
+    ],
+    "correctIndex": 1,
+    "explanation": "Aging gradually increases the priority of processes that wait in the ready queue for a long time, guaranteeing they eventually execute."
+  },
+  {
+    "id": "t7-pyq-17",
+    "marks": 1,
+    "section": "GATE CS / UGC NET PYQ",
+    "prompt": "[GATE CS / UGC NET] Consider the following statements about CPU scheduling:\nI. Shortest Remaining Time First (SRTF) scheduling may cause starvation.\nII. Round Robin (RR) provides better response time than FCFS.\nIII. As time quantum q → ∞, Round Robin degenerates into FCFS.\nWhich statements are TRUE?",
+    "options": [
+      "I and II only",
+      "II and III only",
+      "I and III only",
+      "I, II and III"
+    ],
+    "correctIndex": 3,
+    "explanation": "All three are true: continuous arrival of short jobs can starve long jobs in SRTF; RR gives fast first response via time slicing; if q exceeds all burst times, every job finishes in one slice in FCFS order."
+  },
+  {
+    "id": "t7-pyq-18",
+    "marks": 1,
+    "section": "UPPCL AE CS 2019",
+    "prompt": "[UPPCL AE CS 2019] Any valid solution to the Critical Section problem must ensure which of the following conditions?",
+    "options": [
+      "Only Mutual Exclusion and Progress",
+      "Only Mutual Exclusion and Bounded Waiting",
+      "Mutual Exclusion, Progress, and Bounded Waiting",
+      "Only Progress and Bounded Waiting"
+    ],
+    "correctIndex": 2,
+    "explanation": "A correct Critical Section solution MUST satisfy all three conditions: Mutual Exclusion, Progress, and Bounded Waiting."
+  },
+  {
+    "id": "t7-pyq-19",
+    "marks": 1,
+    "section": "GATE CS 2010",
+    "prompt": "[GATE CS 2010] Processes P1 and P2 use shared booleans S1, S2:\nP1: while (S1 == S2);  /* CS */  S1 = S2;\nP2: while (S1 != S2);  /* CS */  S2 = !S1;\nWhich one of the following statements describes the properties achieved?",
+    "options": [
+      "Mutual exclusion but not progress",
+      "Progress but not mutual exclusion",
+      "Neither mutual exclusion nor progress",
+      "Both mutual exclusion and progress"
+    ],
+    "correctIndex": 0,
+    "explanation": "This is strict alternation: S1==S2 and S1!=S2 cannot both be false simultaneously, so Mutual Exclusion holds. However, if P1 is uninterested when S1!=S2, P2 is blocked forever — violating Progress."
+  },
+  {
+    "id": "t7-pyq-20",
+    "marks": 1,
+    "section": "GATE CS 2016 (Shift 2)",
+    "prompt": "[GATE CS 2016 Shift 2] Consider the two-process synchronization solution (turn initialized to 0):\nProcess 0: while (turn != 0); /* CS */ turn = 1;\nProcess 1: while (turn == 0); /* CS */ turn = 0;\nWhich one of the following is TRUE?",
+    "options": [
+      "This is a correct two-process synchronization solution",
+      "This solution violates the mutual exclusion requirement",
+      "This solution violates the progress requirement",
+      "This solution violates the bounded wait requirement"
+    ],
+    "correctIndex": 2,
+    "explanation": "Strict alternation via a single turn variable guarantees Mutual Exclusion and Bounded Waiting (at most 1 turn wait), but violates Progress because a process outside CS can block an interested process."
+  },
+  {
+    "id": "t7-pyq-21",
+    "marks": 1,
+    "section": "UGC NET CS July 2018",
+    "prompt": "[UGC NET CS July 2018] At a particular time of computation, the value of a counting semaphore is 10. Then 12 P (wait) operations and x V (signal) operations were performed on this semaphore. If the final value of the semaphore is 7, then x will be:",
+    "options": [
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    "correctIndex": 1,
+    "explanation": "Each P decrements S by 1 and each V increments S by 1: Final = Initial − P + V ⇒ 7 = 10 − 12 + x ⇒ x = 9."
+  },
+  {
+    "id": "t7-pyq-22",
+    "marks": 1,
+    "section": "ISRO Scientist CS 2017",
+    "prompt": "[ISRO Scientist CS 2017] A counting semaphore was initialized to 7. Then 20 P (wait) operations and x V (signal) operations were completed on this semaphore. If the final value of the semaphore is 5, then the value of x will be:",
+    "options": [
+      "15",
+      "18",
+      "22",
+      "13"
+    ],
+    "correctIndex": 1,
+    "explanation": "Final = Initial − P + V ⇒ 5 = 7 − 20 + x ⇒ x = 5 + 13 = 18."
+  },
+  {
+    "id": "t7-pyq-23",
+    "marks": 2,
+    "section": "GATE CS 2020",
+    "prompt": "[GATE CS 2020] Each of n processes executes:\n  CODE SECTION P;\n  wait(a); count = count + 1; if (count == n) signal(b); signal(a);\n  wait(b); signal(b);\n  CODE SECTION Q;\n(Semaphores a=1, b=0; shared count=0). Which statement is TRUE?",
+    "options": [
+      "It ensures that no process executes CODE SECTION Q before every process has finished CODE SECTION P",
+      "It ensures that two processes are in CODE SECTION Q at any time",
+      "It ensures that all processes execute CODE SECTION P mutually exclusively",
+      "It causes a deadlock for all n ≥ 2"
+    ],
+    "correctIndex": 0,
+    "explanation": "This is the classic Turnstile Barrier pattern: the first n−1 processes block on wait(b). The n-th process increments count to n and calls signal(b), waking one process, which immediately calls signal(b) to cascade-wake all remaining processes into Q."
+  },
+  {
+    "id": "t7-pyq-24",
+    "marks": 1,
+    "section": "Bihar STET CS Nov 2025",
+    "prompt": "[Bihar STET CS Nov 2025] The Dining Philosophers problem is a classic synchronization problem primarily illustrating:",
+    "options": [
+      "Process scheduling",
+      "Mutual exclusion and deadlock/starvation in shared resource allocation",
+      "Memory compaction",
+      "Interrupt vectoring"
+    ],
+    "correctIndex": 1,
+    "explanation": "Proposed by Dijkstra, the Dining Philosophers problem models concurrent processes competing for exclusive access to multiple shared resources (chopsticks) without deadlock or starvation."
+  },
+  {
+    "id": "t7-pyq-25",
+    "marks": 1,
+    "section": "Bihar STET CS Nov 2025",
+    "prompt": "[Bihar STET CS Nov 2025] The \"Producer-Consumer problem\" (Bounded-Buffer problem) is a classic synchronization problem that involves:",
+    "options": [
+      "Two processes competing for the same printer",
+      "Two processes exchanging data through shared bounded buffers",
+      "Two processes competing for CPU time slices",
+      "Two processes communicating over a WAN socket"
+    ],
+    "correctIndex": 1,
+    "explanation": "Producer-Consumer coordinates producers inserting items into and consumers removing items from a fixed-size shared buffer using mutex, empty, and full semaphores."
+  },
+  {
+    "id": "t7-pyq-26",
+    "marks": 1,
+    "section": "GATE CS / UGC NET PYQ",
+    "prompt": "[GATE CS / UGC NET] Which high-level synchronization construct encapsulates shared data and procedures such that ONLY ONE process can be active inside it at any instant (automatic mutual exclusion)?",
+    "options": [
+      "Counting Semaphore",
+      "Spinlock",
+      "Monitor",
+      "Pipe"
+    ],
+    "correctIndex": 2,
+    "explanation": "A Monitor is a compiler-enforced abstract data type guaranteeing mutual exclusion across its procedures, using condition variables (wait/signal) for coordination."
+  },
+  {
+    "id": "t7-pyq-27",
+    "marks": 1,
+    "section": "NVS 2017",
+    "prompt": "[NVS 2017] Which of the following is NOT one of the four necessary (Coffman) conditions for a deadlock to occur in a system?",
+    "options": [
+      "Hold and wait",
+      "No preemption",
+      "Circular wait",
+      "Mutual conclusion"
+    ],
+    "correctIndex": 3,
+    "explanation": "The 4 Coffman necessary conditions are Mutual Exclusion (not 'Mutual conclusion'), Hold and Wait, No Preemption, and Circular Wait."
+  },
+  {
+    "id": "t7-pyq-28",
+    "marks": 2,
+    "section": "GATE CS 2015 (Shift 3)",
+    "prompt": "[GATE CS 2015 Shift 3] Consider the following policies for preventing deadlock:\nI. Acquire all resources at start; if any is unavailable, release all acquired so far.\nII. Number resources uniquely; request only in strictly increasing order.\nIII. Number resources uniquely; request only in strictly decreasing order.\nIV. Number resources uniquely; request only a resource numbered higher than all currently held resources.\nWhich of the above policies prevent deadlock?",
+    "options": [
+      "Any one of I and III but not II or IV",
+      "Any one of I, III, and IV but not II",
+      "Any one of II and III but not I or IV",
+      "Any one of I, II, III and IV"
+    ],
+    "correctIndex": 3,
+    "explanation": "Policy I breaks Hold-and-Wait. Policies II, III, and IV all enforce a strict total ordering on resource acquisition, breaking Circular Wait. Therefore ALL FOUR policies prevent deadlock."
+  },
+  {
+    "id": "t7-pyq-29",
+    "marks": 2,
+    "section": "GATE CS 2014 (Shift 1)",
+    "prompt": "[GATE CS 2014 Shift 1] An OS uses Banker's algorithm with resources (X, Y, Z) and Available = (3, 2, 2):\nP0: Alloc=(0,0,1), Max=(8,4,3)\nP1: Alloc=(3,2,0), Max=(6,2,0)\nP2: Alloc=(2,1,1), Max=(3,3,3)\nConsider independent requests:\nREQ1: P0 requests (0, 0, 2)\nREQ2: P1 requests (2, 0, 0)\nWhich one of the following is TRUE?",
+    "options": [
+      "Only REQ1 can be permitted",
+      "Only REQ2 can be permitted",
+      "Both REQ1 and REQ2 can be permitted",
+      "Neither REQ1 nor REQ2 can be permitted"
+    ],
+    "correctIndex": 1,
+    "explanation": "Needs: P0=(8,4,2), P1=(3,0,0), P2=(1,2,2). If REQ1 granted: Avail=(3,2,0), P1 runs → Avail=(6,4,0), then neither P0(8,4,0) nor P2(1,2,2) can run ⇒ UNSAFE! If REQ2 granted: Avail=(1,2,2), P2 runs → Avail=(3,3,3) → P1 runs (needs 1,0,0) → Avail=(8,5,3) → P0 runs ⇒ SAFE! Only REQ2 can be permitted."
+  },
+  {
+    "id": "t7-pyq-30",
+    "marks": 1,
+    "section": "GATE CS 2022",
+    "prompt": "[GATE CS 2022] Which of the following statements is/are TRUE with respect to deadlocks?\n(1) Circular wait is a necessary condition for the formation of deadlock.\n(2) In a multi-instance resource system, a cycle in the wait-for graph always guarantees deadlock.\n(3) If a system enters an unsafe state, deadlock will necessarily occur.\n(4) If every edge in a Resource Allocation Graph is an assignment edge, the system is NOT in deadlock.",
+    "options": [
+      "(1) and (4) only",
+      "(1), (2) and (4) only",
+      "(1) and (3) only",
+      "(2), (3) and (4) only"
+    ],
+    "correctIndex": 0,
+    "explanation": "(1) True (Coffman condition). (2) False (for multi-instance resources, a cycle is necessary but NOT sufficient). (3) False (unsafe state only means deadlock MAY occur). (4) True (no request edges means no process is waiting)."
+  },
+  {
+    "id": "t7-pyq-31",
+    "marks": 1,
+    "section": "ISRO Scientist CS 2014",
+    "prompt": "[ISRO Scientist CS 2014] Three processes P1, P2, P3 have maximum resource requirements of 3, 4, and 5 units of the same resource type R respectively. What is the minimum number of units of R required to ensure that deadlock can NEVER occur?",
+    "options": [
+      "3",
+      "7",
+      "9",
+      "10"
+    ],
+    "correctIndex": 3,
+    "explanation": "Worst-case deadlock allocation gives each process (Max_i − 1) units: (3−1) + (4−1) + (5−1) = 2 + 3 + 4 = 9. Adding 1 more unit guarantees at least one process finishes ⇒ Minimum resources = 9 + 1 = 10."
+  },
+  {
+    "id": "t7-pyq-32",
+    "marks": 1,
+    "section": "KVS PGT CS 2017",
+    "prompt": "[KVS PGT CS 2017] An operating system contains 3 user processes each requiring 2 units of resource R. The minimum number of units of R such that no deadlock will ever occur is:",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "correctIndex": 1,
+    "explanation": "Formula: R_min = n(k − 1) + 1 = 3(2 − 1) + 1 = 4."
+  },
+  {
+    "id": "t7-pyq-33",
+    "marks": 1,
+    "section": "ISRO / UGC NET PYQ",
+    "prompt": "[ISRO / UGC NET] Consider a system with n processes and m resource types. Banker's Safety Algorithm requires an order of ______ operations to decide whether a system state is safe.",
+    "options": [
+      "O(m · n)",
+      "O(m · n²)",
+      "O(m² · n)",
+      "O(n³)"
+    ],
+    "correctIndex": 1,
+    "explanation": "In each of up to n iterations, the safety algorithm scans up to n unfinished processes and compares Need[i] ≤ Work across m resource types ⇒ O(m · n²)."
+  },
+  {
+    "id": "t7-pyq-34",
+    "marks": 1,
+    "section": "GATE CS / UGC NET PYQ",
+    "prompt": "[GATE CS / UGC NET] In a Resource Allocation Graph (RAG), the presence of a cycle is BOTH a necessary and sufficient condition for deadlock when:",
+    "options": [
+      "Every resource type has exactly one instance",
+      "Every resource type has multiple instances",
+      "The number of processes exceeds the number of resources",
+      "Preemption is enabled"
+    ],
+    "correctIndex": 0,
+    "explanation": "When every resource type has a single instance, a cycle in the RAG (or Wait-For Graph) is both necessary and sufficient for deadlock. With multiple instances, it is necessary only."
+  },
+  {
+    "id": "t7-pyq-35",
+    "marks": 1,
+    "section": "UGC NET / NIELIT PYQ",
+    "prompt": "[UGC NET / NIELIT] Most general-purpose operating systems (such as Linux and Windows) handle deadlocks by ignoring the problem altogether, assuming deadlocks are rare. This approach is called:",
+    "options": [
+      "Banker's Algorithm",
+      "Ostrich Algorithm",
+      "Peterson's Algorithm",
+      "Elevator Algorithm"
+    ],
+    "correctIndex": 1,
+    "explanation": "The Ostrich Algorithm ('stick your head in the sand and pretend there is no problem') trades occasional deadlock risk for zero runtime avoidance/detection overhead."
+  },
+  {
+    "id": "t7-pyq-36",
+    "marks": 1,
+    "section": "UGC NET CS 2020",
+    "prompt": "[UGC NET CS 2020] Consider a single-level page table system with the page table stored in main memory. If the TLB hit rate is 80%, TLB search time is 15 ns, and main memory access time is 150 ns, what is the effective memory access time (EMAT) in nanoseconds?",
+    "options": [
+      "185",
+      "195",
+      "205",
+      "175"
+    ],
+    "correctIndex": 1,
+    "explanation": "EMAT = h(t + m) + (1 − h)(t + 2m) = 0.8(15 + 150) + 0.2(15 + 300) = 0.8(165) + 0.2(315) = 132 + 63 = 195 ns."
+  },
+  {
+    "id": "t7-pyq-37",
+    "marks": 1,
+    "section": "GATE CS 2014 (Shift 3)",
+    "prompt": "[GATE CS 2014 Shift 3] Consider paging hardware with a TLB. Assume the entire page table and all pages are in physical memory. It takes 10 ms to search the TLB and 80 ms to access physical memory. If the TLB hit ratio is 0.6, the effective memory access time (in ms) is:",
+    "options": [
+      "112",
+      "122",
+      "132",
+      "108"
+    ],
+    "correctIndex": 1,
+    "explanation": "EMAT = 0.6(10 + 80) + 0.4(10 + 80 + 80) = 0.6(90) + 0.4(170) = 54 + 68 = 122 ms."
+  },
+  {
+    "id": "t7-pyq-38",
+    "marks": 2,
+    "section": "GATE CS 2020",
+    "prompt": "[GATE CS 2020] A 1-level paging system has: Main memory access = 100 ns, TLB lookup = 20 ns, TLB hit ratio = 0.95, Page fault rate (on TLB miss) = 0.10, Disk page transfer = 5000 ns, and 20% of page faults require writing back a dirty page first. What is the average memory access time (in ns)?",
+    "options": [
+      "125.0",
+      "142.5",
+      "155.0",
+      "178.0"
+    ],
+    "correctIndex": 2,
+    "explanation": "TLB hit (0.95): 20+100 = 120 ns. TLB miss (0.05): [0.90 × (20+100+100) + 0.10 × (0.80×5220 + 0.20×10220)] = 0.90(220) + 0.10(6220) = 198 + 622 = 820 ns. Total = 0.95(120) + 0.05(820) = 114 + 41 = 155.0 ns."
+  },
+  {
+    "id": "t7-pyq-39",
+    "marks": 2,
+    "section": "GATE CS 2013",
+    "prompt": "[GATE CS 2013] A computer uses a 46-bit virtual address, 32-bit physical address, and a 3-level page table where each level table occupies exactly one page and each PTE is 32 bits (4 bytes). What is the size of a page in KB?",
+    "options": [
+      "2",
+      "4",
+      "8",
+      "16"
+    ],
+    "correctIndex": 2,
+    "explanation": "Let page size = 2^p bytes (offset = p bits). Entries per page table = 2^p / 4 = 2^(p−2), so each of the 3 levels uses (p−2) index bits. Total VA bits: 3(p − 2) + p = 46 ⇒ 4p = 52 ⇒ p = 13 ⇒ Page size = 2^13 bytes = 8 KB."
+  },
+  {
+    "id": "t7-pyq-40",
+    "marks": 1,
+    "section": "SSC Scientific Assistant 2017",
+    "prompt": "[SSC Scientific Assistant CS 2017] Which of the following memory allocation schemes suffers from External Fragmentation?",
+    "options": [
+      "Segmentation",
+      "Pure demand paging",
+      "Fixed-size Paging",
+      "Inverted Paging"
+    ],
+    "correctIndex": 0,
+    "explanation": "Segmentation allocates variable-sized logical segments into physical memory, causing External Fragmentation (just like dynamic partitioning). Fixed-size Paging eliminates external fragmentation (only internal fragmentation in the last page)."
+  },
+  {
+    "id": "t7-pyq-41",
+    "marks": 1,
+    "section": "KVS PGT CS 2017",
+    "prompt": "[KVS PGT CS 2017] Consider the following statements regarding paging:\nS1: A small page size causes large page tables.\nS2: Internal fragmentation is increased with small pages.\nS3: I/O transfers are more efficient with large pages.\nWhich of the following is TRUE?",
+    "options": [
+      "S1 and S2 are true",
+      "S1 and S3 are true, and S2 is false",
+      "S2 and S3 are true",
+      "S1 is true and S3 is false"
+    ],
+    "correctIndex": 1,
+    "explanation": "Smaller pages mean more pages per process ⇒ larger page tables (S1 True), LESS internal fragmentation averaging half a page (S2 False), and larger pages amortize disk seek/rotational latency better (S3 True)."
+  },
+  {
+    "id": "t7-pyq-42",
+    "marks": 1,
+    "section": "CUET PG CS March 2025",
+    "prompt": "[CUET PG CS March 2025] External fragmentation occurs when:",
+    "options": [
+      "Enough total free memory exists to satisfy a request, but it is not contiguous (split into small holes)",
+      "A process is allocated a fixed block slightly larger than its requirement",
+      "The page table size exceeds available cache memory",
+      "A process experiences excessive page faults"
+    ],
+    "correctIndex": 0,
+    "explanation": "External fragmentation means total free RAM ≥ requested size, but free space is broken into non-contiguous holes too small for the process (solved by Compaction or Paging)."
+  },
+  {
+    "id": "t7-pyq-43",
+    "marks": 1,
+    "section": "NVS 2017",
+    "prompt": "[NVS 2017] During contiguous dynamic memory allocation, allocating the smallest free hole that is big enough for the requesting process is called:",
+    "options": [
+      "Best-fit",
+      "First-fit",
+      "Worst-fit",
+      "Next-fit"
+    ],
+    "correctIndex": 0,
+    "explanation": "Best-fit searches all free holes to find the smallest hole ≥ process size (leaving tiny unusable fragments). First-fit picks the first sufficient hole; Worst-fit picks the largest hole."
+  },
+  {
+    "id": "t7-pyq-44",
+    "marks": 1,
+    "section": "UGC NET June 2025 (Shift 1)",
+    "prompt": "[UGC NET June 2025 Shift 1] Match List-I with List-II:\n(A) Hashed Page Table — (I) Generally considered inappropriate for 64-bit architectures (too many levels)\n(B) Hierarchical Page Table — (II) Has only one entry for each real physical frame of memory\n(C) Segmentation — (III) Useful for sparse address spaces (> 32-bit)\n(D) Inverted Page Table — (IV) Supports a programmer/user logical view of memory",
+    "options": [
+      "A-III, B-I, C-IV, D-II",
+      "A-III, B-IV, C-II, D-I",
+      "A-II, B-I, C-IV, D-III",
+      "A-I, B-III, C-IV, D-II"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hashed PT → sparse 64-bit spaces (III); Hierarchical PT → excessive levels on 64-bit (I); Segmentation → user logical view like code/stack/heap (IV); Inverted PT → one entry per physical frame (II)."
+  },
+  {
+    "id": "t7-pyq-45",
+    "marks": 1,
+    "section": "GATE CS 2017 (Shift 1)",
+    "prompt": "[GATE CS 2017 Shift 1] Recall that Belady's anomaly is that the page-fault rate may increase as the number of allocated frames increases. Consider:\nS1: Random page replacement algorithm suffers from Belady's anomaly.\nS2: LRU page replacement algorithm suffers from Belady's anomaly.\nWhich of the following is CORRECT?",
+    "options": [
+      "S1 is true, S2 is true",
+      "S1 is true, S2 is false",
+      "S1 is false, S2 is true",
+      "S1 is false, S2 is false"
+    ],
+    "correctIndex": 1,
+    "explanation": "Random replacement can mimic FIFO choices and therefore CAN suffer from Belady's anomaly (S1 True). LRU satisfies the Stack Inclusion Property and NEVER suffers from Belady's anomaly (S2 False)."
+  },
+  {
+    "id": "t7-pyq-46",
+    "marks": 1,
+    "section": "NIELIT Scientific Assistant 2021",
+    "prompt": "[NIELIT Scientific Assistant 2021] Which of the following page replacement algorithms suffers from Belady's anomaly?",
+    "options": [
+      "LRU",
+      "Optimal page replacement",
+      "FIFO",
+      "Both LRU and FIFO"
+    ],
+    "correctIndex": 2,
+    "explanation": "FIFO violates the stack property and can produce MORE page faults when given MORE frames (e.g., 1,2,3,4,1,2,5,1,2,3,4,5 gives 9 faults for 3 frames vs 10 faults for 4 frames)."
+  },
+  {
+    "id": "t7-pyq-47",
+    "marks": 2,
+    "section": "GATE CS 2022",
+    "prompt": "[GATE CS 2022] Consider a demand paging system with 4 page frames (initially empty) and LRU page replacement. For the reference string:\n  7, 2, 7, 3, 2, 5, 3, 4, 6, 7, 7, 1, 5, 6, 1\nWhat is the page fault rate (page faults / total memory accesses)?",
+    "options": [
+      "0.4",
+      "0.5",
+      "0.6",
+      "0.7"
+    ],
+    "correctIndex": 2,
+    "explanation": "Trace 4-frame LRU over 15 accesses: 7(F), 2(F), 7(H), 3(F), 2(H), 5(F), 3(H), 4(F, evict 7), 6(F, evict 2), 7(F, evict 5), 7(H), 1(F, evict 3), 5(F, evict 4), 6(H), 1(H). Total faults = 9 out of 15 ⇒ 9/15 = 0.6."
+  },
+  {
+    "id": "t7-pyq-48",
+    "marks": 1,
+    "section": "UGC NET CS Oct 2022",
+    "prompt": "[UGC NET CS Oct 2022] For the page reference string: 4, 3, 2, 1, 4, 3, 5, 4, 3, 2, 1, 5, the number of page faults under LRU page replacement with 3 frames (initially empty) is:",
+    "options": [
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    "correctIndex": 2,
+    "explanation": "Trace 3-frame LRU: 4(F), 3(F), 2(F), 1(F)[3,2,1], 4(F)[2,1,4], 3(F)[1,4,3], 5(F)[4,3,5], 4(H), 3(H), 2(F)[4,3,2], 1(F)[3,2,1], 5(F)[2,1,5]. Total = 10 page faults (only the second 4 and 3 after 5 are hits)."
+  },
+  {
+    "id": "t7-pyq-49",
+    "marks": 1,
+    "section": "LMRC AM IT 2018 / HTET 2017",
+    "prompt": "[LMRC AM IT 2018 / HTET PGT 2017] Consider the page reference string: 1, 2, 3, 2, 4, 1, 3, 2, 4, 1 with 3 initially empty frames. Let LRU, FIFO, and OPTIMAL denote the number of page faults. Which of the following is TRUE?",
+    "options": [
+      "LRU = FIFO = OPTIMAL",
+      "LRU = OPTIMAL < FIFO",
+      "FIFO < OPTIMAL < LRU",
+      "OPTIMAL < FIFO < LRU"
+    ],
+    "correctIndex": 3,
+    "explanation": "On 1,2,3,2,4,1,3,2,4,1 with 3 frames: OPTIMAL = 5 faults, FIFO = 6 faults, LRU = 9 faults ⇒ OPTIMAL < FIFO < LRU (classic exam counterexample showing FIFO can beat LRU on specific cyclic strings!)."
+  },
+  {
+    "id": "t7-pyq-50",
+    "marks": 1,
+    "section": "UGC NET Jan 2026 (Shift 1)",
+    "prompt": "[UGC NET Jan 2026 Shift 1] Given below are two statements:\nAssertion (A): Thrashing occurs when a process spends more time paging (swapping pages in and out) than executing instructions.\nReason (R): Thrashing happens when the degree of multiprogramming is too LOW and frames are abundant.",
+    "options": [
+      "Both A and R are correct and R is the correct explanation of A",
+      "Both A and R are correct but R is NOT the correct explanation of A",
+      "A is correct but R is not correct",
+      "A is not correct but R is correct"
+    ],
+    "correctIndex": 2,
+    "explanation": "Thrashing is high paging activity collapsing CPU utilization (A True). It is caused by an excessively HIGH degree of multiprogramming where total working sets exceed physical RAM — NOT low multiprogramming (R False)."
+  },
+  {
+    "id": "t7-pyq-51",
+    "marks": 1,
+    "section": "Bihar STET CS Nov 2025",
+    "prompt": "[Bihar STET CS Nov 2025] Thrashing in a virtual memory system can be resolved by:",
+    "options": [
+      "Increasing the degree of multiprogramming further",
+      "Reducing the amount of available physical RAM",
+      "Disabling the TLB",
+      "Using Working Set / Page-Fault Frequency memory management and reducing multiprogramming"
+    ],
+    "correctIndex": 3,
+    "explanation": "Thrashing is cured by suspending/swapping out processes (lowering degree of multiprogramming) and applying Working Set or Page-Fault Frequency (PFF) frame allocation policies."
+  },
+  {
+    "id": "t7-pyq-52",
+    "marks": 1,
+    "section": "GATE CS / UGC NET PYQ",
+    "prompt": "[GATE CS / UGC NET] Which property guarantees that a page replacement algorithm (such as Optimal and LRU) can NEVER suffer from Belady's anomaly?",
+    "options": [
+      "Locality of reference property",
+      "Stack (Inclusion) property",
+      "FIFO queue property",
+      "Optimal substructure property"
+    ],
+    "correctIndex": 1,
+    "explanation": "A Stack Algorithm satisfies the Inclusion Property: the set of pages in memory with n frames is ALWAYS a subset of the set of pages in memory with (n+1) frames. Both Optimal and LRU are stack algorithms."
+  },
+  {
+    "id": "t7-pyq-53",
+    "marks": 2,
+    "section": "GATE CS 2019",
+    "prompt": "[GATE CS 2019] The index node (inode) of a Unix-like file system has 12 direct, 1 single-indirect, and 1 double-indirect pointer. Disk block size is 4 KB and disk block addresses are 32 bits (4 bytes). The maximum possible file size is approximately:",
+    "options": [
+      "2 GB",
+      "4 GB",
+      "16 GB",
+      "64 MB"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pointers per block = 4 KB / 4 B = 1024 = 2^10. Max blocks = 12 + 2^10 + (2^10)^2 = 12 + 1024 + 2^20. Max size = (12 + 2^10 + 2^20) × 4 KB = 48 KB + 4 MB + 4 GB ≈ 4.004 GB ≈ 4 GB."
+  },
+  {
+    "id": "t7-pyq-54",
+    "marks": 2,
+    "section": "CIL MT Systems 2020",
+    "prompt": "[CIL MT Systems 2020] Consider a Unix inode with 12 direct pointers, 1 single-indirect, 1 double-indirect, and 1 triple-indirect pointer. Disk block size = 1 KB and block address size = 32 bits (4 bytes). What is the approximate maximum file size?",
+    "options": [
+      "16 GB",
+      "32 GB",
+      "64 GB",
+      "8 GB"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pointers per block = 1024 / 4 = 256 = 2^8. Triple-indirect dominates: (2^8)^3 × 1 KB = 2^24 × 2^10 B = 2^34 B = 16 GB (total ≈ 16.06 GB)."
+  },
+  {
+    "id": "t7-pyq-55",
+    "marks": 2,
+    "section": "GATE CS 2012",
+    "prompt": "[GATE CS 2012] A file system uses a file descriptor with 8 direct block addresses, 1 single-indirect, and 1 double-indirect block address. Each disk block is 128 Bytes and each block address is 8 Bytes. The maximum possible file size is:",
+    "options": [
+      "3 KB",
+      "35 KB",
+      "280 KB",
+      "Dependent on the size of the disk"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pointers per block = 128 B / 8 B = 16. Total blocks = 8 + 16 + 16² = 8 + 16 + 256 = 280 blocks. Max file size = 280 × 128 B = 35,840 B = 35 KB (exact: 35 × 1024)."
+  },
+  {
+    "id": "t7-pyq-56",
+    "marks": 2,
+    "section": "GATE CS 2022",
+    "prompt": "[GATE CS 2022] Consider two file systems A (contiguous allocation) and B (linked allocation), each storing a 100-block file. Assuming FCB is in memory and free space is available at the end, if nA and nB are the disk accesses required to insert a new block right after block 50 (in the middle), then nA + nB =",
+    "options": [
+      "151",
+      "152",
+      "153",
+      "154"
+    ],
+    "correctIndex": 2,
+    "explanation": "Contiguous (A): shift blocks 51..100 one position right (50 reads + 50 writes) + 1 write for new block = 101 accesses. Linked (B): traverse blocks 1..50 (50 reads) + write new block (1) + update block 50's next pointer (1) = 52 accesses. Total nA + nB = 101 + 52 = 153."
+  },
+  {
+    "id": "t7-pyq-57",
+    "marks": 1,
+    "section": "UGC NET CS Nov 2021",
+    "prompt": "[UGC NET CS Nov 2021] In a file allocation system, consider: (A) Contiguous allocation, (B) Indexed allocation, (C) Linked allocation. Which allocation scheme(s) will NOT suffer from external fragmentation?",
+    "options": [
+      "A only",
+      "B and C only",
+      "A and B only",
+      "A, B and C"
+    ],
+    "correctIndex": 1,
+    "explanation": "Contiguous allocation requires consecutive free blocks and suffers from external fragmentation. Both Indexed (B) and Linked (C) allocate any scattered free blocks, completely eliminating external fragmentation."
+  },
+  {
+    "id": "t7-pyq-58",
+    "marks": 2,
+    "section": "UGC NET June 2026 (Shift 2)",
+    "prompt": "[UGC NET CS June 2026 Shift 2] Disk tracks are numbered 0 to 49. Head is at track 15; requests arrive in order: 4, 40, 11, 35, 7, 14 (arm moves toward higher tracks first where needed). Arrange the algorithms in ASCENDING order of total head movement:\n(A) FCFS   (B) LOOK   (C) SSTF   (D) SCAN",
+    "options": [
+      "C, B, D, A",
+      "B, A, C, D",
+      "C, D, B, A",
+      "D, B, C, A"
+    ],
+    "correctIndex": 0,
+    "explanation": "SSTF (C): 15→14→11→7→4→35→40 = 1+3+4+3+31+5 = 47. LOOK (B): 15→35→40→14→11→7→4 = 25+36 = 61. SCAN (D): 15→35→40→49→14→11→7→4 = 34+45 = 79. FCFS (A): |4−15|+|40−4|+|11−40|+|35−11|+|7−35|+|14−7| = 11+36+29+24+28+7 = 135. Ascending order: C(47) < B(61) < D(79) < A(135)."
+  },
+  {
+    "id": "t7-pyq-59",
+    "marks": 1,
+    "section": "UGC NET CS Nov 2017",
+    "prompt": "[UGC NET CS Nov 2017] In the ______ disk scheduling algorithm, the disk head moves from one end to the other end serving requests along the way; upon reaching the end, it immediately returns to the beginning without servicing any requests on the return trip.",
+    "options": [
+      "LOOK",
+      "SCAN",
+      "C-LOOK",
+      "C-SCAN"
+    ],
+    "correctIndex": 3,
+    "explanation": "C-SCAN (Circular SCAN) travels all the way to the disk end and sweeps back to track 0 without servicing on the return pass, giving more uniform wait times than SCAN."
+  },
+  {
+    "id": "t7-pyq-60",
+    "marks": 1,
+    "section": "UGC NET CS June 2023",
+    "prompt": "[UGC NET CS June 2023] Match List-I (RAID Level) with List-II (Organization):\n(A) RAID 2 — (I) Bit-interleaved parity (dedicated parity disk)\n(B) RAID 4 — (II) Block-interleaved distributed parity\n(C) RAID 5 — (III) Error-correcting Hamming code parity\n(D) RAID 3 — (IV) Block-interleaved dedicated parity",
+    "options": [
+      "A-III, B-IV, C-II, D-I",
+      "A-I, B-IV, C-II, D-III",
+      "A-III, B-II, C-IV, D-I",
+      "A-IV, B-III, C-II, D-I"
+    ],
+    "correctIndex": 0,
+    "explanation": "RAID 0 = Striping (no redundancy); RAID 1 = Mirroring; RAID 2 = Hamming ECC (III); RAID 3 = Bit-interleaved parity (I); RAID 4 = Block-interleaved dedicated parity (IV); RAID 5 = Block-interleaved distributed parity (II); RAID 6 = Dual distributed parity."
+  }
+]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

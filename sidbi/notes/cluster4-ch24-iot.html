@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch 24: Internet of Things (IoT), Edge Computing &amp; Blockchain (+ 55 PYQs) — SIDBI IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .prose p { line-height: 1.75; margin-bottom: 0.9rem; font-size: 0.98rem; }
+    .prose h3 { margin-top: 1.35rem; margin-bottom: 0.45rem; font-size: 1.14rem; color: var(--primary, #1d4ed8); }
+    .exam-box { background: #fffbeb; border: 1px solid #fcd34d; border-left: 5px solid #d97706; border-radius: 8px; padding: 0.95rem 1.15rem; margin: 1rem 0; color: #1e293b; }
+    .exam-box strong { color: #92400e; }
+    .formula-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 0.85rem 1.1rem; margin: 0.85rem 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.55rem; }
+    .svg-wrap { background: #ffffff; border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 1rem; margin: 1rem 0; overflow-x: auto; }
+    .svg-caption { font-size: 0.84rem; color: var(--text-muted, #475569); margin-top: 0.5rem; text-align: center; }
+    [data-theme="dark"] .formula-box { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+    [data-theme="dark"] .exam-box { background: #451a03; border-color: #b45309; color: #fef3c7; }
+    [data-theme="dark"] .exam-box strong { color: #fcd34d; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#syllabus-tracker" class="active">25 IT Topics</a></li>
+          <li><a href="../index.html#phase1-hub">Phase I &amp; Paper II</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+          <li><a href="../index.html#mocks-hub">Mock Engine</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-grid">
+      <aside class="sidebar" aria-label="Chapter Table of Contents">
+        <p class="sidebar-title">Topic 24 &bull; Cluster 4</p>
+        <ul class="toc-list">
+          <li><a href="#sec-24-1" class="active">24.1 IoT Components, Sensors &amp; Buses</a></li>
+          <li><a href="#sec-24-2">24.2 IoT Protocols: MQTT, CoAP, LPWAN (SVG)</a></li>
+          <li><a href="#sec-24-3">24.3 Edge, Fog &amp; Cloud Computing (SVG)</a></li>
+          <li><a href="#sec-24-4">24.4 IoT Security &amp; Blockchain / PoW</a></li>
+          <li><a href="#sec-24-5">24.5 55 Real Govt-Exam &amp; SIDBI PYQs</a></li>
+        </ul>
+        <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:0.5rem;">
+          <button type="button" class="btn btn-primary btn-sm" data-chapter-complete="it-24">Mark Chapter Complete</button>
+          <a class="btn btn-secondary btn-sm" href="cluster4-ch23-statistical-computing.html">&larr; Prev: Ch 23 Statistical Computing</a>
+          <a class="btn btn-secondary btn-sm" href="cluster4-ch25-mobile-computing.html">Next: Ch 25 Mobile Computing (Final!) &rarr;</a>
+        </div>
+      </aside>
+
+      <main class="main-content prose" id="top">
+        <section class="card">
+          <div class="pill-row">
+            <span class="badge badge-info">Cluster 4: Data, AI/ML &amp; Emerging Tech</span>
+            <span class="badge badge-warn">Topic 24 of 25 &bull; SIDBI Caselet Topic</span>
+            <span class="badge badge-live">55 Real NIELIT / UGC NET / SIDBI PYQs</span>
+          </div>
+          <h1 style="margin:0 0 0.5rem;font-size:1.85rem;">Chapter 24: Internet of Things (IoT), Edge Computing &amp; Blockchain</h1>
+          <p style="margin:0;color:var(--text-muted);">
+            <strong>100% Pure Govt-Exam Syllabus + SIDBI Grade B IT Calibration:</strong> Directly covers SIDBI IT's tested <strong>IoT Passage/Caselet (IoT Components + Edge Computing Benefits)</strong> plus <strong>Blockchain (Distributed Ledger) &amp; Proof of Work (Bitcoin)</strong> — alongside full NIELIT/UGC NET IoT coverage: 3-Layer &amp; 5-Layer Architecture, Sensors vs Actuators, Arduino/ESP32 vs Raspberry Pi, ADC/PWM, UART/I2C/SPI, MQTT (TCP 1883, QoS 0/1/2, LWT), CoAP (UDP 5683, DTLS), 6LoWPAN/RPL/IPv6, IEEE 802.15.4/Zigbee/BLE/RFID/NFC/LoRaWAN/NB-IoT/5G (mMTC/uRLLC), Edge vs Fog vs Cloud, Digital Twins, SCADA/PLC, Mirai/Secure Boot/ECC, and Smart Contracts/CBDC/Quantum PQC + <strong>55 Interactive PYQs</strong>.
+          </p>
+        </section>
+
+        <!-- SECTION 24.1 -->
+        <section class="card" id="sec-24-1">
+          <h2>24.1 IoT Components, Sensors vs Actuators &amp; Embedded Hardware</h2>
+          <ul>
+            <li><strong>4 Core IoT Components (<em>SIDBI IoT Passage!</em>):</strong> (1) <strong>Sensors/Actuators</strong> (Perception), (2) <strong>Connectivity &amp; Gateways</strong> (protocol translation + local security), (3) <strong>Edge/Cloud Processing</strong> (TSDBs like InfluxDB, Device Shadows, OTA updates), (4) <strong>User Interface &amp; Analytics</strong> (Digital Twins, alerts).</li>
+            <li><strong>Sensors vs Actuators:</strong> <strong>Sensors</strong> convert physical quantities &rarr; electrical signals (PIR motion, DHT11/22 temp/humidity, Ultrasonic HC-SR04); <strong>Actuators</strong> convert electrical signals &rarr; physical action (motors, relays, valves). <strong>ADC</strong> converts analog sensor voltage &rarr; digital bits; <strong>PWM</strong> varies Duty Cycle to control LEDs/motors.</li>
+            <li><strong>Hardware &amp; Buses:</strong> <strong>Arduino / ESP32</strong> (MCU, bare-metal, low power; ESP32 has built-in Wi-Fi/BLE) vs <strong>Raspberry Pi</strong> (full Linux SBC). Serial buses: <strong>UART</strong> (2-wire async TX/RX), <strong>I2C</strong> (2-wire sync addressable SDA/SCL), <strong>SPI</strong> (4-wire fast full-duplex MOSI/MISO/SCLK/SS). Coined by <strong>Kevin Ashton (1999)</strong>.</li>
+          </ul>
+        </section>
+
+        <!-- SECTION 24.2 -->
+        <section class="card" id="sec-24-2">
+          <h2>24.2 IoT Communication &amp; Application Protocols Matrix</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Protocol / Standard</th>
+                  <th>Layer / Transport</th>
+                  <th>Range / Topology</th>
+                  <th>Key Exam Trait</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>MQTT</strong></td><td>App over <strong>TCP (1883 / TLS 8883)</strong></td><td>Pub/Sub via Broker</td><td>2-byte header; <strong>QoS 0, 1, 2</strong>; LWT; wildcards <code>+</code> / <code>#</code></td></tr>
+                <tr><td><strong>CoAP</strong></td><td>App over <strong>UDP (5683 / DTLS)</strong></td><td>RESTful Req/Resp</td><td>Lightweight HTTP-like GET/POST for 6LoWPAN nodes</td></tr>
+                <tr><td><strong>6LoWPAN &amp; RPL</strong></td><td>Network Adaptation (IPv6)</td><td>DODAG Mesh</td><td>Compresses 40B IPv6 headers onto 127B <strong>802.15.4</strong> frames</td></tr>
+                <tr><td><strong>Zigbee / Thread</strong></td><td>IEEE <strong>802.15.4</strong> (2.4 GHz)</td><td>10&ndash;100m Self-Healing Mesh</td><td>Low-power smart home &amp; industrial sensor meshes</td></tr>
+                <tr><td><strong>BLE / RFID / NFC</strong></td><td>Short-Range WPAN</td><td>BLE ~10&ndash;50m; <strong>NFC &lt;4 cm</strong></td><td>BLE GATT wearables; Passive RFID (FASTag); NFC 13.56 MHz Tap-to-Pay</td></tr>
+                <tr><td><strong>LoRaWAN / NB-IoT</strong></td><td><strong>LPWAN</strong> (Sub-GHz / Cellular)</td><td><strong>5&ndash;15 km</strong> Star-of-Stars</td><td>5&ndash;10 yr battery life; smart meters &amp; agriculture</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 155" width="100%" height="auto" role="img" aria-label="IoT 4-Layer Protocol Stack">
+              <rect x="0" y="0" width="820" height="155" fill="#f8fafc" rx="8"/>
+              <text x="410" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">IoT End-to-End Protocol Stack (Constrained Device &rarr; Cloud)</text>
+
+              <rect x="20" y="42" width="780" height="24" rx="4" fill="#dcfce7" stroke="#16a34a"/>
+              <text x="410" y="58" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14532d">Application Layer: MQTT (TCP Pub/Sub) &bull; CoAP (UDP REST) &bull; AMQP &bull; HTTP/WebSockets &bull; Matter</text>
+
+              <rect x="20" y="70" width="780" height="24" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+              <text x="410" y="86" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">Transport &amp; Security: TCP + TLS 1.3 (MQTT/HTTP) &nbsp;|&nbsp; UDP + DTLS (CoAP)</text>
+
+              <rect x="20" y="98" width="780" height="24" rx="4" fill="#fef3c7" stroke="#d97706"/>
+              <text x="410" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Network &amp; Adaptation: IPv6 (128-bit) &bull; 6LoWPAN Header Compression &bull; RPL (DODAG Routing)</text>
+
+              <rect x="20" y="126" width="780" height="24" rx="4" fill="#ede9fe" stroke="#7c3aed"/>
+              <text x="410" y="142" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">PHY / Link Layer: IEEE 802.15.4 (Zigbee) &bull; BLE &bull; Wi-Fi (802.11) &bull; LoRaWAN &bull; NB-IoT / 5G (mMTC/uRLLC)</text>
+            </svg>
+            <p class="svg-caption">Figure 24.1: Complete IoT Protocol Stack from Physical Radio to Application Messaging.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 24.3 -->
+        <section class="card" id="sec-24-3">
+          <h2>24.3 Edge Computing, Fog Computing &amp; Cloud IoT (SIDBI Caselet Focus)</h2>
+          <ul>
+            <li><strong>Edge Computing Benefits (<em>SIDBI IoT Caselet!</em>):</strong> Processing data locally on/near the sensor delivers (1) <strong>Ultra-low millisecond latency</strong> (autonomous braking, safety cutoffs), (2) <strong>Massive WAN bandwidth savings</strong> (filter raw video/telemetry locally), (3) <strong>Offline resilience</strong> during internet drops, and (4) <strong>Local data privacy</strong>.</li>
+            <li><strong>Edge vs Fog vs Cloud:</strong> <strong>Edge</strong> = directly on device/MCU (<strong>TinyML</strong>); <strong>Fog</strong> = local LAN gateways/routers/MEC base stations; <strong>Cloud</strong> = global hyperscale training &amp; multi-year analytics.</li>
+          </ul>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 155" width="100%" height="auto" role="img" aria-label="Edge vs Fog vs Cloud Computing Continuum">
+              <rect x="0" y="0" width="820" height="155" fill="#f8fafc" rx="8"/>
+              <text x="410" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Edge &rarr; Fog &rarr; Cloud IoT Computing Continuum</text>
+
+              <rect x="20" y="44" width="225" height="74" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+              <text x="132" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">1. Edge Layer (On-Device)</text>
+              <text x="132" y="84" text-anchor="middle" font-size="9.5" fill="#166534">Sensors, ESP32, TinyML</text>
+              <text x="132" y="102" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803d">Latency: &lt; 1&ndash;10 ms (Real-Time)</text>
+
+              <rect x="297" y="44" width="225" height="74" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+              <text x="410" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">2. Fog Layer (Local LAN/MEC)</text>
+              <text x="410" y="84" text-anchor="middle" font-size="9.5" fill="#78350f">IoT Gateways, Local Servers</text>
+              <text x="410" y="102" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">Latency: 10&ndash;50 ms &bull; Local Filter</text>
+
+              <rect x="575" y="44" width="225" height="74" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+              <text x="687" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">3. Cloud Layer (Global DC)</text>
+              <text x="687" y="84" text-anchor="middle" font-size="9.5" fill="#1e40af">AWS IoT / Azure IoT / Big Data</text>
+              <text x="687" y="102" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">5-Yr Training &amp; Global BI</text>
+
+              <line x1="245" y1="81" x2="297" y2="81" stroke="#334155" stroke-width="2"/>
+              <line x1="522" y1="81" x2="575" y2="81" stroke="#334155" stroke-width="2"/>
+              <text x="410" y="140" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">&larr; Lower Latency, Better Privacy, Less WAN Cost &nbsp;|&nbsp; Higher Compute Power &amp; Global Storage &rarr;</text>
+            </svg>
+            <p class="svg-caption">Figure 24.2: Latency, Bandwidth, and Compute Trade-offs Across Edge, Fog, and Cloud IoT Tiers.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 24.4 -->
+        <section class="card" id="sec-24-4">
+          <h2>24.4 IoT Security &amp; Emerging Tech (Blockchain, PoW, CBDC &amp; Quantum)</h2>
+          <ul>
+            <li><strong>IoT Security Defenses:</strong> Eliminate hardcoded default passwords (prevent <strong>Mirai Botnet</strong> DDoS), enforce <strong>Secure Boot (TPM/HSM)</strong> + signed <strong>OTA updates</strong>, use lightweight <strong>ECC</strong> (256-bit ECC &asymp; 3072-bit RSA), isolate IoT devices on segmented <strong>VLANs</strong>, and disable physical JTAG/UART debug ports against Side-Channel attacks.</li>
+            <li><strong>Blockchain &amp; Consensus (<em>SIDBI 1M PYQs!</em>):</strong> Distributed immutable ledger chained via cryptographic hashes + <strong>Merkle Trees</strong>. <strong>Proof of Work (PoW) = Bitcoin</strong>; <strong>Proof of Stake (PoS) = Ethereum</strong>; <strong>Permissioned Enterprise Chains</strong> = Hyperledger Fabric / R3 Corda; <strong>Smart Contracts</strong> = automated on-chain code; <strong>CBDC (<code>e&#8377;</code>)</strong> = sovereign digital legal tender.</li>
+            <li><strong>Quantum &amp; PQC:</strong> Qubits leverage <strong>Superposition &amp; Entanglement</strong>; NIST Post-Quantum standards (ML-KEM/Kyber, ML-DSA/Dilithium) defend against Shor's algorithm.</li>
+          </ul>
+        </section>
+
+        <!-- SECTION 24.5: 55 REAL PYQs -->
+        <section class="card" id="sec-24-5">
+          <h2>24.5 55 Real Govt-Exam &amp; SIDBI-Calibrated PYQs (Interactive CBT Practice)</h2>
+          <p>All <strong>55 questions</strong> below cover <strong>IoT Components, Sensors/Actuators, Arduino/ESP32/RPi, UART/I2C/SPI/PWM, MQTT (QoS/LWT/Wildcards), CoAP/DTLS, 6LoWPAN/RPL/Zigbee/BLE/RFID/NFC/LoRaWAN/5G, Edge/Fog/TinyML/Digital Twins, IoT Security (Mirai/Secure Boot/ECC), and Blockchain (Distributed Ledger, Proof of Work = Bitcoin, Merkle Tree, Smart Contracts, PoS, CBDC)</strong>. Options locked in original order (<code>shuffleOptions: false</code>).</p>
+          <div id="ch24-mcq-root"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.SIDBIPortal && window.SIDBIPortal.initMCQEngine) {
+        window.SIDBIPortal.initMCQEngine({
+          mountId: 'ch24-mcq-root',
+          quizId: 'sidbi-it-2026-t24-iot-55pyq',
+          title: 'Topic 24: Internet of Things (IoT) & Emerging Tech — 55 Real Govt-Exam & SIDBI PYQs',
+          shuffleOptions: false,
+          questions: [
+  {
+    "id": "t24-pyq-01",
+    "marks": 1,
+    "section": "SIDBI Grade B IT Memory-Based (IoT Para)",
+    "prompt": "[SIDBI Grade B IT Memory-Based] Which of the following correctly lists the core building-block components of an end-to-end Internet of Things (IoT) ecosystem?",
+    "options": [
+      "Sensors/Actuators (Things), Connectivity/Gateways, Edge/Cloud Data Processing, and User Interface / Analytics",
+      "Only a standalone desktop printer and mouse",
+      "Only SQL tables without physical devices",
+      "Only HTML stylesheets"
+    ],
+    "correctIndex": 0,
+    "explanation": "Every IoT system integrates Physical Things (Sensors/Actuators + MCU), Network Connectivity/Gateways, Data Processing (Edge/Cloud), and Application/UI control."
+  },
+  {
+    "id": "t24-pyq-02",
+    "marks": 1,
+    "section": "NIELIT IoT / UGC NET PYQ",
+    "prompt": "[NIELIT IoT] What is the fundamental difference between a Sensor and an Actuator in an IoT node?",
+    "options": [
+      "A Sensor converts a physical environmental quantity (temperature, pressure, light) into an electrical/digital signal; an Actuator converts an electrical control signal into physical mechanical action (motor rotation, valve opening, relay switch)",
+      "An Actuator measures temperature; a Sensor spins motors",
+      "Both are software-only cloud APIs",
+      "Sensors require AC mains only; Actuators need zero power"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sensors = Input (Physical -> Electrical); Actuators = Output (Electrical -> Physical Action)."
+  },
+  {
+    "id": "t24-pyq-03",
+    "marks": 1,
+    "section": "NIELIT IoT PYQ",
+    "prompt": "[NIELIT IoT] In the classical 3-Layer IoT Architecture, what are the three layers from bottom to top?",
+    "options": [
+      "Perception Layer (Sensors/Actuators) -> Network Layer (Transmission/Gateways) -> Application Layer (Smart Services/UI)",
+      "Application Layer -> Physical Layer -> Transport Layer",
+      "SQL Layer -> CSS Layer -> HTML Layer",
+      "Cloud Layer -> Hard Disk Layer -> BIOS Layer"
+    ],
+    "correctIndex": 0,
+    "explanation": "The 5-Layer model expands this into: Perception -> Transport -> Processing (Middleware/Cloud) -> Application -> Business Layer."
+  },
+  {
+    "id": "t24-pyq-04",
+    "marks": 1,
+    "section": "NIELIT IoT / Embedded Systems PYQ",
+    "prompt": "[NIELIT IoT] How does an Arduino Uno (Microcontroller board — ATmega328P) differ from a Raspberry Pi (Single-Board Computer)?",
+    "options": [
+      "Arduino runs a single bare-metal firmware loop without a full OS (ideal for real-time low-power sensor interfacing & built-in ADC); Raspberry Pi runs a full Linux OS (ideal for heavy processing, Edge AI, video, and multitasking)",
+      "Arduino runs Windows Server 2016; Raspberry Pi has no CPU",
+      "Raspberry Pi has built-in analog-to-digital pins whereas Arduino does not",
+      "Both are identical hardware"
+    ],
+    "correctIndex": 0,
+    "explanation": "MCU boards (Arduino, ESP32 with built-in Wi-Fi/BLE) excel at ultra-low-power deterministic sensor control; SBCs (Raspberry Pi) excel at Linux edge computing & gateways."
+  },
+  {
+    "id": "t24-pyq-05",
+    "marks": 1,
+    "section": "NIELIT IoT / Sensors PYQ",
+    "prompt": "[NIELIT IoT] Which sensor type detects human movement in smart-lighting and security alarm systems by measuring changes in infrared heat radiation?",
+    "options": [
+      "PIR (Passive Infrared) Sensor",
+      "Barometric Pressure Sensor",
+      "pH Sensor",
+      "GPS Receiver"
+    ],
+    "correctIndex": 0,
+    "explanation": "PIR detects motion via IR shifts; Ultrasonic (HC-SR04) measures distance via sound echoes; DHT11/DHT22 measures temperature & humidity; MQ-series detects gas/smoke."
+  },
+  {
+    "id": "t24-pyq-06",
+    "marks": 1,
+    "section": "NIELIT IoT / Embedded Buses PYQ",
+    "prompt": "[NIELIT IoT / Embedded] Compare the three classic wired serial communication buses used between microcontrollers and sensors: UART, I2C, and SPI:",
+    "options": [
+      "UART = 2-wire async point-to-point (TX/RX); I2C = 2-wire sync multi-device addressable bus (SDA/SCL); SPI = 4-wire full-duplex high-speed sync bus (MOSI/MISO/SCLK/SS)",
+      "SPI uses 1 wire; UART supports 1,000 slaves on 2 wires",
+      "I2C is wireless Bluetooth",
+      "All three run over Fiber Optic cables only"
+    ],
+    "correctIndex": 0,
+    "explanation": "UART = TX/RX (asynchronous, no clock line); I2C = SDA/SCL (2 wires, 7-bit/10-bit addresses); SPI = fastest full-duplex 4-wire bus."
+  },
+  {
+    "id": "t24-pyq-07",
+    "marks": 1,
+    "section": "NIELIT IoT / Embedded PYQ",
+    "prompt": "[NIELIT IoT] Which microcontroller technique simulates an analog output voltage (to dim an LED or control a servo motor's speed/angle) by rapidly switching a digital pin HIGH and LOW with a variable Duty Cycle?",
+    "options": [
+      "PWM (Pulse Width Modulation)",
+      "DNS Resolution",
+      "ARP Caching",
+      "SQL Indexing"
+    ],
+    "correctIndex": 0,
+    "explanation": "PWM varies the ratio of ON-time to total period (Duty Cycle 0%–100%) to control average power delivered to motors and LEDs."
+  },
+  {
+    "id": "t24-pyq-08",
+    "marks": 1,
+    "section": "NIELIT IoT / Hardware PYQ",
+    "prompt": "[NIELIT IoT] An analog temperature sensor (like LM35) outputs a continuous voltage proportional to °C. Which hardware block converts this analog voltage into a binary integer readable by a microcontroller?",
+    "options": [
+      "ADC (Analog-to-Digital Converter)",
+      "DAC (Digital-to-Analog Converter)",
+      "MAC Filter",
+      "DNS Stub"
+    ],
+    "correctIndex": 0,
+    "explanation": "ADC samples and quantizes continuous analog sensor voltages into discrete digital bits (e.g., 10-bit ADC -> 0..1023)."
+  },
+  {
+    "id": "t24-pyq-09",
+    "marks": 1,
+    "section": "IoT / Industry 4.0 PYQ",
+    "prompt": "[IoT / Emerging Tech] A real-time virtual software replica of a physical industrial asset (such as a jet engine, wind turbine, or smart factory line) continuously updated with live IoT sensor telemetry to simulate failures before they occur is called a:",
+    "options": [
+      "Digital Twin",
+      "Shadow Copy",
+      "Static Mockup",
+      "Web Crawler"
+    ],
+    "correctIndex": 0,
+    "explanation": "Digital Twins power predictive maintenance and 'what-if' operational optimization in Industrial IoT (IIoT / Industry 4.0)."
+  },
+  {
+    "id": "t24-pyq-10",
+    "marks": 1,
+    "section": "IoT / History PYQ",
+    "prompt": "[NIELIT IoT / GK-IT] Who coined the term 'Internet of Things' (IoT) in 1999 while working on RFID supply-chain tracking at MIT's Auto-ID Center?",
+    "options": [
+      "Kevin Ashton",
+      "Tim Berners-Lee",
+      "Linus Torvalds",
+      "Vint Cerf"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kevin Ashton coined 'Internet of Things' in 1999 (Tim Berners-Lee invented WWW; Vint Cerf co-designed TCP/IP; Linus Torvalds created Linux/Git)."
+  },
+  {
+    "id": "t24-pyq-11",
+    "marks": 1,
+    "section": "IoT / Industrial Automation PYQ",
+    "prompt": "[IIoT / OT] In Industrial IoT (smart grids, oil refineries, manufacturing), what do PLC and SCADA stand for?",
+    "options": [
+      "Programmable Logic Controller and Supervisory Control and Data Acquisition",
+      "Packet Loss Counter and Secure Cloud Access Data API",
+      "Public Local Cluster and Static Cache Data Array",
+      "Power Line Cable and Serial Control Adapter"
+    ],
+    "correctIndex": 0,
+    "explanation": "PLCs perform rugged real-time local machine control, while SCADA aggregates telemetry and supervisory control across entire industrial plants."
+  },
+  {
+    "id": "t24-pyq-12",
+    "marks": 1,
+    "section": "IoT / Gateway Role PYQ",
+    "prompt": "[IoT Architecture] Why do constrained IoT sensors (running Zigbee or BLE without full IP stacks) connect through an 'IoT Gateway' before reaching the cloud?",
+    "options": [
+      "The Gateway performs protocol translation (e.g., Zigbee/BLE -> MQTT/HTTPS over IP), local data aggregation/filtering, and TLS security offloading",
+      "Sensors cannot generate electricity without a Gateway",
+      "Cloud servers only speak Morse code",
+      "Gateways replace all sensors"
+    ],
+    "correctIndex": 0,
+    "explanation": "IoT Gateways bridge short-range low-power PANs to WAN/Cloud networks while performing local edge preprocessing and encryption."
+  },
+  {
+    "id": "t24-pyq-13",
+    "marks": 1,
+    "section": "IoT / Embedded Hardware PYQ",
+    "prompt": "[NIELIT IoT] Why is the ESP32 microcontroller vastly more popular than a classic Arduino Uno for modern wireless IoT prototypes?",
+    "options": [
+      "ESP32 integrates dual-core 32-bit processing PLUS built-in Wi-Fi and Bluetooth/BLE on a single low-cost, low-power chip",
+      "ESP32 runs macOS natively",
+      "Arduino Uno has built-in 5G cellular",
+      "ESP32 requires zero power supply"
+    ],
+    "correctIndex": 0,
+    "explanation": "ESP8266 (Wi-Fi) and ESP32 (Wi-Fi + BLE + deep sleep modes) are the de facto industry favorites for wireless IoT nodes."
+  },
+  {
+    "id": "t24-pyq-14",
+    "marks": 1,
+    "section": "NIELIT IoT / UGC NET PYQ",
+    "prompt": "[NIELIT IoT / UGC NET] Which lightweight Publish-Subscribe IoT messaging protocol runs over TCP (default port 1883; TLS port 8883), uses a central Broker, and supports three Quality of Service levels (QoS 0, 1, 2)?",
+    "options": [
+      "MQTT (Message Queuing Telemetry Transport)",
+      "FTP",
+      "SMTP",
+      "ICMP"
+    ],
+    "correctIndex": 0,
+    "explanation": "MQTT's minimal 2-byte fixed header, Pub/Sub decoupling via Broker, and QoS levels (0=At most once, 1=At least once, 2=Exactly once) make it the #1 IoT telemetry protocol."
+  },
+  {
+    "id": "t24-pyq-15",
+    "marks": 1,
+    "section": "NIELIT IoT / Networking PYQ",
+    "prompt": "[NIELIT IoT] How does CoAP (Constrained Application Protocol) fundamentally differ from MQTT?",
+    "options": [
+      "CoAP is a lightweight RESTful Request/Response protocol (GET/POST/PUT/DELETE) running over UDP (port 5683, secured by DTLS), whereas MQTT is Publish/Subscribe over TCP",
+      "CoAP runs strictly over SMTP",
+      "MQTT runs strictly over UDP",
+      "CoAP does not support constrained devices"
+    ],
+    "correctIndex": 0,
+    "explanation": "CoAP mirrors HTTP's REST semantics with tiny 4-byte binary headers over UDP (DTLS security), ideal for ultra-constrained 6LoWPAN/sensor nodes."
+  },
+  {
+    "id": "t24-pyq-16",
+    "marks": 1,
+    "section": "MQTT QoS Levels PYQ",
+    "prompt": "[NIELIT IoT / MQTT] In MQTT, what do Quality of Service levels QoS 0, QoS 1, and QoS 2 guarantee respectively?",
+    "options": [
+      "QoS 0 = At most once (fire & forget); QoS 1 = At least once (ACK, possible duplicates); QoS 2 = Exactly once (4-step handshake, zero duplicates)",
+      "QoS 0 = Exactly once; QoS 2 = Fire and forget",
+      "All three drop 50% of packets",
+      "QoS controls Wi-Fi antenna wattage"
+    ],
+    "correctIndex": 0,
+    "explanation": "QoS 0 = fastest/lowest overhead (sensor temp pings); QoS 1 = reliable with possible dupes; QoS 2 = guaranteed exactly once (billing/critical alerts)."
+  },
+  {
+    "id": "t24-pyq-17",
+    "marks": 1,
+    "section": "IoT Wireless / IEEE 802.15.4 PYQ",
+    "prompt": "[NIELIT IoT / Networking] Which IEEE standard defines the Physical (PHY) and MAC layers for Low-Rate Wireless Personal Area Networks (LR-WPANs), forming the foundation for Zigbee, Thread, and 6LoWPAN?",
+    "options": [
+      "IEEE 802.3",
+      "IEEE 802.11",
+      "IEEE 802.15.4",
+      "IEEE 802.5"
+    ],
+    "correctIndex": 2,
+    "explanation": "IEEE cheat-sheet: 802.3 = Ethernet, 802.5 = Token Ring, 802.11 = Wi-Fi, 802.15.1 = Bluetooth, 802.15.4 = Low-Rate WPAN (Zigbee / 6LoWPAN / Thread)."
+  },
+  {
+    "id": "t24-pyq-18",
+    "marks": 1,
+    "section": "IoT Protocols / 6LoWPAN PYQ",
+    "prompt": "[NIELIT IoT] What is the primary function of the `6LoWPAN` adaptation layer?",
+    "options": [
+      "Compressing bulky 40-byte IPv6 headers and fragmenting packets so native IPv6 can run efficiently over tiny 127-byte IEEE 802.15.4 frames",
+      "Converting IPv4 into MAC addresses",
+      "Streaming 4K Netflix video",
+      "Replacing Wi-Fi 6"
+    ],
+    "correctIndex": 0,
+    "explanation": "6LoWPAN ('IPv6 over Low-Power Wireless Personal Area Networks') lets tiny battery-powered sensors have direct global IPv6 addresses."
+  },
+  {
+    "id": "t24-pyq-19",
+    "marks": 1,
+    "section": "IoT Wireless / LPWAN PYQ",
+    "prompt": "[NIELIT IoT] Which category of wireless IoT technologies — including LoRaWAN, Sigfox, NB-IoT, and LTE-M — achieves 5–15 km long-range communication with 5–10 year coin-cell battery life at low bitrates (for smart agriculture & utility meters)?",
+    "options": [
+      "LPWAN (Low-Power Wide-Area Network)",
+      "NFC (Near Field Communication)",
+      "Ethernet LAN",
+      "Thunderbolt"
+    ],
+    "correctIndex": 0,
+    "explanation": "LPWAN trades high throughput for multi-kilometer range and multi-year battery life: LoRaWAN uses unlicensed sub-GHz ISM bands; NB-IoT/LTE-M use licensed cellular spectrum."
+  },
+  {
+    "id": "t24-pyq-20",
+    "marks": 1,
+    "section": "IoT Wireless / RFID vs NFC PYQ",
+    "prompt": "[NIELIT IoT / Banking IT] How does a Passive RFID tag differ from an Active RFID tag, and what is the typical operating range of NFC (used in Tap-to-Pay cards and metro gates)?",
+    "options": [
+      "Passive RFID has NO internal battery (powered electromagnetically by the reader's RF field, short range, cheap); Active RFID has its own battery (long range, costly); NFC operates at 13.56 MHz over < 4–10 cm",
+      "Passive RFID runs on a car battery; NFC works over 50 km",
+      "NFC cannot be used in smartphones",
+      "Active RFID has zero battery"
+    ],
+    "correctIndex": 0,
+    "explanation": "FASTag (toll plazas) uses UHF Passive RFID; contactless credit/debit Tap-to-Pay uses short-range 13.56 MHz NFC for inherent proximity security."
+  },
+  {
+    "id": "t24-pyq-21",
+    "marks": 1,
+    "section": "IoT Wireless / Zigbee PYQ",
+    "prompt": "[NIELIT IoT] Which network topology gives Zigbee (smart-home lighting & industrial sensors) its self-healing, multi-hop range extension capability?",
+    "options": [
+      "Mesh Topology (nodes relay packets for neighboring nodes automatically if one link fails)",
+      "Bus Topology only",
+      "Point-to-Point serial cable",
+      "Token Ring"
+    ],
+    "correctIndex": 0,
+    "explanation": "Zigbee supports Star, Tree, and self-healing Mesh topologies with Coordinator, Router, and End-Device roles."
+  },
+  {
+    "id": "t24-pyq-22",
+    "marks": 1,
+    "section": "IoT Wireless / BLE PYQ",
+    "prompt": "[NIELIT IoT] Bluetooth Low Energy (BLE — introduced in Bluetooth 4.0 for fitness trackers, medical wearables, and beacons) dramatically slashes battery drain compared to Classic Bluetooth by:",
+    "options": [
+      "Staying in ultra-low-power sleep mode most of the time and waking briefly for short bursts of small data packets (using GATT/ATT profiles)",
+      "Eliminating radio waves completely",
+      "Streaming continuous uncompressed audio 24×7",
+      "Increasing transmit power 100×"
+    ],
+    "correctIndex": 0,
+    "explanation": "BLE optimizes for intermittent tiny telemetry payloads (heart rate, beacons) on coin-cell batteries, whereas Classic Bluetooth handles continuous audio streaming."
+  },
+  {
+    "id": "t24-pyq-23",
+    "marks": 1,
+    "section": "IoT Protocols / Routing PYQ",
+    "prompt": "[NIELIT IoT / Networking] Which IPv6 distance-vector routing protocol (RFC 6550) is standardized by the IETF specifically for Low-Power and Lossy Networks (LLNs) by constructing a DODAG (Destination-Oriented Directed Acyclic Graph)?",
+    "options": [
+      "RPL (Routing Protocol for Low-Power and Lossy Networks)",
+      "BGP-4",
+      "OSPFv2",
+      "RIPv1"
+    ],
+    "correctIndex": 0,
+    "explanation": "RPL optimizes routing over lossy battery-constrained 6LoWPAN mesh networks using DODAGs rooted at the Border Router."
+  },
+  {
+    "id": "t24-pyq-24",
+    "marks": 1,
+    "section": "IoT / IPv6 Addressing PYQ",
+    "prompt": "[Networking / IoT] Why is IPv6 (128-bit addresses — ~3.4 × 10^38 unique addresses) considered essential for global IoT scaling over IPv4 (32-bit — ~4.3 billion addresses)?",
+    "options": [
+      "IPv4 address space is already exhausted and requires complex NAT, whereas IPv6 provides virtually inexhaustible direct end-to-end addresses plus stateless auto-configuration (SLAAC)",
+      "IPv6 uses 8-bit addresses",
+      "IPv4 cannot transmit JSON",
+      "IPv6 forbids encryption"
+    ],
+    "correctIndex": 0,
+    "explanation": "IPv6 enables direct global addressing for tens of billions of IoT devices with SLAAC and built-in IPsec support."
+  },
+  {
+    "id": "t24-pyq-25",
+    "marks": 1,
+    "section": "IoT / MQTT Features PYQ",
+    "prompt": "[MQTT / IoT] In MQTT, what is the purpose of the 'Last Will and Testament (LWT)' message configured when a sensor client connects to the Broker?",
+    "options": [
+      "If the IoT device unexpectedly disconnects (power cut/crash) without sending a graceful DISCONNECT, the Broker automatically publishes the LWT alert message to notify subscribed monitoring systems",
+      "It permanently deletes the Broker",
+      "It transfers software copyright",
+      "It encrypts Wi-Fi passwords"
+    ],
+    "correctIndex": 0,
+    "explanation": "LWT + Keep-Alive pings provide automatic dead-device detection across unreliable remote IoT links."
+  },
+  {
+    "id": "t24-pyq-26",
+    "marks": 1,
+    "section": "IoT / 5G Use Cases PYQ",
+    "prompt": "[5G & IoT] In 5G cellular standards, which two service slices are specifically engineered for IoT: supporting 1 million sensors/km² vs sub-1ms autonomous vehicle/robotic surgery control?",
+    "options": [
+      "mMTC (Massive Machine-Type Communications) and uRLLC (Ultra-Reliable Low-Latency Communications)",
+      "SMS and MMS",
+      "FTP and Telnet",
+      "2G EDGE and GPRS"
+    ],
+    "correctIndex": 0,
+    "explanation": "5G Triangle: eMBB (high-speed broadband), mMTC (massive low-power IoT sensor density), uRLLC (<1ms ultra-reliable mission-critical IoT)."
+  },
+  {
+    "id": "t24-pyq-27",
+    "marks": 1,
+    "section": "IoT Protocols / CoAP Security PYQ",
+    "prompt": "[IoT Security] Because CoAP runs over connectionless UDP rather than TCP, which transport security protocol secures CoAP messages?",
+    "options": [
+      "DTLS (Datagram Transport Layer Security)",
+      "Plain HTTP",
+      "Telnet",
+      "ARP"
+    ],
+    "correctIndex": 0,
+    "explanation": "TLS requires reliable ordered TCP; DTLS adapts TLS for unreliable datagram protocols like UDP (used by CoAP and WebRTC)."
+  },
+  {
+    "id": "t24-pyq-28",
+    "marks": 1,
+    "section": "IoT Protocols / AMQP PYQ",
+    "prompt": "[Enterprise IoT / Messaging] Which open-standard enterprise messaging protocol (used in RabbitMQ and banking middleware) supports complex routing exchanges, transactional queues, and high reliability between IoT gateways and backend servers?",
+    "options": [
+      "AMQP (Advanced Message Queuing Protocol)",
+      "ICMP",
+      "POP3",
+      "SNMPv1"
+    ],
+    "correctIndex": 0,
+    "explanation": "AMQP is heavier than MQTT (better for server/gateway-to-cloud enterprise messaging than tiny 8-bit microcontrollers)."
+  },
+  {
+    "id": "t24-pyq-29",
+    "marks": 1,
+    "section": "IoT / LoRaWAN Architecture PYQ",
+    "prompt": "[IoT Wireless] LoRaWAN networks typically use which network topology connecting battery-powered end-nodes to central Gateways (which forward frames over IP to a Network Server)?",
+    "options": [
+      "Star-of-Stars Topology",
+      "Token Ring Topology",
+      "Linear Daisy-Chain Bus",
+      "Full Peer-to-Peer Mesh"
+    ],
+    "correctIndex": 0,
+    "explanation": "Star-of-Stars lets LoRa end-nodes transmit directly to any nearby Gateway in a single hop, preserving 10-year battery life (unlike multi-hop routing in Zigbee)."
+  },
+  {
+    "id": "t24-pyq-30",
+    "marks": 1,
+    "section": "IoT / Matter Standard PYQ",
+    "prompt": "[Modern Smart-Home IoT] Which unified IP-based open-source smart-home interoperability standard (backed by Apple, Google, Amazon, and Samsung over Wi-Fi and Thread) eliminates vendor ecosystem lock-in?",
+    "options": [
+      "Matter (built atop IPv6 / Thread / Wi-Fi)",
+      "Token Ring",
+      "SOAP WSDL",
+      "FTP"
+    ],
+    "correctIndex": 0,
+    "explanation": "Matter allows a single smart bulb or lock to work seamlessly across Apple Home, Google Home, and Alexa."
+  },
+  {
+    "id": "t24-pyq-31",
+    "marks": 1,
+    "section": "IoT / MQTT Wildcards PYQ",
+    "prompt": "[MQTT / IoT] In MQTT topic subscriptions (e.g., `factory/floor1/temp`), what is the difference between the `+` wildcard and the `#` wildcard?",
+    "options": [
+      "`+` matches a SINGLE topic level (`factory/+/temp`); `#` matches MULTIPLE remaining topic levels (`factory/#` — must be at the end)",
+      "`#` matches only digits; `+` adds two numbers",
+      "Both mean exact string equality",
+      "MQTT does not support topic wildcards"
+    ],
+    "correctIndex": 0,
+    "explanation": "`+` = single-level wildcard; `#` = multi-level trailing wildcard."
+  },
+  {
+    "id": "t24-pyq-32",
+    "marks": 2,
+    "section": "SIDBI Grade B IT Memory-Based (IoT Para)",
+    "prompt": "[SIDBI Grade B IT Memory-Based] What are the primary operational benefits of adopting Edge Computing in an IoT architecture (processing data on or right next to the IoT device/gateway instead of sending all raw streams to a distant Cloud)?",
+    "options": [
+      "Ultra-low real-time latency, massive reduction in WAN/cloud bandwidth costs, continued operation during internet outages (offline resilience), and enhanced local privacy/security",
+      "Eliminating all local sensors",
+      "Increasing round-trip latency to 10 seconds",
+      "Sending uncompressed 4K raw video 24×7 over 2G cellular"
+    ],
+    "correctIndex": 0,
+    "explanation": "Direct SIDBI IT IoT Passage concept! Edge Computing processes time-critical data locally (e.g., autonomous braking, factory anomaly cutoff, ATM CCTV AI) and sends only compact summaries/alerts to the Cloud."
+  },
+  {
+    "id": "t24-pyq-33",
+    "marks": 1,
+    "section": "Cloud vs Fog vs Edge PYQ",
+    "prompt": "[IoT Architecture] How does Fog Computing (coined by Cisco) sit in the computing continuum between Edge Computing and Cloud Computing?",
+    "options": [
+      "Edge processes data directly on the IoT device/sensor itself; Fog adds an intermediate distributed compute layer on local LAN gateways/routers/base stations between Edge devices and the centralized Cloud",
+      "Fog Computing runs strictly inside outer-space satellites",
+      "Edge Computing is located farther from sensors than the Cloud",
+      "Fog replaces all TCP/IP networks"
+    ],
+    "correctIndex": 0,
+    "explanation": "Proximity continuum: Edge (on-device/sensor) -> Fog (local LAN gateways/micro-datacenters) -> Cloud (centralized hyperscale datacenter)."
+  },
+  {
+    "id": "t24-pyq-34",
+    "marks": 1,
+    "section": "Edge AI / TinyML PYQ",
+    "prompt": "[IoT & AI] Running compressed, quantized Machine Learning models (e.g., wake-word detection or vibration anomaly detection) directly on milliwatt-power microcontrollers is known as:",
+    "options": [
+      "TinyML / Edge AI",
+      "Mainframe Batching",
+      "Cold-Site Recovery",
+      "MapReduce"
+    ],
+    "correctIndex": 0,
+    "explanation": "TinyML (e.g., TensorFlow Lite for Microcontrollers) executes quantized INT8 neural nets right on ESP32/ARM Cortex-M chips with <1 mW power."
+  },
+  {
+    "id": "t24-pyq-35",
+    "marks": 1,
+    "section": "Edge Computing / Bandwidth PYQ",
+    "prompt": "[SIDBI IT Calibration] A smart factory deploys 200 high-definition quality-inspection cameras. Why is running defect-detection CNN inference on a local Edge/Fog server superior to streaming all 200 raw video feeds to a remote cloud?",
+    "options": [
+      "It avoids saturating the factory's internet uplink, meets millisecond conveyor-belt rejection deadlines, and keeps proprietary manufacturing video on-premises",
+      "Cloud GPUs cannot run CNNs",
+      "Edge servers have infinite storage",
+      "Raw video uses zero bandwidth"
+    ],
+    "correctIndex": 0,
+    "explanation": "Local inference filters 99.9% normal frames on-site and uploads only defect metadata/clips to the cloud."
+  },
+  {
+    "id": "t24-pyq-36",
+    "marks": 1,
+    "section": "IoT / Time-Series Databases PYQ",
+    "prompt": "[IoT Data Storage] Which specialized database category (e.g., InfluxDB, TimescaleDB, Amazon Timestream) is optimized specifically for ingesting and downsampling millions of timestamped IoT sensor readings per second?",
+    "options": [
+      "Time-Series Database (TSDB)",
+      "Graph Database",
+      "Flat HTML Directory",
+      "Static Word Document"
+    ],
+    "correctIndex": 0,
+    "explanation": "TSDBs optimize append-only timestamped writes, delta/gorilla compression, retention policies, and fast time-windowed aggregations."
+  },
+  {
+    "id": "t24-pyq-37",
+    "marks": 1,
+    "section": "IoT / Cloud Platforms PYQ",
+    "prompt": "[Cloud IoT] What is a 'Device Shadow' (or 'Digital Twin State') in managed cloud IoT platforms like AWS IoT Core and Azure IoT Hub?",
+    "options": [
+      "A persistent JSON document in the cloud storing the device's last `reported` state and `desired` target state so apps can read/command intermittently connected devices even while they are offline",
+      "A physical plastic cover on a sensor",
+      "A hacker's cloned MAC address",
+      "A deleted database row"
+    ],
+    "correctIndex": 0,
+    "explanation": "When a battery-powered IoT device wakes up from sleep, it syncs its `desired` delta from the Device Shadow automatically."
+  },
+  {
+    "id": "t24-pyq-38",
+    "marks": 1,
+    "section": "IoT / OTA Updates PYQ",
+    "prompt": "[IoT Operations] What does OTA (Over-The-Air) Firmware Update allow fleet operators to do for thousands of deployed remote IoT sensors?",
+    "options": [
+      "Remotely push cryptographically signed security patches and new firmware wirelessly without physically visiting every device",
+      "Charge lithium batteries over Wi-Fi",
+      "Replace broken physical motors remotely",
+      "Disable TLS encryption"
+    ],
+    "correctIndex": 0,
+    "explanation": "Secure signed OTA updates (with A/B partition rollback) are mandatory for patching zero-day vulnerabilities across deployed IoT fleets."
+  },
+  {
+    "id": "t24-pyq-39",
+    "marks": 1,
+    "section": "Edge Computing / MEC PYQ",
+    "prompt": "[5G & Edge] What does MEC stand for in 5G telecom networks that place cloud compute servers directly at cellular base stations?",
+    "options": [
+      "Multi-Access Edge Computing",
+      "Manual Ethernet Controller",
+      "Memory Error Correction",
+      "Mainframe Execution Core"
+    ],
+    "correctIndex": 0,
+    "explanation": "MEC brings cloud compute to the telecom Radio Access Network (RAN) edge for sub-10ms AR/VR, V2X connected cars, and smart-city video analytics."
+  },
+  {
+    "id": "t24-pyq-40",
+    "marks": 1,
+    "section": "IoT / Smart Metering PYQ",
+    "prompt": "[IoT Applications] In Smart Grids, AMI (Advanced Metering Infrastructure) replaces manual monthly electricity meter readings with:",
+    "options": [
+      "Bidirectional real-time smart meters enabling dynamic time-of-use billing, automated outage detection, and remote load management",
+      "Mechanical paper punch cards",
+      "Offline SMS only",
+      "Manual door-to-door surveys"
+    ],
+    "correctIndex": 0,
+    "explanation": "AMI is one of India's largest real-world IoT rollouts (tens of millions of smart meters over NB-IoT / RF mesh)."
+  },
+  {
+    "id": "t24-pyq-41",
+    "marks": 1,
+    "section": "IoT / Latency Trade-off PYQ",
+    "prompt": "[Edge vs Cloud] Which workload is BEST processed in the centralized Cloud rather than on a resource-constrained Edge device?",
+    "options": [
+      "Training a 50-billion-parameter predictive maintenance model across 5 years of global fleet telemetry from 100,000 machines",
+      "Triggering an airbag within 15 milliseconds of a car collision",
+      "Stopping a robotic arm when a human hand enters a safety light curtain",
+      "Local door-lock PIN verification during an internet outage"
+    ],
+    "correctIndex": 0,
+    "explanation": "Rule of thumb: Train massive multi-year models in the Cloud; execute time-critical real-time inference & safety cutoffs at the Edge!"
+  },
+  {
+    "id": "t24-pyq-42",
+    "marks": 1,
+    "section": "SIDBI Grade B IT Memory-Based (1M)",
+    "prompt": "[SIDBI Grade B IT Memory-Based] Blockchain technology is fundamentally defined as a:",
+    "options": [
+      "Centralized single-server relational table owned by one administrator",
+      "Distributed, decentralized, append-only immutable ledger where blocks of transactions are cryptographically linked using hash pointers",
+      "Temporary in-memory CPU cache",
+      "Proprietary spreadsheet macro"
+    ],
+    "correctIndex": 1,
+    "explanation": "Exact SIDBI IT 1M PYQ! Every block stores the cryptographic hash (e.g., SHA-256) of the previous block, making retroactive tampering computationally infeasible across distributed peer nodes."
+  },
+  {
+    "id": "t24-pyq-43",
+    "marks": 1,
+    "section": "SIDBI Grade B IT Memory-Based (1M)",
+    "prompt": "[SIDBI Grade B IT Memory-Based] Which pioneering cryptocurrency network uses the energy-intensive 'Proof of Work' (PoW) consensus mechanism (miners competing to find a SHA-256 nonce below a difficulty target)?",
+    "options": [
+      "Bitcoin",
+      "Ethereum 2.0 (migrated to Proof of Stake in 2022)",
+      "Hyperledger Fabric",
+      "UPI"
+    ],
+    "correctIndex": 0,
+    "explanation": "Exact SIDBI IT 1M PYQ! Bitcoin uses Proof of Work (SHA-256 mining). Ethereum transitioned from PoW to Proof of Stake (PoS — 'The Merge', Sept 2022) to cut energy usage by >99.9%."
+  },
+  {
+    "id": "t24-pyq-44",
+    "marks": 1,
+    "section": "IoT Security / Mirai Botnet PYQ",
+    "prompt": "[Cyber Security & IoT] The infamous 2016 Mirai Botnet hijacked hundreds of thousands of IP cameras and home routers to launch massive DDoS attacks primarily by exploiting:",
+    "options": [
+      "Weak, hardcoded factory-default Telnet/SSH usernames and passwords (like `admin/admin`)",
+      "Quantum decryption of AES-256",
+      "SQL injection in HTML5",
+      "Physical theft of fiber cables"
+    ],
+    "correctIndex": 0,
+    "explanation": "Weak/default credentials is #1 on the OWASP IoT Top 10! Always enforce unique per-device credentials, disable Telnet, and isolate IoT devices on separate VLANs."
+  },
+  {
+    "id": "t24-pyq-45",
+    "marks": 1,
+    "section": "IoT Security / Secure Boot PYQ",
+    "prompt": "[IoT Security] What does 'Secure Boot' backed by a Hardware Root of Trust (TPM / Secure Element) guarantee when an IoT device powers on?",
+    "options": [
+      "Only cryptographically signed, untampered firmware from the trusted manufacturer can execute during startup (blocking malicious firmware implants)",
+      "The device boots in 0 nanoseconds without power",
+      "All Wi-Fi networks become open and passwordless",
+      "Users can freely flash unsigned rootkits"
+    ],
+    "correctIndex": 0,
+    "explanation": "Secure Boot verifies digital signatures along the boot chain before loading the OS/firmware."
+  },
+  {
+    "id": "t24-pyq-46",
+    "marks": 1,
+    "section": "Blockchain / Data Structures PYQ",
+    "prompt": "[Blockchain / CS] Inside every Bitcoin/Ethereum block header, which cryptographic binary hash tree summarizes ALL transactions in the block into a single 256-bit root hash, allowing lightweight SPV wallets to verify a transaction in `O(log n)` time?",
+    "options": [
+      "Merkle Tree (Hash Tree)",
+      "AVL Tree",
+      "Min-Heap",
+      "Trie"
+    ],
+    "correctIndex": 0,
+    "explanation": "Changing even 1 bit of any transaction cascades up the Merkle Tree and changes the Merkle Root and Block Hash immediately."
+  },
+  {
+    "id": "t24-pyq-47",
+    "marks": 1,
+    "section": "Blockchain / Smart Contracts PYQ",
+    "prompt": "[Blockchain / FinTech] Self-executing digital agreements written in code (e.g., Solidity on Ethereum) that automatically enforce settlement terms on-chain when predefined conditions are met (with no central intermediary) are called:",
+    "options": [
+      "Smart Contracts",
+      "WSDL Schemas",
+      "Device Shadows",
+      "Cookies"
+    ],
+    "correctIndex": 0,
+    "explanation": "Smart Contracts enable DeFi, automated trade-finance letters of credit, and programmable supply-chain payments."
+  },
+  {
+    "id": "t24-pyq-48",
+    "marks": 1,
+    "section": "Blockchain / Enterprise vs Public PYQ",
+    "prompt": "[Blockchain / Banking IT] Why do banks and enterprise supply-chain consortia typically prefer Permissioned Blockchains (like Hyperledger Fabric or R3 Corda) over Public Permissionless chains (like Bitcoin)?",
+    "options": [
+      "Permissioned chains enforce known verified KYC identities, private confidential channels, high transaction throughput (thousands of TPS), zero cryptocurrency gas fees, and regulatory governance",
+      "Permissioned chains allow anonymous unverified miners worldwide",
+      "Bitcoin supports 1 million TPS natively",
+      "Hyperledger Fabric requires Proof-of-Work GPU mining"
+    ],
+    "correctIndex": 0,
+    "explanation": "Enterprise banking blockchains prioritize privacy, identity/KYC, deterministic finality, and high TPS over anonymous PoW mining."
+  },
+  {
+    "id": "t24-pyq-49",
+    "marks": 1,
+    "section": "Blockchain / Security Attacks PYQ",
+    "prompt": "[Blockchain Security] What is a '51% Attack' on a Proof-of-Work blockchain?",
+    "options": [
+      "A malicious miner or cartel controlling >50% of the network's total hashing power can rewrite recent blocks to double-spend their own coins or censor transactions",
+      "Deleting 51% of SQL tables",
+      "Compressing blocks by 51%",
+      "Using 51-bit encryption"
+    ],
+    "correctIndex": 0,
+    "explanation": "Majority hash-rate control lets an attacker outpace the honest chain and execute double-spend reorganizations."
+  },
+  {
+    "id": "t24-pyq-50",
+    "marks": 1,
+    "section": "IoT Security / Network Segmentation PYQ",
+    "prompt": "[Enterprise Security & IoT] What is the best network-architecture defense in a corporate office or bank branch to prevent a compromised smart CCTV camera or printer from pivoting to core banking servers?",
+    "options": [
+      "Isolating IoT devices onto a dedicated segmented VLAN / Zero-Trust subnet with strict firewall ACLs blocking lateral movement",
+      "Connecting cameras directly to the Core Banking database server",
+      "Sharing the Domain Admin password with the camera",
+      "Disabling all firewalls"
+    ],
+    "correctIndex": 0,
+    "explanation": "VLAN micro-segmentation + Zero-Trust least privilege contains IoT compromises immediately."
+  },
+  {
+    "id": "t24-pyq-51",
+    "marks": 1,
+    "section": "Blockchain / Consensus PYQ",
+    "prompt": "[Blockchain] How does Proof of Stake (PoS) select block validators compared to Proof of Work (PoW)?",
+    "options": [
+      "PoS selects validators proportionally to the cryptocurrency they lock up ('stake') as economic collateral (slashed if they cheat), eliminating PoW's brute-force SHA-256 mining energy waste",
+      "PoS uses 10× more electricity than PoW",
+      "PoS requires physical gold bars in a bank vault",
+      "PoS eliminates cryptographic hashes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Economic staking + slashing penalties secure PoS networks at <0.1% of PoW's energy footprint."
+  },
+  {
+    "id": "t24-pyq-52",
+    "marks": 1,
+    "section": "IoT Security / Lightweight Crypto PYQ",
+    "prompt": "[IoT Security] Why is Elliptic Curve Cryptography (ECC) strongly preferred over classical RSA on battery-powered IoT microcontrollers?",
+    "options": [
+      "A 256-bit ECC key achieves equivalent cryptographic strength to a 3072-bit RSA key with far smaller key sizes, lower RAM footprint, faster handshakes, and lower battery drain",
+      "ECC is symmetric encryption",
+      "RSA cannot encrypt integers",
+      "ECC requires zero CPU cycles"
+    ],
+    "correctIndex": 0,
+    "explanation": "ECC delivers strong asymmetric security (ECDSA/ECDH) within tight IoT memory and energy budgets."
+  },
+  {
+    "id": "t24-pyq-53",
+    "marks": 1,
+    "section": "Emerging Tech / CBDC PYQ",
+    "prompt": "[Banking IT / Emerging Tech] India's Digital Rupee (`e₹` — Retail and Wholesale) piloted by the Reserve Bank of India is an example of a:",
+    "options": [
+      "CBDC (Central Bank Digital Currency — sovereign legal tender issued digitally by the central bank)",
+      "Unregulated private meme coin",
+      "Hardware RAID controller",
+      "MQTT Broker"
+    ],
+    "correctIndex": 0,
+    "explanation": "CBDC is direct sovereign legal tender on RBI's balance sheet — distinct from private decentralized cryptocurrencies."
+  },
+  {
+    "id": "t24-pyq-54",
+    "marks": 1,
+    "section": "IoT / Zero-Day & Side-Channel PYQ",
+    "prompt": "[IoT Security] Extracting secret AES keys from a physically captured IoT smart-card or sensor chip by measuring tiny fluctuations in its power consumption or electromagnetic emissions is called a:",
+    "options": [
+      "Side-Channel Attack (e.g., Differential Power Analysis)",
+      "Phishing Email",
+      "DNS Spoofing",
+      "SQL Injection"
+    ],
+    "correctIndex": 0,
+    "explanation": "Physical accessibility of field IoT devices exposes them to Side-Channel and JTAG/UART debug-port attacks (always disable debug ports in production!)."
+  },
+  {
+    "id": "t24-pyq-55",
+    "marks": 1,
+    "section": "Emerging Tech / Quantum Computing PYQ",
+    "prompt": "[Emerging Tech] While a classical bit holds strictly 0 or 1, a Quantum Computing 'Qubit' exploits ________ (existing in a linear combination of 0 and 1 simultaneously) and ________ (correlated states across qubits) — prompting NIST to standardize Post-Quantum Cryptography (PQC) against Shor's algorithm.",
+    "options": [
+      "Superposition; Entanglement",
+      "Normalization; Sharding",
+      "Tokenization; Stemming",
+      "Polling; Interrupts"
+    ],
+    "correctIndex": 0,
+    "explanation": "Shor's quantum algorithm threatens RSA/ECC factoring/discrete-log security, driving NIST's lattice-based Post-Quantum standards (ML-KEM / Kyber, ML-DSA / Dilithium)."
+  }
+]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

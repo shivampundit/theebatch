@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Master 25-Subject Revision &amp; Formula Hub (Tabbed) — SIDBI Grade A/B IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .rev-controls { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; justify-content: space-between; margin-bottom: 0.9rem; }
+    .cluster-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .tab-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.75rem;
+      background: var(--surface-alt, #f8fafc);
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 10px;
+      margin-bottom: 1.1rem;
+    }
+    .subj-tab {
+      border: 1px solid var(--border, #cbd5e1);
+      background: var(--surface, #ffffff);
+      color: var(--text, #0f172a);
+      border-radius: 7px;
+      padding: 0.42rem 0.72rem;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .subj-tab:hover { border-color: var(--primary, #2563eb); color: var(--primary, #2563eb); }
+    .subj-tab.active { background: var(--primary, #2563eb); color: #ffffff; border-color: var(--primary, #2563eb); }
+    .subj-tab.hidden-tab { display: none; }
+    .rev-panel { display: none; }
+    .rev-panel.active { display: block; }
+    .show-all-mode .rev-panel { display: block; margin-bottom: 1.5rem; }
+    .trap-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-left: 5px solid #d97706;
+      border-radius: 8px;
+      padding: 0.85rem 1.05rem;
+      margin: 0.85rem 0 1.1rem;
+      font-size: 0.92rem;
+      color: #1e293b;
+    }
+    .trap-box strong { color: #92400e; }
+    [data-theme="dark"] .tab-strip { background: #0f172a; border-color: #334155; }
+    [data-theme="dark"] .subj-tab { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+    [data-theme="dark"] .subj-tab.active { background: #2563eb; color: #ffffff; border-color: #3b82f6; }
+    [data-theme="dark"] .trap-box { background: #451a03; border-color: #b45309; color: #fef3c7; }
+    [data-theme="dark"] .trap-box strong { color: #fcd34d; }
+    .rev-table-title { font-size: 1.05rem; margin: 1.1rem 0 0.45rem; color: var(--primary, #1d4ed8); }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#syllabus-tracker">25 IT Topics</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+          <li><a href="../index.html#mocks-hub">Mock Engine</a></li>
+          <li><a href="master-revision-hub.html" class="active">Revision Hub</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container" style="max-width: 1160px; padding-top: 1.25rem; padding-bottom: 2.5rem;">
+    <section class="card" style="margin-bottom: 1.15rem;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:0.75rem;">
+        <div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.45rem;">
+            <span class="badge badge-live">All 25 IT Subjects</span>
+            <span class="badge badge-info">Last-7-Days Rapid Revision Tables</span>
+            <span class="badge badge-warn">SIDBI Grade A/B IT 2026</span>
+          </div>
+          <h1 style="margin:0 0 0.35rem;font-size:1.7rem;">Master 25-Subject Tabbed Revision &amp; Formula Hub</h1>
+          <p style="margin:0;color:var(--text-muted);font-size:0.94rem;">
+            Every IT subject's crisp revision tables, formulas, comparison matrices, and SIDBI exam traps organized in <strong>25 Subject-Wise Tabs</strong>. Switch tabs instantly, filter by Cluster, or search any keyword (e.g., <code>BCNF</code>, <code>MQTT</code>, <code>Fixed Window</code>, <code>F1</code>, <code>Dijkstra</code>).
+          </p>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" id="toggle-all-btn">Show All 25 Tables</button>
+          <a class="btn btn-primary btn-sm" href="../index.html">&larr; Dashboard</a>
+        </div>
+      </div>
+
+      <div class="rev-controls" style="margin-top:1rem;">
+        <div class="cluster-pills" role="group" aria-label="Filter by syllabus cluster">
+          <button type="button" class="pill-btn active" data-cluster-filter="all">All (25)</button>
+          <button type="button" class="pill-btn" data-cluster-filter="cluster1">Cluster 1: CS Core (1&ndash;7)</button>
+          <button type="button" class="pill-btn" data-cluster-filter="cluster2">Cluster 2: Infra &amp; Security (8&ndash;11)</button>
+          <button type="button" class="pill-btn" data-cluster-filter="cluster3">Cluster 3: SE &amp; Enterprise (12&ndash;16)</button>
+          <button type="button" class="pill-btn" data-cluster-filter="cluster4">Cluster 4: Data, AI/ML &amp; IoT (17&ndash;25)</button>
+        </div>
+        <input type="search" id="rev-search" class="search-input" placeholder="Search topic, formula, protocol..." aria-label="Search revision subjects" style="min-width:250px;">
+      </div>
+
+      <div class="tab-strip" id="rev-tab-strip" role="tablist" aria-label="Subject Revision Tabs"></div>
+    </section>
+
+    <div id="rev-panels-root"></div>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    (function () {
+      const SUBJECTS = [
+  {
+    "id": "t01",
+    "num": 1,
+    "cluster": "cluster1",
+    "clusterLabel": "Cluster 1: CS Core",
+    "title": "Intro to Software",
+    "href": "../notes/cluster1-ch01-intro-software.html",
+    "trap": "SIDBI 1M: Code Obfuscation protects source/DEX bytecode from reverse engineering; System Software (OS/Compiler/Linker) vs Application Software.",
+    "tables": [
+      {
+        "heading": "Software Categories & Language Translators",
+        "headers": [
+          "Component",
+          "Core Role",
+          "Key Exam Fact / Examples"
+        ],
+        "rows": [
+          [
+            "System Software",
+            "Controls hardware & provides platform",
+            "OS (Linux/Windows), Device Drivers, Firmware (BIOS/UEFI)"
+          ],
+          [
+            "Utility Software",
+            "System maintenance & optimization",
+            "Antivirus, Disk Defragmenter, Compression (zip/tar), Backup"
+          ],
+          [
+            "Compiler",
+            "Translates entire HLL source -> machine/bytecode at once",
+            "Faster runtime execution; reports all syntax errors together (`gcc`, `javac`)"
+          ],
+          [
+            "Interpreter",
+            "Translates & executes HLL line-by-line",
+            "Easier debugging, slower runtime (`CPython`, early BASIC)"
+          ],
+          [
+            "Assembler / Linker / Loader",
+            "Assembly -> Object -> Executable -> RAM",
+            "Linker resolves external symbols (static `.lib`/`.a` vs dynamic `.dll`/`.so`); Loader places into RAM"
+          ]
+        ]
+      },
+      {
+        "heading": "Boot Sequence & File Extensions",
+        "headers": [
+          "Stage / File",
+          "Meaning & Behavior"
+        ],
+        "rows": [
+          [
+            "Boot Sequence",
+            "Power On -> BIOS/UEFI POST -> MBR/GPT Bootloader (GRUB) -> OS Kernel -> `init`/`systemd` -> User Login"
+          ],
+          [
+            "`.exe` vs `.dll`",
+            "`.exe` = standalone Windows executable; `.dll` = Dynamic Link Library shared across processes at runtime"
+          ],
+          [
+            "Open Source vs Freeware vs Proprietary",
+            "Open Source = source code visible/modifiable (GPL/MIT/Apache); Freeware = ₹0 binary, closed source"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t02",
+    "num": 2,
+    "cluster": "cluster1",
+    "clusterLabel": "Cluster 1: CS Core",
+    "title": "Computer Fundamentals",
+    "href": "../notes/cluster1-ch02-computer-fundamentals.html",
+    "trap": "2's Complement of n bits spans [-2^(n-1), +2^(n-1)-1]; IEEE 754 Single Precision = 1 Sign + 8 Exponent (bias 127) + 23 Mantissa.",
+    "tables": [
+      {
+        "heading": "Number Systems, Complements & IEEE 754",
+        "headers": [
+          "Topic",
+          "Formula / Rule",
+          "Quick Example / Exam Trap"
+        ],
+        "rows": [
+          [
+            "Binary / Octal / Hex",
+            "1 Octal digit = 3 bits; 1 Hex digit = 4 bits",
+            "Group binary in 3s (Octal) or 4s (Hex) from LSB"
+          ],
+          [
+            "2's Complement",
+            "Invert all bits (1's comp) + 1",
+            "Unique zero (+0 == -0); 8-bit range = -128 to +127"
+          ],
+          [
+            "IEEE 754 Single (32-bit)",
+            "1 Sign + 8 Exp (bias 127) + 23 Mantissa",
+            "Double (64-bit) = 1 Sign + 11 Exp (bias 1023) + 52 Mantissa"
+          ],
+          [
+            "Character Codes",
+            "ASCII (7-bit: 128 chars), Extended (8-bit)",
+            "Unicode UTF-8 (variable 1-4B, backward-compatible with ASCII)"
+          ]
+        ]
+      },
+      {
+        "heading": "Memory Hierarchy & Logic Gates",
+        "headers": [
+          "Component",
+          "Key Characteristic"
+        ],
+        "rows": [
+          [
+            "Speed Hierarchy (Fast -> Slow)",
+            "CPU Registers > L1/L2/L3 Cache (SRAM) > Main Memory RAM (DRAM) > NVMe SSD > HDD > Magnetic Tape"
+          ],
+          [
+            "SRAM vs DRAM",
+            "SRAM = Flip-flops, no refresh, fast/costly (Cache); DRAM = Capacitor + 1T, needs periodic refresh (Main RAM)"
+          ],
+          [
+            "Universal Gates",
+            "NAND and NOR alone can implement ANY Boolean gate (AND, OR, NOT, XOR)"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t03",
+    "num": 3,
+    "cluster": "cluster1",
+    "clusterLabel": "Cluster 1: CS Core",
+    "title": "Data Structures",
+    "href": "../notes/cluster1-ch03-data-structures.html",
+    "trap": "SIDBI 10M Descriptive: Data Structures & Advantages! BST Inorder = sorted; Binary Tree max nodes at height h (0-indexed) = 2^(h+1) - 1.",
+    "tables": [
+      {
+        "heading": "Linear & Non-Linear Data Structures Complexity",
+        "headers": [
+          "Data Structure",
+          "Access / Search",
+          "Insert / Delete",
+          "Primary Use Case"
+        ],
+        "rows": [
+          [
+            "Array (Contiguous)",
+            "O(1) random access; O(log n) sorted",
+            "O(n) mid insert/delete",
+            "Cache-friendly indexing, matrices"
+          ],
+          [
+            "Linked List",
+            "O(n) sequential",
+            "O(1) at known pointer/head",
+            "Dynamic size, LRU cache (Doubly LL + HashMap)"
+          ],
+          [
+            "Stack (LIFO)",
+            "Top only O(1)",
+            "Push/Pop O(1)",
+            "Recursion call stack, Infix->Postfix, Undo, DFS"
+          ],
+          [
+            "Queue / Circular Queue (FIFO)",
+            "Front/Rear O(1)",
+            "Enqueue/Dequeue O(1)",
+            "CPU/IO scheduling, BFS, print spooler"
+          ],
+          [
+            "Hash Table",
+            "O(1) avg; O(n) worst",
+            "O(1) avg; O(n) worst",
+            "Dictionaries, DB hash indexes, caching"
+          ],
+          [
+            "BST / AVL / Red-Black",
+            "BST O(n) worst; AVL/RB O(log n)",
+            "AVL/RB O(log n) balanced",
+            "Ordered maps/sets, B+ Trees for disk DB indexes"
+          ],
+          [
+            "Binary Heap (Priority Q)",
+            "Find Min/Max O(1)",
+            "Insert / Extract O(log n)",
+            "Dijkstra, Prim, Huffman, Task Scheduling"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t04",
+    "num": 4,
+    "cluster": "cluster1",
+    "clusterLabel": "Cluster 1: CS Core",
+    "title": "Programming Languages",
+    "href": "../notes/cluster1-ch04-programming-languages.html",
+    "trap": "SIDBI Code Traces: Python Tuple negative slice `t[-5:-2]`, list aliasing `b = a`, mutable default `acc=[]`, `'r+'` file mode, Regex `PQR[?!786]`, C pointers.",
+    "tables": [
+      {
+        "heading": "Python Built-in Collections & Exam Traps (SIDBI 15M!)",
+        "headers": [
+          "Collection / Feature",
+          "Mutability & Order",
+          "Key Operations & Gotchas"
+        ],
+        "rows": [
+          [
+            "`list` `[1, 2, 3]`",
+            "Mutable, Ordered, Allows dupes",
+            "`b = a` creates an ALIAS (use `a.copy()`); negative slicing `a[-5:-2]` excludes `-2`"
+          ],
+          [
+            "`tuple` `(1, 2, 3)`",
+            "Immutable, Ordered, Hashable",
+            "Single-element tuple MUST have trailing comma: `(5,)`"
+          ],
+          [
+            "`set` `{1, 2, 3}`",
+            "Mutable, Unordered, Unique O(1)",
+            "`{}` creates empty DICT; use `set()` for empty set!"
+          ],
+          [
+            "`dict` `{'a': 1}`",
+            "Mutable, Insertion-ordered (3.7+)",
+            "`d.get(key, default)` avoids `KeyError`; keys must be hashable"
+          ],
+          [
+            "`collections` module",
+            "Specialized containers",
+            "`Counter` (counts), `defaultdict`, `deque` (O(1) ends), `namedtuple`"
+          ]
+        ]
+      },
+      {
+        "heading": "C / Unix / File Modes Quick Table",
+        "headers": [
+          "Concept",
+          "Exact Behavior"
+        ],
+        "rows": [
+          [
+            "Python File `'r+'`",
+            "Opens existing file for Read + Write; pointer starts at 1st character (no truncate)"
+          ],
+          [
+            "C Pointer & `static`",
+            "`*(p + k)` equals `arr[k]`; `static` local retains value across calls"
+          ],
+          [
+            "Unix `head -10` / `tail`",
+            "`head -10 file` prints first 10 lines; `grep` searches regex patterns"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t05",
+    "num": 5,
+    "cluster": "cluster1",
+    "clusterLabel": "Cluster 1: CS Core",
+    "title": "Object-Oriented Programming",
+    "href": "../notes/cluster1-ch05-oops.html",
+    "trap": "SIDBI 10M & 2M: Method Overloading = compile-time (same name, diff params); Diamond Problem in C++ resolved via `virtual` base inheritance.",
+    "tables": [
+      {
+        "heading": "4 Pillars of OOPs & Polymorphism Matrix",
+        "headers": [
+          "Pillar / Concept",
+          "Definition",
+          "Exam Distinction / Keyword"
+        ],
+        "rows": [
+          [
+            "Encapsulation",
+            "Bundling data + methods + access hiding",
+            "`private` fields + `public` getters/setters"
+          ],
+          [
+            "Abstraction",
+            "Exposing essential behavior, hiding details",
+            "Abstract classes (partial) & `interface` (100% contract)"
+          ],
+          [
+            "Inheritance",
+            "Child inherits parent properties (`IS-A`)",
+            "C++ Diamond Problem (`B, C : virtual public A`); Java avoids via interfaces"
+          ],
+          [
+            "Compile-Time Polymorphism",
+            "Resolved by compiler before execution",
+            "Method Overloading (diff param count/types) & Operator Overloading (C++)"
+          ],
+          [
+            "Runtime Polymorphism",
+            "Dynamic Method Dispatch via vtable",
+            "Method Overriding (`Parent p = new Child(); p.show();` -> Child)"
+          ]
+        ]
+      },
+      {
+        "heading": "Java Core & SOLID Principles",
+        "headers": [
+          "Topic",
+          "Key Rules"
+        ],
+        "rows": [
+          [
+            "`final` / `finally` / `finalize`",
+            "`final` = constant/no-override/no-inherit; `finally` = always-run cleanup block"
+          ],
+          [
+            "Java `String` vs `StringBuilder`",
+            "`String` = immutable (thread-safe); `StringBuilder` = mutable fast single-thread"
+          ],
+          [
+            "SOLID Principles",
+            "Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t06",
+    "num": 6,
+    "cluster": "cluster1",
+    "clusterLabel": "Cluster 1: CS Core",
+    "title": "Design & Analysis of Algorithms",
+    "href": "../notes/cluster1-ch06-daa.html",
+    "trap": "SIDBI 1M: Floyd-Warshall = All-Pairs Shortest Path O(V^3). Binary Search worst-case on 1024 items = 11 comparisons; Master Theorem Case 2 -> T(n) = 2T(n/2)+n = O(n log n).",
+    "tables": [
+      {
+        "heading": "Sorting & Graph Algorithms Master Table",
+        "headers": [
+          "Algorithm",
+          "Time Complexity (Best / Avg / Worst)",
+          "Space & Key Property"
+        ],
+        "rows": [
+          [
+            "Merge Sort",
+            "O(n log n) / O(n log n) / O(n log n)",
+            "O(n) space; Stable; Divide & Conquer"
+          ],
+          [
+            "Quick Sort",
+            "O(n log n) / O(n log n) / O(n²)",
+            "O(log n) stack; Unstable; in-place"
+          ],
+          [
+            "Heap Sort",
+            "O(n log n) / O(n log n) / O(n log n)",
+            "O(1) space; Unstable; Binary Heap"
+          ],
+          [
+            "Dijkstra (Min-Heap)",
+            "O((V + E) log V)",
+            "Single-Source Shortest Path; NON-NEGATIVE weights only!"
+          ],
+          [
+            "Bellman-Ford",
+            "O(V · E)",
+            "Single-Source; handles negative edges & detects negative cycles"
+          ],
+          [
+            "Floyd-Warshall",
+            "O(V³) time, O(V²) space",
+            "All-Pairs Shortest Path (DP); negative edges OK (no neg cycle)"
+          ],
+          [
+            "Kruskal / Prim (MST)",
+            "Kruskal O(E log E); Prim O((V+E) log V)",
+            "Greedy Minimum Spanning Tree (DSU vs Priority Queue)"
+          ]
+        ]
+      },
+      {
+        "heading": "Paradigms & P vs NP",
+        "headers": [
+          "Paradigm",
+          "Canonical Problems"
+        ],
+        "rows": [
+          [
+            "Greedy",
+            "Fractional Knapsack, Huffman Coding, Activity Selection, Kruskal, Prim, Dijkstra"
+          ],
+          [
+            "Dynamic Programming",
+            "0/1 Knapsack (pseudo-poly O(nW)), LCS, Matrix Chain Multiplication, Floyd-Warshall"
+          ],
+          [
+            "P vs NP",
+            "P = poly-time solvable; NP = poly-time verifiable; NP-Complete = SAT, TSP, Clique, Vertex Cover"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t07",
+    "num": 7,
+    "cluster": "cluster1",
+    "clusterLabel": "Cluster 1: CS Core",
+    "title": "Operating Systems",
+    "href": "../notes/cluster1-ch07-operating-systems.html",
+    "trap": "SIDBI 2M: Critical section variables MUST be Global/Static/Heap shared! Belady's Anomaly happens in FIFO (not LRU/Optimal). Coffman's 4 Deadlock conditions.",
+    "tables": [
+      {
+        "heading": "CPU Scheduling, Deadlocks & Virtual Memory",
+        "headers": [
+          "OS Area",
+          "Key Rules & Formulas"
+        ],
+        "rows": [
+          [
+            "CPU Scheduling",
+            "FCFS = Convoy Effect; SJF/SRTF = min avg wait (starvation risk); RR = fair time-sharing (quantum q)"
+          ],
+          [
+            "Critical Section",
+            "Variables shared by threads MUST be Global/Heap/Static; Mutual Exclusion + Progress + Bounded Waiting"
+          ],
+          [
+            "Coffman's 4 Deadlock Conds",
+            "1. Mutual Exclusion, 2. Hold & Wait, 3. No Preemption, 4. Circular Wait (Banker's Alg avoids unsafe states)"
+          ],
+          [
+            "Min Units Deadlock-Free",
+            "If k processes each need max m units: min safe units = `k(m − 1) + 1`"
+          ],
+          [
+            "Page Replacement",
+            "FIFO suffers Belady's Anomaly; LRU & Optimal are stack algorithms (immune); Thrashing fixed via Working-Set"
+          ]
+        ]
+      },
+      {
+        "heading": "Paging Address Translation & Disk Scheduling",
+        "headers": [
+          "Formula / Policy",
+          "Details"
+        ],
+        "rows": [
+          [
+            "Virtual Memory Bits",
+            "Virtual Addr Bits = VPN bits + Page Offset bits (`log2(PageSize)`). EAT = `(1−p)·ma + p·pf_time`"
+          ],
+          [
+            "Disk Scheduling",
+            "FCFS, SSTF (min seek, starvation risk), SCAN (elevator), C-SCAN (uniform wait)"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t08",
+    "num": 8,
+    "cluster": "cluster2",
+    "clusterLabel": "Cluster 2: Infra & Security",
+    "title": "DBMS & RDBMS",
+    "href": "../notes/cluster2-ch08-dbms-rdbms.html",
+    "trap": "SIDBI 15M/10M/2M/1M: DBMS vs RDBMS; BCNF (3.5NF); Transitive Dependency (3NF); TRUNCATE vs DROP; COMMIT; ACID Atomicity & Durability; Division (÷); Full Outer Join; SQL LIMIT.",
+    "tables": [
+      {
+        "heading": "Normalization Ladder (1NF -> 5NF)",
+        "headers": [
+          "Normal Form",
+          "Eliminates",
+          "Exact Formal Rule"
+        ],
+        "rows": [
+          [
+            "1NF",
+            "Repeating groups / nested tables",
+            "Every attribute holds strictly atomic single values"
+          ],
+          [
+            "2NF",
+            "Partial Dependency",
+            "1NF + no non-prime attr depends on a proper subset of a Candidate Key"
+          ],
+          [
+            "3NF",
+            "Transitive Dependency (PK -> B -> C)",
+            "2NF + for `X->Y`, X is superkey OR Y is prime attr"
+          ],
+          [
+            "BCNF (3.5NF)",
+            "Non-superkey determinants",
+            "For every non-trivial `X -> Y`, X MUST be a Superkey (lossless always!)"
+          ],
+          [
+            "4NF / 5NF",
+            "Multi-Valued (MVD) / Join Deps",
+            "4NF removes non-trivial `X ->> Y` where X not superkey"
+          ]
+        ]
+      },
+      {
+        "heading": "SQL Commands, Joins, ACID & Isolation",
+        "headers": [
+          "Topic",
+          "Quick Exam Distinction"
+        ],
+        "rows": [
+          [
+            "DDL vs DML vs TCL",
+            "DDL (`CREATE, ALTER, DROP, TRUNCATE`) auto-commits; DML (`SELECT, INSERT, UPDATE, DELETE`); TCL (`COMMIT, ROLLBACK`)"
+          ],
+          [
+            "`TRUNCATE` vs `DELETE` vs `DROP`",
+            "`TRUNCATE` removes all rows keeping structure; `DELETE` filters with `WHERE` (logged); `DROP` deletes table completely"
+          ],
+          [
+            "`WHERE` vs `HAVING`",
+            "`WHERE` filters rows BEFORE `GROUP BY`; `HAVING` filters groups/aggregates AFTER `GROUP BY`"
+          ],
+          [
+            "Isolation Levels",
+            "Read Uncommitted (all anomalies) < Read Committed (no Dirty) < Repeatable Read (no Non-Repeatable) < Serializable (no Phantoms)"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t09",
+    "num": 9,
+    "cluster": "cluster2",
+    "clusterLabel": "Cluster 2: Infra & Security",
+    "title": "Computer Networking",
+    "href": "../notes/cluster2-ch09-networking.html",
+    "trap": "SIDBI 15M/2M/1M: TCP/IP Model (15M); Switch/FCS at Layer 2; Router at Layer 3; Session maintenance; DHCP; DNS uses BOTH TCP & UDP; FTP Port 21; NTP; IMAP; STP/MSTP on Switch (not Hub!); TCP Seq/ACK math.",
+    "tables": [
+      {
+        "heading": "OSI 7 Layers vs TCP/IP & Devices",
+        "headers": [
+          "OSI Layer",
+          "PDU",
+          "Devices & Protocols"
+        ],
+        "rows": [
+          [
+            "7. Application",
+            "Data",
+            "HTTP(80), HTTPS(443), FTP(20/21), SSH(22), SMTP(25), DNS(53 TCP+UDP), DHCP(67/68), IMAP(143), NTP(123)"
+          ],
+          [
+            "6. Presentation",
+            "Data",
+            "TLS/SSL formatting, compression, ASCII/UTF-8 encoding"
+          ],
+          [
+            "5. Session",
+            "Data",
+            "Session setup, dialogue control, synchronization checkpoints"
+          ],
+          [
+            "4. Transport",
+            "Segment / Datagram",
+            "TCP (reliable, 3-way handshake SYN/SYN-ACK/ACK, flow/congestion control); UDP (connectionless, no ACK)"
+          ],
+          [
+            "3. Network",
+            "Packet",
+            "Router, IPv4/IPv6, ICMP (`ping`/`traceroute`), ARP (IP->MAC), RIP/OSPF/BGP(179)"
+          ],
+          [
+            "2. Data Link",
+            "Frame",
+            "Switch, Bridge, NIC (48-bit MAC), FCS/CRC error check, STP/MSTP (loop-free switches), 802.3/802.11"
+          ],
+          [
+            "1. Physical",
+            "Bits",
+            "Hub, Repeater, Cables, Fiber, Wi-Fi radio waves"
+          ]
+        ]
+      },
+      {
+        "heading": "IPv4 Classful Ranges & CIDR Subnetting",
+        "headers": [
+          "Class / CIDR",
+          "1st Octet / Default Mask",
+          "Usable Hosts Formula"
+        ],
+        "rows": [
+          [
+            "Class A / B / C",
+            "A: 1–126 (`/8`), B: 128–191 (`/16`), C: 192–223 (`/24`)",
+            "127.x.x.x = Loopback; `12.11.1.4` -> Class A Net ID = `12`"
+          ],
+          [
+            "CIDR `/k` Subnet",
+            "Host bits `h = 32 − k`",
+            "Usable hosts = `2^h − 2` (`/26`->62, `/27`->30, `/28`->14)"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t10",
+    "num": 10,
+    "cluster": "cluster2",
+    "clusterLabel": "Cluster 2: Infra & Security",
+    "title": "Computer Architecture",
+    "href": "../notes/cluster2-ch10-architecture.html",
+    "trap": "SIDBI 1M: RAID 10 minimum 4 drives! AMAT = HitTime + MissRate × MissPenalty; Cache Mapping (Direct, Fully Assoc, k-Way Set Assoc); RISC vs CISC.",
+    "tables": [
+      {
+        "heading": "RAID Levels, Cache Memory & Pipelining",
+        "headers": [
+          "Topic",
+          "Key Rules & Formulas"
+        ],
+        "rows": [
+          [
+            "RAID Levels",
+            "RAID 0 (striping, min 2, no fault tol); RAID 1 (mirror, min 2); RAID 5 (distributed parity, min 3); **RAID 10 (min 4)**"
+          ],
+          [
+            "Cache AMAT",
+            "`AMAT = Hit_Time + (Miss_Rate × Miss_Penalty)`. Write-Through vs Write-Back (Dirty bit)"
+          ],
+          [
+            "Address Split",
+            "Direct Mapped: `[Tag | Line Index | Block Offset]`; Set-Assoc: `[Tag | Set Index | Offset]`"
+          ],
+          [
+            "RISC vs CISC",
+            "RISC = fixed-length instructions, Load/Store arch, many registers (ARM); CISC = variable-length, memory operands (x86)"
+          ],
+          [
+            "I/O & Hazards",
+            "DMA bypasses CPU per-byte polling; Hazards: Structural, Data (RAW -> Forwarding), Control (Branch Pred)"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t11",
+    "num": 11,
+    "cluster": "cluster2",
+    "clusterLabel": "Cluster 2: Infra & Security",
+    "title": "Cyber Security",
+    "href": "../notes/cluster2-ch11-cyber-security.html",
+    "trap": "SIDBI Interview/2M/1M: CIA Integrity (financial mod), KBA (security Q), SQLi (Prepared Statements), Directory Traversal (PHP), XSS, OAuth, MD5 (128-bit), Packet Sniffing, Disk Degaussing, Vuln Assessment, TLS vs SSL (Transport/Presentation).",
+    "tables": [
+      {
+        "heading": "Cryptography, CIA & Auth Protocols",
+        "headers": [
+          "Mechanism",
+          "Details & Key Lengths"
+        ],
+        "rows": [
+          [
+            "CIA Triad",
+            "Confidentiality (Encryption) | Integrity (Hash/HMAC/Sig) | Availability (Redundancy/DDoS protection)"
+          ],
+          [
+            "Symmetric vs Asymmetric",
+            "Symmetric = AES-128/192/256 (fast bulk data); Asymmetric = RSA/ECC (Public encrypts, Private decrypts; Private signs, Public verifies)"
+          ],
+          [
+            "Hash Lengths",
+            "MD5 = 128 bits (broken); SHA-1 = 160 bits (deprecated); SHA-256 = 256 bits"
+          ],
+          [
+            "TLS vs SSL",
+            "TLS 1.2/1.3 (modern, ECDHE Forward Secrecy) replaced deprecated SSL 2.0/3.0 (sits between Transport TCP & Application)"
+          ],
+          [
+            "IAM & SSO",
+            "Identification -> Authentication (MFA/KBA) -> Authorization (RBAC); OAuth 2.0 (AuthZ) vs OIDC (AuthN) vs SAML"
+          ]
+        ]
+      },
+      {
+        "heading": "Web Attacks & Defenses",
+        "headers": [
+          "Attack",
+          "Mechanism & Primary Defense"
+        ],
+        "rows": [
+          [
+            "SQL Injection (SQLi)",
+            "Malicious SQL in input -> Fix: **Parameterized Queries / Prepared Statements**"
+          ],
+          [
+            "Cross-Site Scripting (XSS)",
+            "Injected JS steals tokens -> Fix: Output encoding, CSP, `HttpOnly` cookies"
+          ],
+          [
+            "Directory Traversal (PHP)",
+            "`../../../../etc/passwd` -> Fix: Path canonicalization + strict allow-list"
+          ],
+          [
+            "Packet Sniffing vs Vuln Assess",
+            "Sniffing = passive eavesdropping; Vulnerability Assessment = scanning weak ACLs/missing patches"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t12",
+    "num": 12,
+    "cluster": "cluster3",
+    "clusterLabel": "Cluster 3: SE & Enterprise",
+    "title": "Systems Analysis & Design",
+    "href": "../notes/cluster3-ch12-sad.html",
+    "trap": "DFD Balancing + Illegal flows (Store-to-Store / Entity-to-Entity / Entity-to-Store); Coupling (Data best < Control < Common < Content worst); Cohesion (Functional best > Coincidental worst).",
+    "tables": [
+      {
+        "heading": "Feasibility, DFDs, Coupling & Cohesion",
+        "headers": [
+          "Topic",
+          "Ordered Hierarchy / Rules"
+        ],
+        "rows": [
+          [
+            "TELOS Feasibility",
+            "Technical, Economic (NPV/ROI/Payback), Legal, Operational, Schedule"
+          ],
+          [
+            "DFD Rules",
+            "Level-0 Context = 1 single Process #0; Parent-Child Balancing preserves exact data flows; No Entity<->Entity or Store<->Store"
+          ],
+          [
+            "Cohesion (Best -> Worst)",
+            "Functional (best) > Sequential > Communicational > Procedural > Temporal > Logical > Coincidental (worst)"
+          ],
+          [
+            "Coupling (Best -> Worst)",
+            "Data (best/lowest) < Stamp < Control < External < Common (global) < Content (worst/highest)"
+          ],
+          [
+            "Cutover Strategies",
+            "Direct/Plunge (lowest cost, highest risk) | Parallel (safest, 2× cost) | Pilot | Phased"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t13",
+    "num": 13,
+    "cluster": "cluster3",
+    "clusterLabel": "Cluster 3: SE & Enterprise",
+    "title": "Software Engineering",
+    "href": "../notes/cluster3-ch13-software-engineering.html",
+    "trap": "SIDBI 15M Actual: Iterative & Incremental Model! COCOMO Organic 2.4(KLOC)^1.05; FPA = UFP × (0.65 + 0.01·ΣFi); V(G) = E−N+2P = D+1 = R; CMM 5 levels; DMAIC; MTBF = MTTF + MTTR.",
+    "tables": [
+      {
+        "heading": "COCOMO, Function Points, McCabe & Reliability Formulas",
+        "headers": [
+          "Model / Metric",
+          "Exact Formula"
+        ],
+        "rows": [
+          [
+            "Basic COCOMO Effort (PM)",
+            "Organic: `2.4(KLOC)^1.05` | Semi-Detached: `3.0(KLOC)^1.12` | Embedded: `3.6(KLOC)^1.20`"
+          ],
+          [
+            "Function Points (FPA)",
+            "`UFP = 4·EI + 5·EO + 4·EQ + 10·ILF + 7·EIF` (avg) | `VAF = 0.65 + 0.01·ΣFi ∈ [0.65, 1.35]` | `FP = UFP × VAF`"
+          ],
+          [
+            "McCabe Cyclomatic V(G)",
+            "`V(G) = E − N + 2P = D + 1 = R` (min basis paths for branch coverage)"
+          ],
+          [
+            "BVA Test Cases (n vars)",
+            "Standard = `4n + 1` | Robust = `6n + 1` | Worst-case = `5^n`"
+          ],
+          [
+            "Reliability & Risk",
+            "`MTBF = MTTF + MTTR` | `Availability = MTTF / MTBF` | `DRE = E / (E+D)` | `RE = P × C`"
+          ]
+        ]
+      },
+      {
+        "heading": "Process Models, Testing & CMM/Six Sigma",
+        "headers": [
+          "Area",
+          "Key Facts"
+        ],
+        "rows": [
+          [
+            "V-Model & Spiral",
+            "V-Model: Left = Verification (static), Right = Validation (dynamic); Spiral = risk-driven (Radial = cost)"
+          ],
+          [
+            "Testing Hierarchy",
+            "Statement < Branch < Condition < Path Coverage; Top-Down = Stubs, Bottom-Up = Drivers; Data-flow & Loop = White-Box"
+          ],
+          [
+            "CMM 5 Levels & Six Sigma",
+            "1-Initial -> 2-Repeatable -> 3-Defined -> 4-Managed -> 5-Optimizing | Six Sigma: Define-Measure-Analyze-Improve-Control"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t14",
+    "num": 14,
+    "cluster": "cluster3",
+    "clusterLabel": "Cluster 3: SE & Enterprise",
+    "title": "Management Info Systems (MIS)",
+    "href": "../notes/cluster3-ch14-mis.html",
+    "trap": "SIDBI 1M: Minimize BOTH RTO & RPO! Data Mart = specific business area. Herbert Simon = Intelligence -> Design -> Choice -> Implementation.",
+    "tables": [
+      {
+        "heading": "5-Tier IS Pyramid & Herbert Simon Model",
+        "headers": [
+          "System / Concept",
+          "Level / Decision Type & Core Details"
+        ],
+        "rows": [
+          [
+            "TPS (OLTP / Batch)",
+            "Operational Staff | Structured routine events (POS, ATM) -> feeds raw data to MIS"
+          ],
+          [
+            "MIS",
+            "Middle Managers | Structured periodic & Exception reports"
+          ],
+          [
+            "DSS / GDSS",
+            "Analysts/Managers | Semi-structured | What-If, Sensitivity & Goal-Seeking (backward)"
+          ],
+          [
+            "ESS / EIS",
+            "Senior Executives | Unstructured strategic dashboards & external feeds"
+          ],
+          [
+            "Herbert Simon (4 Phases)",
+            "1. Intelligence -> 2. Design -> 3. Choice -> 4. Implementation (Bounded Rationality -> Satisficing)"
+          ]
+        ]
+      },
+      {
+        "heading": "Enterprise Systems, IT Governance & BCP",
+        "headers": [
+          "Framework / Term",
+          "Key Exam Takeaway"
+        ],
+        "rows": [
+          [
+            "ERP / CRM / SCM",
+            "ERP = 1 central DB; SCM solves **Bullwhip Effect** via EDI & RFID; BPR = radical redesign vs TQM"
+          ],
+          [
+            "COBIT vs ITIL",
+            "COBIT (ISACA) = IT Governance; ITIL = ITSM (Incident restores fast vs Problem fixes root cause)"
+          ],
+          [
+            "BCP Sites & RTO/RPO",
+            "Hot Site (live mirror) > Warm > Cold; **Minimize BOTH RTO (downtime) & RPO (data loss)**"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t15",
+    "num": 15,
+    "cluster": "cluster3",
+    "clusterLabel": "Cluster 3: SE & Enterprise",
+    "title": "API Usage",
+    "href": "../notes/cluster3-ch15-api-usage.html",
+    "trap": "SIDBI 10M & 2M: API & Types of API (Open, Partner, Internal, Composite); Fixed Window throttling (HTTP 429, 2× boundary burst); Beyond OAuth/OIDC = mTLS + BOLA checks + input validation + rate limits.",
+    "tables": [
+      {
+        "heading": "API Types, Styles & Rate Limiting",
+        "headers": [
+          "Topic",
+          "Comparison & Key Rules"
+        ],
+        "rows": [
+          [
+            "4 API Access Types",
+            "Open/Public | Partner (B2B gated) | Internal/Private | Composite (chains multiple calls)"
+          ],
+          [
+            "REST vs SOAP vs GraphQL vs gRPC",
+            "REST (HTTP+JSON, Stateless, HATEOAS) | SOAP (XML+WSDL+UDDI) | GraphQL (no over/under-fetching) | gRPC (HTTP/2+Protobuf)"
+          ],
+          [
+            "HTTP Methods & Codes",
+            "GET/HEAD/OPTIONS = Safe+Idempotent; PUT/DELETE = Idempotent; POST = Neither (use `Idempotency-Key`); 401 vs 403 vs 429"
+          ],
+          [
+            "Rate Limiting",
+            "**Fixed Window** (O(1), 2× boundary spike) | Sliding Window | Token Bucket (bursts OK) | Leaky Bucket (smooth rate)"
+          ],
+          [
+            "API Security (OWASP)",
+            "OAuth 2.0 (AuthZ) + OIDC (AuthN) + mTLS + HMAC Webhooks + API1: BOLA/IDOR + API3: Mass Assignment + API7: SSRF"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t16",
+    "num": 16,
+    "cluster": "cluster3",
+    "clusterLabel": "Cluster 3: SE & Enterprise",
+    "title": "Application Development",
+    "href": "../notes/cluster3-ch16-app-development.html",
+    "trap": "SIDBI Interview/1M: Oracle WebLogic = J2EE; Windows Server 2016 = 64-bit only; Linux best for scaling; Kubernetes LB = BOTH internal (ClusterIP) & external (LoadBalancer/Ingress); ReactOS IS an OS (React.js is NOT).",
+    "tables": [
+      {
+        "heading": "Web Stack, Enterprise Java & Server OS",
+        "headers": [
+          "Layer / Tool",
+          "Key Exam Facts"
+        ],
+        "rows": [
+          [
+            "Web Frontend",
+            "CSS Box Model (Content->Padding->Border->Margin); `var` (func) vs `let/const` (block); `===` strict; PWA Service Worker"
+          ],
+          [
+            "Java EE / WebLogic",
+            "**Oracle WebLogic = J2EE**; Servlet: `init() -> service() -> destroy()`; JDBC Type 4 Thin Driver (pure Java)"
+          ],
+          [
+            "Spring Boot",
+            "`@SpringBootApplication` = `@Configuration` + `@EnableAutoConfiguration` + `@ComponentScan`; Actuator + HikariCP"
+          ],
+          [
+            "Server OS (SIDBI!)",
+            "**Windows Server 2016 = 64-bit ONLY**; **Linux** wins cloud scaling (zero license cost, headless, native cgroups/namespaces)"
+          ]
+        ]
+      },
+      {
+        "heading": "Cloud, Hypervisors, Docker & Kubernetes",
+        "headers": [
+          "Concept",
+          "Core Rules"
+        ],
+        "rows": [
+          [
+            "IaaS / PaaS / SaaS / FaaS",
+            "IaaS (user manages OS); PaaS (App Engine, user manages code); SaaS (ready app); FaaS (serverless pay-per-call)"
+          ],
+          [
+            "Type 1 vs Type 2 Hypervisor",
+            "Type 1 Bare-Metal: ESXi, KVM, Hyper-V, Xen | Type 2 Hosted: Oracle VirtualBox, VMware Workstation"
+          ],
+          [
+            "Docker vs VMs",
+            "Containers share Host Linux kernel (ms/sec boot); VMs pack full separate Guest OS (heavy)"
+          ],
+          [
+            "Kubernetes Scaling & LB",
+            "Scale via **HPA** (Pods) + Cluster Autoscaler (Nodes); LB is **BOTH** internal (`ClusterIP`) & external (`LoadBalancer`/`Ingress`)"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t17",
+    "num": 17,
+    "cluster": "cluster4",
+    "clusterLabel": "Cluster 4: Data & AI/ML",
+    "title": "AI & Machine Learning",
+    "href": "../notes/cluster4-ch17-ai-ml.html",
+    "trap": "SIDBI 15M/2M/1M: CNN (15M) & ML vs DL (15M)! A* = Best-First; PCA = Unsupervised; Logistic Reg = binary + multi-class; Imbalanced = F1-score; Missing = Imputation; Series = RNN; GenAI = text-to-image; scikit-learn.",
+    "tables": [
+      {
+        "heading": "AI Search, ML Taxonomy & Evaluation Metrics",
+        "headers": [
+          "Topic",
+          "Key Rules & Formulas"
+        ],
+        "rows": [
+          [
+            "AI Search & Games",
+            "A*: `f(n) = g(n) + h(n)` (optimal if `h <= h*` admissible); Alpha-Beta = same move as Minimax, `O(b^(d/2))` only on optimal order"
+          ],
+          [
+            "Supervised ML",
+            "Logistic Reg (Discriminative, binary+multi); Naive Bayes (Generative); ID3(IG), C4.5(GainRatio), CART(Gini=0.5 max)"
+          ],
+          [
+            "Regularization & Ensembles",
+            "L1 Lasso (exact 0s, feature selection) vs L2 Ridge; Bagging/RF cuts Variance vs Boosting/XGBoost cuts Bias"
+          ],
+          [
+            "Unsupervised & RL",
+            "**PCA** = Unsupervised covariance eigenvectors; k-Means vs DBSCAN (arbitrary + Noise); Q-Learning = Model-free Off-policy"
+          ],
+          [
+            "Imbalanced Data Metrics",
+            "Never trust Accuracy alone! `Precision = TP/(TP+FP)`, `Recall = TP/(TP+FN)`, **`F1 = 2PR/(P+R)`**; SMOTE on train only"
+          ]
+        ]
+      },
+      {
+        "heading": "Deep Learning & GenAI Formulas",
+        "headers": [
+          "Architecture",
+          "Formula / Core Mechanism"
+        ],
+        "rows": [
+          [
+            "CNN (15M SIDBI!)",
+            "Output size `O = floor((W − K + 2P)/S) + 1`; Pooling downsamples; ReLU stops Vanishing Gradient (`σ'(0)=0.25`)"
+          ],
+          [
+            "RNN / LSTM & Transformers",
+            "**RNN/LSTM** = sequential/time-series; **Transformers** = Self-Attention `softmax(QK^T/√d_k)V`; **GAN** = Generator vs Discriminator"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t18",
+    "num": 18,
+    "cluster": "cluster4",
+    "clusterLabel": "Cluster 4: Data & AI/ML",
+    "title": "Natural Language Processing",
+    "href": "../notes/cluster4-ch18-nlp.html",
+    "trap": "SIDBI 2M/1M: NLTK = NLP toolkit; Regex `PQR[?!786]` matches exact 1 char from set `{?,!,7,8,6}`! TF-IDF, Cosine Similarity, BERT (Encoder MLM) vs GPT (Decoder Causal), RAG.",
+    "tables": [
+      {
+        "heading": "NLP Pipeline, 5 Levels, Vectors & LLMs",
+        "headers": [
+          "Stage / Concept",
+          "Key Rules & Formulas"
+        ],
+        "rows": [
+          [
+            "Preprocessing & Regex",
+            "Stemming (crude chop) vs Lemmatization (dictionary lemma); Levenshtein (`kitten->sitting = 3`); `PQR[?!786]` matches `PQR!`"
+          ],
+          [
+            "5 Levels of NLP",
+            "1. Morphological -> 2. Syntactic (Viterbi POS, CYK in CNF) -> 3. Semantic (WSD Lesk, NER BIO) -> 4. Discourse -> 5. Pragmatic"
+          ],
+          [
+            "TF-IDF & Smoothing",
+            "`IDF = log10(N / df)`; Cosine = `(A·B)/(||A||||B||)` (length-invariant); Laplace Add-1: `(C+1)/(C_prev+V)`"
+          ],
+          [
+            "Embeddings & Topic Models",
+            "Word2Vec: CBOW (ctx->word) vs Skip-Gram (word->ctx); FastText (subword OOV); GloVe (global co-occur); LDA Topic Modeling"
+          ],
+          [
+            "Transformers, RAG & Metrics",
+            "BERT (Encoder MLM) vs GPT (Decoder Causal) vs T5; **RAG** cuts Hallucinations; **LoRA**; **BLEU** (MT) vs **ROUGE** (Summ)"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t19",
+    "num": 19,
+    "cluster": "cluster4",
+    "clusterLabel": "Cluster 4: Data & AI/ML",
+    "title": "Big Data Analytics",
+    "href": "../notes/cluster4-ch19-big-data.html",
+    "trap": "SIDBI 10M/1M: Big Data Design Considerations (10M); Apache Spark MLlib; CouchDB = Open-Source Document DB; Azure Synapse/HDInsight; SQL vs NoSQL.",
+    "tables": [
+      {
+        "heading": "Big Data 5Vs, Hadoop, Spark & NoSQL",
+        "headers": [
+          "Component",
+          "Key Architecture & Exam Facts"
+        ],
+        "rows": [
+          [
+            "5 Vs & Architectures",
+            "Volume, Velocity, Variety, Veracity, Value | Lambda (Batch+Speed+Serving) vs Kappa (Stream-only); Parquet (columnar) vs Avro (row)"
+          ],
+          [
+            "Hadoop HDFS & YARN",
+            "128 MB blocks, RF=3 (1 local + 2 remote rack); NameNode RAM metadata; Secondary NN = Checkpoint only; YARN = resource mgr"
+          ],
+          [
+            "Apache Spark & Kafka",
+            "In-memory DAG (10-100× faster); RDD Lineage; Lazy Transforms vs Actions; **`MLlib`**; `reduceByKey` > `groupByKey`; Broadcast Join"
+          ],
+          [
+            "NoSQL & CAP Theorem",
+            "Under Partition `P`: **CP** (HBase, MongoDB, ZK) vs **AP** (Cassandra, **CouchDB**, DynamoDB); Quorum **`R + W > N`**"
+          ],
+          [
+            "Cloud Big Data",
+            "**Microsoft Azure**: Synapse Analytics & HDInsight | **AWS**: Redshift & EMR | **GCP**: BigQuery & Dataproc"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t20",
+    "num": 20,
+    "cluster": "cluster4",
+    "clusterLabel": "Cluster 4: Data & AI/ML",
+    "title": "Data Modelling & Analytics",
+    "href": "../notes/cluster4-ch20-data-modelling.html",
+    "trap": "SIDBI 1M: Character -> Field -> Record -> Table -> Database! Transitive Dep (3NF), BCNF (3.5NF), OLAP = Dimensional Model; Pivot & Roll-up.",
+    "tables": [
+      {
+        "heading": "ER/EER Mapping, Dimensional Model & SCDs",
+        "headers": [
+          "Topic",
+          "Rules & Comparisons"
+        ],
+        "rows": [
+          [
+            "3 Modelling Levels",
+            "Conceptual (entities) -> Logical (attributes, PK/FK, normalized) -> Physical (vendor types, indexes, partitions)"
+          ],
+          [
+            "ER-to-Relational Mapping",
+            "1:1 (FK on Total side = 2 tables) | 1:N (FK on N side = 2 tables) | **M:N (ALWAYS 3 tables)** | Multi-valued = own table"
+          ],
+          [
+            "Star vs Snowflake",
+            "Star = flat denormalized Dimensions (fastest BI); Snowflake = normalized Dimensions; Galaxy = multiple Facts + Conformed Dims"
+          ],
+          [
+            "Facts & Special Dims",
+            "Additive (SUM all) | Semi-Additive (Balances — NO sum across Time!) | Non-Additive (Rates) | Role-Playing / Junk / Degenerate"
+          ],
+          [
+            "SCD Types 0–3 & Data Vault",
+            "Type 1 (overwrite) | **Type 2 (new versioned row — full history)** | Type 3 (prev col) | Data Vault: Hubs + Links + Satellites"
+          ]
+        ]
+      },
+      {
+        "heading": "CRISP-DM & Analytics Diagnostics",
+        "headers": [
+          "Concept",
+          "Formula / Rule"
+        ],
+        "rows": [
+          [
+            "CRISP-DM 6 Phases",
+            "Business Understanding -> Data Understanding -> Data Prep (60–80%) -> Modeling -> Evaluation -> Deployment"
+          ],
+          [
+            "Outliers & Missing Data",
+            "Tukey Fences: `Q1 − 1.5·IQR` & `Q3 + 1.5·IQR` | MCAR vs MAR vs MNAR | Stevens: Nominal < Ordinal < Interval < Ratio"
+          ],
+          [
+            "Pitfalls & Metrics",
+            "Simpson's Paradox (aggregate reversal) | **VIF > 10** = Multicollinearity | RFM (Recency, Frequency, Monetary)"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t21",
+    "num": 21,
+    "cluster": "cluster4",
+    "clusterLabel": "Cluster 4: Data & AI/ML",
+    "title": "Data Visualisation",
+    "href": "../notes/cluster4-ch21-data-visualisation.html",
+    "trap": "SIDBI 1M: Histogram uses contiguous 'Bins' (Bar Chart has gaps & Y-axis MUST start at 0!); Python `matplotlib`; Pivot Table.",
+    "tables": [
+      {
+        "heading": "Chart Selection, Perception & BI Stack",
+        "headers": [
+          "Category",
+          "Best Charts & Rules"
+        ],
+        "rows": [
+          [
+            "Distributions",
+            "**Histogram (Bins, no gaps)**, Sturges `k = 1 + 3.322 log10(N)`, Box Plot (5-num + IQR outliers), Violin (KDE), Q-Q Plot"
+          ],
+          [
+            "Compare / Financial / Flow",
+            "Bar Chart (zero Y-axis!), Bullet Chart (KPI vs target), **Waterfall** (financial bridge), Treemap, Sankey, Pareto (80/20)"
+          ],
+          [
+            "Tufte & Perception",
+            "Cleveland-McGill: Position > Length > Angle > Area; Lie Factor `≈ 1.0`; Sparklines; Small Multiples; Anscombe's Quartet"
+          ],
+          [
+            "Color & Accessibility",
+            "Sequential (0->max) | Diverging (−1<-0->+1) | Qualitative (categories); Viridis > Jet (colorblind-safe)"
+          ],
+          [
+            "Python / R / BI Tools",
+            "`matplotlib` / `seaborn` (`pairplot`, `heatmap`) | R `ggplot2` | **Tableau** (Blue Discrete / Green Continuous, LOD `FIXED`) | **Power BI** (M, DAX, RLS)"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t22",
+    "num": 22,
+    "cluster": "cluster4",
+    "clusterLabel": "Cluster 4: Data & AI/ML",
+    "title": "Data Warehousing",
+    "href": "../notes/cluster4-ch22-data-warehousing.html",
+    "trap": "SIDBI 15M/1M: DW vs Data Lake & OLAP vs OLTP (15M)! Data Mart (specific area); Roll-up (hierarchy/dim reduction); Pivot (rotate rows/cols); `CUBE(n) = 2^n`, `ROLLUP(n) = n+1`.",
+    "tables": [
+      {
+        "heading": "Data Warehouse, OLTP vs OLAP & Lakehouse",
+        "headers": [
+          "Concept",
+          "Core Rules & Comparisons"
+        ],
+        "rows": [
+          [
+            "Bill Inmon's 4 Pillars",
+            "**Subject-Oriented, Integrated, Time-Variant, Non-Volatile**; ODS = volatile current integrated operational view"
+          ],
+          [
+            "OLTP vs OLAP",
+            "OLTP = 3NF, short ACID writes, current data, TPS | OLAP = Dimensional Star, complex historical reads, query response"
+          ],
+          [
+            "DW vs Data Lake vs Lakehouse",
+            "DW = Schema-on-Write structured BI | Lake = Schema-on-Read raw all-variety ML | Medallion Lakehouse: Bronze -> Silver -> Gold"
+          ],
+          [
+            "5 OLAP Operations",
+            "**Roll-up** (climb hierarchy/drop dim) | **Drill-down** | **Slice** (fix 1 dim) | **Dice** (>=2 dims) | **Pivot** (rotate axes)"
+          ],
+          [
+            "Servers & Cuboid Math",
+            "ROLAP (SQL) / MOLAP (arrays, sparsity) / HOLAP | `CUBE(n) = 2^n`, `ROLLUP(n) = n+1`, `T = Π(L_i + 1)`"
+          ],
+          [
+            "Tuning & ETL",
+            "Log-based **CDC**, **Bitmap Indexes** (low-cardinality), Materialized Views, Partition Pruning, Zone Maps, `RANK` vs `DENSE_RANK`"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t23",
+    "num": 23,
+    "cluster": "cluster4",
+    "clusterLabel": "Cluster 4: Data & AI/ML",
+    "title": "Statistical Computing",
+    "href": "../notes/cluster4-ch23-statistical-computing.html",
+    "trap": "SIDBI 1M: R packages (`dplyr` = manipulation, `datasets` = built-in data, `tools` = pkg dev)! Bayes Base-Rate; Poisson Mean=Var=λ; Memoryless = Geometric & Exponential; NumPy `ddof=0` vs Pandas `ddof=1`.",
+    "tables": [
+      {
+        "heading": "Probability, Distributions & Inference Formulas",
+        "headers": [
+          "Topic",
+          "Formula / Key Rule"
+        ],
+        "rows": [
+          [
+            "Descriptive & Bessel",
+            "Sample Var `s² = Σ(x−x̄)²/(n−1)`; Pearson `r = Cov/(σx·σy)` (`r=0` ≠ independent!); Chebyshev `>= 1 − 1/k²`"
+          ],
+          [
+            "Expectation & Variance",
+            "`E[X+Y] = E[X]+E[Y]` ALWAYS; `Var(aX+b) = a²Var(X)`; `Var(X−Y) = Var(X)+Var(Y)−2Cov(X,Y)`"
+          ],
+          [
+            "Distributions",
+            "Binomial(`np, npq`) | Poisson(`λ, λ`) | Uniform(`(a+b)/2, (b−a)²/12`) | Memoryless: **Geometric & Exponential** (`1/λ`)"
+          ],
+          [
+            "Normal & CLT",
+            "68–95–99.7% (`±1σ, ±2σ, ±3σ`); `X̄ ~ N(μ, σ²/n)` (`SE = σ/√n`); 4× sample `n` halves Margin of Error"
+          ],
+          [
+            "Hypothesis Testing",
+            "Reject H0 if `p < α`; Type I (α) = False Pos, Type II (β) = False Neg, Power = `1−β`; ANOVA (F); Chi-Sq `df=(r−1)(c−1)`"
+          ]
+        ]
+      },
+      {
+        "heading": "R & Python Statistical Stack",
+        "headers": [
+          "Language / Pkg",
+          "Key Syntax & Gotchas"
+        ],
+        "rows": [
+          [
+            "R (`dplyr`, `datasets`, `tools`)",
+            "1-based indexing `v[1]`, assignment `<-`, `factor()`, `lm(y ~ x)`, `mean(x, na.rm = TRUE)`"
+          ],
+          [
+            "Python (`NumPy`, `SciPy`, `Pandas`)",
+            "`scipy.stats` (`ttest_ind`, `chi2_contingency`); `np.std()` uses `ddof=0` while `df.std()` uses `ddof=1`!"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t24",
+    "num": 24,
+    "cluster": "cluster4",
+    "clusterLabel": "Cluster 4: Data & AI/ML",
+    "title": "Internet of Things (IoT)",
+    "href": "../notes/cluster4-ch24-iot.html",
+    "trap": "SIDBI Caselet + 1M: IoT Components & Edge Computing benefits (low latency, WAN savings, offline resilience, privacy); Blockchain = Distributed Ledger; Bitcoin = Proof of Work (PoW).",
+    "tables": [
+      {
+        "heading": "IoT Hardware, Protocols, Edge & Blockchain",
+        "headers": [
+          "Domain",
+          "Core Protocols & Key Exam Facts"
+        ],
+        "rows": [
+          [
+            "IoT Components & Buses",
+            "Sensors/Actuators -> Gateway -> Edge/Cloud -> UI | Buses: UART (2w async), I2C (2w sync), SPI (4w full-duplex); ADC & PWM"
+          ],
+          [
+            "Application Protocols",
+            "**MQTT** (TCP 1883/8883, Broker Pub/Sub, QoS 0/1/2, LWT, `+`/`#`) vs **CoAP** (UDP 5683/DTLS, RESTful)"
+          ],
+          [
+            "Wireless & LPWAN",
+            "**6LoWPAN** (IPv6 over 802.15.4) + RPL | Zigbee (802.15.4 mesh) | BLE | NFC (<4cm, 13.56MHz) | **LoRaWAN / NB-IoT** (5–15km, 10yr)"
+          ],
+          [
+            "Edge vs Fog vs Cloud",
+            "**Edge** (on-device TinyML, <10ms) -> **Fog** (local LAN gateways/MEC) -> **Cloud** (global multi-year model training)"
+          ],
+          [
+            "IoT Security & Blockchain",
+            "Mirai (default creds), Secure Boot (TPM), ECC (256b ≈ RSA 3072b) | **Blockchain** (Merkle tree), **Bitcoin = PoW**, Ethereum = PoS"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t25",
+    "num": 25,
+    "cluster": "cluster4",
+    "clusterLabel": "Cluster 4: Data & AI/ML",
+    "title": "Mobile Computing",
+    "href": "../notes/cluster4-ch25-mobile-computing.html",
+    "trap": "SIDBI Passage + 1M: IEEE 802.11 = Wi-Fi; DSSS = Direct Sequence Spread Spectrum; Access Point = L2 bridge; Google Espresso = Android UI testing; ProGuard/R8 = Code Obfuscation.",
+    "tables": [
+      {
+        "heading": "Cellular, Wi-Fi 802.11, Mobile IP & Mobile Security",
+        "headers": [
+          "Area",
+          "Key Standards, Formulas & Distinctions"
+        ],
+        "rows": [
+          [
+            "Cellular & GSM",
+            "Hexagon reuse `N = i² + ij + j²` (`i=1,j=2 => 7`); **HLR** (home DB) vs **VLR** (visitor DB); **IMEI** (device) vs **IMSI** (SIM); Hard vs Soft Handoff"
+          ],
+          [
+            "Wi-Fi (802.11) & Bluetooth",
+            "**CSMA/CA** + RTS/CTS (Hidden Terminal); `SIFS < DIFS`; Channels **1, 6, 11**; **DSSS** vs FHSS; Piconet = 1 Master + **7 active slaves**"
+          ],
+          [
+            "Mobile IP & TCP",
+            "Agent Discovery -> Registration (**CoA** with **HA**) -> IP-in-IP Tunneling (Triangle Routing fixed in MIPv6); I-TCP vs Snooping TCP vs M-TCP"
+          ],
+          [
+            "Android / iOS & Security",
+            "ART runtime; Activity/Service/Broadcast/ContentProvider; **Google Espresso**; Sandboxing (UID), Cert Pinning, **ProGuard/R8**, MDM vs MAM"
+          ]
+        ]
+      }
+    ]
+  }
+];
+      const tabStrip = document.getElementById('rev-tab-strip');
+      const panelsRoot = document.getElementById('rev-panels-root');
+      const searchInput = document.getElementById('rev-search');
+      const toggleAllBtn = document.getElementById('toggle-all-btn');
+      const clusterBtns = document.querySelectorAll('[data-cluster-filter]');
+
+      let activeId = SUBJECTS[0].id;
+      let activeCluster = 'all';
+      let showAll = false;
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function renderInline(str) {
+        return esc(str)
+          .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+          .replace(/`([^`]+?)`/g, '<code>$1</code>');
+      }
+
+      SUBJECTS.forEach((subj, idx) => {
+        const tabBtn = document.createElement('button');
+        tabBtn.type = 'button';
+        tabBtn.className = 'subj-tab' + (idx === 0 ? ' active' : '');
+        tabBtn.dataset.id = subj.id;
+        tabBtn.dataset.cluster = subj.cluster;
+        tabBtn.setAttribute('role', 'tab');
+        tabBtn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+        tabBtn.textContent = subj.num + '. ' + subj.title;
+        tabBtn.addEventListener('click', () => {
+          showAll = false;
+          panelsRoot.classList.remove('show-all-mode');
+          toggleAllBtn.textContent = 'Show All 25 Tables';
+          selectTab(subj.id);
+        });
+        tabStrip.appendChild(tabBtn);
+
+        const panel = document.createElement('section');
+        panel.className = 'card rev-panel' + (idx === 0 ? ' active' : '');
+        panel.id = 'panel-' + subj.id;
+        panel.dataset.cluster = subj.cluster;
+        panel.dataset.search = (
+          subj.title + ' ' + subj.trap + ' ' +
+          subj.tables.map(t => t.heading + ' ' + t.headers.join(' ') + ' ' + t.rows.map(r => r.join(' ')).join(' ')).join(' ')
+        ).toLowerCase();
+
+        const tablesHtml = subj.tables.map(tbl => {
+          const ths = tbl.headers.map(h => '<th>' + renderInline(h) + '</th>').join('');
+          const trs = tbl.rows.map(row => '<tr>' + row.map(cell => '<td>' + renderInline(cell) + '</td>').join('') + '</tr>').join('');
+          return '<h3 class="rev-table-title">' + esc(tbl.heading) + '</h3>' +
+                 '<div class="table-wrap"><table><thead><tr>' + ths + '</tr></thead><tbody>' + trs + '</tbody></table></div>';
+        }).join('');
+
+        panel.innerHTML =
+          '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.65rem;margin-bottom:0.5rem;">' +
+            '<div>' +
+              '<span class="badge badge-info">' + esc(subj.clusterLabel) + '</span> ' +
+              '<span class="badge badge-warn">Topic ' + subj.num + ' of 25</span>' +
+            '</div>' +
+            '<a class="btn btn-primary btn-sm" href="' + esc(subj.href) + '">Open Full Notes &amp; PYQs &rarr;</a>' +
+          '</div>' +
+          '<h2 style="margin:0.2rem 0 0.4rem;font-size:1.45rem;">' + subj.num + '. ' + esc(subj.title) + ' — Rapid Revision Sheet</h2>' +
+          '<div class="trap-box"><strong>High-Yield SIDBI &amp; Exam Traps:</strong> ' + renderInline(subj.trap) + '</div>' +
+          tablesHtml;
+
+        panelsRoot.appendChild(panel);
+      });
+
+      function selectTab(id) {
+        activeId = id;
+        tabStrip.querySelectorAll('.subj-tab').forEach(b => {
+          const isMatch = b.dataset.id === id;
+          b.classList.toggle('active', isMatch);
+          b.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+        panelsRoot.querySelectorAll('.rev-panel').forEach(p => {
+          p.classList.toggle('active', p.id === 'panel-' + id);
+        });
+      }
+
+      function applyFilters() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        let firstVisibleId = null;
+        let activeStillVisible = false;
+
+        SUBJECTS.forEach(subj => {
+          const tab = tabStrip.querySelector('[data-id="' + subj.id + '"]');
+          const panel = document.getElementById('panel-' + subj.id);
+          const clusterMatch = activeCluster === 'all' || subj.cluster === activeCluster;
+          const textMatch = !q || panel.dataset.search.includes(q);
+          const visible = clusterMatch && textMatch;
+
+          tab.classList.toggle('hidden-tab', !visible);
+          if (showAll) {
+            panel.style.display = visible ? 'block' : 'none';
+          } else {
+            panel.style.display = '';
+          }
+          if (visible) {
+            if (!firstVisibleId) firstVisibleId = subj.id;
+            if (subj.id === activeId) activeStillVisible = true;
+          }
+        });
+
+        if (!showAll && !activeStillVisible && firstVisibleId) {
+          selectTab(firstVisibleId);
+        }
+      }
+
+      clusterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          clusterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeCluster = btn.dataset.clusterFilter;
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+
+      toggleAllBtn.addEventListener('click', () => {
+        showAll = !showAll;
+        panelsRoot.classList.toggle('show-all-mode', showAll);
+        toggleAllBtn.textContent = showAll ? 'Back to Tabbed View' : 'Show All 25 Tables';
+        if (!showAll) {
+          panelsRoot.querySelectorAll('.rev-panel').forEach(p => { p.style.display = ''; });
+          selectTab(activeId);
+        } else {
+          applyFilters();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

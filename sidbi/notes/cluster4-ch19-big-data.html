@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch 19: Big Data Analytics (Hadoop, Spark/MLlib, NoSQL/CouchDB, CAP + 55 PYQs) — SIDBI IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .prose p { line-height: 1.75; margin-bottom: 0.9rem; font-size: 0.98rem; }
+    .prose h3 { margin-top: 1.35rem; margin-bottom: 0.45rem; font-size: 1.14rem; color: var(--primary, #1d4ed8); }
+    .exam-box { background: #fffbeb; border: 1px solid #fcd34d; border-left: 5px solid #d97706; border-radius: 8px; padding: 0.95rem 1.15rem; margin: 1rem 0; color: #1e293b; }
+    .exam-box strong { color: #92400e; }
+    .formula-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 0.85rem 1.1rem; margin: 0.85rem 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.55rem; }
+    .svg-wrap { background: #ffffff; border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 1rem; margin: 1rem 0; overflow-x: auto; }
+    .svg-caption { font-size: 0.84rem; color: var(--text-muted, #475569); margin-top: 0.5rem; text-align: center; }
+    [data-theme="dark"] .formula-box { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+    [data-theme="dark"] .exam-box { background: #451a03; border-color: #b45309; color: #fef3c7; }
+    [data-theme="dark"] .exam-box strong { color: #fcd34d; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#syllabus-tracker" class="active">25 IT Topics</a></li>
+          <li><a href="../index.html#phase1-hub">Phase I &amp; Paper II</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+          <li><a href="../index.html#mocks-hub">Mock Engine</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-grid">
+      <aside class="sidebar" aria-label="Chapter Table of Contents">
+        <p class="sidebar-title">Topic 19 &bull; Cluster 4</p>
+        <ul class="toc-list">
+          <li><a href="#sec-19-1" class="active">19.1 5Vs, Lambda/Kappa &amp; File Formats</a></li>
+          <li><a href="#sec-19-2">19.2 Hadoop: HDFS, YARN &amp; MapReduce (SVG)</a></li>
+          <li><a href="#sec-19-3">19.3 Apache Spark, MLlib &amp; Kafka</a></li>
+          <li><a href="#sec-19-4">19.4 NoSQL (CouchDB), CAP &amp; Azure (SVG)</a></li>
+          <li><a href="#sec-19-5">19.5 55 Real Govt-Exam &amp; SIDBI PYQs</a></li>
+        </ul>
+        <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:0.5rem;">
+          <button type="button" class="btn btn-primary btn-sm" data-chapter-complete="it-19">Mark Chapter Complete</button>
+          <a class="btn btn-secondary btn-sm" href="cluster4-ch18-nlp.html">&larr; Prev: Ch 18 NLP</a>
+          <a class="btn btn-secondary btn-sm" href="cluster4-ch20-data-modelling.html">Next: Ch 20 Data Modelling &rarr;</a>
+        </div>
+      </aside>
+
+      <main class="main-content prose" id="top">
+        <section class="card">
+          <div class="pill-row">
+            <span class="badge badge-info">Cluster 4: Data, AI/ML &amp; Emerging Tech</span>
+            <span class="badge badge-warn">Topic 19 of 25 &bull; High-Weight SIDBI IT Topic</span>
+            <span class="badge badge-live">55 Real Govt-Exam &amp; SIDBI PYQs</span>
+          </div>
+          <h1 style="margin:0 0 0.5rem;font-size:1.85rem;">Chapter 19: Big Data Analytics &amp; NoSQL Systems</h1>
+          <p style="margin:0;color:var(--text-muted);">
+            <strong>100% Pure Govt-Exam Syllabus + SIDBI Grade B IT Calibration:</strong> Directly embeds EVERY SIDBI-tested Big Data item — <strong>Apache Spark MLlib</strong>, <strong>Apache CouchDB (Open-Source Document DB)</strong>, <strong>Microsoft Azure Synapse Analytics / HDInsight</strong>, <strong>SQL vs NoSQL (Interview)</strong>, and the <strong>10-Mark Descriptive Blueprint ("Big Data Design Considerations as a Data Analyst")</strong> — alongside full Hadoop (HDFS 128 MB/Replication 3/Rack Awareness, YARN, MapReduce Combiner/Shuffle, Hive, Pig, HBase, Sqoop, Flume, ZooKeeper), Spark (RDD Lineage, Lazy Transformations vs Actions, Narrow vs Wide, Catalyst, Broadcast Join), Kafka/Flink, CAP Theorem, BASE, 4 NoSQL Families, Parquet/ORC/Avro, Lakehouse (Delta/Iceberg), and Airflow + <strong>55 Interactive PYQs</strong>.
+          </p>
+        </section>
+
+        <!-- SECTION 19.1 -->
+        <section class="card" id="sec-19-1">
+          <h2>19.1 Big Data 5Vs, Architectures (Lambda vs Kappa) &amp; Storage Formats</h2>
+          <ul>
+            <li><strong>5 Vs of Big Data:</strong> <strong>Volume</strong> (TB/PB scale), <strong>Velocity</strong> (real-time streaming speed), <strong>Variety</strong> (Structured RDBMS, Semi-Structured JSON/XML, Unstructured video/PDF), <strong>Veracity</strong> (data quality/trustworthiness), <strong>Value</strong> (business ROI).</li>
+            <li><strong>Lambda vs Kappa Architecture:</strong> <strong>Lambda</strong> combines Batch Layer (master history) + Speed Layer (real-time stream) + Serving Layer. <strong>Kappa</strong> unifies both into a single replayable event stream (Kafka + Flink).</li>
+            <li><strong>Schema &amp; File Formats:</strong> Data Warehouses use <strong>Schema-on-Write</strong>; Data Lakes use <strong>Schema-on-Read</strong>. Use <strong>Apache Parquet / ORC</strong> (columnar, column pruning, high compression) for analytics reads, and <strong>Apache Avro</strong> (row-oriented, compact binary schema evolution) for streaming writes. <strong>Lakehouse</strong> formats (Delta Lake, Apache Iceberg, Hudi) add ACID &amp; time-travel directly onto cloud object storage.</li>
+          </ul>
+        </section>
+
+        <!-- SECTION 19.2 -->
+        <section class="card" id="sec-19-2">
+          <h2>19.2 Hadoop Ecosystem: HDFS, YARN, MapReduce &amp; Core Tools</h2>
+          <ul>
+            <li><strong>HDFS (Hadoop Distributed File System):</strong> Master <strong>NameNode</strong> stores metadata in RAM; worker <strong>DataNodes</strong> store <strong>128 MB blocks</strong> (default replication factor = <strong>3</strong>) using <strong>Rack Awareness</strong> (1 local + 2 on another rack). Optimized for <strong>Write-Once, Read-Many (WORM)</strong> large streaming scans (<em>watch the Small Files Problem!</em>). <em>Trap:</em> Secondary NameNode is a Checkpoint Node, NOT automatic HA failover!</li>
+            <li><strong>YARN &amp; MapReduce:</strong> YARN separates cluster resource management (ResourceManager/NodeManager) from execution. MapReduce pipeline: <code>Split &rarr; Map &rarr; Combiner (local mini-reducer) &rarr; Shuffle &amp; Sort &rarr; Reduce</code> driven by <strong>Data Locality</strong>.</li>
+            <li><strong>Ecosystem Cheat-Sheet:</strong> <strong>Hive</strong> (SQL/HQL batch warehouse — Managed vs External tables), <strong>Pig</strong> (Pig Latin dataflow), <strong>HBase</strong> (Bigtable wide-column real-time DB on HDFS), <strong>Sqoop</strong> (RDBMS &harr; HDFS), <strong>Flume</strong> (streaming log ingestion), <strong>ZooKeeper</strong> (distributed coordination/leader election), <strong>Airflow</strong> (Python DAG workflow orchestration).</li>
+          </ul>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 165" width="100%" height="auto" role="img" aria-label="Hadoop MapReduce vs Apache Spark In-Memory DAG Execution">
+              <rect x="0" y="0" width="820" height="165" fill="#f8fafc" rx="8"/>
+              <text x="410" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Hadoop MapReduce (Disk-Heavy) vs Apache Spark (In-Memory DAG: 10&times;&ndash;100&times; Faster)</text>
+
+              <!-- Row 1: MapReduce -->
+              <text x="18" y="66" font-size="11" font-weight="700" fill="#991b1b">MapReduce:</text>
+              <rect x="108" y="45" width="100" height="34" rx="5" fill="#fee2e2" stroke="#dc2626"/>
+              <text x="158" y="66" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">HDFS Read</text>
+              <rect x="235" y="45" width="100" height="34" rx="5" fill="#fef3c7" stroke="#d97706"/>
+              <text x="285" y="66" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">Map + Comb</text>
+              <rect x="362" y="45" width="110" height="34" rx="5" fill="#e2e8f0" stroke="#475569"/>
+              <text x="417" y="66" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Disk Shuffle</text>
+              <rect x="500" y="45" width="100" height="34" rx="5" fill="#fef3c7" stroke="#d97706"/>
+              <text x="550" y="66" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">Reduce</text>
+              <rect x="628" y="45" width="170" height="34" rx="5" fill="#fee2e2" stroke="#dc2626"/>
+              <text x="713" y="66" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">HDFS Disk Write (Slow!)</text>
+              <line x1="208" y1="62" x2="235" y2="62" stroke="#475569" stroke-width="1.6"/>
+              <line x1="335" y1="62" x2="362" y2="62" stroke="#475569" stroke-width="1.6"/>
+              <line x1="472" y1="62" x2="500" y2="62" stroke="#475569" stroke-width="1.6"/>
+              <line x1="600" y1="62" x2="628" y2="62" stroke="#475569" stroke-width="1.6"/>
+
+              <!-- Row 2: Spark -->
+              <text x="18" y="122" font-size="11" font-weight="700" fill="#14532d">Spark DAG:</text>
+              <rect x="108" y="100" width="100" height="34" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+              <text x="158" y="121" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">Load RDD/DF</text>
+              <rect x="235" y="100" width="365" height="34" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+              <text x="417" y="121" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14532d">Chained In-Memory RAM Stages (Catalyst + MLlib + Cache)</text>
+              <rect x="628" y="100" width="170" height="34" rx="5" fill="#ede9fe" stroke="#7c3aed"/>
+              <text x="713" y="121" text-anchor="middle" font-size="10" font-weight="700" fill="#5b21b6">Action Trigger (Output)</text>
+              <line x1="208" y1="117" x2="235" y2="117" stroke="#16a34a" stroke-width="1.8"/>
+              <line x1="600" y1="117" x2="628" y2="117" stroke="#16a34a" stroke-width="1.8"/>
+              <text x="410" y="154" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">Spark recovers lost RAM partitions via immutable RDD Lineage Graph — zero costly mid-stage HDFS writes.</text>
+            </svg>
+            <p class="svg-caption">Figure 19.1: Disk-Based Hadoop MapReduce vs In-Memory Apache Spark DAG Execution Pipeline.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 19.3 -->
+        <section class="card" id="sec-19-3">
+          <h2>19.3 Apache Spark, MLlib &amp; Real-Time Streaming (Kafka &amp; Flink)</h2>
+          <ul>
+            <li><strong>Spark 4 Core Libraries:</strong> Spark SQL (DataFrames + <strong>Catalyst Optimizer</strong>), Structured Streaming, <strong>MLlib (<em>SIDBI 1M PYQ!</em> — distributed ML)</strong>, and GraphX.</li>
+            <li><strong>RDD &amp; Execution Rules:</strong> RDD = Resilient Distributed Dataset (fault-tolerant via <strong>Lineage</strong>). <strong>Transformations</strong> (<code>map, filter, flatMap, reduceByKey</code>) are <strong>Lazy</strong>; <strong>Actions</strong> (<code>count, collect, save</code>) trigger execution. Prefer <code>reduceByKey()</code> over <code>groupByKey()</code> (local combine cuts shuffle) and <strong>Broadcast Hash Join</strong> for small lookup tables. Narrow = no shuffle; Wide = shuffle + new Stage.</li>
+            <li><strong>Streaming Stack:</strong> <strong>Apache Kafka</strong> splits Topics into ordered immutable <strong>Partitions</strong> (max Consumer Group parallelism = partition count); <strong>Apache Flink</strong> provides true event-at-a-time sub-ms streaming with <strong>Exactly-Once Semantics (EOS)</strong>.</li>
+          </ul>
+        </section>
+
+        <!-- SECTION 19.4 -->
+        <section class="card" id="sec-19-4">
+          <h2>19.4 NoSQL Databases (CouchDB), CAP Theorem &amp; Cloud Big Data</h2>
+          <ul>
+            <li><strong>CAP Theorem &amp; BASE:</strong> Under Network Partition (<code>P</code>), pick <strong>CP</strong> (HBase, MongoDB, ZooKeeper) OR <strong>AP</strong> (Cassandra, <strong>CouchDB</strong>, DynamoDB). <strong>BASE</strong> = Basically Available, Soft state, Eventual consistency. Quorum strong consistency requires <strong><code>R + W &gt; N</code></strong>.</li>
+            <li><strong>4 NoSQL Families:</strong>
+              <ul>
+                <li><strong>Document:</strong> <strong>Apache CouchDB (<em>SIDBI 1M PYQ!</em> — JSON + HTTP REST)</strong>, MongoDB (BSON).</li>
+                <li><strong>Key-Value:</strong> Redis, Amazon DynamoDB.</li>
+                <li><strong>Wide-Column:</strong> Apache Cassandra (leaderless peer-to-peer ring + Consistent Hashing), HBase.</li>
+                <li><strong>Graph:</strong> Neo4j (Cypher — ideal for multi-hop AML/fraud rings).</li>
+              </ul>
+            </li>
+            <li><strong>Cloud Big Data Platforms (<em>SIDBI 1M PYQ!</em>):</strong> <strong>Microsoft Azure</strong> = <strong>Azure Synapse Analytics &amp; Azure HDInsight</strong> (plus ADLS Gen2 / Azure Databricks); <strong>AWS</strong> = Redshift / EMR / Glue; <strong>GCP</strong> = BigQuery / Dataproc.</li>
+          </ul>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 185" width="100%" height="auto" role="img" aria-label="CAP Theorem Triangle and 4 NoSQL Families">
+              <rect x="0" y="0" width="820" height="185" fill="#f8fafc" rx="8"/>
+              <!-- Left: CAP Triangle -->
+              <text x="195" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Brewer's CAP Theorem</text>
+              <polygon points="195,42 85,152 305,152" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+              <text x="195" y="37" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">Consistency (C)</text>
+              <text x="68" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">Availability (A)</text>
+              <text x="322" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">Partition Tol (P)</text>
+
+              <text x="132" y="102" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">CA (Single-Node</text>
+              <text x="132" y="114" text-anchor="middle" font-size="9" fill="#475569">RDBMS)</text>
+              <text x="262" y="102" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">CP: HBase,</text>
+              <text x="262" y="114" text-anchor="middle" font-size="9" fill="#1d4ed8">MongoDB, ZK</text>
+              <text x="195" y="145" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803d">AP: Cassandra, CouchDB, DynamoDB</text>
+
+              <!-- Divider -->
+              <line x1="400" y1="15" x2="400" y2="170" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+              <!-- Right: 4 NoSQL Boxes -->
+              <text x="610" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">The 4 NoSQL Database Families</text>
+              <rect x="422" y="38" width="180" height="58" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+              <text x="512" y="59" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Document Store</text>
+              <text x="512" y="77" text-anchor="middle" font-size="9.5" fill="#1e40af">CouchDB (JSON) &bull; MongoDB</text>
+
+              <rect x="618" y="38" width="180" height="58" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+              <text x="708" y="59" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">Key-Value Store</text>
+              <text x="708" y="77" text-anchor="middle" font-size="9.5" fill="#166534">Redis &bull; Amazon DynamoDB</text>
+
+              <rect x="422" y="110" width="180" height="58" rx="6" fill="#fef3c7" stroke="#d97706"/>
+              <text x="512" y="131" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Wide-Column Store</text>
+              <text x="512" y="149" text-anchor="middle" font-size="9.5" fill="#78350f">Cassandra &bull; Apache HBase</text>
+
+              <rect x="618" y="110" width="180" height="58" rx="6" fill="#fce7f3" stroke="#db2777"/>
+              <text x="708" y="131" text-anchor="middle" font-size="11" font-weight="700" fill="#9d174d">Graph Database</text>
+              <text x="708" y="149" text-anchor="middle" font-size="9.5" fill="#831843">Neo4j (Fraud / Social Nets)</text>
+            </svg>
+            <p class="svg-caption">Figure 19.2: CAP Theorem Trade-offs (Left) and the 4 NoSQL Database Families (Right).</p>
+          </div>
+
+          <div class="exam-box">
+            <strong>SIDBI IT 10-Mark Descriptive Blueprint — "Considerations as a Data Analyst Designing a Big Data System":</strong> Structure into 7 crisp pillars: (1) Business Use-Case &amp; SLA Latency, (2) 5Vs Profiling (Volume/Velocity/Variety/Veracity/Value), (3) Ingestion Strategy (Batch via Sqoop/Airflow vs Real-Time via Kafka/Flink), (4) Storage &amp; Format (Data Lakehouse + Parquet/ORC partitioning + Schema-on-Read), (5) Processing &amp; Analytics Engine (Spark SQL/MLlib + BI layer), (6) Data Governance, Lineage &amp; Security (RBAC, PII masking, encryption, RBI/SEBI auditability), (7) Scalability, Fault Tolerance &amp; Cloud Cost Optimization (auto-scaling, tiered hot/cold storage).
+          </div>
+        </section>
+
+        <!-- SECTION 19.5: 55 REAL PYQs -->
+        <section class="card" id="sec-19-5">
+          <h2>19.5 55 Real Govt-Exam &amp; SIDBI-Calibrated PYQs (Interactive CBT Practice)</h2>
+          <p>All <strong>55 questions</strong> below cover <strong>5Vs, Lambda/Kappa, Parquet/ORC/Avro, Hadoop (HDFS block math, Rack Awareness, YARN, MapReduce Combiner, Hive/Pig/HBase/Sqoop/Flume/ZooKeeper), Apache Spark (MLlib, RDD Lineage, Lazy Evaluation, Narrow vs Wide, Catalyst), Kafka/Flink, NoSQL (CouchDB, MongoDB, Cassandra, Neo4j), CAP/BASE/Quorum, and Azure Synapse/HDInsight</strong>. Options locked in original order (<code>shuffleOptions: false</code>).</p>
+          <div id="ch19-mcq-root"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.SIDBIPortal && window.SIDBIPortal.initMCQEngine) {
+        window.SIDBIPortal.initMCQEngine({
+          mountId: 'ch19-mcq-root',
+          quizId: 'sidbi-it-2026-t19-bigdata-55pyq',
+          title: 'Topic 19: Big Data Analytics — 55 Real Govt-Exam & SIDBI PYQs',
+          shuffleOptions: false,
+          questions: [
+  {
+    "id": "t19-pyq-01",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET / IBPS SO IT] Which of the following correctly lists the classic '5 Vs' characterizing Big Data?",
+    "options": [
+      "Volume, Velocity, Variety, Veracity, and Value",
+      "Voltage, Vector, Version, Virtual, and Vendor",
+      "Volume, Virtualization, Validation, Versioning, and Verification",
+      "Velocity, Volatility, Visibility, Variance, and View"
+    ],
+    "correctIndex": 0,
+    "explanation": "The 5 Vs of Big Data: Volume (scale — TB/PB/EB), Velocity (ingestion/streaming speed), Variety (structured/semi-structured/unstructured), Veracity (trustworthiness/noise), and Value (actionable business ROI)."
+  },
+  {
+    "id": "t19-pyq-02",
+    "marks": 1,
+    "section": "UGC NET / Big Data PYQ",
+    "prompt": "[UGC NET / Big Data] Which 'V' of Big Data specifically addresses data quality, uncertainty, noise, missing entries, and trustworthiness of incoming records?",
+    "options": [
+      "Volume",
+      "Velocity",
+      "Veracity",
+      "Variety"
+    ],
+    "correctIndex": 2,
+    "explanation": "Veracity measures the accuracy, cleanliness, and reliability of Big Data before analytics/ML models consume it."
+  },
+  {
+    "id": "t19-pyq-03",
+    "marks": 1,
+    "section": "Big Data / Data Engineering PYQ",
+    "prompt": "[Big Data] JSON logs, XML payloads, and Avro/Parquet records with self-describing tags/keys belong to which data category?",
+    "options": [
+      "Strictly Structured Data",
+      "Semi-Structured Data",
+      "Pure Unstructured Binary Data",
+      "Relational Normal Form Data"
+    ],
+    "correctIndex": 1,
+    "explanation": "Structured = fixed tabular RDBMS schemas; Semi-Structured = self-describing flexible schemas (JSON, XML, YAML, server logs); Unstructured = raw video, audio, images, free-form PDFs."
+  },
+  {
+    "id": "t19-pyq-04",
+    "marks": 1,
+    "section": "Big Data Architecture PYQ",
+    "prompt": "[Big Data Architecture] In Nathan Marz's Lambda Architecture for Big Data, what are the THREE architectural layers?",
+    "options": [
+      "Batch Layer (immutable master dataset), Speed Layer (real-time low-latency stream views), and Serving Layer (merges Batch + Speed queries)",
+      "Physical Layer, Network Layer, and Session Layer",
+      "Model, View, and Controller",
+      "Input, Process, and Output"
+    ],
+    "correctIndex": 0,
+    "explanation": "Lambda Architecture balances accuracy (Batch layer) with low latency (Speed layer), whereas Kappa Architecture simplifies this by treating ALL data as a single replayable event stream (e.g., Kafka + Flink)."
+  },
+  {
+    "id": "t19-pyq-05",
+    "marks": 1,
+    "section": "Big Data Architecture PYQ",
+    "prompt": "[Big Data] How does Kappa Architecture simplify Lambda Architecture?",
+    "options": [
+      "It removes the separate Batch processing code path and processes both real-time and historical reprocessing through ONE unified streaming engine over an immutable append-only log (like Kafka)",
+      "It eliminates all streaming and runs only nightly batch jobs",
+      "It replaces distributed storage with a single Excel file",
+      "It removes the Serving Layer"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kappa eliminates maintaining two separate codebases (Batch + Speed) by replaying historical streams through the same streaming pipeline."
+  },
+  {
+    "id": "t19-pyq-06",
+    "marks": 1,
+    "section": "Big Data / Schema Design PYQ",
+    "prompt": "[Big Data / Data Lakes] What is the key difference between 'Schema-on-Write' (traditional RDBMS/Data Warehouse) and 'Schema-on-Read' (Data Lake / HDFS)?",
+    "options": [
+      "Schema-on-Write enforces a strict predefined schema before data is inserted; Schema-on-Read stores raw files as-is and applies structure dynamically when queries read the data",
+      "Schema-on-Read forbids storing JSON or images",
+      "Schema-on-Write requires zero ETL",
+      "Both are identical"
+    ],
+    "correctIndex": 0,
+    "explanation": "Schema-on-Read enables fast ingestion of diverse raw Big Data into Data Lakes, deferring schema projection to query/analytics time."
+  },
+  {
+    "id": "t19-pyq-07",
+    "marks": 1,
+    "section": "Big Data / Storage Formats PYQ",
+    "prompt": "[Big Data / Analytics] Why are columnar file formats like Apache Parquet and Apache ORC dramatically faster than row-oriented CSV/JSON for analytical queries (`SELECT AVG(amount) FROM txns`)?",
+    "options": [
+      "Columnar formats read ONLY the requested columns (column pruning), skip irrelevant row groups via min/max statistics, and achieve superior per-column compression",
+      "Parquet stores every file in uncompressed plain ASCII",
+      "CSV cannot store numbers",
+      "ORC runs only on single-core laptops"
+    ],
+    "correctIndex": 0,
+    "explanation": "Columnar formats (Parquet, ORC) excel at OLAP read-heavy scans; Apache Avro is row-oriented with compact schema evolution, ideal for streaming ingestion (Kafka)."
+  },
+  {
+    "id": "t19-pyq-08",
+    "marks": 1,
+    "section": "Big Data / Distributed Systems PYQ",
+    "prompt": "[Big Data] The core Hadoop design philosophy 'Moving Computation is Cheaper than Moving Data' is implemented via:",
+    "options": [
+      "Data Locality — scheduling Map/Spark tasks directly on the exact cluster node where the HDFS data block already resides",
+      "Downloading petabytes to a single client laptop over Wi-Fi",
+      "Storing all data in RAM on one mainframe",
+      "Disabling network switches"
+    ],
+    "correctIndex": 0,
+    "explanation": "Data Locality minimizes cross-rack network congestion by sending tiny JAR/code tasks to the DataNodes holding the target blocks."
+  },
+  {
+    "id": "t19-pyq-09",
+    "marks": 1,
+    "section": "SIDBI IT 10M Descriptive Calibration",
+    "prompt": "[SIDBI IT 10M Calibration] When designing a Big Data platform for a financial institution, which set of architectural considerations is MOST comprehensive for a Data Analyst / Architect?",
+    "options": [
+      "Font color and desktop wallpaper only",
+      "5Vs profiling, Batch vs Streaming ingestion, Schema-on-Read Data Lake + Parquet partitioning, Governance/PII masking/lineage, Fault tolerance, Cost elasticity, and SLA query latency",
+      "Buying a single 1 TB USB flash drive",
+      "Storing all logs in unencrypted plain-text spreadsheets"
+    ],
+    "correctIndex": 1,
+    "explanation": "A complete SIDBI 10M descriptive answer covers Business Goals -> 5Vs Assessment -> Ingestion (Batch/Stream) -> Storage & Formats -> Processing (Spark/SQL) -> Security/Governance/PII -> Scalability & Cost."
+  },
+  {
+    "id": "t19-pyq-10",
+    "marks": 1,
+    "section": "UGC NET / NIELIT / Hadoop PYQ",
+    "prompt": "[UGC NET / Hadoop] In Hadoop Distributed File System (HDFS), what are the respective roles of the NameNode and DataNodes?",
+    "options": [
+      "NameNode is the master storing filesystem metadata (directory tree & block-to-DataNode mappings in RAM); DataNodes are workers storing the actual data blocks and sending periodic heartbeats",
+      "DataNodes store metadata only; NameNode stores all petabytes of user files",
+      "NameNode runs SQL queries directly without DataNodes",
+      "Both perform identical tasks with no master-worker role"
+    ],
+    "correctIndex": 0,
+    "explanation": "HDFS follows a Master/Worker design: NameNode manages namespace metadata in memory; DataNodes store replicated blocks and report block lists & heartbeats."
+  },
+  {
+    "id": "t19-pyq-11",
+    "marks": 2,
+    "section": "Hadoop HDFS Numerical PYQ",
+    "prompt": "[Hadoop / Big Data Numerical] A 500 MB file is uploaded to an HDFS cluster configured with the Hadoop 2/3 default block size of 128 MB and default replication factor of 3. How many logical blocks is the file split into, and how many total physical block replicas are stored across DataNodes?",
+    "options": [
+      "4 logical blocks; 12 physical replicas",
+      "5 logical blocks; 15 physical replicas",
+      "4 logical blocks; 4 physical replicas",
+      "3 logical blocks; 9 physical replicas"
+    ],
+    "correctIndex": 0,
+    "explanation": "ceil(500 / 128) = 4 blocks (128 + 128 + 128 + 116 MB). With replication factor 3, 4 × 3 = 12 physical replicas are placed across racks using Rack Awareness."
+  },
+  {
+    "id": "t19-pyq-12",
+    "marks": 1,
+    "section": "UGC NET / Hadoop PYQ",
+    "prompt": "[UGC NET / Hadoop] In HDFS Rack Awareness (default replication factor = 3), how are the three replicas of a data block placed to balance fault tolerance and write bandwidth?",
+    "options": [
+      "All 3 replicas on the exact same DataNode",
+      "Replica 1 on the local node/rack, Replica 2 on a different rack, and Replica 3 on a different node in that SAME second rack",
+      "All 3 replicas on 3 different continents",
+      "Replicas are stored only on the NameNode"
+    ],
+    "correctIndex": 1,
+    "explanation": "Placing 2 replicas on one rack and 1 on another survives both single-node failure and full-rack switch failure while crossing the inter-rack core switch only once during writes."
+  },
+  {
+    "id": "t19-pyq-13",
+    "marks": 1,
+    "section": "UGC NET / Hadoop PYQ",
+    "prompt": "[UGC NET / Hadoop] What is the primary role of YARN (Yet Another Resource Negotiator) introduced in Hadoop 2.x?",
+    "options": [
+      "It separates cluster resource management (ResourceManager / NodeManager) from job scheduling/execution, enabling MapReduce, Spark, and Flink to share the same Hadoop cluster",
+      "It replaces HDFS storage with MySQL",
+      "It encrypts browser cookies",
+      "It compiles Python into C++"
+    ],
+    "correctIndex": 0,
+    "explanation": "YARN decoupled resource management from MapReduce, allowing multi-tenant frameworks (Spark, Hive, Tez, Flink) to run in isolated Containers across the cluster."
+  },
+  {
+    "id": "t19-pyq-14",
+    "marks": 1,
+    "section": "UGC NET / MapReduce PYQ",
+    "prompt": "[UGC NET / MapReduce] In a Hadoop MapReduce job, what is the role of the optional 'Combiner' phase?",
+    "options": [
+      "It acts as a local 'mini-reducer' on each Mapper's output BEFORE the Shuffle phase, drastically reducing network traffic transferred to Reducers",
+      "It deletes all HDFS replicas",
+      "It runs only after the final Reducer writes to disk",
+      "It replaces the NameNode"
+    ],
+    "correctIndex": 0,
+    "explanation": "A Combiner performs local aggregation (valid for associative & commutative operations like sum/count/max — careful with average!) to cut Shuffle network I/O."
+  },
+  {
+    "id": "t19-pyq-15",
+    "marks": 1,
+    "section": "Hadoop Ecosystem PYQ",
+    "prompt": "[Hadoop Ecosystem] Which Hadoop ecosystem tool is specifically designed for bulk bidirectional data transfer between Relational Databases (RDBMS like Oracle/MySQL via JDBC) and HDFS/Hive?",
+    "options": [
+      "Apache Flume",
+      "Apache Sqoop",
+      "Apache Pig",
+      "Apache ZooKeeper"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sqoop ('SQL-to-Hadoop') transfers structured RDBMS tables <-> HDFS/Hive. Flume ingests streaming log/event data into HDFS."
+  },
+  {
+    "id": "t19-pyq-16",
+    "marks": 1,
+    "section": "Hadoop Ecosystem PYQ",
+    "prompt": "[Hadoop Ecosystem] Match each Hadoop ecosystem component with its core function:\n(A) Apache Hive   (B) Apache Pig   (C) Apache HBase   (D) Apache ZooKeeper\n(I) Distributed wide-column NoSQL DB for real-time random read/write on HDFS\n(II) SQL-like (HiveQL) batch data warehouse query engine over HDFS\n(III) Procedural dataflow scripting language (Pig Latin)\n(IV) Distributed configuration, leader election, and synchronization service",
+    "options": [
+      "A-II, B-III, C-I, D-IV",
+      "A-I, B-II, C-III, D-IV",
+      "A-III, B-II, C-IV, D-I",
+      "A-II, B-I, C-IV, D-III"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hive = SQL/HQL batch warehouse (II); Pig = Pig Latin procedural dataflow (III); HBase = Google Bigtable-inspired wide-column DB (I); ZooKeeper = distributed coordination/leader election (IV)."
+  },
+  {
+    "id": "t19-pyq-17",
+    "marks": 1,
+    "section": "Hadoop HDFS PYQ",
+    "prompt": "[Hadoop] Why is HDFS poorly suited for storing millions of tiny 5 KB files?",
+    "options": [
+      "Because every file and block consumes ~150 bytes of NameNode RAM metadata, exhausting NameNode heap memory long before DataNode disk space fills up",
+      "Because HDFS cannot store text files",
+      "Because Linux forbids files smaller than 128 MB",
+      "Because MapReduce cannot read strings"
+    ],
+    "correctIndex": 0,
+    "explanation": "The 'Small Files Problem' starves NameNode RAM and spawns excessive Map tasks; solved by compacting into HAR/SequenceFiles/Parquet/Iceberg."
+  },
+  {
+    "id": "t19-pyq-18",
+    "marks": 1,
+    "section": "Hadoop HDFS PYQ",
+    "prompt": "[Hadoop] HDFS is optimized for which access pattern?",
+    "options": [
+      "Low-latency random byte-level updates at 100,000 TPS",
+      "Write-Once, Read-Many (WORM) high-throughput sequential streaming reads of large files",
+      "In-memory transactional banking locks",
+      "Real-time video conferencing"
+    ],
+    "correctIndex": 1,
+    "explanation": "HDFS favors high-throughput batch streaming reads over low-latency random writes (use HBase or Cassandra when random low-latency read/writes are needed)."
+  },
+  {
+    "id": "t19-pyq-19",
+    "marks": 1,
+    "section": "Hadoop MapReduce PYQ",
+    "prompt": "[MapReduce] In MapReduce, what happens automatically between the Map phase and the Reduce phase?",
+    "options": [
+      "Shuffle and Sort — intermediate `<key, value>` pairs are partitioned by key hash, transferred across the network to target Reducers, and sorted by key",
+      "Files are compressed into MP3",
+      "All keys are discarded",
+      "NameNode reboots"
+    ],
+    "correctIndex": 0,
+    "explanation": "Shuffle & Sort guarantees every Reducer receives all values belonging to a given key grouped together in sorted key order."
+  },
+  {
+    "id": "t19-pyq-20",
+    "marks": 1,
+    "section": "Hadoop Ecosystem PYQ",
+    "prompt": "[Hadoop] What is the primary role of Apache Flume in a Big Data pipeline?",
+    "options": [
+      "Reliably collecting, aggregating, and moving large volumes of streaming log/event data from web servers into HDFS or HBase",
+      "Running SQL joins on Oracle",
+      "Training deep CNNs",
+      "Managing Kubernetes Pods"
+    ],
+    "correctIndex": 0,
+    "explanation": "Flume uses Source -> Channel -> Sink agents to stream log data reliably into Hadoop storage."
+  },
+  {
+    "id": "t19-pyq-21",
+    "marks": 1,
+    "section": "Hadoop HDFS Architecture PYQ",
+    "prompt": "[Hadoop] What is the common misconception about the 'Secondary NameNode' in Hadoop?",
+    "options": [
+      "It is NOT an automatic hot-standby failover replacement for the NameNode; its job is periodically merging the `FsImage` and `EditLog` checkpoints to prevent the EditLog from growing unbounded",
+      "It stores all user CSV files",
+      "It runs Spark MLlib jobs",
+      "It deletes corrupted DataNodes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Classic interview/exam trap! Secondary NameNode is a Checkpoint Node. True NameNode High Availability (HA) uses an Active NameNode + Standby NameNode coordinated via ZooKeeper & JournalNodes."
+  },
+  {
+    "id": "t19-pyq-22",
+    "marks": 1,
+    "section": "Hadoop / HBase PYQ",
+    "prompt": "[Big Data] Apache HBase is modeled after which famous Google distributed storage paper?",
+    "options": [
+      "Google Bigtable",
+      "Google PageRank",
+      "Google Chrome V8",
+      "Google Spanner"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hadoop's lineage mirrors Google's landmark papers: GFS -> HDFS, MapReduce -> Hadoop MapReduce, Bigtable -> HBase, Chubby -> ZooKeeper."
+  },
+  {
+    "id": "t19-pyq-23",
+    "marks": 1,
+    "section": "Hadoop Hive PYQ",
+    "prompt": "[Hadoop / Hive] What is the difference between a Managed (Internal) Table and an External Table in Apache Hive?",
+    "options": [
+      "Dropping a Managed Table deletes BOTH metadata AND underlying HDFS data files; dropping an External Table deletes ONLY the Hive metastore metadata while keeping the HDFS data intact",
+      "External Tables cannot be queried with SELECT",
+      "Managed Tables cannot store Parquet",
+      "Both delete all HDFS files when dropped"
+    ],
+    "correctIndex": 0,
+    "explanation": "Use External Tables when data in HDFS/S3/ADLS is shared across multiple tools (Spark, Hive, Presto) so an accidental `DROP TABLE` won't wipe raw data."
+  },
+  {
+    "id": "t19-pyq-24",
+    "marks": 1,
+    "section": "Hadoop / Hive Optimization PYQ",
+    "prompt": "[Hadoop / Hive] In Hive/Spark tables, Partitioning splits data into directories by column values (e.g., `year=2026/month=12`), whereas Bucketing:",
+    "options": [
+      "Hashes a column into a fixed number of equal-sized files to accelerate large joins and sampling (even on high-cardinality columns like `customer_id`)",
+      "Deletes duplicate rows automatically",
+      "Encrypts columns with AES-256",
+      "Converts Hive into MongoDB"
+    ],
+    "correctIndex": 0,
+    "explanation": "Partition on low-cardinality date/region columns (avoiding thousands of tiny partitions); Bucket on high-cardinality join keys."
+  },
+  {
+    "id": "t19-pyq-25",
+    "marks": 1,
+    "section": "SIDBI Grade B IT Memory-Based (1M)",
+    "prompt": "[SIDBI Grade B IT Memory-Based] Which built-in component of Apache Spark provides scalable distributed Machine Learning algorithms (classification, regression, clustering, collaborative filtering, pipelines)?",
+    "options": [
+      "MLlib",
+      "GraphX",
+      "Spark SQL",
+      "HDFS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Apache Spark's 4 core libraries built atop Spark Core: Spark SQL (DataFrames), Spark Streaming (Structured Streaming), MLlib (Machine Learning), and GraphX (Graph analytics)."
+  },
+  {
+    "id": "t19-pyq-26",
+    "marks": 1,
+    "section": "UGC NET / Big Data Spark PYQ",
+    "prompt": "[Big Data / Spark] Why is Apache Spark typically 10× to 100× faster than traditional Hadoop MapReduce for iterative ML and interactive analytics?",
+    "options": [
+      "Spark executes multi-stage DAGs in-memory (RAM) without writing every intermediate Map/Reduce stage back to disk",
+      "Spark skips fault tolerance completely",
+      "Spark runs only on a single CPU thread",
+      "Spark replaces TCP/IP with Bluetooth"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hadoop MapReduce writes intermediate outputs to HDFS disk between every stage; Spark chains transformations in an optimized in-memory DAG."
+  },
+  {
+    "id": "t19-pyq-27",
+    "marks": 1,
+    "section": "Apache Spark Core PYQ",
+    "prompt": "[Apache Spark] What does RDD stand for in Apache Spark, and how does it guarantee fault tolerance without replicating every in-memory partition across nodes?",
+    "options": [
+      "Resilient Distributed Dataset — recovers lost partitions by recomputing them from its immutable DAG Lineage Graph",
+      "Relational Data Dictionary — relies solely on MySQL binlogs",
+      "Random Disk Dump — copies every byte to tape",
+      "Real-time Data Driver — disables failure recovery"
+    ],
+    "correctIndex": 0,
+    "explanation": "RDDs are immutable distributed collections; Spark records the transformation DAG (Lineage), allowing instant recomputation of any lost partition."
+  },
+  {
+    "id": "t19-pyq-28",
+    "marks": 2,
+    "section": "Apache Spark Evaluation PYQ",
+    "prompt": "[Apache Spark] In Spark, Transformations (such as `map()`, `filter()`, `flatMap()`) are ________ evaluated, meaning execution is triggered ONLY when an Action (such as `count()`, `collect()`, `save()`) is invoked.",
+    "options": [
+      "Eagerly",
+      "Lazily",
+      "Randomly",
+      "Synchronously on the Driver before reading input"
+    ],
+    "correctIndex": 1,
+    "explanation": "Lazy evaluation allows Spark's Catalyst Optimizer to fuse pipelines, push down filters, and eliminate redundant passes before executing a single Action."
+  },
+  {
+    "id": "t19-pyq-29",
+    "marks": 2,
+    "section": "Apache Spark Optimization PYQ",
+    "prompt": "[Apache Spark] Why is `reduceByKey()` strongly preferred over `groupByKey()` when aggregating large key-value RDDs in Spark?",
+    "options": [
+      "`reduceByKey()` performs map-side local combining BEFORE shuffling across the network, whereas `groupByKey()` shuffles ALL raw values across the network (risking OutOfMemory errors)",
+      "`groupByKey()` cannot run on integers",
+      "`reduceByKey()` deletes half of the keys randomly",
+      "Both trigger zero network shuffle"
+    ],
+    "correctIndex": 0,
+    "explanation": "Map-side pre-aggregation in `reduceByKey()` dramatically cuts Shuffle I/O — identical to the Combiner optimization in MapReduce."
+  },
+  {
+    "id": "t19-pyq-30",
+    "marks": 1,
+    "section": "Apache Spark Architecture PYQ",
+    "prompt": "[Apache Spark] What is the difference between a 'Narrow Transformation' (`map`, `filter`) and a 'Wide Transformation' (`groupByKey`, `repartition`, `join`) in Spark?",
+    "options": [
+      "Narrow transformations compute each child partition from a single parent partition (NO network shuffle); Wide transformations require data from multiple parent partitions (triggering an expensive Shuffle and a new DAG Stage)",
+      "Wide transformations never use the network",
+      "Narrow transformations always crash Executors",
+      "There is no difference"
+    ],
+    "correctIndex": 0,
+    "explanation": "Shuffle boundaries created by Wide transformations divide a Spark DAG into distinct Stages."
+  },
+  {
+    "id": "t19-pyq-31",
+    "marks": 1,
+    "section": "Apache Spark SQL PYQ",
+    "prompt": "[Apache Spark] Which internal query optimization engine in Spark SQL automatically performs predicate pushdown, column pruning, and join reordering on DataFrames?",
+    "options": [
+      "Catalyst Optimizer (paired with Tungsten physical execution engine)",
+      "Porter Stemmer",
+      "Viterbi Decoder",
+      "BGP Router"
+    ],
+    "correctIndex": 0,
+    "explanation": "Catalyst compiles logical DataFrame/SQL plans into optimized physical plans; Tungsten provides off-heap memory & whole-stage code generation."
+  },
+  {
+    "id": "t19-pyq-32",
+    "marks": 1,
+    "section": "Big Data Streaming / Kafka PYQ",
+    "prompt": "[Big Data Streaming] In Apache Kafka, messages within a Topic are split across multiple ordered, immutable append-only logs called ________ to achieve parallel throughput and horizontal scalability.",
+    "options": [
+      "Partitions (each message identified by a sequential Offset)",
+      "Foreign Keys",
+      "Subnets",
+      "Cookies"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kafka guarantees strict message ordering WITHIN a single Partition (via sequential Offsets), and scales consumption across Consumers inside a Consumer Group."
+  },
+  {
+    "id": "t19-pyq-33",
+    "marks": 1,
+    "section": "Big Data Streaming PYQ",
+    "prompt": "[Big Data Streaming] How does Apache Flink differ from classic Spark Streaming (DStreams)?",
+    "options": [
+      "Flink is a native true event-at-a-time streaming engine (sub-millisecond latency with event-time watermarks); classic Spark Streaming uses micro-batches",
+      "Flink supports only overnight CSV batch jobs",
+      "Spark cannot read from Kafka",
+      "Flink is a relational SQL database"
+    ],
+    "correctIndex": 0,
+    "explanation": "Flink treats batch as a special case of bounded streaming, giving ultra-low latency for real-time fraud scoring."
+  },
+  {
+    "id": "t19-pyq-34",
+    "marks": 1,
+    "section": "Apache Spark Join Optimization PYQ",
+    "prompt": "[Apache Spark] When joining a massive 100 GB Fact table with a tiny 20 MB Lookup/Dimension table in Spark, which join strategy avoids shuffling the 100 GB table entirely?",
+    "options": [
+      "Broadcast Hash Join (replicates the small 20 MB table to every Executor's RAM)",
+      "Cartesian Cross Join",
+      "Nested Loop Disk Join",
+      "Full Shuffle Sort-Merge Join"
+    ],
+    "correctIndex": 0,
+    "explanation": "Broadcast Join eliminates network shuffle of the huge table by broadcasting the small table to all workers."
+  },
+  {
+    "id": "t19-pyq-35",
+    "marks": 1,
+    "section": "Apache Spark Deployment PYQ",
+    "prompt": "[Apache Spark] In a Spark cluster architecture, what are the roles of the Driver Program and Executors?",
+    "options": [
+      "Driver runs `SparkSession`, builds the DAG, and schedules tasks; Executors are worker JVM processes that execute tasks and cache RDD/DataFrame partitions",
+      "Executors build the DAG; Driver stores HDFS blocks",
+      "Driver is only for Python syntax highlighting",
+      "Spark has no Driver process"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cluster Manager (YARN / Kubernetes / Standalone) allocates resources; Driver orchestrates DAG stages; Executors perform parallel data processing."
+  },
+  {
+    "id": "t19-pyq-36",
+    "marks": 1,
+    "section": "Big Data / Lakehouse PYQ",
+    "prompt": "[Modern Big Data] Open Table Formats such as Delta Lake, Apache Iceberg, and Apache Hudi turn a raw cloud Data Lake into a 'Data Lakehouse' by adding:",
+    "options": [
+      "ACID transactions, schema enforcement/evolution, time-travel versioning, and fast upsert/delete (`MERGE`) directly over Parquet files in object storage (S3/ADLS)",
+      "Hardware RAID controllers",
+      "HTML5 Canvas rendering",
+      "SOAP WSDL envelopes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Lakehouse formats combine Data Lake low-cost open storage with Data Warehouse ACID reliability and time-travel governance."
+  },
+  {
+    "id": "t19-pyq-37",
+    "marks": 1,
+    "section": "Apache Kafka PYQ",
+    "prompt": "[Apache Kafka] If a Kafka Topic has 4 Partitions and a single Consumer Group has 6 Consumer instances subscribed to it, how many Consumers will actively read messages and how many will sit idle?",
+    "options": [
+      "4 Consumers active (1 per partition) and 2 Consumers idle (standby)",
+      "All 6 Consumers read all 4 partitions simultaneously",
+      "Only 1 Consumer active and 5 idle",
+      "Kafka crashes immediately"
+    ],
+    "correctIndex": 0,
+    "explanation": "Within one Consumer Group, each partition is assigned to AT MOST ONE consumer at a time — so max parallelism equals the number of partitions."
+  },
+  {
+    "id": "t19-pyq-38",
+    "marks": 1,
+    "section": "Big Data / Spark Caching PYQ",
+    "prompt": "[Apache Spark] When an RDD or DataFrame is reused across multiple iterative ML steps (e.g., 50 iterations of Logistic Regression in MLlib), calling `.cache()` or `.persist()` prevents Spark from:",
+    "options": [
+      "Recomputing the entire upstream lineage from disk on every single iteration",
+      "Using more than 1 CPU core",
+      "Validating schema types",
+      "Connecting to YARN"
+    ],
+    "correctIndex": 0,
+    "explanation": "Caching keeps hot intermediate datasets in Executor RAM (or MEMORY_AND_DISK) across repeated iterations."
+  },
+  {
+    "id": "t19-pyq-39",
+    "marks": 1,
+    "section": "Big Data / Streaming Semantics PYQ",
+    "prompt": "[Big Data Streaming] In distributed stream processing (Kafka/Flink), which delivery guarantee ensures that every payment event is processed with neither data loss NOR duplicate side-effects?",
+    "options": [
+      "At-Most-Once",
+      "At-Least-Once",
+      "Exactly-Once Semantics (EOS)",
+      "Best-Effort UDP"
+    ],
+    "correctIndex": 2,
+    "explanation": "At-Most-Once = may drop messages; At-Least-Once = no drops, may duplicate (requires idempotent consumers); Exactly-Once = transactional/idempotent end-to-end guarantee."
+  },
+  {
+    "id": "t19-pyq-40",
+    "marks": 1,
+    "section": "SIDBI Grade B IT Memory-Based (1M)",
+    "prompt": "[SIDBI Grade B IT Memory-Based] Apache CouchDB is a well-known open-source NoSQL database belonging to which category?",
+    "options": [
+      "Graph Database",
+      "Document-Oriented Database (stores JSON documents accessed via HTTP REST API)",
+      "Relational Tabular RDBMS",
+      "Time-Series Cache only"
+    ],
+    "correctIndex": 1,
+    "explanation": "Apache CouchDB (alongside MongoDB) is an open-source Document Database storing schema-flexible JSON documents, featuring HTTP/REST APIs and multi-master offline-first replication."
+  },
+  {
+    "id": "t19-pyq-41",
+    "marks": 1,
+    "section": "SIDBI Grade B IT Memory-Based (1M)",
+    "prompt": "[SIDBI Grade B IT Memory-Based] What is the flagship Microsoft Azure enterprise Big Data analytics service combining Big Data Spark/Hadoop processing and enterprise Data Warehousing (formerly Azure SQL DW + Big Data analytics; alongside Azure HDInsight)?",
+    "options": [
+      "Azure Synapse Analytics (and Azure HDInsight for managed Hadoop/Spark)",
+      "Azure Paint Studio",
+      "Microsoft Word Online",
+      "Windows Notepad"
+    ],
+    "correctIndex": 0,
+    "explanation": "Microsoft Azure's Big Data analytics stack centers on Azure Synapse Analytics (unified Spark + SQL analytics), Azure HDInsight (managed open-source Hadoop/Spark/Kafka), Azure Databricks, and Azure Data Lake Storage (ADLS Gen2)."
+  },
+  {
+    "id": "t19-pyq-42",
+    "marks": 2,
+    "section": "UGC NET / Distributed Systems PYQ",
+    "prompt": "[UGC NET / Distributed Systems] Eric Brewer's CAP Theorem states that in the presence of a Network Partition (P), a distributed data store can guarantee AT MOST ONE of the remaining two properties:",
+    "options": [
+      "Consistency (C) OR Availability (A)",
+      "Atomicity OR Durability",
+      "Encryption OR Compression",
+      "Latency OR Bandwidth"
+    ],
+    "correctIndex": 0,
+    "explanation": "Because network partitions (P) inevitably occur in distributed clusters, systems must choose CP (Consistency + Partition Tolerance, e.g., HBase, MongoDB, ZooKeeper) or AP (Availability + Partition Tolerance with eventual consistency, e.g., Cassandra, CouchDB, DynamoDB)."
+  },
+  {
+    "id": "t19-pyq-43",
+    "marks": 1,
+    "section": "NoSQL / SIDBI Interview Calibration",
+    "prompt": "[SIDBI IT Interview / NoSQL] While traditional RDBMS systems enforce ACID transactions, many distributed NoSQL systems follow the BASE model. What does BASE stand for?",
+    "options": [
+      "Basically Available, Soft state, Eventual consistency",
+      "Binary Access, Static Engine",
+      "Backup Always, Synchronous Execution",
+      "Balanced Aggregation, Sharded Entities"
+    ],
+    "correctIndex": 0,
+    "explanation": "BASE trades strict immediate ACID consistency for high availability and massive horizontal write scale — replicas converge to consistency eventually."
+  },
+  {
+    "id": "t19-pyq-44",
+    "marks": 1,
+    "section": "NoSQL Taxonomy PYQ",
+    "prompt": "[NoSQL / UGC NET] Match the four major NoSQL database families with a canonical open-source/enterprise example:\n(A) Document Store   (B) Key-Value Store   (C) Wide-Column Store   (D) Graph Database\n(I) Neo4j   (II) Apache Cassandra / HBase   (III) Redis / DynamoDB   (IV) Apache CouchDB / MongoDB",
+    "options": [
+      "A-IV, B-III, C-II, D-I",
+      "A-I, B-II, C-III, D-IV",
+      "A-IV, B-II, C-III, D-I",
+      "A-III, B-IV, C-I, D-II"
+    ],
+    "correctIndex": 0,
+    "explanation": "Document -> CouchDB/MongoDB (IV); Key-Value -> Redis/DynamoDB (III); Wide-Column -> Cassandra/HBase (II); Graph -> Neo4j (I)."
+  },
+  {
+    "id": "t19-pyq-45",
+    "marks": 1,
+    "section": "NoSQL / Graph DB PYQ",
+    "prompt": "[NoSQL / Fraud Analytics] Which NoSQL database family (such as Neo4j using Cypher queries) is BEST suited for detecting multi-hop money-laundering rings, social networks, and complex entity-relationship traversals?",
+    "options": [
+      "Graph Database (Nodes, Directed Edges, Properties)",
+      "Key-Value Store",
+      "Flat CSV Files",
+      "Tape Archive"
+    ],
+    "correctIndex": 0,
+    "explanation": "Graph databases traverse multi-hop relationships in O(1) pointer hops (index-free adjacency) instead of expensive multi-way SQL self-joins."
+  },
+  {
+    "id": "t19-pyq-46",
+    "marks": 1,
+    "section": "SIDBI IT Interview Calibration",
+    "prompt": "[SIDBI IT Interview] When should a banking/enterprise architect choose an RDBMS (SQL) over NoSQL?",
+    "options": [
+      "When strict ACID multi-row transactions, complex relational joins, strong schema integrity, and regulatory auditability are mandatory (e.g., Core Banking Ledger / Loan Accounting)",
+      "When storing unstructured 4K video clips",
+      "When schemas change randomly on every single event",
+      "SQL should never be used in banking"
+    ],
+    "correctIndex": 0,
+    "explanation": "SQL (RDBMS) excels at structured ACID transactional systems (Core Banking); NoSQL excels at massive horizontal scale, flexible JSON/unstructured schemas, caching, and graph/time-series workloads."
+  },
+  {
+    "id": "t19-pyq-47",
+    "marks": 1,
+    "section": "Distributed Databases / Sharding PYQ",
+    "prompt": "[Big Data / NoSQL] Splitting a huge database table horizontally across multiple independent server nodes (e.g., Customers A–M on Node 1, N–Z on Node 2) so each node holds a distinct subset of rows is called:",
+    "options": [
+      "Sharding (Horizontal Partitioning)",
+      "Normalization",
+      "Vertical Scaling",
+      "Deadlocking"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sharding distributes both storage and write/read throughput horizontally across nodes; Consistent Hashing minimizes key movement when nodes are added/removed."
+  },
+  {
+    "id": "t19-pyq-48",
+    "marks": 1,
+    "section": "NoSQL / Cassandra PYQ",
+    "prompt": "[NoSQL] Apache Cassandra achieves zero single-point-of-failure high availability and massive linear write throughput because it uses a:",
+    "options": [
+      "Masterless peer-to-peer ring architecture using Consistent Hashing and tunable Quorum consistency (`R + W > N`)",
+      "Single centralized master lock node",
+      "Floppy disk RAID array",
+      "Token Ring LAN cable"
+    ],
+    "correctIndex": 0,
+    "explanation": "In Cassandra's leaderless ring, any node can coordinate requests; setting Read Quorum R + Write Quorum W > Replication Factor N enforces strong consistency!"
+  },
+  {
+    "id": "t19-pyq-49",
+    "marks": 1,
+    "section": "Distributed Systems Quorum PYQ",
+    "prompt": "[Distributed Systems] In a replicated NoSQL cluster with Replication Factor N = 3, which Read (R) and Write (W) quorum configuration guarantees Strong Consistency (`R + W > N`)?",
+    "options": [
+      "R = 1, W = 1 (R + W = 2)",
+      "R = 1, W = 2 (R + W = 3)",
+      "R = 2, W = 2 (R + W = 4 > 3)",
+      "R = 0, W = 1 (R + W = 1)"
+    ],
+    "correctIndex": 2,
+    "explanation": "Strong consistency requires R + W > N strictly. With N = 3, only R = 2, W = 2 gives 2 + 2 = 4 > 3, guaranteeing at least one overlapping replica between every write and read."
+  },
+  {
+    "id": "t19-pyq-50",
+    "marks": 1,
+    "section": "Cloud Big Data Services PYQ",
+    "prompt": "[Cloud Big Data] Match the major public cloud providers with their managed serverless/cloud Data Warehouse / Big Data Analytics services:\n(A) Google Cloud   (B) AWS   (C) Microsoft Azure\n(I) Amazon Redshift & EMR   (II) Azure Synapse Analytics & HDInsight   (III) Google BigQuery & Dataproc",
+    "options": [
+      "A-III, B-I, C-II",
+      "A-I, B-II, C-III",
+      "A-II, B-III, C-I",
+      "A-III, B-II, C-I"
+    ],
+    "correctIndex": 0,
+    "explanation": "GCP -> BigQuery / Dataproc; AWS -> Redshift / EMR / Glue; Azure -> Synapse Analytics / HDInsight / Databricks."
+  },
+  {
+    "id": "t19-pyq-51",
+    "marks": 1,
+    "section": "NoSQL / MongoDB PYQ",
+    "prompt": "[NoSQL / MongoDB] Internally, MongoDB stores JSON-like documents in which compact binary-encoded format that supports additional data types like Date and BinData?",
+    "options": [
+      "BSON (Binary JSON)",
+      "XML DOM",
+      "CSV",
+      "YAML"
+    ],
+    "correctIndex": 0,
+    "explanation": "BSON extends JSON with fast binary traversal and native types (`ObjectId`, `Date`, `Decimal128`, `BinData`)."
+  },
+  {
+    "id": "t19-pyq-52",
+    "marks": 1,
+    "section": "Big Data / Workflow Orchestration PYQ",
+    "prompt": "[Big Data Engineering] Which widely used open-source platform programmatically authors, schedules, and monitors complex Big Data ETL/ML pipelines as Python Directed Acyclic Graphs (DAGs)?",
+    "options": [
+      "Apache Airflow",
+      "Apache HTTP Server",
+      "Wireshark",
+      "Nmap"
+    ],
+    "correctIndex": 0,
+    "explanation": "Apache Airflow orchestrates multi-step ETL/Spark/SQL DAGs with retries, backfills, dependency tracking, and SLA alerting."
+  },
+  {
+    "id": "t19-pyq-53",
+    "marks": 1,
+    "section": "Big Data / Storage Formats PYQ",
+    "prompt": "[Big Data] Which Apache serialization format is ROW-oriented, stores its JSON schema alongside compact binary records, and is the standard choice for Kafka streaming & write-heavy ingestion?",
+    "options": [
+      "Apache Avro",
+      "Apache Parquet",
+      "BMP Image",
+      "Plain TXT"
+    ],
+    "correctIndex": 0,
+    "explanation": "Row-oriented Avro excels at streaming/write-heavy pipelines & schema evolution; Columnar Parquet/ORC excel at analytical read-heavy scans."
+  },
+  {
+    "id": "t19-pyq-54",
+    "marks": 1,
+    "section": "Big Data / Data Governance PYQ",
+    "prompt": "[Big Data Governance] Tracking the end-to-end origin, transformations, and downstream consumers of every dataset in a Big Data platform (essential for RBI/SEBI/SIDBI regulatory audits) is called:",
+    "options": [
+      "Data Lineage",
+      "Data Sharding",
+      "Data Compression",
+      "Load Balancing"
+    ],
+    "correctIndex": 0,
+    "explanation": "Data Lineage provides full auditability of where numbers originated and how every ETL/Spark job transformed them."
+  },
+  {
+    "id": "t19-pyq-55",
+    "marks": 1,
+    "section": "Big Data / Distributed Systems PYQ",
+    "prompt": "[Distributed Systems] In a large distributed cluster (like Cassandra or DynamoDB), why is Consistent Hashing used instead of naive `hash(key) % N` modulo sharding?",
+    "options": [
+      "When a node is added or removed, `hash(key) % N` remaps almost ALL keys across the cluster, whereas Consistent Hashing moves only ~1/N of the keys",
+      "Consistent Hashing disables replication",
+      "Modulo hashing cannot hash integers",
+      "Consistent Hashing eliminates RAM usage"
+    ],
+    "correctIndex": 0,
+    "explanation": "Consistent Hashing places both nodes (with virtual nodes) and keys on a hash ring, minimizing data rebalancing during cluster scale-out or node failure."
+  }
+]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

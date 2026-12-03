@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch 17: AI &amp; Machine Learning (Complete GATE DA + SIDBI Syllabus + 60 Real PYQs) — SIDBI IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .prose p { line-height: 1.75; margin-bottom: 0.9rem; font-size: 0.98rem; }
+    .prose h3 { margin-top: 1.35rem; margin-bottom: 0.45rem; font-size: 1.14rem; color: var(--primary, #1d4ed8); }
+    .exam-box { background: #fffbeb; border: 1px solid #fcd34d; border-left: 5px solid #d97706; border-radius: 8px; padding: 0.95rem 1.15rem; margin: 1rem 0; color: #1e293b; }
+    .exam-box strong { color: #92400e; }
+    .formula-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 0.85rem 1.1rem; margin: 0.85rem 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.55rem; }
+    .svg-wrap { background: #ffffff; border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 1rem; margin: 1rem 0; overflow-x: auto; }
+    .svg-caption { font-size: 0.84rem; color: var(--text-muted, #475569); margin-top: 0.5rem; text-align: center; }
+    [data-theme="dark"] .formula-box { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+    [data-theme="dark"] .exam-box { background: #451a03; border-color: #b45309; color: #fef3c7; }
+    [data-theme="dark"] .exam-box strong { color: #fcd34d; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#syllabus-tracker" class="active">25 IT Topics</a></li>
+          <li><a href="../index.html#phase1-hub">Phase I &amp; Paper II</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+          <li><a href="../index.html#mocks-hub">Mock Engine</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-grid">
+      <aside class="sidebar" aria-label="Chapter Table of Contents">
+        <p class="sidebar-title">Topic 17 &bull; Cluster 4 Kickoff</p>
+        <ul class="toc-list">
+          <li><a href="#sec-17-1" class="active">17.1 Classical AI, A* &amp; Alpha-Beta</a></li>
+          <li><a href="#sec-17-2">17.2 Supervised ML &amp; Bias-Variance (SVG)</a></li>
+          <li><a href="#sec-17-3">17.3 Unsupervised (PCA/k-Means) &amp; RL</a></li>
+          <li><a href="#sec-17-4">17.4 Metrics &amp; Imbalanced Data (F1)</a></li>
+          <li><a href="#sec-17-5">17.5 Deep Learning (CNN/RNN) &amp; GenAI (SVG)</a></li>
+          <li><a href="#sec-17-6">17.6 60 Real GATE DA &amp; SIDBI PYQs</a></li>
+        </ul>
+        <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:0.5rem;">
+          <button type="button" class="btn btn-primary btn-sm" data-chapter-complete="it-17">Mark Chapter Complete</button>
+          <a class="btn btn-secondary btn-sm" href="cluster3-ch16-app-development.html">&larr; Prev: Ch 16 App Development</a>
+          <a class="btn btn-secondary btn-sm" href="cluster4-ch18-nlp.html">Next: Ch 18 NLP &rarr;</a>
+        </div>
+      </aside>
+
+      <main class="main-content prose" id="top">
+        <section class="card">
+          <div class="pill-row">
+            <span class="badge badge-info">Cluster 4: Data, AI/ML &amp; Emerging Tech</span>
+            <span class="badge badge-warn">Topic 17 of 25 &bull; Highest-Weight SIDBI IT Cluster</span>
+            <span class="badge badge-live">60 Real GATE DA / UGC NET / SIDBI PYQs</span>
+          </div>
+          <h1 style="margin:0 0 0.5rem;font-size:1.85rem;">Chapter 17: Artificial Intelligence &amp; Machine Learning</h1>
+          <p style="margin:0;color:var(--text-muted);">
+            <strong>100% Pure Govt-Exam CS/DA Syllabus + Complete SIDBI Grade B IT Calibration:</strong> Mapped to <strong>GATE DA (2024, 2025, 2026), UGC NET CS, ISRO, NIELIT, and SIDBI Grade B IT</strong>. Directly covers EVERY SIDBI-tested AI/ML concept — <strong>Best-First / A* Search, PCA (Unsupervised), Logistic Regression (Binary + Multi-Class), Imbalanced Data (F1-Score), Missing Value Imputation, RNN (Series Data), Generative AI (Text-to-Image), scikit-learn</strong>, PLUS both **15-Mark Descriptive Blueprints (CNN &amp; ML vs Deep Learning)** — alongside full GATE DA depth (Alpha-Beta, Bayesian Networks, Entropy/Gini, L1/L2, SVM Kernel Trick, Bagging vs Boosting, DBSCAN/Apriori/Q-Learning, Confusion Matrix, ReLU/Backprop/Transformers/GANs) + <strong>60 Interactive PYQs</strong>.
+          </p>
+        </section>
+
+        <!-- SECTION 17.1 -->
+        <section class="card" id="sec-17-1">
+          <h2>17.1 Classical AI: Intelligent Agents, Heuristic Search (A*) &amp; Adversarial Games</h2>
+          <ul>
+            <li><strong>Foundations:</strong> Alan Turing's <em>Turing Test</em> (1950); John McCarthy coined <em>AI</em> (1956). Intelligent Agent specification: <strong>PEAS</strong> (Performance measure, Environment, Actuators, Sensors).</li>
+            <li><strong>Uninformed vs Informed Search:</strong>
+              <ul>
+                <li><strong>IDDFS</strong> achieves BFS completeness/optimality with DFS linear space <code>O(bd)</code>.</li>
+                <li><strong>A* Search (<em>SIDBI IT PYQ!</em>):</strong> Best-First specialization minimizing <code>f(n) = g(n) + h(n)</code>. Optimal in Tree Search if <code>h(n)</code> is <strong>Admissible</strong> (<code>h(n) &le; h*(n)</code>); optimal in Graph Search if <strong>Consistent</strong>. If <code>h<sub>1</sub>, h<sub>2</sub></code> are admissible, <code>max(h<sub>1</sub>, h<sub>2</sub>)</code> is admissible and dominates both.</li>
+                <li><strong>Local Search:</strong> Hill Climbing gets trapped on Local Maxima, <strong>Plateaus</strong>, and Ridges (fixed via Simulated Annealing).</li>
+              </ul>
+            </li>
+            <li><strong>Adversarial Search &amp; Logic:</strong> <strong>Minimax</strong> has Time <code>O(b<sup>d</sup>)</code>, Space <code>O(bd)</code>. <strong>Alpha-Beta Pruning</strong> returns the <em>exact same optimal move</em>; reduces time to <code>O(b<sup>d/2</sup>)</code> <strong>ONLY with optimal move ordering</strong> (UGC NET trap!). <strong>Bayesian Networks</strong> = DAGs encoding conditional independence given parents. <strong>CSP Heuristics:</strong> MRV (Fail-First) &amp; LCV.</li>
+          </ul>
+        </section>
+
+        <!-- SECTION 17.2 -->
+        <section class="card" id="sec-17-2">
+          <h2>17.2 Supervised Learning, Regularization &amp; Bias-Variance Tradeoff</h2>
+          <ul>
+            <li><strong>Linear &amp; Logistic Regression:</strong> OLS Normal Equation <code>w = (X<sup>T</sup>X)<sup>&minus;1</sup>X<sup>T</sup>y</code>. <strong>Logistic Regression (<em>SIDBI IT PYQ!</em>)</strong> is a <strong>Discriminative</strong> classifier supporting <strong>BOTH Binary (Sigmoid) and Multi-Class (Softmax / OvR)</strong> classification.</li>
+            <li><strong>Decision Trees &amp; Ensembles:</strong>
+              <ul>
+                <li><strong>ID3</strong> (Information Gain) &bull; <strong>C4.5</strong> (Gain Ratio) &bull; <strong>CART</strong> (Gini Impurity, binary splits). For 50/50 split: <strong>Entropy = 1.0</strong>, <strong>Gini = 0.5</strong>.</li>
+                <li><strong>Bagging (Random Forest):</strong> Parallel deep trees on bootstrap samples &rarr; cuts <strong>Variance</strong>. <strong>Boosting (AdaBoost / XGBoost):</strong> Sequential shallow learners fixing prior errors &rarr; cuts <strong>Bias</strong>.</li>
+              </ul>
+            </li>
+            <li><strong>SVM, Naive Bayes &amp; k-NN:</strong> <strong>SVM</strong> maximizes margin + uses <strong>Kernel Trick</strong> (RBF/Poly) for non-linear boundaries. <strong>Naive Bayes</strong> is a <strong>Generative</strong> model assuming conditional feature independence given Y. <strong>k-NN:</strong> small k = High Variance (overfit); large k = High Bias (underfit).</li>
+            <li><strong>Preprocessing &amp; Regularization:</strong> <strong>Missing Value Imputation (<em>SIDBI IT PYQ!</em>)</strong> (mean/median/mode/KNN/MICE — fit ONLY on train split to prevent <strong>Data Leakage</strong>!). Scale features for k-NN/SVM/PCA/k-Means (not needed for Trees). <strong>L1 (Lasso)</strong> yields exact zeros (feature selection); <strong>L2 (Ridge)</strong> shrinks weights smoothly. <strong>Python ML Toolkit:</strong> <code>scikit-learn</code>.</li>
+          </ul>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 215" width="100%" height="auto" role="img" aria-label="Bias-Variance Tradeoff and Model Complexity">
+              <rect x="0" y="0" width="820" height="215" fill="#f8fafc" rx="8"/>
+              <text x="225" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Bias-Variance Tradeoff Curve</text>
+              <!-- Axes -->
+              <line x1="55" y1="175" x2="395" y2="175" stroke="#334155" stroke-width="1.8"/>
+              <line x1="55" y1="38" x2="55" y2="175" stroke="#334155" stroke-width="1.8"/>
+              <text x="225" y="198" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">Model Complexity (e.g., Tree Depth, Polynomial Degree)</text>
+              <text x="26" y="110" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155" transform="rotate(-90 26 110)">Error</text>
+
+              <!-- Bias^2 curve (falling) -->
+              <path d="M 65 55 Q 160 140 385 162" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+              <text x="88" y="68" font-size="10" font-weight="700" fill="#1d4ed8">Bias&sup2;</text>
+
+              <!-- Variance curve (rising) -->
+              <path d="M 65 165 Q 250 155 385 52" fill="none" stroke="#16a34a" stroke-width="2.2"/>
+              <text x="342" y="106" font-size="10" font-weight="700" fill="#15803d">Variance</text>
+
+              <!-- Total Test Error (U-shaped) -->
+              <path d="M 65 48 Q 220 148 385 45" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+              <text x="295" y="54" font-size="10.5" font-weight="700" fill="#991b1b">Total Test Error</text>
+
+              <!-- Optimal vertical line -->
+              <line x1="222" y1="42" x2="222" y2="175" stroke="#d97706" stroke-dasharray="4,3" stroke-width="1.6"/>
+              <text x="222" y="118" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">Sweet Spot</text>
+              <text x="125" y="168" text-anchor="middle" font-size="9.5" fill="#475569">Underfitting</text>
+              <text x="325" y="168" text-anchor="middle" font-size="9.5" fill="#475569">Overfitting</text>
+
+              <!-- Divider -->
+              <line x1="425" y1="15" x2="425" y2="200" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+              <!-- Right: ML Quick Taxonomy Box -->
+              <text x="622" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">GATE DA / SIDBI Quick Classification</text>
+              <rect x="448" y="38" width="350" height="44" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+              <text x="623" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Supervised (Labeled y)</text>
+              <text x="623" y="72" text-anchor="middle" font-size="9.5" fill="#1e40af">Linear/Logistic Reg, SVM, Trees, RF, XGBoost, k-NN, Naive Bayes</text>
+
+              <rect x="448" y="92" width="350" height="44" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+              <text x="623" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">Unsupervised (No Labels)</text>
+              <text x="623" y="126" text-anchor="middle" font-size="9.5" fill="#166534">PCA (Dim Red), k-Means, Hierarchical, DBSCAN, Apriori, Isolation Forest</text>
+
+              <rect x="448" y="146" width="350" height="44" rx="6" fill="#fef3c7" stroke="#d97706"/>
+              <text x="623" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Reinforcement Learning (MDP Rewards)</text>
+              <text x="623" y="180" text-anchor="middle" font-size="9.5" fill="#78350f">Q-Learning (Model-free, Off-policy), Policy Gradients, DQN</text>
+            </svg>
+            <p class="svg-caption">Figure 17.1: Bias-Variance Tradeoff (Left) and Complete ML Paradigm Taxonomy (Right).</p>
+          </div>
+        </section>
+
+        <!-- SECTION 17.3 -->
+        <section class="card" id="sec-17-3">
+          <h2>17.3 Unsupervised Learning (PCA, Clustering, Apriori) &amp; Reinforcement Learning</h2>
+          <ul>
+            <li><strong>PCA (<em>SIDBI IT &amp; GATE DA 2024 PYQ!</em>):</strong> Unsupervised linear dimensionality reduction; Principal Components = orthogonal <strong>eigenvectors of the Covariance matrix</strong> ordered by descending eigenvalues (maximum variance first).</li>
+            <li><strong>Clustering:</strong> <strong>k-Means</strong> (spherical, sensitive to outliers/init, pick k via Elbow/Silhouette <code>[-1, +1]</code>); <strong>Hierarchical</strong> (Dendrograms; Single/Complete/Average Linkage); <strong>DBSCAN</strong> (density-based <code>eps, minPts</code>, arbitrary shapes + explicit Noise); <strong>Isolation Forest</strong> (unsupervised fraud anomaly detection).</li>
+            <li><strong>Association Rules (Apriori):</strong> Downward Closure property (all subsets of a frequent itemset are frequent). <code>Support = P(A&cup;B)</code>, <code>Confidence = P(B|A)</code>, <code>Lift = Confidence / P(B)</code>.</li>
+            <li><strong>Reinforcement Learning:</strong> MDP agent maximizes cumulative discounted reward; <strong>Q-Learning</strong> is <strong>Model-free &amp; Off-policy</strong>.</li>
+          </ul>
+        </section>
+
+        <!-- SECTION 17.4 -->
+        <section class="card" id="sec-17-4">
+          <h2>17.4 Model Evaluation Metrics &amp; Imbalanced Data (F1-Score)</h2>
+          <div class="formula-box">
+            <strong>Confusion Matrix Formulas (Imbalanced Data &rarr; NEVER trust plain Accuracy!):</strong><br>
+            &bull; <strong>Precision</strong> = TP / (TP + FP) &nbsp;(minimize False Alarms — e.g., Spam filter)<br>
+            &bull; <strong>Recall (Sensitivity / TPR)</strong> = TP / (TP + FN) &nbsp;(minimize Missed Positives — e.g., Fraud / Cancer)<br>
+            &bull; <strong>Specificity (TNR)</strong> = TN / (TN + FP) &nbsp;|&nbsp; <strong>FPR</strong> = 1 &minus; Specificity<br>
+            &bull; <strong>F1-Score (<em>SIDBI IT 2M PYQ!</em>)</strong> = <strong>2 &times; (Precision &times; Recall) / (Precision + Recall)</strong><br>
+            &bull; <strong>ROC Curve:</strong> TPR vs FPR &nbsp;|&nbsp; <strong>Imbalanced Sampling:</strong> <strong>SMOTE</strong> (train folds only!)
+          </div>
+        </section>
+
+        <!-- SECTION 17.5 -->
+        <section class="card" id="sec-17-5">
+          <h2>17.5 Deep Learning (MLP, CNN, RNN/LSTM, Transformers) &amp; Generative AI</h2>
+          <ul>
+            <li><strong>Perceptron &amp; MLP:</strong> Single Perceptron fails on <strong>XOR</strong>. Hidden layers use <strong>ReLU</strong> <code>max(0,x)</code> to prevent Sigmoid's <strong>Vanishing Gradient</strong> (<code>&sigma;'(0) = 0.25</code>). Trained via <strong>Backpropagation</strong> (Chain Rule) + SGD/Adam + <strong>Dropout</strong> regularization. Multi-class output = <strong>Softmax + Categorical Cross-Entropy</strong>.</li>
+            <li><strong>CNN (<em>SIDBI IT 15M Descriptive!</em>):</strong> Local receptive fields + shared weights for images/grids. Output spatial size: <code>floor((W &minus; K + 2P)/S) + 1</code>. Pooling adds downsampling &amp; translation invariance.</li>
+            <li><strong>RNN / LSTM / GRU (<em>SIDBI IT 2M PYQ!</em>):</strong> Hidden-state feedback loops built for <strong>Sequential / Time-Series data</strong>; LSTM gates fix long-range vanishing gradients.</li>
+            <li><strong>Transformers &amp; Generative AI (<em>SIDBI IT 1M PYQ!</em>):</strong> <strong>Self-Attention</strong> <code>softmax(QK<sup>T</sup>/&radic;d<sub>k</sub>)V</code> enables parallel LLM training. <strong>GenAI</strong> (Diffusion Models, GANs [Generator vs Discriminator], VAEs) synthesizes novel images/text from prompts.</li>
+          </ul>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 155" width="100%" height="auto" role="img" aria-label="CNN Architecture Pipeline">
+              <rect x="0" y="0" width="820" height="155" fill="#f8fafc" rx="8"/>
+              <text x="410" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Convolutional Neural Network (CNN) End-to-End Pipeline (SIDBI 15M Diagram)</text>
+
+              <rect x="16" y="48" width="105" height="68" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+              <text x="68" y="75" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Input Image</text>
+              <text x="68" y="94" text-anchor="middle" font-size="9.5" fill="#334155">32&times;32&times;3 RGB</text>
+
+              <rect x="148" y="48" width="138" height="68" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+              <text x="217" y="73" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Conv2D + ReLU</text>
+              <text x="217" y="90" text-anchor="middle" font-size="9.5" fill="#1e40af">Filters (K&times;K, S, P)</text>
+              <text x="217" y="105" text-anchor="middle" font-size="9" fill="#1d4ed8">Edges &rarr; Shapes</text>
+
+              <rect x="313" y="48" width="128" height="68" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+              <text x="377" y="73" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Max Pooling</text>
+              <text x="377" y="90" text-anchor="middle" font-size="9.5" fill="#78350f">2&times;2 Downsample</text>
+              <text x="377" y="105" text-anchor="middle" font-size="9" fill="#b45309">Shift Invariance</text>
+
+              <rect x="468" y="48" width="142" height="68" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+              <text x="539" y="73" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">Flatten + FC</text>
+              <text x="539" y="90" text-anchor="middle" font-size="9.5" fill="#6d28d9">Dense + Dropout</text>
+              <text x="539" y="105" text-anchor="middle" font-size="9" fill="#5b21b6">Feature Fusion</text>
+
+              <rect x="637" y="48" width="166" height="68" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+              <text x="720" y="73" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">Softmax Output</text>
+              <text x="720" y="90" text-anchor="middle" font-size="9.5" fill="#166534">Class Probabilities</text>
+              <text x="720" y="105" text-anchor="middle" font-size="9" fill="#15803d">Cross-Entropy Loss</text>
+
+              <line x1="121" y1="82" x2="148" y2="82" stroke="#334155" stroke-width="1.8"/>
+              <line x1="286" y1="82" x2="313" y2="82" stroke="#334155" stroke-width="1.8"/>
+              <line x1="441" y1="82" x2="468" y2="82" stroke="#334155" stroke-width="1.8"/>
+              <line x1="610" y1="82" x2="637" y2="82" stroke="#334155" stroke-width="1.8"/>
+              <text x="410" y="138" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">Feature Map Formula: O = floor((W &minus; K + 2P) / S) + 1 &bull; Weight Sharing slashes parameters vs Dense MLP</text>
+            </svg>
+            <p class="svg-caption">Figure 17.2: Convolutional Neural Network (CNN) Architecture — Draw This Directly in SIDBI 15M Descriptive!</p>
+          </div>
+
+          <div class="exam-box">
+            <strong>SIDBI IT Dual 15-Mark Descriptive Blueprints:</strong><br>
+            &bull; <strong>Q1 (15M) Convolutional Neural Network (CNN):</strong> Draw Fig 17.2 + explain Convolution (Kernel/Stride/Padding + output formula), ReLU non-linearity, Pooling (Max/Avg), Flatten+FC+Softmax, Weight Sharing advantage over MLP, and banking applications (cheque OCR, eKYC face verification, document fraud).<br>
+            &bull; <strong>Q2 (15M) Machine Learning vs Deep Learning:</strong> AI &sup; ML &sup; DL Venn hierarchy + 7-dimension comparison table (Feature Engineering, Data Volume, Hardware CPU vs GPU/TPU, Interpretability, Training Time, Algorithms, Tabular vs Unstructured use cases).
+          </div>
+        </section>
+
+        <!-- SECTION 17.6: 60 REAL PYQs -->
+        <section class="card" id="sec-17-6">
+          <h2>17.6 60 Real GATE DA, UGC NET &amp; SIDBI-Calibrated PYQs (CBT Practice)</h2>
+          <p>All <strong>60 questions</strong> below cover <strong>Classical AI (A*, Alpha-Beta, Bayesian Nets), Supervised ML (GATE DA 2024 exact Qs, Logistic Reg, Entropy/Gini, L1/L2, SVM, Ensembles), Unsupervised (PCA, k-Means, DBSCAN, Apriori) &amp; RL, Imbalanced Metrics (F1-Score numerical), and Deep Learning/GenAI (CNN output math, MLP parameter count, RNN/LSTM, Transformers, GANs)</strong>. Options locked in original order (<code>shuffleOptions: false</code>).</p>
+          <div id="ch17-mcq-root"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.SIDBIPortal && window.SIDBIPortal.initMCQEngine) {
+        window.SIDBIPortal.initMCQEngine({
+          mountId: 'ch17-mcq-root',
+          quizId: 'sidbi-it-2026-t17-aiml-60pyq',
+          title: 'Topic 17: AI & Machine Learning — 60 Real GATE DA / UGC NET / SIDBI PYQs',
+          shuffleOptions: false,
+          questions: [
+  {
+    "id": "t17-pyq-01",
+    "marks": 1,
+    "section": "SIDBI Grade B IT / UGC NET PYQ",
+    "prompt": "[SIDBI IT / UGC NET] In Informed (Heuristic) Search, the A* Search algorithm is a specialization of Best-First Search that selects the next node to expand by minimizing which evaluation function?",
+    "options": [
+      "f(n) = g(n)",
+      "f(n) = h(n)",
+      "f(n) = g(n) + h(n)",
+      "f(n) = g(n) × h(n)"
+    ],
+    "correctIndex": 2,
+    "explanation": "A* evaluates f(n) = g(n) + h(n), where g(n) is the exact path cost from start to node n, and h(n) is the estimated heuristic cost from n to the goal."
+  },
+  {
+    "id": "t17-pyq-02",
+    "marks": 1,
+    "section": "GATE DA 2024 / UGC NET CS PYQ",
+    "prompt": "[GATE DA / UGC NET] For A* Tree Search to be guaranteed OPTIMAL, its heuristic function h(n) must be 'Admissible', meaning:",
+    "options": [
+      "h(n) always overestimates the true cost to the goal",
+      "h(n) <= h*(n) for every node n (it never overestimates the true minimum cost to the goal)",
+      "h(n) must always equal zero",
+      "h(n) is negative for all goal states"
+    ],
+    "correctIndex": 1,
+    "explanation": "An admissible heuristic satisfies 0 <= h(n) <= h*(n), guaranteeing A* Tree Search finds an optimal path. For A* Graph Search, Consistency (monotonicity: h(n) <= c(n,a,n') + h(n')) guarantees optimality."
+  },
+  {
+    "id": "t17-pyq-03",
+    "marks": 1,
+    "section": "GATE DA 2024 / UGC NET PYQ",
+    "prompt": "[GATE DA / UGC NET] If h1(n) and h2(n) are two admissible heuristics for a search problem, which combined heuristic is ALSO guaranteed admissible and dominates both?",
+    "options": [
+      "h(n) = h1(n) + h2(n)",
+      "h(n) = max(h1(n), h2(n))",
+      "h(n) = h1(n) × h2(n)",
+      "h(n) = 2 × max(h1(n), h2(n))"
+    ],
+    "correctIndex": 1,
+    "explanation": "Since h1(n) <= h*(n) and h2(n) <= h*(n), max(h1(n), h2(n)) <= h*(n) remains admissible while giving a tighter (more informed) lower bound that expands fewer nodes."
+  },
+  {
+    "id": "t17-pyq-04",
+    "marks": 2,
+    "section": "UGC NET Oct 2020 / GATE DA 2025",
+    "prompt": "[UGC NET Oct 2020 / GATE DA 2025] Consider two statements about Alpha-Beta Pruning in two-player zero-sum games:\nStatement I: Alpha-Beta pruning always returns the EXACT same optimal move as the standard Minimax algorithm.\nStatement II: Alpha-Beta pruning ALWAYS reduces Minimax time complexity from O(b^d) to O(b^(d/2)), regardless of move ordering.",
+    "options": [
+      "Both Statement I and Statement II are true",
+      "Statement I is true, but Statement II is false",
+      "Statement I is false, but Statement II is true",
+      "Both Statement I and Statement II are false"
+    ],
+    "correctIndex": 1,
+    "explanation": "Alpha-Beta pruning never alters the final Minimax value/move (Statement I is TRUE). However, O(b^(d/2)) is achieved ONLY under optimal move ordering; in worst-case ordering, no pruning occurs and complexity stays O(b^d) (Statement II is FALSE)."
+  },
+  {
+    "id": "t17-pyq-05",
+    "marks": 1,
+    "section": "UGC NET CS PYQ",
+    "prompt": "[UGC NET CS] Which uninformed search strategy combines the O(bd) linear space efficiency of Depth-First Search with the completeness and optimality (for unit step costs) of Breadth-First Search?",
+    "options": [
+      "Depth-First Search (DFS)",
+      "Iterative Deepening Depth-First Search (IDDFS)",
+      "Greedy Best-First Search",
+      "Hill Climbing"
+    ],
+    "correctIndex": 1,
+    "explanation": "IDDFS repeatedly runs depth-limited DFS with depth limits 0, 1, 2, ... — achieving BFS's completeness/optimality with only O(bd) memory."
+  },
+  {
+    "id": "t17-pyq-06",
+    "marks": 1,
+    "section": "UGC NET CS PYQ",
+    "prompt": "[UGC NET CS] In local search (Hill Climbing), getting stuck on a flat region of the state space where all neighboring states have the exact same heuristic value is called a:",
+    "options": [
+      "Global Maximum",
+      "Plateau (Shoulder / Flat Local Maximum)",
+      "Admissible Goal",
+      "Bayesian Prior"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hill Climbing suffers from Local Maxima, Plateaus (flat regions), and Ridges — mitigated by Simulated Annealing (probabilistically accepting worse moves) and Random-Restart Hill Climbing."
+  },
+  {
+    "id": "t17-pyq-07",
+    "marks": 1,
+    "section": "UGC NET CS PYQ",
+    "prompt": "[UGC NET CS] In Russell & Norvig's Intelligent Agent framework, the acronym PEAS used to specify a task environment stands for:",
+    "options": [
+      "Performance measure, Environment, Actuators, Sensors",
+      "Perception, Execution, Algorithm, State",
+      "Planning, Evaluation, Action, Strategy",
+      "Probability, Entropy, Accuracy, Speed"
+    ],
+    "correctIndex": 0,
+    "explanation": "PEAS = Performance measure, Environment, Actuators, and Sensors."
+  },
+  {
+    "id": "t17-pyq-08",
+    "marks": 1,
+    "section": "UGC NET / GATE DA PYQ",
+    "prompt": "[UGC NET / GATE DA] In First-Order Logic and Propositional Logic, the inference rule: given `P -> Q` and `P`, deduce `Q`, is called:",
+    "options": [
+      "Modus Tollens",
+      "Modus Ponens",
+      "De Morgan's Law",
+      "Skolemization"
+    ],
+    "correctIndex": 1,
+    "explanation": "Modus Ponens: (P -> Q) ∧ P ⊢ Q. Modus Tollens: (P -> Q) ∧ ¬Q ⊢ ¬P."
+  },
+  {
+    "id": "t17-pyq-09",
+    "marks": 1,
+    "section": "GATE DA 2024 / 2025 PYQ",
+    "prompt": "[GATE DA 2024] A Bayesian Belief Network (BBN) is mathematically represented as a:",
+    "options": [
+      "Directed Acyclic Graph (DAG) where each node is conditionally independent of its non-descendants given its parents",
+      "Undirected cyclic graph with equal edge weights",
+      "Binary Search Tree sorted by probability",
+      "Hash table of SQL tuples"
+    ],
+    "correctIndex": 0,
+    "explanation": "A Bayesian Network is a DAG encoding the joint probability distribution via the Markov property: P(X1..Xn) = Π P(Xi | Parents(Xi))."
+  },
+  {
+    "id": "t17-pyq-10",
+    "marks": 1,
+    "section": "UGC NET CS PYQ",
+    "prompt": "[UGC NET CS] In Constraint Satisfaction Problems (CSPs), which heuristic chooses the unassigned variable with the FEWEST remaining legal values to trigger dead-ends early?",
+    "options": [
+      "Minimum Remaining Values (MRV / Fail-First Heuristic)",
+      "Breadth-First Expansion",
+      "Random Restart",
+      "Alpha-Beta Cutoff"
+    ],
+    "correctIndex": 0,
+    "explanation": "MRV picks the most constrained variable first (fail-first), while Least Constraining Value (LCV) picks the value that leaves maximum flexibility for neighboring variables."
+  },
+  {
+    "id": "t17-pyq-11",
+    "marks": 1,
+    "section": "UGC NET CS PYQ",
+    "prompt": "[UGC NET CS] Who proposed the 'Imitation Game' (1950) — now known as the Turing Test — to evaluate whether a machine exhibits intelligent behavior indistinguishable from a human?",
+    "options": [
+      "John McCarthy",
+      "Alan Turing",
+      "Marvin Minsky",
+      "Geoffrey Hinton"
+    ],
+    "correctIndex": 1,
+    "explanation": "Alan Turing proposed the Turing Test in 1950; John McCarthy coined the term 'Artificial Intelligence' at the 1956 Dartmouth Conference."
+  },
+  {
+    "id": "t17-pyq-12",
+    "marks": 1,
+    "section": "UGC NET / AI PYQ",
+    "prompt": "[UGC NET] In Minimax search with branching factor b and maximum depth d, the space complexity is:",
+    "options": [
+      "O(b^d)",
+      "O(b × d) (linear, since Minimax performs depth-first exploration)",
+      "O(1)",
+      "O(d^b)"
+    ],
+    "correctIndex": 1,
+    "explanation": "Minimax explores the game tree depth-first, so Time = O(b^d) and Space = O(bd) (or O(d) if generating one action at a time)."
+  },
+  {
+    "id": "t17-pyq-13",
+    "marks": 2,
+    "section": "GATE DA 2024 (Q.18 Exact)",
+    "prompt": "[GATE DA 2024 Exact] Match the ML methods in Column 1 with their corresponding category in Column 2:\n(p) Principal Component Analysis   (q) Naive Bayes Classification   (r) Logistic Regression\n(i) Discriminative Model   (ii) Dimensionality Reduction   (iii) Generative Model",
+    "options": [
+      "(p)-(iii), (q)-(i), (r)-(ii)",
+      "(p)-(ii), (q)-(i), (r)-(iii)",
+      "(p)-(ii), (q)-(iii), (r)-(i)",
+      "(p)-(iii), (q)-(ii), (r)-(i)"
+    ],
+    "correctIndex": 2,
+    "explanation": "PCA is Unsupervised Dimensionality Reduction (ii); Naive Bayes models joint distribution P(X,Y) so it is a Generative Model (iii); Logistic Regression models P(Y|X) directly so it is a Discriminative Model (i)."
+  },
+  {
+    "id": "t17-pyq-14",
+    "marks": 1,
+    "section": "SIDBI Grade B IT Memory-Based",
+    "prompt": "[SIDBI Grade B IT Memory-Based] Which statement is TRUE regarding Logistic Regression in Machine Learning?",
+    "options": [
+      "It is strictly a regression algorithm for predicting continuous house prices",
+      "It can be used for BOTH binary classification (via Sigmoid) and multi-class classification (via Softmax / One-vs-Rest)",
+      "It is an unsupervised clustering algorithm",
+      "It cannot output class probabilities"
+    ],
+    "correctIndex": 1,
+    "explanation": "Despite its name, Logistic Regression is a classification algorithm — using Sigmoid for binary classification and Multinomial/Softmax (or OvR) for multi-class classification."
+  },
+  {
+    "id": "t17-pyq-15",
+    "marks": 1,
+    "section": "SIDBI Grade B IT Memory-Based",
+    "prompt": "[SIDBI Grade B IT Memory-Based] In Machine Learning data preprocessing, what is the standard family of methods used to handle missing data values (e.g., replacing nulls with mean, median, mode, or KNN estimates)?",
+    "options": [
+      "Imputation Techniques",
+      "Obfuscation Techniques",
+      "Hashing Techniques",
+      "Tokenization Techniques"
+    ],
+    "correctIndex": 0,
+    "explanation": "Missing value Imputation (SimpleImputer mean/median/mode, KNN Imputer, MICE iterative imputation) fills missing feature entries without discarding entire training rows."
+  },
+  {
+    "id": "t17-pyq-16",
+    "marks": 1,
+    "section": "SIDBI Grade B IT Memory-Based",
+    "prompt": "[SIDBI Grade B IT Memory-Based] Which Python library is the standard open-source toolkit for classical Machine Learning algorithms (regression, SVM, Random Forest, k-Means, PCA), as opposed to `matplotlib` which is for plotting?",
+    "options": [
+      "scikit-learn (sklearn)",
+      "matplotlib",
+      "beautifulsoup4",
+      "tkinter"
+    ],
+    "correctIndex": 0,
+    "explanation": "`scikit-learn` provides unified `.fit() / .predict() / .transform()` APIs for supervised & unsupervised ML; `matplotlib` & `seaborn` are visualization libraries."
+  },
+  {
+    "id": "t17-pyq-17",
+    "marks": 2,
+    "section": "GATE DA 2024 (Exact Cricket Decision Tree)",
+    "prompt": "[GATE DA 2024 Exact] In a 10-match cricket dataset, Team Green won 4 matches and Team Blue won 6 matches. Splitting on attribute `Pitch` produces two balanced subsets of 5 matches each: Slow (3 Green, 2 Blue) and Fast (1 Green, 4 Blue). What is the Information Gain `IG(Target, Pitch)` (rounded to 2 decimal places)?",
+    "options": [
+      "0.34",
+      "0.12",
+      "0.56",
+      "0.78"
+    ],
+    "correctIndex": 1,
+    "explanation": "H(Target) = -(0.4 log2 0.4 + 0.6 log2 0.6) = 0.9710. H(Slow) = -(0.6 log2 0.6 + 0.4 log2 0.4) = 0.9710. H(Fast) = -(0.2 log2 0.2 + 0.8 log2 0.8) = 0.7219. Weighted H = 0.5(0.9710) + 0.5(0.7219) = 0.8464. IG = 0.9710 - 0.8464 = 0.1246 ≈ 0.12."
+  },
+  {
+    "id": "t17-pyq-18",
+    "marks": 1,
+    "section": "GATE DA 2024 / 2025 PYQ",
+    "prompt": "[GATE DA] For a binary classification node with an equal 50%-50% class split (5 positive, 5 negative), what are its Shannon Entropy and Gini Impurity respectively?",
+    "options": [
+      "Entropy = 0.0, Gini = 0.0",
+      "Entropy = 1.0, Gini = 0.5",
+      "Entropy = 0.5, Gini = 1.0",
+      "Entropy = 1.0, Gini = 1.0"
+    ],
+    "correctIndex": 1,
+    "explanation": "Maximum impurity for 2 classes: Entropy = -(0.5 log2 0.5 + 0.5 log2 0.5) = 1.0 bit; Gini = 1 - (0.5² + 0.5²) = 0.5."
+  },
+  {
+    "id": "t17-pyq-19",
+    "marks": 1,
+    "section": "GATE DA 2026 / ML PYQ",
+    "prompt": "[GATE DA 2026] How do L1 (Lasso) Regularization and L2 (Ridge) Regularization differ in their effect on model weights?",
+    "options": [
+      "L1 (Lasso) adds λΣ|w_i| and drives irrelevant weights to EXACT zero (automatic feature selection / sparsity); L2 (Ridge) adds λΣw_i² and shrinks weights smoothly toward zero without zeroing them out",
+      "L2 drives all weights to exact zero; L1 never shrinks weights",
+      "Both increase overfitting on training data",
+      "Neither works on linear regression"
+    ],
+    "correctIndex": 0,
+    "explanation": "L1 diamond constraint corners yield sparse solutions (feature selection); L2 spherical constraint shrinks correlated weights evenly to curb variance."
+  },
+  {
+    "id": "t17-pyq-20",
+    "marks": 1,
+    "section": "GATE DA / UGC NET PYQ",
+    "prompt": "[GATE DA] An unpruned Decision Tree grown to maximum depth achieves 100% training accuracy but only 62% test accuracy. This model suffers from:",
+    "options": [
+      "High Bias and Low Variance (Underfitting)",
+      "Low Bias and High Variance (Overfitting)",
+      "Zero Variance and Zero Bias",
+      "Data Leakage only"
+    ],
+    "correctIndex": 1,
+    "explanation": "Memorizing training noise yields low training error (Low Bias) but poor generalization on unseen data (High Variance = Overfitting). Pruning, max_depth, or Random Forest bagging reduces variance."
+  },
+  {
+    "id": "t17-pyq-21",
+    "marks": 1,
+    "section": "GATE DA / ML Ensemble PYQ",
+    "prompt": "[GATE DA / ML] What is the primary conceptual difference between Bagging (e.g., Random Forest) and Boosting (e.g., AdaBoost, Gradient Boosting, XGBoost)?",
+    "options": [
+      "Bagging trains deep trees independently in parallel on bootstrap samples to reduce VARIANCE; Boosting trains shallow weak learners sequentially, each correcting prior errors to reduce BIAS",
+      "Bagging trains models sequentially; Boosting trains models in parallel",
+      "Boosting only works for unsupervised clustering",
+      "Random Forest uses a single decision tree"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bagging (Bootstrap Aggregating) lowers variance via parallel averaging; Boosting lowers bias via sequential error-focused residual/weight fitting."
+  },
+  {
+    "id": "t17-pyq-22",
+    "marks": 1,
+    "section": "GATE DA / UGC NET PYQ",
+    "prompt": "[GATE DA / UGC NET] In a Support Vector Machine (SVM), what is the purpose of the 'Kernel Trick' (e.g., RBF / Polynomial Kernel)?",
+    "options": [
+      "To delete all support vectors",
+      "To implicitly compute inner products in a high-dimensional feature space so non-linearly separable data becomes linearly separable without explicitly computing the transformed coordinates",
+      "To convert supervised data into unlabeled clusters",
+      "To sort data in O(n) time"
+    ],
+    "correctIndex": 1,
+    "explanation": "K(x, x') = <φ(x), φ(x')> computes high-dimensional dot products cheaply, enabling non-linear decision boundaries while maximizing margin."
+  },
+  {
+    "id": "t17-pyq-23",
+    "marks": 1,
+    "section": "GATE DA / ML PYQ",
+    "prompt": "[GATE DA] In a Naive Bayes classifier, why is it called 'Naive'?",
+    "options": [
+      "Because it assumes all input features are conditionally independent of each other given the class label",
+      "Because it cannot handle text classification",
+      "Because it ignores Bayes' theorem completely",
+      "Because it requires deep neural networks"
+    ],
+    "correctIndex": 0,
+    "explanation": "P(X1, X2, ..., Xd | Y) = Π P(Xi | Y) — conditional independence given Y simplifies parameter estimation massively (and works remarkably well for spam/text classification)."
+  },
+  {
+    "id": "t17-pyq-24",
+    "marks": 1,
+    "section": "GATE DA 2024 / ML PYQ",
+    "prompt": "[GATE DA] In k-Nearest Neighbors (k-NN), what happens to the decision boundary as k increases from k = 1 toward k = N (total training samples)?",
+    "options": [
+      "Variance increases and Bias decreases",
+      "The decision boundary becomes smoother (Bias increases, Variance decreases — moving from overfitting toward underfitting)",
+      "k-NN becomes a neural network",
+      "Euclidean distance becomes irrelevant"
+    ],
+    "correctIndex": 1,
+    "explanation": "k=1 has 0% training error (very jagged, high variance/overfit); large k smooths out local noise (higher bias, lower variance). Also: always standardize/scale features before k-NN!"
+  },
+  {
+    "id": "t17-pyq-25",
+    "marks": 1,
+    "section": "GATE DA 2026 / Validation PYQ",
+    "prompt": "[GATE DA] In k-Fold Cross-Validation with a dataset of N = 100 samples, setting k = N (100 folds) is known as:",
+    "options": [
+      "Stratified Holdout",
+      "Leave-One-Out Cross-Validation (LOOCV)",
+      "Bootstrap Aggregating",
+      "Grid Search"
+    ],
+    "correctIndex": 1,
+    "explanation": "LOOCV trains on N−1 samples and validates on the single held-out sample across all N iterations (nearly unbiased error estimate, higher compute cost)."
+  },
+  {
+    "id": "t17-pyq-26",
+    "marks": 1,
+    "section": "ML Feature Scaling PYQ",
+    "prompt": "[ML / Data Science] Why is Feature Scaling (Standardization / Min-Max Normalization) CRITICAL for k-NN, SVM, k-Means, and PCA, yet NOT required for Decision Trees / Random Forests?",
+    "options": [
+      "Distance-based and variance-maximizing algorithms are dominated by large-magnitude features (e.g., Salary in ₹ lakhs vs Age in years), whereas tree splits depend only on monotonic feature order",
+      "Decision Trees cannot process numbers larger than 10",
+      "PCA ignores variance completely",
+      "SVM only accepts binary 0/1 inputs"
+    ],
+    "correctIndex": 0,
+    "explanation": "Euclidean distances, margins, and covariance variances scale with feature units; Decision Trees split on rank thresholds (`x <= t`), making them scale-invariant."
+  },
+  {
+    "id": "t17-pyq-27",
+    "marks": 1,
+    "section": "GATE DA / Regression PYQ",
+    "prompt": "[GATE DA] In Ordinary Least Squares (OLS) Linear Regression, the closed-form Normal Equation for the weight vector w (assuming X^T X is invertible) is:",
+    "options": [
+      "w = (X^T X)^(-1) X^T y",
+      "w = X^T y",
+      "w = (X X^T) y",
+      "w = y / X"
+    ],
+    "correctIndex": 0,
+    "explanation": "Setting the gradient of ||Xw - y||² to zero gives X^T X w = X^T y => w = (X^T X)^(-1) X^T y. Ridge Regression adds λI to guarantee invertibility: (X^T X + λI)^(-1) X^T y."
+  },
+  {
+    "id": "t17-pyq-28",
+    "marks": 1,
+    "section": "GATE DA / Decision Tree PYQ",
+    "prompt": "[GATE DA] Which Decision Tree splitting criterion is used by CART (Classification and Regression Trees) for classification, vs ID3 and C4.5?",
+    "options": [
+      "CART uses Gini Impurity (binary splits); ID3 uses Information Gain; C4.5 uses Gain Ratio (to fix ID3's bias toward high-cardinality attributes)",
+      "ID3 uses Gini; CART uses Gain Ratio",
+      "All three use Euclidean Distance",
+      "CART cannot perform regression"
+    ],
+    "correctIndex": 0,
+    "explanation": "ID3 = Information Gain (biased toward multi-valued attributes like ID); C4.5 = Gain Ratio (normalizes by SplitInfo); CART = Gini Impurity (classification) or MSE variance reduction (regression)."
+  },
+  {
+    "id": "t17-pyq-29",
+    "marks": 1,
+    "section": "SIDBI Grade B IT Memory-Based",
+    "prompt": "[SIDBI Grade B IT Memory-Based] Principal Component Analysis (PCA) belongs to which category of Machine Learning?",
+    "options": [
+      "Supervised Classification",
+      "Unsupervised Learning (Linear Dimensionality Reduction)",
+      "Reinforcement Learning",
+      "Semi-Supervised Sequence Tagging"
+    ],
+    "correctIndex": 1,
+    "explanation": "PCA is an Unsupervised technique that projects high-dimensional data onto orthogonal Principal Components (eigenvectors of the covariance matrix) capturing maximum variance."
+  },
+  {
+    "id": "t17-pyq-30",
+    "marks": 1,
+    "section": "GATE DA 2024 / 2025 PYQ",
+    "prompt": "[GATE DA] In PCA, the first Principal Component (PC1) is the unit eigenvector corresponding to the ________ eigenvalue of the centered data's ________ matrix.",
+    "options": [
+      "Smallest; Identity",
+      "Largest; Covariance",
+      "Zero; Inverse",
+      "Median; Adjacency"
+    ],
+    "correctIndex": 1,
+    "explanation": "PC1 maximizes projected variance, which mathematically equals the largest eigenvalue λ1 of the Covariance matrix Σ, and its direction is the corresponding eigenvector."
+  },
+  {
+    "id": "t17-pyq-31",
+    "marks": 1,
+    "section": "GATE DA / UGC NET PYQ",
+    "prompt": "[GATE DA / UGC NET] Which of the following is a well-known limitation of the k-Means clustering algorithm?",
+    "options": [
+      "It requires specifying k in advance, is sensitive to centroid initialization/outliers, and assumes roughly spherical clusters",
+      "It always finds arbitrary non-convex ring-shaped clusters automatically",
+      "It requires labeled target classes y",
+      "It has O(2^N) exponential time complexity per iteration"
+    ],
+    "correctIndex": 0,
+    "explanation": "k-Means minimizes Within-Cluster Sum of Squares (WCSS / inertia); use k-Means++ for smarter initialization, Elbow/Silhouette to pick k, or DBSCAN for arbitrary shapes + noise."
+  },
+  {
+    "id": "t17-pyq-32",
+    "marks": 1,
+    "section": "GATE DA / Clustering PYQ",
+    "prompt": "[GATE DA] Which clustering algorithm groups points based on local density (parameters `eps` and `minPts`), discovers arbitrarily shaped clusters, and explicitly labels sparse outliers as Noise?",
+    "options": [
+      "k-Means",
+      "DBSCAN (Density-Based Spatial Clustering of Applications with Noise)",
+      "Linear Regression",
+      "Naive Bayes"
+    ],
+    "correctIndex": 1,
+    "explanation": "DBSCAN classifies points as Core, Border, or Noise points without needing k upfront."
+  },
+  {
+    "id": "t17-pyq-33",
+    "marks": 1,
+    "section": "GATE DA 2025 / Clustering PYQ",
+    "prompt": "[GATE DA 2025] In Agglomerative Hierarchical Clustering, the tree-like diagram illustrating nested cluster merges across distance thresholds is called a ________, and Single-Linkage defines inter-cluster distance as the ________ pairwise distance.",
+    "options": [
+      "Histogram; maximum",
+      "Dendrogram; minimum",
+      "Scatterplot; average",
+      "Box plot; variance"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dendrogram shows hierarchical merges. Single-Linkage = min distance (can cause chaining); Complete-Linkage = max distance (compact clusters); Average-Linkage = mean pairwise distance."
+  },
+  {
+    "id": "t17-pyq-34",
+    "marks": 1,
+    "section": "UGC NET / Data Mining PYQ",
+    "prompt": "[UGC NET / Data Mining] In Market Basket Analysis (Apriori algorithm), what does the 'Apriori Property' (Downward Closure) state?",
+    "options": [
+      "All non-empty subsets of a frequent itemset MUST also be frequent (so if an itemset is infrequent, its supersets can be pruned immediately)",
+      "All supersets of an infrequent itemset are always frequent",
+      "Confidence is always equal to Support",
+      "Apriori requires labeled class outputs"
+    ],
+    "correctIndex": 0,
+    "explanation": "Downward Closure prunes the exponential candidate itemset search space. Key metrics: Support(A->B)=P(A∪B), Confidence=P(B|A), Lift=Confidence/P(B) (>1 means positive association)."
+  },
+  {
+    "id": "t17-pyq-35",
+    "marks": 1,
+    "section": "ML / Clustering Evaluation PYQ",
+    "prompt": "[ML] The Silhouette Score used to evaluate cluster cohesion and separation ranges between:",
+    "options": [
+      "0 and 100",
+      "-1 and +1 (where values near +1 indicate well-separated, dense clusters)",
+      "-∞ and +∞",
+      "0 and 1 only"
+    ],
+    "correctIndex": 1,
+    "explanation": "Silhouette s(i) = (b(i) - a(i)) / max(a(i), b(i)) ∈ [-1, +1]; +1 = ideal clustering, 0 = overlapping boundary, -1 = likely misassigned cluster."
+  },
+  {
+    "id": "t17-pyq-36",
+    "marks": 1,
+    "section": "AI / Reinforcement Learning PYQ",
+    "prompt": "[AI / RL] In Reinforcement Learning (modeled as a Markov Decision Process — MDP), an agent learns an optimal Policy π(a|s) by maximizing:",
+    "options": [
+      "Expected cumulative discounted future reward",
+      "Training loss on static CSV labels",
+      "Number of SQL joins",
+      "Euclidean distance between centroids"
+    ],
+    "correctIndex": 0,
+    "explanation": "RL agents interact with an environment (States, Actions, Rewards, Discount factor γ ∈ [0,1]) balancing Exploration vs Exploitation (e.g., ε-greedy Q-Learning)."
+  },
+  {
+    "id": "t17-pyq-37",
+    "marks": 1,
+    "section": "AI / RL PYQ",
+    "prompt": "[AI / RL] Q-Learning is classified as a ________ and ________ Reinforcement Learning algorithm.",
+    "options": [
+      "Model-free; Off-policy",
+      "Model-based; Supervised",
+      "Unsupervised; Parametric",
+      "Static; Deterministic-only"
+    ],
+    "correctIndex": 0,
+    "explanation": "Q-Learning learns the optimal action-value function Q*(s,a) directly from experience without an environment transition model (model-free) using `max_a' Q(s',a')` regardless of the exploration policy (off-policy)."
+  },
+  {
+    "id": "t17-pyq-38",
+    "marks": 1,
+    "section": "ML / Anomaly Detection PYQ",
+    "prompt": "[ML / Banking Fraud] Which unsupervised tree-based algorithm is widely used in banking fraud detection because it isolates rare anomalies in fewer random splits (shorter path lengths) than normal points?",
+    "options": [
+      "Isolation Forest",
+      "Linear Regression",
+      "Bubble Sort",
+      "Naive Bayes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Isolation Forest partitions data randomly; rare/extreme fraud anomalies get isolated near the root (short average path length), making it fast and effective without needing labeled fraud cases."
+  },
+  {
+    "id": "t17-pyq-39",
+    "marks": 2,
+    "section": "SIDBI Grade B IT Memory-Based (2M)",
+    "prompt": "[SIDBI Grade B IT Memory-Based] When evaluating a binary classifier on a highly IMBALANCED dataset (e.g., 99% genuine transactions and 1% credit-card fraud), why is plain Accuracy misleading, and which metric is preferred?",
+    "options": [
+      "Accuracy can reach 99% by blindly predicting 'Not Fraud' for every row; F1-Score (harmonic mean of Precision and Recall) and PR-AUC are preferred",
+      "Accuracy is always 0% on imbalanced data; use Mean Squared Error instead",
+      "F1-Score ignores False Negatives completely",
+      "Plain Accuracy is always the best metric for fraud detection"
+    ],
+    "correctIndex": 0,
+    "explanation": "On 99:1 imbalanced data, a trivial all-negative classifier scores 99% accuracy with 0% Recall! F1-Score = 2·P·R / (P + R) penalizes collapsing either Precision or Recall."
+  },
+  {
+    "id": "t17-pyq-40",
+    "marks": 2,
+    "section": "GATE DA / SIDBI IT Numerical",
+    "prompt": "[GATE DA / SIDBI IT] A fraud detection model produces the following Confusion Matrix on 1,000 transactions: TP = 20, FP = 5, FN = 30, TN = 945. Calculate its Precision, Recall, and F1-Score:",
+    "options": [
+      "Precision = 0.80, Recall = 0.40, F1 = 0.5333",
+      "Precision = 0.40, Recall = 0.80, F1 = 0.6000",
+      "Precision = 0.965, Recall = 0.40, F1 = 0.5656",
+      "Precision = 0.80, Recall = 0.80, F1 = 0.8000"
+    ],
+    "correctIndex": 0,
+    "explanation": "Precision = TP/(TP+FP) = 20/25 = 0.80. Recall = TP/(TP+FN) = 20/50 = 0.40. F1 = 2*(0.80*0.40)/(0.80+0.40) = 0.64/1.20 = 0.5333 (even though Accuracy = 965/1000 = 96.5%!)."
+  },
+  {
+    "id": "t17-pyq-41",
+    "marks": 1,
+    "section": "GATE DA / ML PYQ",
+    "prompt": "[GATE DA / ML] A Receiver Operating Characteristic (ROC) curve plots which two metrics across all classification probability thresholds?",
+    "options": [
+      "True Positive Rate (Recall/Sensitivity) on Y-axis vs False Positive Rate (1 − Specificity) on X-axis",
+      "Precision on Y-axis vs Accuracy on X-axis",
+      "Training Loss vs Number of Epochs",
+      "True Negative Rate vs F1-Score"
+    ],
+    "correctIndex": 0,
+    "explanation": "ROC plots TPR vs FPR. AUC = 1.0 is a perfect classifier; AUC = 0.5 is random guessing (diagonal line)."
+  },
+  {
+    "id": "t17-pyq-42",
+    "marks": 1,
+    "section": "ML / Imbalanced Learning PYQ",
+    "prompt": "[ML] What does SMOTE (Synthetic Minority Over-sampling Technique) do to handle class imbalance during training?",
+    "options": [
+      "Deletes all majority class records randomly",
+      "Generates synthetic minority-class samples by interpolating along line segments between existing minority k-nearest neighbors (applied ONLY to training folds to avoid leakage)",
+      "Converts classification into PCA",
+      "Sets all weights to zero"
+    ],
+    "correctIndex": 1,
+    "explanation": "SMOTE creates realistic interpolated minority points rather than exact duplicates (reducing overfitting compared to naive random oversampling). Never apply SMOTE before train/test split!"
+  },
+  {
+    "id": "t17-pyq-43",
+    "marks": 1,
+    "section": "ML / Regression Metrics PYQ",
+    "prompt": "[ML / Statistics] In regression evaluation, why is MAE (Mean Absolute Error) more robust to extreme outliers than MSE / RMSE (Mean Squared Error)?",
+    "options": [
+      "MSE squares residual errors, heavily magnifying large outlier deviations, whereas MAE weights all error magnitudes linearly",
+      "MAE ignores negative errors",
+      "MSE can be negative",
+      "MAE always equals R²"
+    ],
+    "correctIndex": 0,
+    "explanation": "Squaring residuals in MSE/RMSE amplifies outliers quadratically; MAE (L1 loss) scales linearly with error magnitude."
+  },
+  {
+    "id": "t17-pyq-44",
+    "marks": 1,
+    "section": "ML / Evaluation PYQ",
+    "prompt": "[ML] In medical cancer screening or critical banking fraud detection, missing an actual positive case (a False Negative) is far costlier than raising a False Alarm. Which metric should you primarily maximize?",
+    "options": [
+      "Recall (Sensitivity / True Positive Rate)",
+      "Specificity only",
+      "False Positive Rate",
+      "Training Time"
+    ],
+    "correctIndex": 0,
+    "explanation": "Recall = TP / (TP + FN). Minimizing False Negatives maximizes Recall. Conversely, for spam filters (where blocking a genuine important email = costly FP), prioritize Precision."
+  },
+  {
+    "id": "t17-pyq-45",
+    "marks": 1,
+    "section": "ML / Statistics PYQ",
+    "prompt": "[ML / Statistics] What does the Coefficient of Determination (R²) measure in Linear Regression, and why is Adjusted R² preferred when comparing models with different numbers of predictors?",
+    "options": [
+      "R² measures proportion of target variance explained by the model; plain R² never decreases when adding useless features, whereas Adjusted R² penalizes unnecessary predictors",
+      "R² always equals 1.0 for every dataset",
+      "Adjusted R² ignores the number of features",
+      "R² is used only for k-Means"
+    ],
+    "correctIndex": 0,
+    "explanation": "Adding random noise features artificially inflates R²; Adjusted R² adjusts for degrees of freedom and drops if a new feature fails to improve fit meaningfully."
+  },
+  {
+    "id": "t17-pyq-46",
+    "marks": 1,
+    "section": "ML / Data Leakage PYQ",
+    "prompt": "[ML Best Practice] Fitting a `StandardScaler` or `Imputer` on the ENTIRE dataset BEFORE splitting into Train and Test sets causes which fatal ML error?",
+    "options": [
+      "Data Leakage (test-set statistics leak into training, yielding overly optimistic validation scores)",
+      "Vanishing Gradients",
+      "Underfitting",
+      "Deadlock"
+    ],
+    "correctIndex": 0,
+    "explanation": "Always split Train/Test first, then `.fit_transform()` scalers/imputers on Train and `.transform()` only on Validation/Test (cleanly enforced via `sklearn.pipeline.Pipeline`)."
+  },
+  {
+    "id": "t17-pyq-47",
+    "marks": 1,
+    "section": "SIDBI Grade B IT Memory-Based (2M)",
+    "prompt": "[SIDBI Grade B IT Memory-Based] Which neural network architecture maintains a hidden state across time steps and is specifically designed for sequential / time-series data (e.g., stock prices, speech, text sequences)?",
+    "options": [
+      "Recurrent Neural Network (RNN / LSTM / GRU)",
+      "Single-Layer Perceptron",
+      "k-Means",
+      "Isolation Forest"
+    ],
+    "correctIndex": 0,
+    "explanation": "RNNs feed the hidden state h_{t-1} into step t to model temporal dependencies; LSTMs and GRUs add gating mechanisms (Forget/Input/Output gates) to solve RNN vanishing gradients over long sequences."
+  },
+  {
+    "id": "t17-pyq-48",
+    "marks": 1,
+    "section": "SIDBI Grade B IT Memory-Based (1M)",
+    "prompt": "[SIDBI Grade B IT Memory-Based] Which type of Deep Learning model (e.g., Diffusion models like Stable Diffusion / DALL-E, or GANs) is specifically designed to generate brand-new realistic images from a natural-language text prompt?",
+    "options": [
+      "Generative Neural Network (Generative AI)",
+      "Decision Tree Regressor",
+      "Apriori Association Miner",
+      "Naive Bayes Classifier"
+    ],
+    "correctIndex": 0,
+    "explanation": "Generative AI models (Diffusion models, GANs, VAEs, autoregressive Transformers) learn the underlying data distribution P(X) to synthesize novel images, text, audio, or code from prompts."
+  },
+  {
+    "id": "t17-pyq-49",
+    "marks": 2,
+    "section": "SIDBI IT 15M Calibration / GATE DA",
+    "prompt": "[GATE DA / SIDBI IT CNN] A 2D Convolutional layer takes a 32×32 single-channel input image and applies a 5×5 kernel with Stride S = 1 and Padding P = 0. What is the spatial dimension of the resulting output feature map?",
+    "options": [
+      "32 × 32",
+      "28 × 28",
+      "27 × 27",
+      "16 × 16"
+    ],
+    "correctIndex": 1,
+    "explanation": "CNN output size formula: floor((W − K + 2P) / S) + 1 = (32 − 5 + 0)/1 + 1 = 28. So the feature map is 28 × 28."
+  },
+  {
+    "id": "t17-pyq-50",
+    "marks": 1,
+    "section": "SIDBI IT 15M Calibration / Deep Learning",
+    "prompt": "[Deep Learning / SIDBI IT CNN] What are the two primary purposes of a Pooling Layer (such as 2×2 Max Pooling) inside a Convolutional Neural Network (CNN)?",
+    "options": [
+      "Spatial downsampling (reducing parameter count & computation) and providing local translation invariance",
+      "Adding raw RGB color channels",
+      "Replacing backpropagation with BFS",
+      "Converting images into SQL tables"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pooling shrinks spatial dimensions (H×W), reduces overfitting/compute, and retains dominant features invariant to small shifts."
+  },
+  {
+    "id": "t17-pyq-51",
+    "marks": 1,
+    "section": "SIDBI IT 15M Calibration / DL vs ML",
+    "prompt": "[SIDBI IT 15M Calibration] What is the MOST fundamental distinction between Classical Machine Learning and Deep Learning?",
+    "options": [
+      "Classical ML typically requires manual domain Feature Engineering and works well on small/medium tabular data; Deep Learning uses multi-layer neural networks to learn hierarchical feature representations AUTOMATICALLY from large unstructured data (images, audio, text)",
+      "Deep Learning cannot use GPUs",
+      "Classical ML always requires 100 million images",
+      "Deep Learning is not a subset of Artificial Intelligence"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hierarchy: AI ⊃ Machine Learning ⊃ Deep Learning. Classical ML excels on structured/tabular data with manual features; DL excels on massive unstructured data via automatic end-to-end representation learning."
+  },
+  {
+    "id": "t17-pyq-52",
+    "marks": 2,
+    "section": "GATE DA 2025 / Neural Networks",
+    "prompt": "[GATE DA 2025] Consider a fully connected Multi-Layer Perceptron (MLP) with 4 input neurons, 1 hidden layer of 5 neurons, and 2 output neurons (all hidden and output neurons include a bias term). What is the TOTAL number of trainable parameters (weights + biases)?",
+    "options": [
+      "30",
+      "35",
+      "37",
+      "42"
+    ],
+    "correctIndex": 2,
+    "explanation": "Layer 1 (4 -> 5): 4×5 weights + 5 biases = 25. Layer 2 (5 -> 2): 5×2 weights + 2 biases = 12. Total = 25 + 12 = 37 trainable parameters."
+  },
+  {
+    "id": "t17-pyq-53",
+    "marks": 1,
+    "section": "GATE DA 2024 / Deep Learning",
+    "prompt": "[GATE DA] Why is the ReLU activation function `f(x) = max(0, x)` strongly preferred over Sigmoid in deep hidden layers?",
+    "options": [
+      "Sigmoid's derivative maxes out at 0.25 and saturates near 0, causing Vanishing Gradients across deep layers; ReLU maintains a constant gradient of 1 for positive inputs and is computationally fast",
+      "ReLU outputs probabilities summing to 1",
+      "Sigmoid is non-differentiable everywhere",
+      "ReLU eliminates the need for backpropagation"
+    ],
+    "correctIndex": 0,
+    "explanation": "Max derivative of Sigmoid σ'(0) = 0.25 -> multiplying 0.25 across L layers vanishes exponentially! ReLU avoids positive-side saturation (Leaky ReLU/GELU fix the 'Dying ReLU' issue on x < 0)."
+  },
+  {
+    "id": "t17-pyq-54",
+    "marks": 1,
+    "section": "UGC NET / Deep Learning PYQ",
+    "prompt": "[UGC NET / DL] A single-layer linear Perceptron CANNOT learn which classic two-input Boolean function because its classes are not linearly separable?",
+    "options": [
+      "AND",
+      "OR",
+      "XOR",
+      "NAND"
+    ],
+    "correctIndex": 2,
+    "explanation": "Minsky & Papert (1969) proved a single linear hyperplane cannot separate XOR; adding at least one non-linear hidden layer (MLP) solves XOR easily."
+  },
+  {
+    "id": "t17-pyq-55",
+    "marks": 1,
+    "section": "Deep Learning / Regularization PYQ",
+    "prompt": "[Deep Learning] What does the 'Dropout' regularization technique do during neural network training?",
+    "options": [
+      "Permanently deletes half of the training dataset",
+      "Randomly zeroes out a fraction p of hidden neuron activations on each training step to prevent neuron co-adaptation and reduce overfitting (turned OFF at inference time)",
+      "Increases learning rate to infinity",
+      "Replaces Softmax with Linear Regression"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dropout acts like training an exponential ensemble of thinned sub-networks, dramatically curbing overfitting in dense layers."
+  },
+  {
+    "id": "t17-pyq-56",
+    "marks": 1,
+    "section": "Deep Learning / Transformers PYQ",
+    "prompt": "[Deep Learning / GenAI] What is the core mechanism introduced in the 2017 Transformer paper ('Attention Is All You Need') that allows parallel sequence processing and captures long-range token dependencies without recurrence?",
+    "options": [
+      "Scaled Dot-Product Self-Attention (Query, Key, Value)",
+      "Max-Pooling over 2D pixels",
+      "Bubble Sort",
+      "k-Means Centroids"
+    ],
+    "correctIndex": 0,
+    "explanation": "Self-Attention computes Attention(Q,K,V) = softmax(QK^T / √d_k) V, allowing every token to attend directly to every other token in parallel."
+  },
+  {
+    "id": "t17-pyq-57",
+    "marks": 1,
+    "section": "Deep Learning / GANs PYQ",
+    "prompt": "[Deep Learning / GenAI] In a Generative Adversarial Network (GAN, Ian Goodfellow), which two neural networks compete in a minimax zero-sum game?",
+    "options": [
+      "Encoder and Decoder",
+      "Generator (creates realistic synthetic data) and Discriminator (classifies real vs fake samples)",
+      "Actor and Critic",
+      "Producer and Consumer Queue"
+    ],
+    "correctIndex": 1,
+    "explanation": "The Generator tries to fool the Discriminator with synthetic samples while the Discriminator improves at spotting fakes until equilibrium."
+  },
+  {
+    "id": "t17-pyq-58",
+    "marks": 1,
+    "section": "Deep Learning / Optimization PYQ",
+    "prompt": "[Deep Learning] Which neural network training algorithm applies the Chain Rule of Calculus backward from the output loss to compute exact weight gradients across all hidden layers?",
+    "options": [
+      "Backpropagation",
+      "A* Search",
+      "Apriori Pruning",
+      "Kruskal's MST"
+    ],
+    "correctIndex": 0,
+    "explanation": "Backpropagation computes ∂L/∂W efficiently via reverse-mode automatic differentiation (Chain Rule), which optimizers like SGD or Adam then use to update weights."
+  },
+  {
+    "id": "t17-pyq-59",
+    "marks": 1,
+    "section": "Deep Learning / Output Layers PYQ",
+    "prompt": "[Deep Learning] For a 10-class image classification neural network (mutually exclusive classes), which output-layer activation function and loss function pair is the standard choice?",
+    "options": [
+      "Softmax activation + Categorical Cross-Entropy loss",
+      "Linear activation + Mean Squared Error",
+      "ReLU activation + Gini Impurity",
+      "Step function + Euclidean Distance"
+    ],
+    "correctIndex": 0,
+    "explanation": "Softmax converts raw logits into a valid probability distribution summing to 1 across the 10 classes, paired with Categorical Cross-Entropy loss."
+  },
+  {
+    "id": "t17-pyq-60",
+    "marks": 1,
+    "section": "Deep Learning / Transfer Learning PYQ",
+    "prompt": "[Deep Learning] Reusing a deep neural network pre-trained on a massive dataset (e.g., ImageNet or a foundation LLM) and fine-tuning its top layers on a smaller domain-specific dataset is called:",
+    "options": [
+      "Transfer Learning",
+      "Data Imputation",
+      "Alpha-Beta Pruning",
+      "Bagging"
+    ],
+    "correctIndex": 0,
+    "explanation": "Transfer Learning slashes data requirements and GPU training cost by leveraging general-purpose representations learned on massive corpora."
+  }
+]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

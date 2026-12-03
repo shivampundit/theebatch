@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch 8: DBMS &amp; RDBMS (Complete Govt-Exam Syllabus + 60 Real PYQs) — SIDBI IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .prose p { line-height: 1.75; margin-bottom: 0.9rem; font-size: 0.98rem; }
+    .prose h3 { margin-top: 1.35rem; margin-bottom: 0.45rem; font-size: 1.14rem; color: var(--primary, #1d4ed8); }
+    .exam-box { background: #fffbeb; border: 1px solid #fcd34d; border-left: 5px solid #d97706; border-radius: 8px; padding: 0.95rem 1.15rem; margin: 1rem 0; color: #1e293b; }
+    .exam-box strong { color: #92400e; }
+    .formula-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 0.85rem 1.1rem; margin: 0.85rem 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.55rem; }
+    .svg-wrap { background: #ffffff; border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 1rem; margin: 1rem 0; overflow-x: auto; }
+    .svg-caption { font-size: 0.84rem; color: var(--text-muted, #475569); margin-top: 0.5rem; text-align: center; }
+    [data-theme="dark"] .formula-box { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+    [data-theme="dark"] .exam-box { background: #451a03; border-color: #b45309; color: #fef3c7; }
+    [data-theme="dark"] .exam-box strong { color: #fcd34d; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#syllabus-tracker" class="active">25 IT Topics</a></li>
+          <li><a href="../index.html#phase1-hub">Phase I &amp; Paper II</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+          <li><a href="../index.html#mocks-hub">Mock Engine</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-grid">
+      <aside class="sidebar" aria-label="Chapter Table of Contents">
+        <p class="sidebar-title">Topic 8 &bull; Govt-Exam Edition</p>
+        <ul class="toc-list">
+          <li><a href="#sec-8-1" class="active">8.1 Architecture, ER Model &amp; Keys</a></li>
+          <li><a href="#sec-8-2">8.2 Relational Algebra &amp; Calculus</a></li>
+          <li><a href="#sec-8-3">8.3 SQL: DDL/DML/TCL, Joins &amp; NULLs</a></li>
+          <li><a href="#sec-8-4">8.4 FDs, Candidate Keys &amp; Normalization (SVG)</a></li>
+          <li><a href="#sec-8-5">8.5 ACID, Serializability, 2PL &amp; Isolation</a></li>
+          <li><a href="#sec-8-6">8.6 Crash Recovery, WAL &amp; ARIES</a></li>
+          <li><a href="#sec-8-7">8.7 Indexing, B-Tree &amp; B+ Tree Order (SVG)</a></li>
+          <li><a href="#sec-8-8">8.8 60 Real Unmodified PYQs (CBT)</a></li>
+        </ul>
+        <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:0.5rem;">
+          <button type="button" class="btn btn-primary btn-sm" data-chapter-complete="it-08">Mark Chapter Complete</button>
+          <a class="btn btn-secondary btn-sm" href="cluster1-ch07-operating-systems.html">&larr; Prev: Ch 7 Operating Systems</a>
+          <a class="btn btn-secondary btn-sm" href="cluster2-ch09-networking.html">Next: Ch 9 Computer Networking &rarr;</a>
+        </div>
+      </aside>
+
+      <main class="main-content prose" id="top">
+        <section class="card">
+          <div class="pill-row">
+            <span class="badge badge-info">Cluster 2: Systems, Data, Networks &amp; Security</span>
+            <span class="badge badge-warn">Topic 8 of 25 &bull; Complete Govt-Exam CS Edition</span>
+            <span class="badge badge-live">60 Real Unmodified PYQs Included</span>
+          </div>
+          <h1 style="margin:0 0 0.5rem;font-size:1.85rem;">Chapter 8: Database Management Systems (DBMS &amp; RDBMS)</h1>
+          <p style="margin:0;color:var(--text-muted);">
+            <strong>100% Pure Govt-Exam CS Coverage (Zero Fluff):</strong> Mapped directly to <strong>GATE CS, UGC NET CS (incl. Jan &amp; June 2026), ISRO Scientist CS (incl. Oct 2025), CIL MT, NIELIT/NIC, UPPCL AE, KVS PGT, Bihar STET, IBPS SO IT, and SIDBI IT</strong>. Covers ANSI/SPARC 3-Schema &amp; Data Independence, ER-to-Relational Mapping &amp; Keys, Relational Algebra &amp; TRC/DRC, SQL Clauses/Joins/3-Valued NULL Logic, Armstrong's Axioms, Candidate Key Finding, Lossless &amp; Dependency-Preserving Decompositions, 1NF&ndash;5NF &amp; BCNF, ACID &amp; Conflict/View Serializability, 2PL/Strict/Rigorous/Timestamp/Thomas Write Rule, Wait-Die vs Wound-Wait, SQL Isolation Levels, WAL/Checkpoints/ARIES Recovery, Primary/Clustering/Secondary Indexing, and B-Tree vs B+ Tree Order Calculations + <strong>60 Real Unmodified PYQs</strong>.
+          </p>
+
+          <div class="exam-box" style="margin-top:0.9rem;margin-bottom:0;">
+            <strong>What Govt IT Exams Actually Ask From Topic 8 (DBMS &amp; RDBMS):</strong><br>
+            &bull; <strong>ER &amp; Relational Model:</strong> Minimum tables from ER diagram (1:N merges into N-side; M:N &amp; multivalued attributes need own tables), Referential integrity <code>&Pi;_B(r1) &minus; &Pi;_C(r2) = &empty;</code>, Natural join max tuples (<code>|R|&times;|S|</code> vs key-bounded <code>|S|</code>), RA Division for "all" queries.<br>
+            &bull; <strong>Normalization (Guaranteed 2&ndash;3 Qs):</strong> Candidate key count via attribute closure, binary relation is ALWAYS in BCNF, 3NF always gives lossless + dependency-preserving decomposition whereas BCNF guarantees lossless ONLY, 1NF/2NF/3NF/BCNF/4NF/5NF definitions.<br>
+            &bull; <strong>Transactions &amp; Concurrency:</strong> Precedence graph cycle check, Blind Write for View-but-not-Conflict serializability, <code>Strict &sub; Cascadeless &sub; Recoverable</code>, Strict vs Rigorous 2PL, Basic TO (deadlock-free) vs Thomas Write Rule (view serializable), SQL Isolation Levels, Checkpoint Undo/Redo lists &amp; ARIES (Analysis &rarr; Redo &rarr; Undo).<br>
+            &bull; <strong>Indexing &amp; B+ Trees:</strong> Primary (key+ordered) vs Clustering (non-key+ordered) vs Secondary (non-ordered, dense), exact B+ tree internal node order <code>p&middot;B + (p&minus;1)&middot;K &le; D</code> and leaf node order <code>B + L(K+R) &le; D</code>.
+          </div>
+        </section>
+
+        <!-- ==================== 8.1 ==================== -->
+        <section id="sec-8-1" class="card">
+          <div class="card-header">
+            <h2 class="card-title">8.1 ANSI/SPARC 3-Schema Architecture, ER Model &amp; Keys</h2>
+            <span class="badge badge-info">Design Foundations</span>
+          </div>
+          <ul>
+            <li><strong>Three-Schema Architecture:</strong> (1) <strong>External (View) Level</strong> — user-specific views; (2) <strong>Conceptual (Logical) Level</strong> — entire database schema (tables, types, constraints); (3) <strong>Internal (Physical) Level</strong> — disk blocks, indexes, B+ trees, storage layout.</li>
+            <li><strong>Data Independence:</strong> <strong>Logical Data Independence</strong> = changing Conceptual schema without breaking External views/apps (harder); <strong>Physical Data Independence</strong> = changing Internal storage without changing Conceptual schema (easier).</li>
+            <li><strong>ER-to-Relational Minimum Table Rules:</strong>
+              <ul>
+                <li>Each Strong Entity &rarr; 1 table. Weak Entity (double rectangle) + Identifying Relationship (double diamond) &rarr; merged into 1 table containing Owner PK + Partial Key (dashed underline).</li>
+                <li><strong>1:1 Relationship:</strong> 2 tables (or 1 merged table if total participation on both sides).</li>
+                <li><strong>1:N Relationship:</strong> 2 tables (place PK of <code>1</code>-side as FK in <code>N</code>-side).</li>
+                <li><strong>M:N Relationship:</strong> Always requires a separate 3rd junction table (PK = composite of both FKs).</li>
+                <li><strong>Multivalued Attribute (double oval):</strong> Always requires its own separate table (Entity PK + attribute).</li>
+              </ul>
+            </li>
+            <li><strong>Keys Hierarchy:</strong> <strong>Primary Key &sub; Candidate Keys &sub; Superkeys</strong>. <strong>Alternate Key</strong> = Candidate key not chosen as PK. <strong>Foreign Key</strong> enforces <strong>Referential Integrity</strong> (<code>&Pi;_FK(child) &minus; &Pi;_PK(parent) = &empty;</code> for non-NULL values; actions: <code>ON DELETE CASCADE / SET NULL / RESTRICT</code>).</li>
+          </ul>
+        </section>
+
+        <!-- ==================== 8.2 ==================== -->
+        <section id="sec-8-2" class="card">
+          <div class="card-header">
+            <h2 class="card-title">8.2 Relational Algebra &amp; Relational Calculus</h2>
+            <span class="badge badge-info">Query Theory</span>
+          </div>
+          <ul>
+            <li><strong>Relational Algebra (Procedural):</strong> 6 Fundamental operators — Selection (<code>&sigma;</code>, filters rows), Projection (<code>&pi;</code>, selects columns &amp; removes duplicates), Cartesian Product (<code>&times;</code>), Union (<code>&cup;</code>), Set Difference (<code>&minus;</code>), Rename (<code>&rho;</code>).</li>
+            <li><strong>Derived RA Operators:</strong> Intersection (<code>R &cap; S = R &minus; (R &minus; S)</code>), Theta/Equi/Natural Join (<code>&bowtie;</code> = projection + filtered Cartesian product), Outer Joins (Left/Right/Full), <strong>Division (<code>&divide;</code>)</strong> for universal ("for all") queries.</li>
+            <li><strong>Relational Calculus (Non-Procedural / Declarative):</strong> <strong>Tuple Relational Calculus (TRC)</strong> <code>{ t | P(t) }</code> and <strong>Domain Relational Calculus (DRC)</strong> <code>{ &lt;x1..xn&gt; | P(x1..xn) }</code>. Safe TRC, safe DRC, and basic RA have the <strong>exact same expressive power</strong> (Codd's Theorem).</li>
+          </ul>
+        </section>
+
+        <!-- ==================== 8.3 ==================== -->
+        <section id="sec-8-3" class="card">
+          <div class="card-header">
+            <h2 class="card-title">8.3 SQL: DDL/DML/DCL/TCL, Clause Order, Aggregates &amp; NULL Logic</h2>
+            <span class="badge badge-info">SQL Precision</span>
+          </div>
+          <ul>
+            <li><strong>Command Categories:</strong> <strong>DDL</strong> (<code>CREATE, ALTER, DROP, TRUNCATE</code> — auto-commit), <strong>DML</strong> (<code>SELECT, INSERT, UPDATE, DELETE</code>), <strong>DCL</strong> (<code>GRANT, REVOKE</code>), <strong>TCL</strong> (<code>COMMIT, ROLLBACK, SAVEPOINT</code>).</li>
+            <li><strong>DELETE vs TRUNCATE vs DROP:</strong> <code>DELETE</code> (DML, row-by-row, supports <code>WHERE</code> &amp; rollback, fires triggers); <code>TRUNCATE</code> (DDL, removes all rows fast, keeps schema); <code>DROP</code> (DDL, removes schema + data + indexes).</li>
+            <li><strong>Logical Clause Execution Order:</strong> <code>FROM &rarr; WHERE &rarr; GROUP BY &rarr; HAVING &rarr; SELECT &rarr; DISTINCT &rarr; ORDER BY &rarr; LIMIT</code>.</li>
+            <li><strong>Aggregates &amp; 3-Valued NULL Logic:</strong> <code>COUNT(*)</code> counts NULL rows; <code>COUNT(col), SUM, AVG, MIN, MAX</code> ignore NULLs. Any comparison with NULL (<code>NULL = NULL</code>) yields <code>UNKNOWN</code> — always use <code>IS NULL</code> / <code>IS NOT NULL</code>. <code>UNION</code> removes duplicates; <code>UNION ALL</code> keeps duplicates.</li>
+          </ul>
+        </section>
+
+        <!-- ==================== 8.4 ==================== -->
+        <section id="sec-8-4" class="card">
+          <div class="card-header">
+            <h2 class="card-title">8.4 Functional Dependencies, Candidate Keys &amp; Normalization (1NF&ndash;5NF)</h2>
+            <span class="badge badge-warn">Highest-Weightage DBMS Topic</span>
+          </div>
+          <ul>
+            <li><strong>Armstrong's Axioms:</strong> <strong>Reflexivity</strong> (<code>Y &sube; X &rArr; X &rarr; Y</code>), <strong>Augmentation</strong> (<code>X &rarr; Y &rArr; XZ &rarr; YZ</code>), <strong>Transitivity</strong> (<code>X &rarr; Y, Y &rarr; Z &rArr; X &rarr; Z</code>). Derived: Union, Decomposition, Pseudo-transitivity.</li>
+            <li><strong>Finding All Candidate Keys (Essential Method):</strong> Attributes NEVER appearing on any RHS of FDs are <em>essential</em> (must be in every CK). Compute closure of essential attributes; if it covers all attributes, that's the unique CK. Otherwise, expand minimally with remaining attributes and swap equivalent RHS/LHS pairs.</li>
+            <li><strong>Decomposition Properties:</strong>
+              <ul>
+                <li><strong>Lossless-Join (Binary):</strong> <code>(R1 &cap; R2) &rarr; R1</code> OR <code>(R1 &cap; R2) &rarr; R2</code> (common attributes must be a superkey of at least one sub-relation).</li>
+                <li><strong>Dependency Preserving:</strong> <code>(F1 &cup; F2 &cup; ... &cup; Fk)+ = F+</code> (no cross-table joins needed to verify FDs).</li>
+                <li><strong>Golden Theorem:</strong> Every relation can ALWAYS be decomposed into <strong>3NF</strong> with BOTH Lossless-Join AND Dependency Preservation. Decomposition into <strong>BCNF</strong> is ALWAYS Lossless, but <strong>NOT always Dependency-Preserving</strong>.</li>
+              </ul>
+            </li>
+          </ul>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 245" width="100%" role="img" aria-label="Database Normalization Hierarchy 1NF to 5NF">
+              <rect x="0" y="0" width="820" height="245" fill="#f8fafc" rx="10"/>
+              <text x="410" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">Normalization Hierarchy: 1NF &rarr; 2NF &rarr; 3NF &rarr; BCNF &rarr; 4NF &rarr; 5NF</text>
+
+              <!-- Boxes -->
+              <rect x="16" y="48" width="122" height="122" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+              <text x="77" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#0369a1">1NF</text>
+              <text x="77" y="92" text-anchor="middle" font-size="10" fill="#0f172a">Atomic / Scalar</text>
+              <text x="77" y="106" text-anchor="middle" font-size="10" fill="#0f172a">values only</text>
+              <text x="77" y="132" text-anchor="middle" font-size="9.5" fill="#475569">No multivalued</text>
+              <text x="77" y="145" text-anchor="middle" font-size="9.5" fill="#475569">attributes</text>
+
+              <rect x="150" y="48" width="122" height="122" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+              <text x="211" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">2NF</text>
+              <text x="211" y="92" text-anchor="middle" font-size="10" fill="#0f172a">No Partial</text>
+              <text x="211" y="106" text-anchor="middle" font-size="10" fill="#0f172a">Dependency</text>
+              <text x="211" y="132" text-anchor="middle" font-size="9.5" fill="#475569">Proper subset of</text>
+              <text x="211" y="145" text-anchor="middle" font-size="9.5" fill="#475569">CK &rarr; non-prime</text>
+
+              <rect x="284" y="48" width="126" height="122" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+              <text x="347" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">3NF</text>
+              <text x="347" y="92" text-anchor="middle" font-size="10" fill="#0f172a">No Transitive Dep</text>
+              <text x="347" y="108" text-anchor="middle" font-size="9.5" fill="#166534">X is SK OR Y prime</text>
+              <text x="347" y="134" text-anchor="middle" font-size="9.2" font-weight="700" fill="#15803d">&#10003; Always Lossless</text>
+              <text x="347" y="148" text-anchor="middle" font-size="9.2" font-weight="700" fill="#15803d">&#10003; Always Dep-Pres</text>
+
+              <rect x="422" y="48" width="128" height="122" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+              <text x="486" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">BCNF</text>
+              <text x="486" y="92" text-anchor="middle" font-size="10" fill="#0f172a">Every FD X &rarr; Y:</text>
+              <text x="486" y="108" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">X MUST be SK</text>
+              <text x="486" y="134" text-anchor="middle" font-size="9.2" font-weight="700" fill="#15803d">&#10003; Always Lossless</text>
+              <text x="486" y="148" text-anchor="middle" font-size="9.2" font-weight="700" fill="#dc2626">&#10007; May lose FDs</text>
+
+              <rect x="562" y="48" width="118" height="122" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+              <text x="621" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#5b21b6">4NF</text>
+              <text x="621" y="92" text-anchor="middle" font-size="10" fill="#0f172a">No non-trivial</text>
+              <text x="621" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#5b21b6">MVD (X &rarr;&rarr; Y)</text>
+              <text x="621" y="132" text-anchor="middle" font-size="9.5" fill="#475569">unless X is</text>
+              <text x="621" y="145" text-anchor="middle" font-size="9.5" fill="#475569">Superkey</text>
+
+              <rect x="692" y="48" width="112" height="122" rx="8" fill="#fce7f3" stroke="#db2777" stroke-width="1.8"/>
+              <text x="748" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#9d174d">5NF (PJNF)</text>
+              <text x="748" y="92" text-anchor="middle" font-size="10" fill="#0f172a">No non-trivial</text>
+              <text x="748" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#9d174d">Join Dep (JD)</text>
+              <text x="748" y="132" text-anchor="middle" font-size="9.5" fill="#475569">implied by</text>
+              <text x="748" y="145" text-anchor="middle" font-size="9.5" fill="#475569">Candidate Keys</text>
+
+              <rect x="16" y="186" width="788" height="44" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+              <text x="410" y="205" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">GATE / NET Shortcut Rules: (1) Every 2-attribute table is ALWAYS in BCNF. (2) If all attributes are Prime, table is at least in 3NF.</text>
+              <text x="410" y="222" text-anchor="middle" font-size="10" fill="#475569">(3) If no composite CK exists (all CKs are single-attribute), table is automatically in 2NF.</text>
+            </svg>
+            <p class="svg-caption">Figure 8.1: Complete Normalization Hierarchy (1NF &ndash; 5NF) &amp; Decomposition Guarantees.</p>
+          </div>
+        </section>
+
+        <!-- ==================== 8.5 ==================== -->
+        <section id="sec-8-5" class="card">
+          <div class="card-header">
+            <h2 class="card-title">8.5 Transactions, ACID, Serializability, Concurrency Control &amp; Isolation</h2>
+            <span class="badge badge-warn">GATE / UGC NET Core</span>
+          </div>
+          <ul>
+            <li><strong>ACID:</strong> <strong>Atomicity</strong> (all-or-nothing — Recovery Manager), <strong>Consistency</strong> (invariants preserved), <strong>Isolation</strong> (concurrent execution looks serial — Concurrency Control), <strong>Durability</strong> (committed writes persist — WAL/Recovery).</li>
+            <li><strong>Schedules Hierarchy:</strong>
+              <ul>
+                <li><strong>Conflict Serializable &sub; View Serializable:</strong> Tested via <strong>Precedence Graph</strong> (edges for RW, WR, WW conflicts on same item; acyclic &hArr; conflict serializable; topological sort gives serial order). View serializability testing is <strong>NP-Complete</strong>; any view-but-not-conflict schedule has a <strong>Blind Write</strong>.</li>
+                <li><strong>Strict &sub; Cascadeless (ACA) &sub; Recoverable:</strong> Recoverable = reader commits AFTER writer commits; Cascadeless = reads ONLY committed data (no Dirty Reads); Strict = neither reads NOR overwrites uncommitted data.</li>
+              </ul>
+            </li>
+            <li><strong>Concurrency Control Protocols:</strong>
+              <ul>
+                <li><strong>Basic 2PL:</strong> Growing phase (acquire only) &rarr; Shrinking phase (release only). Ensures conflict serializability, but can suffer <strong>deadlocks</strong> and cascading aborts.</li>
+                <li><strong>Conservative 2PL:</strong> Acquires ALL locks upfront &rarr; <strong>deadlock-free</strong>.</li>
+                <li><strong>Strict 2PL:</strong> Holds all <strong>Exclusive (X)</strong> locks until commit/abort &rarr; strict &amp; cascadeless.</li>
+                <li><strong>Rigorous 2PL:</strong> Holds <strong>ALL (S &amp; X)</strong> locks until commit/abort &rarr; serial order = commit order.</li>
+                <li><strong>Basic Timestamp Ordering (BTO):</strong> Conflict serializable AND <strong>deadlock-free</strong> (aborts conflicting transaction; can starve).</li>
+                <li><strong>Thomas Write Rule:</strong> Ignores obsolete writes &rarr; allows <strong>View-Serializable</strong> (non-conflict-serializable) schedules.</li>
+                <li><strong>Deadlock Prevention:</strong> <strong>Wait-Die</strong> (non-preemptive: older waits, younger dies) vs <strong>Wound-Wait</strong> (preemptive: older wounds younger, younger waits).</li>
+              </ul>
+            </li>
+          </ul>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>SQL Isolation Level</th>
+                  <th>Dirty Read (W-R)</th>
+                  <th>Non-Repeatable Read (R-W)</th>
+                  <th>Phantom Read</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>READ UNCOMMITTED</strong></td><td>Possible</td><td>Possible</td><td>Possible</td></tr>
+                <tr><td><strong>READ COMMITTED</strong></td><td>Prevented</td><td>Possible</td><td>Possible</td></tr>
+                <tr><td><strong>REPEATABLE READ</strong></td><td>Prevented</td><td>Prevented</td><td>Possible</td></tr>
+                <tr><td><strong>SERIALIZABLE</strong></td><td>Prevented</td><td>Prevented</td><td>Prevented</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== 8.6 ==================== -->
+        <section id="sec-8-6" class="card">
+          <div class="card-header">
+            <h2 class="card-title">8.6 Crash Recovery: WAL, Checkpointing &amp; ARIES</h2>
+            <span class="badge badge-info">Recovery Manager</span>
+          </div>
+          <ul>
+            <li><strong>Write-Ahead Logging (WAL):</strong> Log record MUST be written to stable disk BEFORE the modified data page is flushed to disk.</li>
+            <li><strong>Deferred vs Immediate Update:</strong> Deferred modification writes to disk only after commit (NO UNDO needed, only REDO). Immediate modification allows writing before commit (needs BOTH UNDO for uncommitted &amp; REDO for committed transactions).</li>
+            <li><strong>Checkpointing Rule:</strong> Transactions committed <em>before</em> checkpoint need neither UNDO nor REDO; committed <em>after</em> checkpoint need <strong>REDO</strong>; active/uncommitted at crash need <strong>UNDO</strong>.</li>
+            <li><strong>ARIES Recovery (STEAL / NO-FORCE, Repeating History):</strong> Runs in exact 3 phases: <strong>(1) Analysis</strong> &rarr; <strong>(2) Redo</strong> &rarr; <strong>(3) Undo</strong> (writes Compensation Log Records / CLRs so undo is never repeated on double-crash).</li>
+          </ul>
+        </section>
+
+        <!-- ==================== 8.7 ==================== -->
+        <section id="sec-8-7" class="card">
+          <div class="card-header">
+            <h2 class="card-title">8.7 File Organization, Indexing, B-Trees &amp; B+ Trees</h2>
+            <span class="badge badge-warn">Guaranteed B+ Tree Numerical</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Index Type</th>
+                  <th>Data File Ordering</th>
+                  <th>Field Type</th>
+                  <th>Dense or Sparse?</th>
+                  <th>Max per Table</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Primary Index</strong></td><td>Ordered (Sorted)</td><td>Key (Unique)</td><td>Sparse (1 entry/block)</td><td>At most 1</td></tr>
+                <tr><td><strong>Clustering Index</strong></td><td>Ordered (Sorted)</td><td>Non-Key (Duplicates)</td><td>Sparse (1 entry/distinct val)</td><td>At most 1</td></tr>
+                <tr><td><strong>Secondary Index</strong></td><td>Unordered (on this field)</td><td>Key or Non-Key</td><td>Always <strong>Dense</strong></td><td>Many</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 235" width="100%" role="img" aria-label="B+ Tree Internal vs Leaf Node Structure and Order Formulas">
+              <rect x="0" y="0" width="820" height="235" fill="#f8fafc" rx="10"/>
+              <text x="410" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">B+ Tree Node Architecture &amp; GATE/NET Order Calculation Formulas</text>
+
+              <!-- Internal Node -->
+              <rect x="24" y="42" width="372" height="174" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+              <text x="210" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Internal (Non-Leaf) Node &mdash; Order p</text>
+              <rect x="44" y="76" width="44" height="30" fill="#dbeafe" stroke="#2563eb"/>
+              <text x="66" y="95" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">P₁</text>
+              <rect x="88" y="76" width="52" height="30" fill="#fef3c7" stroke="#d97706"/>
+              <text x="114" y="95" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">K₁</text>
+              <rect x="140" y="76" width="44" height="30" fill="#dbeafe" stroke="#2563eb"/>
+              <text x="162" y="95" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">P₂</text>
+              <rect x="184" y="76" width="52" height="30" fill="#fef3c7" stroke="#d97706"/>
+              <text x="210" y="95" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">...</text>
+              <rect x="236" y="76" width="56" height="30" fill="#fef3c7" stroke="#d97706"/>
+              <text x="264" y="95" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">K_(p-1)</text>
+              <rect x="292" y="76" width="44" height="30" fill="#dbeafe" stroke="#2563eb"/>
+              <text x="314" y="95" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">P_p</text>
+
+              <text x="210" y="128" text-anchor="middle" font-size="10.5" fill="#dc2626" font-weight="700">NO Record Pointers in B+ Tree Internal Nodes!</text>
+              <rect x="44" y="140" width="332" height="32" rx="5" fill="#eff6ff" stroke="#2563eb"/>
+              <text x="210" y="160" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">p &middot; B + (p &minus; 1) &middot; K &le; Block Size (D)</text>
+              <text x="210" y="194" text-anchor="middle" font-size="10" fill="#475569">Max Children = p  |  Max Keys = p &minus; 1  |  Min Children = &lceil;p/2&rceil;</text>
+
+              <!-- Leaf Node -->
+              <rect x="424" y="42" width="372" height="174" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+              <text x="610" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Leaf Node &mdash; Order p_leaf (Linked List)</text>
+              <rect x="444" y="76" width="64" height="30" fill="#dcfce7" stroke="#16a34a"/>
+              <text x="476" y="95" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">K₁, R₁</text>
+              <rect x="508" y="76" width="64" height="30" fill="#dcfce7" stroke="#16a34a"/>
+              <text x="540" y="95" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">K₂, R₂</text>
+              <rect x="572" y="76" width="44" height="30" fill="#f1f5f9" stroke="#64748b"/>
+              <text x="594" y="95" text-anchor="middle" font-size="10" fill="#334155">...</text>
+              <rect x="616" y="76" width="76" height="30" fill="#dcfce7" stroke="#16a34a"/>
+              <text x="654" y="95" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">K_L, R_L</text>
+              <rect x="692" y="76" width="80" height="30" fill="#dbeafe" stroke="#2563eb"/>
+              <text x="732" y="95" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e3a8a">Next Leaf &rarr;</text>
+
+              <text x="610" y="128" text-anchor="middle" font-size="10.5" fill="#166534" font-weight="700">Contains ALL keys + Record Pointers + 1 Next-Leaf Ptr</text>
+              <rect x="444" y="140" width="332" height="32" rx="5" fill="#f0fdf4" stroke="#16a34a"/>
+              <text x="610" y="160" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">B + p_leaf &middot; (K + R) &le; Block Size (D)</text>
+              <text x="610" y="194" text-anchor="middle" font-size="10" fill="#475569">B = Block Ptr | K = Key Size | R = Record Ptr | Linked for Range Scans</text>
+            </svg>
+            <p class="svg-caption">Figure 8.2: B+ Tree Internal vs Leaf Node Layout &amp; Exact Capacity Formulas (Compare B-Tree: p&middot;B + (p&minus;1)(K+R) &le; D).</p>
+          </div>
+        </section>
+
+        <!-- ==================== 8.8: 60 REAL PYQs ==================== -->
+        <section id="sec-8-8" class="card">
+          <div class="card-header">
+            <h2 class="card-title">8.8 60 Real, Unmodified Govt-Exam PYQs (GATE, UGC NET, ISRO, CIL MT, UPPCL, KVS, Bihar STET)</h2>
+            <span class="badge badge-live">60 Authentic PYQs &bull; Interactive CBT</span>
+          </div>
+          <p style="margin-bottom:0.85rem;color:var(--text-muted);">
+            All <strong>60 questions</strong> below are authentic, unmodified govt-exam PYQs (<strong>GATE CS 2010&ndash;2021, UGC NET CS 2017&ndash;June 2026, ISRO Scientist CS 2015&ndash;Oct 2025, CIL MT 2020, UPPCL AE, KVS PGT, Bihar STET Nov 2025, BSNL JTO, LMRC AM IT, Beltron, IBPS SO</strong>) covering all 7 DBMS &amp; RDBMS syllabus areas with original options preserved and step-by-step explanations.
+          </p>
+          <div id="ch08-mcq-root"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <footer class="footer">
+    SIDBI Grade A/B (IT Stream) 2026 &mdash; Topic 8: DBMS &amp; RDBMS (Complete Govt-Exam Syllabus + 60 Real PYQs)
+  </footer>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.SIDBIPortal && window.SIDBIPortal.initMCQEngine) {
+        window.SIDBIPortal.initMCQEngine({
+          mountId: 'ch08-mcq-root',
+          quizId: 'sidbi-it-2026-t08-dbms-60pyq',
+          title: 'Topic 8: DBMS & RDBMS — 60 Real Govt-Exam PYQs (GATE / UGC NET / ISRO / CIL MT)',
+          shuffleOptions: false,
+          questions: [
+  {
+    "id": "t8-pyq-01",
+    "marks": 1,
+    "section": "ISRO Scientist CS 2018",
+    "prompt": "[ISRO Scientist CS 2018] Immunity of the external schemas (or application programs) to changes in the conceptual schema is referred to as:",
+    "options": [
+      "Physical Data Independence",
+      "Logical Data Independence",
+      "Both Physical and Logical Data Independence",
+      "Referential Independence"
+    ],
+    "correctIndex": 1,
+    "explanation": "Logical Data Independence is the ability to modify the conceptual (logical) schema without changing external views or application programs. Physical Data Independence insulates the conceptual schema from internal storage changes."
+  },
+  {
+    "id": "t8-pyq-02",
+    "marks": 1,
+    "section": "Bihar STET CS Nov 2025",
+    "prompt": "[Bihar STET CS Nov 2025] Which of the following refers to the level of data abstraction in the ANSI/SPARC Three-Schema Architecture that describes exactly how data is actually stored on disk?",
+    "options": [
+      "Conceptual Level",
+      "Physical (Internal) Level",
+      "View (External) Level",
+      "Logical Level"
+    ],
+    "correctIndex": 1,
+    "explanation": "The Internal/Physical level is the lowest level of abstraction in ANSI/SPARC, describing physical storage structures, file organizations, and access paths."
+  },
+  {
+    "id": "t8-pyq-03",
+    "marks": 1,
+    "section": "ISRO ICRB Oct 2025 / UPPCL AE",
+    "prompt": "[ISRO ICRB Scientist CS Oct 2025] Let A and B be two entities in an E-R diagram with simple single-valued attributes. R1 and R2 are two relationships between A and B: R1 is one-to-many from A to B, and R2 is many-to-many from A to B (neither has its own attributes). What is the minimum number of tables required in the relational model?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "correctIndex": 1,
+    "explanation": "Entity A needs 1 table; Entity B absorbs the 1:N relationship R1 (by adding A's PK as FK in B) = 1 table; M:N relationship R2 MUST have its own separate junction table = 1 table. Minimum total = 3 tables."
+  },
+  {
+    "id": "t8-pyq-04",
+    "marks": 1,
+    "section": "UGC NET CS Dec 2019",
+    "prompt": "[UGC NET CS Dec 2019] An E-R diagram has two strong entities R1 and R2 connected by a 1:N relationship, and entity R1 has one multivalued attribute B. What is the minimum number of tables required to convert this E-R diagram into a relational database?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "correctIndex": 1,
+    "explanation": "1:N relationship merges into the N-side entity (2 tables for R1 and R2), and the multivalued attribute B requires 1 separate table (PK of R1 + B) ⇒ Total = 3 tables."
+  },
+  {
+    "id": "t8-pyq-05",
+    "marks": 1,
+    "section": "GATE CS 2012",
+    "prompt": "[GATE CS 2012] Suppose R1(A, B) and R2(C, D) are two relation schemas with instances r1 and r2. Attribute B in R1 is a foreign key referencing primary key C in R2. If r1 and r2 satisfy referential integrity constraints (and B has no NULLs), which of the following is ALWAYS TRUE?",
+    "options": [
+      "Π_B(r1) − Π_C(r2) = ∅",
+      "Π_C(r2) − Π_B(r1) = ∅",
+      "Π_B(r1) = Π_C(r2)",
+      "Π_B(r1) ∩ Π_C(r2) = ∅"
+    ],
+    "correctIndex": 0,
+    "explanation": "Referential integrity mandates that every non-NULL foreign key value in r1.B must exist in r2.C, i.e., Π_B(r1) ⊆ Π_C(r2), which is equivalent to Π_B(r1) − Π_C(r2) = ∅."
+  },
+  {
+    "id": "t8-pyq-06",
+    "marks": 1,
+    "section": "UGC NET CS Nov 2017",
+    "prompt": "[UGC NET CS Nov 2017] Match the following integrity constraints with respect to RDBMS:\n(A) Entity integrity — (1) Enforces specific business rules outside entity/domain\n(B) Domain integrity — (2) Rows cannot be deleted if referenced by other records\n(C) Referential integrity — (3) Enforces valid data type/range entries for a column\n(D) User-defined integrity — (4) No duplicate rows / no NULL primary key in a table",
+    "options": [
+      "A-3, B-4, C-1, D-2",
+      "A-4, B-3, C-2, D-1",
+      "A-4, B-2, C-3, D-1",
+      "A-2, B-3, C-4, D-1"
+    ],
+    "correctIndex": 1,
+    "explanation": "Entity integrity → PK unique & NOT NULL (4); Domain integrity → valid column values (3); Referential integrity → FK consistency on delete/update (2); User-defined → business rules (1)."
+  },
+  {
+    "id": "t8-pyq-07",
+    "marks": 1,
+    "section": "UGC NET / ISRO PYQ",
+    "prompt": "[UGC NET / ISRO] In an Entity-Relationship (ER) diagram, a Weak Entity Set is represented by a ______ and its partial key (discriminator) is underlined with a ______.",
+    "options": [
+      "Single rectangle; solid line",
+      "Double rectangle; dashed (dotted) line",
+      "Double diamond; solid line",
+      "Double oval; dashed line"
+    ],
+    "correctIndex": 1,
+    "explanation": "Standard Chen ER notation: Weak Entity = Double Rectangle; Identifying Relationship = Double Diamond; Multivalued Attribute = Double Oval; Partial Key = Dashed Underline."
+  },
+  {
+    "id": "t8-pyq-08",
+    "marks": 1,
+    "section": "UGC NET June 2026 (Shift 2)",
+    "prompt": "[UGC NET CS June 2026 Shift 2] Which of the following statements about keys in a relational database is FALSE?",
+    "options": [
+      "Every primary key is a candidate key",
+      "Every candidate key is a superkey",
+      "Every candidate key is a primary key",
+      "A relation can have multiple candidate keys but at most one primary key"
+    ],
+    "correctIndex": 2,
+    "explanation": "Primary Key ⊂ Candidate Keys ⊂ Superkeys. A table can have multiple candidate keys, only ONE of which is chosen as the Primary Key (the remaining are Alternate Keys)."
+  },
+  {
+    "id": "t8-pyq-09",
+    "marks": 1,
+    "section": "GATE CS / UGC NET PYQ",
+    "prompt": "[GATE CS / UGC NET] In an ER diagram, if an entity set E has a total participation constraint in a 1:1 relationship R with entity set F, how many minimum tables are required?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correctIndex": 0,
+    "explanation": "If both sides have total participation in a 1:1 relationship, both entities can be merged into 1 table; if only one side has total participation, merging into 2 tables is safest, while 1:1 with total participation on both sides requires minimum 1 table."
+  },
+  {
+    "id": "t8-pyq-10",
+    "marks": 1,
+    "section": "BSNL JTO LICE 2016",
+    "prompt": "[BSNL JTO 2016] Which one of the following is a PROCEDURAL query language?",
+    "options": [
+      "Domain relational calculus",
+      "Tuple relational calculus",
+      "Relational algebra",
+      "Structured Query Language (SQL)"
+    ],
+    "correctIndex": 2,
+    "explanation": "Relational Algebra is procedural (specifies the sequence of operations to compute the result). Tuple Relational Calculus (TRC), Domain Relational Calculus (DRC), and SQL are declarative (non-procedural)."
+  },
+  {
+    "id": "t8-pyq-11",
+    "marks": 1,
+    "section": "CIL MT Systems 2020",
+    "prompt": "[CIL MT Systems 2020] A Tuple Relational Calculus (TRC) query is expressed in the general form:",
+    "options": [
+      "{ P( ) | T }",
+      "{ T | P(T) }",
+      "{ T | P() | T }",
+      "{ P(T) | T }"
+    ],
+    "correctIndex": 1,
+    "explanation": "In TRC, { T | P(T) } denotes the set of all tuples T for which predicate P(T) evaluates to true."
+  },
+  {
+    "id": "t8-pyq-12",
+    "marks": 1,
+    "section": "KVS PGT CS 2017",
+    "prompt": "[KVS PGT CS 2017] In relational databases, the Natural Join (⋈) of two tables is equivalent to:",
+    "options": [
+      "Combination of Union and filtered Cartesian product",
+      "Combination of Projection and filtered Cartesian product",
+      "Combination of Set Difference and Cartesian product",
+      "Unfiltered Cartesian product always"
+    ],
+    "correctIndex": 1,
+    "explanation": "Natural Join takes the Cartesian product, applies Selection (filtering) on equality of all common attributes, and applies Projection to remove duplicate common columns."
+  },
+  {
+    "id": "t8-pyq-13",
+    "marks": 1,
+    "section": "UGC NET CS Dec 2019",
+    "prompt": "[UGC NET CS Dec 2019] Given two tables R1(x, y) and R2(y, z) with 50 and 30 tuples respectively (no key constraints specified on y). What is the MAXIMUM number of tuples in the output of the natural join R1 ⋈ R2?",
+    "options": [
+      "30",
+      "50",
+      "80",
+      "1500"
+    ],
+    "correctIndex": 3,
+    "explanation": "When y is NOT a key in either R1 or R2, all 50 tuples of R1 and all 30 tuples of R2 could share the exact same value of y, producing 50 × 30 = 1500 tuples (same as Cartesian product)."
+  },
+  {
+    "id": "t8-pyq-14",
+    "marks": 2,
+    "section": "GATE CS 2010",
+    "prompt": "[GATE CS 2010] The functional dependencies B → A and A → C hold on R(A, B, C). Relation R has 200 tuples and S(B, D, E) has 100 tuples. What is the MAXIMUM number of tuples possible in the natural join R ⋈ S?",
+    "options": [
+      "100",
+      "200",
+      "300",
+      "20000"
+    ],
+    "correctIndex": 0,
+    "explanation": "Since B → A and A → C, B+ = {A, B, C}, so B is a Candidate Key of R (unique in R!). Therefore each of the 100 tuples in S can match AT MOST ONE tuple in R ⇒ maximum join size = 100."
+  },
+  {
+    "id": "t8-pyq-15",
+    "marks": 1,
+    "section": "Beltron Programmer 2023",
+    "prompt": "[Beltron Programmer 2023] Which relational algebra operator combines tuples from two relations based on a common attribute?",
+    "options": [
+      "Union",
+      "Intersection",
+      "Join",
+      "Projection"
+    ],
+    "correctIndex": 2,
+    "explanation": "Join combines related tuples from two relations across matching/common attributes. Union and Intersection require union-compatible schemas; Projection picks columns from one relation."
+  },
+  {
+    "id": "t8-pyq-16",
+    "marks": 1,
+    "section": "GATE CS / UGC NET PYQ",
+    "prompt": "[GATE CS / UGC NET] Which relational algebra operator is specifically suited for queries containing the universal quantifier phrase \"for all\" (e.g., \"find students who have enrolled in ALL courses\")?",
+    "options": [
+      "Cartesian Product (×)",
+      "Set Difference (−)",
+      "Division (÷)",
+      "Outer Join"
+    ],
+    "correctIndex": 2,
+    "explanation": "Relational Division R(X, Y) ÷ S(Y) returns all X values associated with EVERY Y value present in S. It is derived from Projection, Cartesian Product, and Set Difference."
+  },
+  {
+    "id": "t8-pyq-17",
+    "marks": 1,
+    "section": "UGC NET Jan 2026 (Shift 1)",
+    "prompt": "[UGC NET Jan 2026 Shift 1] Which of the following SQL statements are CORRECT?\nA. The HAVING clause tells the DBMS to group rows based on distinct column values.\nB. UNION can never be used anywhere in SQL queries.\nC. The INTERSECT clause outputs only rows produced by both queries.\nD. The outer query containing a subquery is called a parent statement.\nE. In an uncorrelated subquery, the innermost SELECT executes first.",
+    "options": [
+      "A, B, C Only",
+      "C, D, E Only",
+      "B, C, E Only",
+      "A, B, D Only"
+    ],
+    "correctIndex": 1,
+    "explanation": "GROUP BY (not HAVING) groups rows; HAVING filters groups after aggregation (A False). C, D, and E are all TRUE."
+  },
+  {
+    "id": "t8-pyq-18",
+    "marks": 1,
+    "section": "MP ITI COPA / SSC PYQ",
+    "prompt": "[MP ITI / SSC CS] The SQL statement that deletes BOTH all rows AND the entire table structure (schema, constraints, indexes) is:",
+    "options": [
+      "REVOKE",
+      "DROP",
+      "DELETE",
+      "TRUNCATE"
+    ],
+    "correctIndex": 1,
+    "explanation": "DROP (DDL) removes the table structure and data permanently; TRUNCATE (DDL) removes all rows keeping the structure; DELETE (DML) removes rows selectively (supports WHERE & ROLLBACK)."
+  },
+  {
+    "id": "t8-pyq-19",
+    "marks": 1,
+    "section": "GATE CS / IBPS SO IT PYQ",
+    "prompt": "[GATE CS / IBPS SO IT] In SQL, COMMIT, ROLLBACK, and SAVEPOINT belong to which command category?",
+    "options": [
+      "DDL (Data Definition Language)",
+      "DML (Data Manipulation Language)",
+      "DCL (Data Control Language)",
+      "TCL (Transaction Control Language)"
+    ],
+    "correctIndex": 3,
+    "explanation": "DDL = CREATE/ALTER/DROP/TRUNCATE; DML = SELECT/INSERT/UPDATE/DELETE; DCL = GRANT/REVOKE; TCL = COMMIT/ROLLBACK/SAVEPOINT."
+  },
+  {
+    "id": "t8-pyq-20",
+    "marks": 1,
+    "section": "GATE CS / UGC NET PYQ",
+    "prompt": "[GATE CS / UGC NET] In SQL, if column Salary in a 5-row table contains values (100, 200, NULL, 200, NULL), what do COUNT(*), COUNT(Salary), and COUNT(DISTINCT Salary) return respectively?",
+    "options": [
+      "5, 5, 3",
+      "5, 3, 2",
+      "3, 3, 2",
+      "5, 3, 3"
+    ],
+    "correctIndex": 1,
+    "explanation": "COUNT(*) counts ALL rows including NULLs (= 5); COUNT(col) ignores NULLs (= 3); COUNT(DISTINCT col) counts unique non-NULL values {100, 200} (= 2)."
+  },
+  {
+    "id": "t8-pyq-21",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET / IBPS SO IT] What is the logical evaluation order of clauses in an SQL SELECT statement?",
+    "options": [
+      "SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY",
+      "FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY",
+      "FROM → GROUP BY → WHERE → HAVING → SELECT → ORDER BY",
+      "WHERE → FROM → GROUP BY → SELECT → HAVING → ORDER BY"
+    ],
+    "correctIndex": 1,
+    "explanation": "SQL evaluates logically in order: FROM/JOIN → WHERE (row filter) → GROUP BY → HAVING (group filter) → SELECT (expressions/aliases) → DISTINCT → ORDER BY → LIMIT."
+  },
+  {
+    "id": "t8-pyq-22",
+    "marks": 1,
+    "section": "GATE CS / ISRO PYQ",
+    "prompt": "[GATE CS / ISRO] In SQL 3-valued logic, what is the result of evaluating the expression (NULL = NULL) in a WHERE clause?",
+    "options": [
+      "TRUE",
+      "FALSE",
+      "UNKNOWN (treated as not satisfied in WHERE)",
+      "Syntax Error"
+    ],
+    "correctIndex": 2,
+    "explanation": "Any arithmetic or comparison with NULL (=, <>, <, >) evaluates to UNKNOWN. To test for NULL, you MUST use IS NULL or IS NOT NULL."
+  },
+  {
+    "id": "t8-pyq-23",
+    "marks": 1,
+    "section": "UGC NET / NIELIT PYQ",
+    "prompt": "[UGC NET / NIELIT] Which SQL JOIN returns all rows from the left table and matched rows from the right table, filling unmatched right-side columns with NULL?",
+    "options": [
+      "INNER JOIN",
+      "RIGHT OUTER JOIN",
+      "LEFT OUTER JOIN",
+      "CROSS JOIN"
+    ],
+    "correctIndex": 2,
+    "explanation": "LEFT OUTER JOIN preserves all tuples from the left table and pads unmatched right-table columns with NULL."
+  },
+  {
+    "id": "t8-pyq-24",
+    "marks": 1,
+    "section": "UGC NET CS Dec 2023",
+    "prompt": "[UGC NET CS Dec 2023] Match List-I (Normal Form) with List-II (Formal Condition):\n(A) BCNF iff — (I) every Join Dependency (JD) is implied by candidate keys\n(B) 5NF iff — (II) all underlying domains contain atomic/scalar values only\n(C) 1NF iff — (III) every Multivalued Dependency (MVD) is implied by candidate keys\n(D) 4NF iff — (IV) every non-trivial FD is implied by candidate keys (LHS is superkey)",
+    "options": [
+      "A-III, B-II, C-I, D-IV",
+      "A-IV, B-I, C-II, D-III",
+      "A-II, B-III, C-IV, D-I",
+      "A-IV, B-I, C-III, D-II"
+    ],
+    "correctIndex": 1,
+    "explanation": "1NF → atomic values (II); BCNF → every FD LHS is superkey (IV); 4NF → every MVD LHS is superkey (III); 5NF (PJNF) → every JD implied by CKs (I)."
+  },
+  {
+    "id": "t8-pyq-25",
+    "marks": 2,
+    "section": "GATE CS 2013",
+    "prompt": "[GATE CS 2013] Relation R has 8 attributes ABCDEFGH with FDs: {CH → G, A → BC, B → CFH, E → A, F → EG}. How many candidate keys does relation R have?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "correctIndex": 1,
+    "explanation": "Attribute D never appears on any RHS, so D MUST be in every candidate key. Check closures with D: (AD)+ = {A,B,C,D,E,F,G,H}; (BD)+ = all; (ED)+ = all; (FD)+ = all. Since A↔B↔E↔F form a cycle determining all except D, there are exactly 4 candidate keys: AD, BD, ED, FD."
+  },
+  {
+    "id": "t8-pyq-26",
+    "marks": 1,
+    "section": "GATE CS 2014 (Shift 1)",
+    "prompt": "[GATE CS 2014 Shift 1] Given the following two statements:\nS1: Every table with two single-valued attributes is in 1NF, 2NF, 3NF and BCNF.\nS2: {AB → C, D → E, E → C} is a minimal cover for {AB → C, D → E, AB → E, E → C}.\nWhich one of the following is CORRECT?",
+    "options": [
+      "S1 is TRUE and S2 is FALSE",
+      "Both S1 and S2 are TRUE",
+      "S1 is FALSE and S2 is TRUE",
+      "Both S1 and S2 are FALSE"
+    ],
+    "correctIndex": 0,
+    "explanation": "Any binary relation R(A,B) has only possible non-trivial FDs A→B or B→A, where LHS is automatically a superkey ⇒ ALWAYS in BCNF (S1 TRUE). In S2, AB→E cannot be derived from {AB→C, D→E, E→C}, so it is NOT equivalent (S2 FALSE)."
+  },
+  {
+    "id": "t8-pyq-27",
+    "marks": 2,
+    "section": "GATE CS 2019",
+    "prompt": "[GATE CS 2019] Let F = {QR → S, R → P, S → Q} hold on X(P, Q, R, S). X is decomposed into Y(P, R) and Z(Q, R, S). Consider:\nI. Both Y and Z are in BCNF.\nII. The decomposition of X into Y and Z is lossless and dependency preserving.\nWhich statement(s) is/are CORRECT?",
+    "options": [
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II"
+    ],
+    "correctIndex": 1,
+    "explanation": "In Z(QRS), CKs are QR and SR; S→Q has LHS S which is NOT a superkey ⇒ Z is in 3NF, NOT BCNF (I False). Y∩Z = R which is key of Y (R→P) ⇒ Lossless; and all 3 FDs are preserved in Y or Z ⇒ Dependency preserving (II True)."
+  },
+  {
+    "id": "t8-pyq-28",
+    "marks": 1,
+    "section": "GATE CS 2021 (Shift 2)",
+    "prompt": "[GATE CS 2021 Shift 2] Suppose F = {P → QR, RS → T} holds on relation U(P, Q, R, S, T). Which of the following FDs CANNOT be inferred from F?",
+    "options": [
+      "P → R",
+      "PS → T",
+      "R → T",
+      "PS → Q"
+    ],
+    "correctIndex": 2,
+    "explanation": "{P}+ = {P,Q,R} ⇒ P→R holds; {PS}+ = {P,Q,R,S,T} ⇒ PS→T and PS→Q hold. However {R}+ = {R}, so R→T CANNOT be inferred."
+  },
+  {
+    "id": "t8-pyq-29",
+    "marks": 1,
+    "section": "UGC NET CS Nov 2017",
+    "prompt": "[UGC NET CS Nov 2017] Consider R(A, B, C, D) with FDs {A → B, B → C, C → D, D → B}. The decomposition of R into R1(A, B), R2(B, C), and R3(B, D) is:",
+    "options": [
+      "Dependency preserving and lossless join",
+      "Lossless join but not dependency preserving",
+      "Dependency preserving but not lossless join",
+      "Neither dependency preserving nor lossless join"
+    ],
+    "correctIndex": 0,
+    "explanation": "B is common across R1, R2, R3 and B+ = {B, C, D} (key of R2 and R3) ⇒ Lossless join! Projected FDs: R1:{A→B}, R2:{B→C, C→B}, R3:{B→D, D→B} ⇒ C→D follows via C→B→D ⇒ Dependency preserving!"
+  },
+  {
+    "id": "t8-pyq-30",
+    "marks": 1,
+    "section": "UGC NET June 2025 (Shift 1)",
+    "prompt": "[UGC NET June 2025 Shift 1] Consider T1(A,B,C,D,E) with FDs {EB → C, D → E, EA → B} and T2(A,B,C,D) with FDs {C → A, A → B, A → D}. Which of the following is TRUE?",
+    "options": [
+      "T1 is in 3NF",
+      "T2 is in 3NF",
+      "T1 is not in 3NF",
+      "T1 is in 2NF"
+    ],
+    "correctIndex": 2,
+    "explanation": "In T1, the only CK is AD; D→E is a partial dependency on proper subset D of CK AD (violates both 2NF and 3NF). In T2, CK is C; A→B and A→D are transitive dependencies (violates 3NF). Hence 'T1 is not in 3NF' is the only true option."
+  },
+  {
+    "id": "t8-pyq-31",
+    "marks": 1,
+    "section": "GATE CS / UGC NET PYQ",
+    "prompt": "[GATE CS / UGC NET] Which of the following statements about database normalization is FALSE?",
+    "options": [
+      "Any relation with two attributes is always in BCNF",
+      "Lossless and dependency-preserving decomposition into BCNF is ALWAYS possible",
+      "Lossless and dependency-preserving decomposition into 3NF is ALWAYS possible",
+      "BCNF is strictly stronger than 3NF"
+    ],
+    "correctIndex": 1,
+    "explanation": "Lossless decomposition into BCNF is always possible, but DEPENDENCY-PRESERVING decomposition into BCNF is NOT always possible (classic counterexample: R(A,B,C) with AB→C, C→B). 3NF always guarantees BOTH lossless and dependency-preserving decomposition."
+  },
+  {
+    "id": "t8-pyq-32",
+    "marks": 1,
+    "section": "UGC NET / ISRO PYQ",
+    "prompt": "[UGC NET / ISRO] Second Normal Form (2NF) specifically eliminates which type of functional dependency?",
+    "options": [
+      "Transitive dependency of a non-prime attribute on a candidate key",
+      "Partial dependency of a non-prime attribute on a proper subset of a candidate key",
+      "Multivalued dependency",
+      "Join dependency"
+    ],
+    "correctIndex": 1,
+    "explanation": "1NF eliminates non-atomic/multivalued attributes; 2NF eliminates Partial Dependencies; 3NF eliminates Transitive Dependencies; BCNF eliminates non-superkey determinants; 4NF eliminates MVDs; 5NF eliminates JDs."
+  },
+  {
+    "id": "t8-pyq-33",
+    "marks": 1,
+    "section": "GATE CS / NIELIT PYQ",
+    "prompt": "[GATE CS / NIELIT] Which of the following are the three fundamental Armstrong's Axioms (sound and complete inference rules for Functional Dependencies)?",
+    "options": [
+      "Reflexivity, Augmentation, Transitivity",
+      "Union, Decomposition, Pseudo-transitivity",
+      "Symmetry, Reflexivity, Transitivity",
+      "Closure, Projection, Augmentation"
+    ],
+    "correctIndex": 0,
+    "explanation": "Armstrong's 3 primary axioms are Reflexivity (Y⊆X ⇒ X→Y), Augmentation (X→Y ⇒ XZ→YZ), and Transitivity (X→Y, Y→Z ⇒ X→Z). Union, Decomposition, and Pseudo-transitivity are derived rules."
+  },
+  {
+    "id": "t8-pyq-34",
+    "marks": 1,
+    "section": "GATE CS / UGC NET PYQ",
+    "prompt": "[GATE CS / UGC NET] A relation R(A, B, C, D) is decomposed into R1 and R2. Which condition is both necessary and sufficient for the binary decomposition to be LOSSLESS-JOIN?",
+    "options": [
+      "R1 ∩ R2 = ∅",
+      "(R1 ∩ R2) → R1  OR  (R1 ∩ R2) → R2  (in F+)",
+      "R1 ∪ R2 = R only",
+      "Both R1 and R2 must be in BCNF"
+    ],
+    "correctIndex": 1,
+    "explanation": "A binary decomposition {R1, R2} of R is lossless iff the common attributes (R1 ∩ R2) form a superkey of AT LEAST ONE of R1 or R2."
+  },
+  {
+    "id": "t8-pyq-35",
+    "marks": 1,
+    "section": "GATE CS 2015 (Shift 2)",
+    "prompt": "[GATE CS 2015 Shift 2] Consider a transaction transferring 50 from account x to account y: read(x); x:=x−50; write(x); read(y); y:=y+50; write(y). The constraint that the sum (x + y) must remain constant before and after execution corresponds to which ACID property?",
+    "options": [
+      "Atomicity",
+      "Consistency",
+      "Isolation",
+      "Durability"
+    ],
+    "correctIndex": 1,
+    "explanation": "Consistency ensures that a transaction takes the database from one valid state (satisfying integrity invariants like x+y = const) to another valid state."
+  },
+  {
+    "id": "t8-pyq-36",
+    "marks": 1,
+    "section": "LMRC AM IT 2018",
+    "prompt": "[LMRC AM IT 2018] \"The changes applied to the database by a committed transaction must persist in the database, and must not be lost because of any subsequent system failure.\" Which ACID property is described?",
+    "options": [
+      "Durability",
+      "Atomicity",
+      "Isolation",
+      "Consistency"
+    ],
+    "correctIndex": 0,
+    "explanation": "Durability guarantees that once a transaction commits, its updates survive crashes via non-volatile storage and WAL recovery logs."
+  },
+  {
+    "id": "t8-pyq-37",
+    "marks": 2,
+    "section": "UGC NET CS Nov 2017",
+    "prompt": "[UGC NET CS Nov 2017] Consider four schedules of transactions T1, T2, T3 on data item X:\nS1: r1(X); r2(X); w1(X); r3(X); w2(X)\nS2: r2(X); r1(X); w2(X); r3(X); w1(X)\nS3: r3(X); r2(X); r1(X); w2(X); w1(X)\nS4: r2(X); w2(X); r3(X); r1(X); w1(X)\nWhich ONE of them is CONFLICT SERIALIZABLE?",
+    "options": [
+      "S1",
+      "S2",
+      "S3",
+      "S4"
+    ],
+    "correctIndex": 3,
+    "explanation": "In S1, S2, S3, T1 and T2 both read X before both write X, creating a T1↔T2 cycle in the precedence graph. In S4, T2 finishes completely before T3 reads and T1 reads/writes: precedence graph T2→T3→T1 is acyclic!"
+  },
+  {
+    "id": "t8-pyq-38",
+    "marks": 2,
+    "section": "GATE CS 2016 (Shift 2)",
+    "prompt": "[GATE CS 2016 Shift 2] Consider schedule S with transactions T1, T2:\nS = r2(X); r1(X); r2(Y); w1(X); r1(Y); w2(X); a1; a2  (where a_i = abort).\nWhich one of the following statements about S is TRUE?",
+    "options": [
+      "S is non-recoverable",
+      "S is recoverable, but has a cascading abort",
+      "S does not have a cascading abort (cascadeless)",
+      "S is strict"
+    ],
+    "correctIndex": 2,
+    "explanation": "Neither T1 nor T2 reads an uncommitted write of the other (no W-R dirty read!), so S has NO cascading abort (it is Cascadeless). However T2 overwrites T1's uncommitted write w1(X) before a1, so S is NOT Strict."
+  },
+  {
+    "id": "t8-pyq-39",
+    "marks": 1,
+    "section": "UGC NET June 2026 (Shift 2)",
+    "prompt": "[UGC NET CS June 2026 Shift 2] Match List-I with List-II:\n(A) Wait-for graph — (I) Holds ALL locks (shared & exclusive) until commit/abort\n(B) Precedence graph — (II) Holds all EXCLUSIVE locks until commit/abort\n(C) Rigorous 2PL — (III) Used for Deadlock Detection\n(D) Strict 2PL — (IV) Used to test Conflict Serializability",
+    "options": [
+      "A-III, B-IV, C-I, D-II",
+      "A-IV, B-III, C-I, D-II",
+      "A-III, B-IV, C-II, D-I",
+      "A-III, B-I, C-IV, D-II"
+    ],
+    "correctIndex": 0,
+    "explanation": "Wait-for graph → Deadlock detection (III); Precedence graph → Conflict serializability (IV); Rigorous 2PL → holds ALL locks till commit (I); Strict 2PL → holds EXCLUSIVE locks till commit (II)."
+  },
+  {
+    "id": "t8-pyq-40",
+    "marks": 1,
+    "section": "UGC NET CS Oct 2022",
+    "prompt": "[UGC NET CS Oct 2022] Consider the following statements:\nStatement I: Conservative 2PL is a deadlock-free protocol.\nStatement II: Thomas's Write Rule enforces conflict serializability.\nStatement III: Basic Timestamp Ordering protocol ensures serializability based on transaction timestamps.\nWhich of the following is CORRECT?",
+    "options": [
+      "Statement I, II true and III false",
+      "Statement I, III true and II false",
+      "Statement I, II false and III true",
+      "All three statements are true"
+    ],
+    "correctIndex": 1,
+    "explanation": "Conservative 2PL acquires all locks upfront → deadlock-free (I True). Thomas Write Rule ignores obsolete writes and allows VIEW-serializable schedules that are NOT conflict-serializable (II False). Basic TO ensures conflict serializability in timestamp order (III True)."
+  },
+  {
+    "id": "t8-pyq-41",
+    "marks": 1,
+    "section": "UGC NET CS June 2023",
+    "prompt": "[UGC NET CS June 2023] Which concurrency control protocol ensures BOTH conflict serializability AND freedom from deadlock?\nStatement I: Basic Two-Phase Locking (2PL)\nStatement II: Basic Timestamp Ordering (BTO)",
+    "options": [
+      "Both Statement I and Statement II are correct",
+      "Both Statement I and Statement II are incorrect",
+      "Statement I is correct but Statement II is incorrect",
+      "Statement I is incorrect but Statement II is correct"
+    ],
+    "correctIndex": 3,
+    "explanation": "Basic 2PL guarantees conflict serializability but CAN suffer from deadlocks (I Incorrect). Basic Timestamp Ordering guarantees both conflict serializability and deadlock freedom (no waiting — conflicts trigger rollback/restart) (II Correct)."
+  },
+  {
+    "id": "t8-pyq-42",
+    "marks": 1,
+    "section": "UGC NET / GATE CS PYQ",
+    "prompt": "[UGC NET / GATE CS] Match the SQL Transaction Isolation Levels with the anomalies they PREVENT:\n(A) Read Uncommitted — (I) Prevents Dirty Read only (Non-Repeatable & Phantom possible)\n(B) Read Committed — (II) Prevents NO anomalies (Dirty, Non-Repeatable, Phantom all possible)\n(C) Repeatable Read — (III) Prevents Dirty Read, Non-Repeatable Read, and Phantom Read\n(D) Serializable — (IV) Prevents Dirty Read and Non-Repeatable Read (Phantom possible)",
+    "options": [
+      "A-II, B-I, C-IV, D-III",
+      "A-I, B-II, C-IV, D-III",
+      "A-II, B-IV, C-I, D-III",
+      "A-II, B-I, C-III, D-IV"
+    ],
+    "correctIndex": 0,
+    "explanation": "ANSI SQL Isolation Levels from weakest to strongest: Read Uncommitted (none prevented) < Read Committed (no Dirty) < Repeatable Read (no Dirty/Non-Repeatable) < Serializable (none of the 3)."
+  },
+  {
+    "id": "t8-pyq-43",
+    "marks": 1,
+    "section": "GATE CS / ISRO PYQ",
+    "prompt": "[GATE CS / ISRO] In timestamp-based deadlock prevention, suppose an OLDER transaction Ti requests a lock held by a YOUNGER transaction Tj. What happens under Wait-Die vs Wound-Wait?",
+    "options": [
+      "Wait-Die: Ti waits; Wound-Wait: Ti wounds (aborts) Tj",
+      "Wait-Die: Ti dies (aborts); Wound-Wait: Ti waits",
+      "Both Wait-Die and Wound-Wait abort Ti",
+      "Wait-Die is preemptive and Wound-Wait is non-preemptive"
+    ],
+    "correctIndex": 0,
+    "explanation": "Wait-Die (non-preemptive): older waits for younger, younger dies. Wound-Wait (preemptive): older wounds (preempts/aborts) younger, younger waits for older."
+  },
+  {
+    "id": "t8-pyq-44",
+    "marks": 1,
+    "section": "GATE CS / UGC NET PYQ",
+    "prompt": "[GATE CS / UGC NET] Which of the following subset relationships among schedule classes is ALWAYS TRUE?",
+    "options": [
+      "Recoverable ⊂ Cascadeless ⊂ Strict",
+      "Strict ⊂ Cascadeless ⊂ Recoverable",
+      "View Serializable ⊂ Conflict Serializable",
+      "Strict ⊂ Conflict Serializable ⊂ Recoverable"
+    ],
+    "correctIndex": 1,
+    "explanation": "Every Strict schedule is Cascadeless (ACA), and every Cascadeless schedule is Recoverable: Strict ⊂ Cascadeless ⊂ Recoverable. Also Conflict Serializable ⊂ View Serializable."
+  },
+  {
+    "id": "t8-pyq-45",
+    "marks": 1,
+    "section": "GATE CS / UGC NET PYQ",
+    "prompt": "[GATE CS / UGC NET] A schedule that is View Serializable but NOT Conflict Serializable MUST contain:",
+    "options": [
+      "A dirty read",
+      "A blind write",
+      "A cascading abort",
+      "A deadlock"
+    ],
+    "correctIndex": 1,
+    "explanation": "Theorem: Every View-Serializable schedule that is NOT Conflict-Serializable necessarily contains at least one Blind Write (a write to item X without first reading X)."
+  },
+  {
+    "id": "t8-pyq-46",
+    "marks": 1,
+    "section": "GATE CS / UGC NET PYQ",
+    "prompt": "[GATE CS / UGC NET] Suppose a schedule S has an acyclic precedence graph. Which ordering of the vertices of the precedence graph is GUARANTEED to yield a conflict-equivalent serial schedule?",
+    "options": [
+      "BFS order",
+      "Topological sort order",
+      "Reverse DFS discovery order",
+      "Minimum spanning tree order"
+    ],
+    "correctIndex": 1,
+    "explanation": "Every edge Ti → Tj means Ti must precede Tj in the equivalent serial schedule — which is the exact definition of a Topological Sort of the DAG."
+  },
+  {
+    "id": "t8-pyq-47",
+    "marks": 1,
+    "section": "UGC NET / ISRO PYQ",
+    "prompt": "[UGC NET / ISRO] What is the computational complexity of testing Conflict Serializability vs View Serializability of a schedule?",
+    "options": [
+      "Both are solvable in polynomial time",
+      "Conflict Serializability is in P (O(V+E)); View Serializability is NP-Complete",
+      "Conflict Serializability is NP-Complete; View Serializability is in P",
+      "Both are undecidable"
+    ],
+    "correctIndex": 1,
+    "explanation": "Testing Conflict Serializability is simply cycle detection in the precedence graph (O(V+E), in P), whereas testing View Serializability is NP-Complete."
+  },
+  {
+    "id": "t8-pyq-48",
+    "marks": 1,
+    "section": "IBPS SO IT / UGC NET PYQ",
+    "prompt": "[IBPS SO IT / UGC NET] When Transaction T2 reads a data item modified by Transaction T1 before T1 commits, and T1 subsequently aborts, this concurrency anomaly is called:",
+    "options": [
+      "Lost Update",
+      "Dirty Read (WR conflict)",
+      "Phantom Read",
+      "Unrepeatable Read"
+    ],
+    "correctIndex": 1,
+    "explanation": "Reading uncommitted data written by another transaction is a Dirty Read (Write-Read conflict)."
+  },
+  {
+    "id": "t8-pyq-49",
+    "marks": 2,
+    "section": "GATE CS 2015 (Shift 2)",
+    "prompt": "[GATE CS 2015 Shift 2] In a simple checkpointing log: <T1, start>, <T2, start>, <T2, commit>, <checkpoint {T1}>, <T3, start>, <T4, start>, <T4, commit>, [CRASH]. Under immediate modification, which transactions must be in the UNDO list and REDO list? (Assuming T2 committed before checkpoint, T4 after checkpoint, T1 & T3 uncommitted)",
+    "options": [
+      "Undo: T1, T3;  Redo: T4",
+      "Undo: T1, T3;  Redo: T2, T4",
+      "Undo: T4;  Redo: T1, T3",
+      "Undo: none;  Redo: T1, T2, T3, T4"
+    ],
+    "correctIndex": 0,
+    "explanation": "T2 committed BEFORE the checkpoint (already flushed to disk — no Redo needed). T4 committed AFTER the checkpoint → REDO. T1 (active at checkpoint, never committed) and T3 (started after checkpoint, never committed) → UNDO."
+  },
+  {
+    "id": "t8-pyq-50",
+    "marks": 1,
+    "section": "ISRO Scientist CS 2015",
+    "prompt": "[ISRO Scientist CS 2015] Consider a log sequence (no checkpoint): (1) T1 start, (2-3) T1 updates, (4) T1 commit, (5) T2 start, (6) T2 B old=10000 new=10500, [CRASH before T2 commit]. Upon restart under immediate modification, what must recovery do?",
+    "options": [
+      "Redo log record 6 to set B = 10500",
+      "Undo log record 6 to restore B = 10000, and Redo committed T1 log records 2 and 3",
+      "Skip T1 because it already committed",
+      "Abort both T1 and T2"
+    ],
+    "correctIndex": 1,
+    "explanation": "Committed transactions (T1) must be REDONE (in case dirty buffers weren't flushed before crash); uncommitted transactions (T2) must be UNDONE (restoring B = 10000)."
+  },
+  {
+    "id": "t8-pyq-51",
+    "marks": 1,
+    "section": "UGC NET / GATE CS PYQ",
+    "prompt": "[UGC NET / GATE CS] In the ARIES crash recovery algorithm, what is the exact order of its three phases?",
+    "options": [
+      "Undo → Redo → Analysis",
+      "Analysis → Undo → Redo",
+      "Analysis → Redo → Undo",
+      "Redo → Analysis → Undo"
+    ],
+    "correctIndex": 2,
+    "explanation": "ARIES runs in exact order: (1) Analysis (finds dirty pages & active loser transactions from last checkpoint), (2) Redo (repeats history forward from smallest RecLSN), (3) Undo (rolls back loser transactions backward using CLRs)."
+  },
+  {
+    "id": "t8-pyq-52",
+    "marks": 1,
+    "section": "GATE CS / NIELIT PYQ",
+    "prompt": "[GATE CS / NIELIT] Under the Write-Ahead Logging (WAL) protocol, before a modified data page can be written to disk:",
+    "options": [
+      "All active transactions must commit",
+      "The corresponding log record describing the modification must first be flushed to stable storage",
+      "A full database checkpoint must complete",
+      "All read locks must be released"
+    ],
+    "correctIndex": 1,
+    "explanation": "WAL requires the UNDO/REDO log record to reach stable disk storage BEFORE the dirty data page is written to disk (enabling STEAL/NO-FORCE buffer management)."
+  },
+  {
+    "id": "t8-pyq-53",
+    "marks": 2,
+    "section": "GATE CS 2015 (Shift 3)",
+    "prompt": "[GATE CS 2015 Shift 3] Consider a B+ tree in which the search key is 12 bytes, block size is 1024 bytes, record pointer is 10 bytes, and block pointer is 8 bytes. What is the MAXIMUM number of keys that can be accommodated in each NON-LEAF (internal) node?",
+    "options": [
+      "49",
+      "50",
+      "51",
+      "52"
+    ],
+    "correctIndex": 1,
+    "explanation": "Non-leaf nodes of a B+ tree store ONLY block pointers and keys (NO record pointers!): p·8 + (p−1)·12 ≤ 1024 ⇒ 20p ≤ 1036 ⇒ p = 51. Max keys = p − 1 = 50."
+  },
+  {
+    "id": "t8-pyq-54",
+    "marks": 2,
+    "section": "GATE CS 2017 (Shift 2)",
+    "prompt": "[GATE CS 2017 Shift 2] In a B+ tree, if the search-key value is 8 bytes, disk block size is 512 bytes, and block pointer size is 2 bytes, then the MAXIMUM ORDER (p) of an internal node of the B+ tree is:",
+    "options": [
+      "50",
+      "51",
+      "52",
+      "53"
+    ],
+    "correctIndex": 2,
+    "explanation": "Internal node inequality: p·B + (p−1)·K ≤ D ⇒ 2p + 8(p−1) ≤ 512 ⇒ 10p ≤ 520 ⇒ p = 52."
+  },
+  {
+    "id": "t8-pyq-55",
+    "marks": 2,
+    "section": "UGC NET CS Nov 2021",
+    "prompt": "[UGC NET CS Nov 2021] In a B+ tree: search key = 10 bytes, block size = 1024 bytes, record pointer = 9 bytes, block pointer = 8 bytes. If K is the order of an internal node and L is the order of a leaf node, then (K, L) =",
+    "options": [
+      "(57, 53)",
+      "(56, 53)",
+      "(57, 54)",
+      "(53, 57)"
+    ],
+    "correctIndex": 0,
+    "explanation": "Internal order K: 8K + 10(K−1) ≤ 1024 ⇒ 18K ≤ 1034 ⇒ K = 57. Leaf order L: 8 + L(10 + 9) ≤ 1024 ⇒ 19L ≤ 1016 ⇒ L = 53. Hence (K, L) = (57, 53)."
+  },
+  {
+    "id": "t8-pyq-56",
+    "marks": 2,
+    "section": "ISRO Scientist CS 2016",
+    "prompt": "[ISRO Scientist CS 2016] In a B+ tree, block size = 1 KB (1024 bytes), record pointer = 7 bytes, search key = 9 bytes, and block pointer = 6 bytes. What is the order of a LEAF node (max number of <key, record pointer> pairs)?",
+    "options": [
+      "62",
+      "63",
+      "64",
+      "65"
+    ],
+    "correctIndex": 1,
+    "explanation": "Leaf node holds 1 sibling block pointer (6 B) + p_leaf pairs of (key 9 B + record ptr 7 B): 6 + 16·p_leaf ≤ 1024 ⇒ 16·p_leaf ≤ 1018 ⇒ p_leaf = 63."
+  },
+  {
+    "id": "t8-pyq-57",
+    "marks": 1,
+    "section": "UGC NET Dec 2018 / ISRO 2016",
+    "prompt": "[UGC NET Dec 2018 / ISRO 2016] A Clustering Index is defined on a data file field that is:",
+    "options": [
+      "Key and ordering",
+      "Key and non-ordering",
+      "Non-key and ordering",
+      "Non-key and non-ordering"
+    ],
+    "correctIndex": 2,
+    "explanation": "Primary Index = Ordering + Key (sparse); Clustering Index = Ordering + Non-Key (sparse); Secondary Index = Non-Ordering field (key or non-key, always dense)."
+  },
+  {
+    "id": "t8-pyq-58",
+    "marks": 1,
+    "section": "GATE CS / ISRO PYQ",
+    "prompt": "[GATE CS / ISRO] Why are B+ trees strongly preferred over standard B-trees for database indexing?",
+    "options": [
+      "B+ trees store data pointers in every internal node, reducing fan-out",
+      "B+ trees store data pointers ONLY in linked leaf nodes, giving higher fan-out (shorter height) and fast sequential range scans",
+      "B+ trees do not require balanced leaf depths",
+      "B+ trees support O(1) hash lookups"
+    ],
+    "correctIndex": 1,
+    "explanation": "Omitting record pointers from internal nodes increases branching factor (reducing disk I/Os), and linking all leaf nodes into a doubly/singly linked list makes range queries (BETWEEN, >) blazing fast."
+  },
+  {
+    "id": "t8-pyq-59",
+    "marks": 1,
+    "section": "GATE CS / UGC NET PYQ",
+    "prompt": "[GATE CS / UGC NET] Why are Hash Indexes generally NOT suitable for range queries (e.g., WHERE salary BETWEEN 50000 AND 80000)?",
+    "options": [
+      "Hash functions scatter adjacent key values across unrelated buckets, losing sort order",
+      "Hash indexes cannot index numeric columns",
+      "Hash indexes require O(log n) disk accesses for equality lookups",
+      "Hash indexes only work on primary keys"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hashing excels at O(1) equality lookups (=) but destroys key ordering, so range queries require scanning every bucket (unlike B+ trees)."
+  },
+  {
+    "id": "t8-pyq-60",
+    "marks": 1,
+    "section": "GATE CS / UGC NET PYQ",
+    "prompt": "[GATE CS / UGC NET] A B-tree index has 4 levels (including the root). If a single new key is inserted, what is the MAXIMUM number of NEW nodes that could be created in the worst case?",
+    "options": [
+      "4",
+      "5",
+      "8",
+      "1"
+    ],
+    "correctIndex": 1,
+    "explanation": "In the worst case, a split propagates from the leaf all the way up through all 4 levels (creating 4 new sibling nodes) PLUS splitting the root creates 1 brand-new root node ⇒ 4 + 1 = 5 new nodes."
+  }
+]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paper III (Part A) — Full-Length IT CBT Mock 03 (50 Qs | 75 Marks | 60 Min) — SIDBI IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.55rem; }
+    .mock-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; margin-top: 0.85rem; }
+    .mock-stat { background: var(--surface-alt, #f8fafc); border: 1px solid var(--border, #e2e8f0); border-radius: 8px; padding: 0.75rem 0.9rem; }
+    .mock-stat strong { display: block; font-size: 1.05rem; color: var(--primary, #1d4ed8); }
+    .mock-stat span { font-size: 0.82rem; color: var(--text-muted, #475569); }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#syllabus-tracker">25 IT Topics</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+          <li><a href="../index.html#mocks-hub" class="active">Mock Engine</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container" style="max-width: 1080px; padding-top: 1.25rem; padding-bottom: 2.5rem;">
+    <section class="card" style="margin-bottom: 1.25rem;">
+      <div class="pill-row">
+        <span class="badge badge-info">Phase II &bull; Paper III (Part A — IT Objective)</span>
+        <span class="badge badge-warn">Full-Length CBT Mock 03 of 05</span>
+        <span class="badge badge-live">Exact SIDBI Blueprint: 25&times;1M + 25&times;2M</span>
+      </div>
+      <h1 style="margin:0 0 0.45rem;font-size:1.75rem;">SIDBI Grade A/B IT 2026 — Full-Length Objective Mock 03</h1>
+      <p style="margin:0;color:var(--text-muted);font-size:0.95rem;">
+        100% fresh third full-length paper balancing GATE CS/DA depth with SIDBI IT practicality: <strong>25 standalone 1-Mark MCQs (Q1&ndash;Q25)</strong> + <strong>15 standalone 2-Mark Python/C/Postfix/SSTF/AMAT/COCOMO/MLP/Edit-Distance/CLT/Cuboid numericals (Q26&ndash;Q40)</strong> + <strong>2 enterprise 5-question Passages (Banking SOC/IPsec/TLS1.3/SSRF &amp; GenAI RAG/Spark/Delta Lakehouse) (Q41&ndash;Q50)</strong>.
+      </p>
+      <div class="mock-meta-grid">
+        <div class="mock-stat"><strong>50 Questions</strong><span>5 Options (A&ndash;E) Shuffled</span></div>
+        <div class="mock-stat"><strong>75 Marks Total</strong><span>25&times;1M + 25&times;2M Mix</span></div>
+        <div class="mock-stat"><strong>60 Minutes</strong><span>Auto-Submit CBT Timer</span></div>
+        <div class="mock-stat"><strong>&minus;0.25 Penalty</strong><span>Per Wrong Answer</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div id="mock-03-root"></div>
+    </section>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.SIDBIPortal && window.SIDBIPortal.initMCQEngine) {
+        window.SIDBIPortal.initMCQEngine({
+          mountId: 'mock-03-root',
+          quizId: 'sidbi-it-2026-paper3-mock-03',
+          title: 'Paper III (Part A) — Full-Length IT Objective Mock 03 (75 Marks)',
+          durationMinutes: 60,
+          negativeMark: 0.25,
+          shuffleOptions: true,
+          questions: [
+  {
+    "id": "m3-q01",
+    "marks": 1,
+    "section": "Sec A (1M) • DSA",
+    "prompt": "What is the worst-case time complexity of inserting a new key into a balanced AVL Tree containing `n` nodes?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n log n)",
+      "O(n²)"
+    ],
+    "correctIndex": 1,
+    "explanation": "AVL trees enforce a height balance factor in `{-1, 0, +1}`, keeping height strictly O(log n) via single/double rotations."
+  },
+  {
+    "id": "m3-q02",
+    "marks": 1,
+    "section": "Sec A (1M) • Compilers",
+    "prompt": "Which phase of a compiler groups raw source characters into meaningful tokens (identifiers, keywords, literals) using Finite Automata / Regular Expressions?",
+    "options": [
+      "Lexical Analysis (Scanner)",
+      "Syntax Analysis (Parser)",
+      "Semantic Analysis",
+      "Code Optimization",
+      "Target Code Generation"
+    ],
+    "correctIndex": 0,
+    "explanation": "Lexical Analysis uses Regular Expressions/DFAs to tokenize source text; Syntax Analysis uses CFGs to build Parse Trees."
+  },
+  {
+    "id": "m3-q03",
+    "marks": 1,
+    "section": "Sec A (1M) • Operating Systems",
+    "prompt": "Which page replacement algorithm can exhibit 'Belady's Anomaly' (where increasing the number of physical memory frames counter-intuitively INCREASES the number of page faults)?",
+    "options": [
+      "LRU (Least Recently Used)",
+      "Optimal (Belady's MIN)",
+      "FIFO (First-In, First-Out)",
+      "LFU with stack property",
+      "None of the above"
+    ],
+    "correctIndex": 2,
+    "explanation": "FIFO lacks the Stack Inclusion Property and suffers from Belady's Anomaly; LRU and Optimal are stack algorithms immune to it."
+  },
+  {
+    "id": "m3-q04",
+    "marks": 1,
+    "section": "Sec A (1M) • Computer Architecture",
+    "prompt": "Which I/O transfer technique allows a high-speed disk or network controller to transfer large data blocks directly between I/O device and Main Memory WITHOUT continuous CPU intervention for every byte?",
+    "options": [
+      "Programmed I/O (Polling)",
+      "Direct Memory Access (DMA)",
+      "Busy Waiting",
+      "Register Indirect Loop",
+      "Software Interrupt Polling"
+    ],
+    "correctIndex": 1,
+    "explanation": "DMA uses a dedicated DMA controller (via Cycle Stealing or Burst Mode) and interrupts the CPU only once when the entire block transfer completes."
+  },
+  {
+    "id": "m3-q05",
+    "marks": 1,
+    "section": "Sec A (1M) • DBMS",
+    "prompt": "Why are B+ Trees preferred over standard B-Trees for relational database indexing?",
+    "options": [
+      "B+ Trees store actual data pointers ONLY in linked leaf nodes, maximizing internal node fan-out (shallower tree) and enabling ultra-fast sequential range scans (`BETWEEN`)",
+      "B+ Trees do not require balancing",
+      "B+ Trees allow only 2 children per node",
+      "B-Trees cannot store integers",
+      "B+ Trees forbid range queries"
+    ],
+    "correctIndex": 0,
+    "explanation": "Higher fan-out reduces disk I/Os for point lookups, and the doubly-linked leaf chain makes range scans blazing fast."
+  },
+  {
+    "id": "m3-q06",
+    "marks": 1,
+    "section": "Sec A (1M) • DBMS Concurrency",
+    "prompt": "Strict Two-Phase Locking (Strict 2PL) holds all Exclusive (`X`) write locks until transaction `COMMIT` or `ABORT`, guaranteeing schedules are:",
+    "options": [
+      "Conflict-Serializable AND Cascadeless (Recoverable, zero dirty reads)",
+      "Deadlock-free always",
+      "Unrecoverable",
+      "Non-serializable",
+      "Only usable in NoSQL"
+    ],
+    "correctIndex": 0,
+    "explanation": "Strict 2PL prevents cascading aborts and guarantees conflict serializability (though deadlocks are still possible and handled via wait-for graphs/timeouts)."
+  },
+  {
+    "id": "m3-q07",
+    "marks": 1,
+    "section": "Sec A (1M) • Computer Networks",
+    "prompt": "Which inter-domain exterior gateway routing protocol exchanges reachability paths between Autonomous Systems (AS) across the global Internet using Path-Vector routing over TCP port 179?",
+    "options": [
+      "RIP",
+      "OSPF",
+      "BGP (Border Gateway Protocol)",
+      "ARP",
+      "IGMP"
+    ],
+    "correctIndex": 2,
+    "explanation": "BGP-4 (TCP port 179) is the sole Exterior Gateway Protocol (EGP) stitching global ISP Autonomous Systems together."
+  },
+  {
+    "id": "m3-q08",
+    "marks": 1,
+    "section": "Sec A (1M) • Computer Networks",
+    "prompt": "Which Layer-2/Layer-3 helper protocol resolves a known IPv4 address into its corresponding physical 48-bit Ethernet MAC address on a local broadcast LAN?",
+    "options": [
+      "DNS",
+      "ARP (Address Resolution Protocol)",
+      "ICMP",
+      "BGP",
+      "SMTP"
+    ],
+    "correctIndex": 1,
+    "explanation": "ARP broadcasts 'Who has IP X?' and caches the replied MAC address in the host's ARP table."
+  },
+  {
+    "id": "m3-q09",
+    "marks": 1,
+    "section": "Sec A (1M) • Cyber Security",
+    "prompt": "In Symmetric Block Cipher encryption, which NIST standard replaced legacy DES (56-bit key) using 128-bit blocks and 128/192/256-bit keys?",
+    "options": [
+      "RSA",
+      "AES (Advanced Encryption Standard — Rijndael)",
+      "SHA-1",
+      "Diffie-Hellman",
+      "MD5"
+    ],
+    "correctIndex": 1,
+    "explanation": "AES (Rijndael) is the global symmetric encryption standard (10/12/14 rounds for 128/192/256-bit keys)."
+  },
+  {
+    "id": "m3-q10",
+    "marks": 1,
+    "section": "Sec A (1M) • System Analysis & Design",
+    "prompt": "In modular software design (Structure Charts), which combination represents the IDEAL software engineering design goal?",
+    "options": [
+      "Low Cohesion and High Coupling",
+      "High Cohesion (Functional) and Low Coupling (Data)",
+      "Zero Cohesion and Content Coupling",
+      "Coincidental Cohesion and Common Coupling",
+      "Maximum global variables across all modules"
+    ],
+    "correctIndex": 1,
+    "explanation": "High Functional Cohesion (each module does one clear job) + Low Data Coupling (modules share only minimal parameters) yields maintainable, testable software."
+  },
+  {
+    "id": "m3-q11",
+    "marks": 1,
+    "section": "Sec A (1M) • Software Engineering",
+    "prompt": "In Incremental Integration Testing, Top-Down integration requires dummy lower-level modules called ________, whereas Bottom-Up integration requires dummy upper-level calling modules called ________.",
+    "options": [
+      "Drivers; Stubs",
+      "Stubs; Drivers",
+      "Mutants; Baselines",
+      "Walkthroughs; Inspections",
+      "Sprints; Backlogs"
+    ],
+    "correctIndex": 1,
+    "explanation": "Top-Down -> Stubs (called by top module); Bottom-Up -> Drivers (invoke leaf modules)."
+  },
+  {
+    "id": "m3-q12",
+    "marks": 1,
+    "section": "Sec A (1M) • Software Engineering",
+    "prompt": "What is the exact sequential order of the five phases in Six Sigma's DMAIC process improvement methodology?",
+    "options": [
+      "Design -> Measure -> Audit -> Implement -> Check",
+      "Define -> Measure -> Analyze -> Improve -> Control",
+      "Develop -> Model -> Analyze -> Inspect -> Certify",
+      "Define -> Monitor -> Automate -> Integrate -> Close",
+      "Discover -> Measure -> Act -> Improve -> Compile"
+    ],
+    "correctIndex": 1,
+    "explanation": "DMAIC = Define, Measure, Analyze, Improve, Control (targeting <= 3.4 defects per million opportunities)."
+  },
+  {
+    "id": "m3-q13",
+    "marks": 1,
+    "section": "Sec A (1M) • MIS",
+    "prompt": "In Supply Chain Management (SCM), the amplification of small retail consumer demand fluctuations into progressively larger inventory swings upstream toward manufacturers and raw-material suppliers is called:",
+    "options": [
+      "Convoy Effect",
+      "Bullwhip Effect",
+      "Ripple Normalization",
+      "Belady's Anomaly",
+      "Thundering Herd"
+    ],
+    "correctIndex": 1,
+    "explanation": "The Bullwhip Effect is mitigated by real-time POS demand sharing, EDI, and integrated SCM."
+  },
+  {
+    "id": "m3-q14",
+    "marks": 1,
+    "section": "Sec A (1M) • MIS & Governance",
+    "prompt": "Which global IT Service Management (ITSM) framework differentiates Incident Management (fast service restoration) from Problem Management (eliminating root cause)?",
+    "options": [
+      "ITIL (aligned with ISO/IEC 20000)",
+      "OSI Model",
+      "TCP/IP",
+      "HTTP/3",
+      "BCNF"
+    ],
+    "correctIndex": 0,
+    "explanation": "ITIL governs ITSM practices including Service Desk, Incident, Problem, and Change Enablement."
+  },
+  {
+    "id": "m3-q15",
+    "marks": 1,
+    "section": "Sec A (1M) • API Usage",
+    "prompt": "Why does gRPC outperform JSON/REST for high-throughput internal microservice-to-microservice communication?",
+    "options": [
+      "It runs compact binary Protocol Buffers (Protobuf) serialization over multiplexed HTTP/2 streams",
+      "It transmits verbose XML over SMTP",
+      "It disables TLS encryption",
+      "It uses flat CSV over FTP",
+      "It requires no schema definition"
+    ],
+    "correctIndex": 0,
+    "explanation": "Strongly typed `.proto` binary serialization + HTTP/2 multiplexing make gRPC super fast for east-west microservice RPC."
+  },
+  {
+    "id": "m3-q16",
+    "marks": 1,
+    "section": "Sec A (1M) • Cloud & Containers",
+    "prompt": "Why do Docker Containers start in milliseconds/seconds and consume far less RAM than traditional Virtual Machines?",
+    "options": [
+      "Containers share the Host Linux OS kernel (isolated via namespaces & cgroups) instead of booting a full separate Guest OS per instance",
+      "Containers require no CPU",
+      "VMs cannot run Linux",
+      "Containers run without an operating system",
+      "Containers store code inside BIOS"
+    ],
+    "correctIndex": 0,
+    "explanation": "OS-level virtualization (containers) eliminates Guest OS duplication overhead."
+  },
+  {
+    "id": "m3-q17",
+    "marks": 1,
+    "section": "Sec A (1M) • AI & Machine Learning",
+    "prompt": "Which regularization penalty adds `λ Σ |w_i|` to the loss function and automatically shrinks irrelevant feature weights to EXACT ZERO (performing built-in feature selection)?",
+    "options": [
+      "L2 (Ridge) Regularization",
+      "L1 (Lasso) Regularization",
+      "Min-Max Scaling",
+      "Data Imputation",
+      "Max Pooling"
+    ],
+    "correctIndex": 1,
+    "explanation": "L1 (Lasso) produces sparse weights (exact zeros); L2 (Ridge) shrinks weights smoothly without zeroing them."
+  },
+  {
+    "id": "m3-q18",
+    "marks": 1,
+    "section": "Sec A (1M) • AI & Machine Learning",
+    "prompt": "Which unsupervised clustering algorithm discovers arbitrarily shaped non-convex clusters based on local density (`eps`, `minPts`) and explicitly flags outliers as Noise?",
+    "options": [
+      "k-Means",
+      "DBSCAN",
+      "Linear Regression",
+      "Naive Bayes",
+      "Logistic Regression"
+    ],
+    "correctIndex": 1,
+    "explanation": "DBSCAN classifies points as Core, Border, or Noise without requiring k upfront."
+  },
+  {
+    "id": "m3-q19",
+    "marks": 1,
+    "section": "Sec A (1M) • NLP",
+    "prompt": "Which NLP evaluation metric is precision-oriented and used primarily for Machine Translation, versus recall-oriented for Automatic Text Summarization?",
+    "options": [
+      "BLEU for Machine Translation; ROUGE for Summarization",
+      "ROUGE for Machine Translation; BLEU for Summarization",
+      "RMSE for Machine Translation; Gini for Summarization",
+      "F1 for Translation only; Silhouette for Summarization",
+      "Perplexity for Sorting only"
+    ],
+    "correctIndex": 0,
+    "explanation": "BLEU measures n-gram precision in MT; ROUGE measures n-gram/LCS recall in Summarization."
+  },
+  {
+    "id": "m3-q20",
+    "marks": 1,
+    "section": "Sec A (1M) • Big Data",
+    "prompt": "In Hadoop 2.x/3.x, which component separates cluster resource allocation (CPU/RAM containers) from job execution so Spark, MapReduce, and Flink can share the same cluster?",
+    "options": [
+      "HDFS",
+      "YARN (Yet Another Resource Negotiator)",
+      "Sqoop",
+      "Flume",
+      "Pig"
+    ],
+    "correctIndex": 1,
+    "explanation": "YARN's ResourceManager & NodeManagers allocate Containers across multi-tenant Big Data engines."
+  },
+  {
+    "id": "m3-q21",
+    "marks": 1,
+    "section": "Sec A (1M) • Data Visualisation",
+    "prompt": "Which statistical chart displays the Five-Number Summary (Min whisker, Q1, Median, Q3, Max whisker) along with individual outlier points beyond `1.5 × IQR`?",
+    "options": [
+      "Pie Chart",
+      "Box Plot (Box-and-Whisker Plot)",
+      "Line Chart",
+      "Sankey Diagram",
+      "Treemap"
+    ],
+    "correctIndex": 1,
+    "explanation": "Box Plots summarize spread, skewness, median, and IQR outliers cleanly across groups."
+  },
+  {
+    "id": "m3-q22",
+    "marks": 1,
+    "section": "Sec A (1M) • Data Warehousing",
+    "prompt": "In a Data Warehouse, what is the key difference between a Star Schema and a Snowflake Schema?",
+    "options": [
+      "Star Schema keeps Dimension tables denormalized (faster single-hop joins); Snowflake Schema normalizes Dimension tables into sub-dimensions (saves space, requires extra joins)",
+      "Snowflake Schema has no Fact table",
+      "Star Schema forbids Date dimensions",
+      "Both require 5NF on Fact tables",
+      "Snowflake runs only on NoSQL"
+    ],
+    "correctIndex": 0,
+    "explanation": "Star = flat denormalized dimensions; Snowflake = normalized hierarchical dimensions."
+  },
+  {
+    "id": "m3-q23",
+    "marks": 1,
+    "section": "Sec A (1M) • Statistical Computing",
+    "prompt": "In Hypothesis Testing, rejecting a Null Hypothesis `H0` when `H0` is actually TRUE is formally known as:",
+    "options": [
+      "Type I Error (False Positive, probability = α)",
+      "Type II Error (False Negative, probability = β)",
+      "Statistical Power (1 − β)",
+      "Sampling Efficiency",
+      "Bessel's Correction"
+    ],
+    "correctIndex": 0,
+    "explanation": "Type I Error (α) = False Positive; Type II Error (β) = False Negative; Power = 1 − β."
+  },
+  {
+    "id": "m3-q24",
+    "marks": 1,
+    "section": "Sec A (1M) • IoT",
+    "prompt": "Which IoT adaptation layer compresses 40-byte IPv6 headers so native IPv6 packets can travel efficiently over tiny 127-byte IEEE 802.15.4 frames?",
+    "options": [
+      "6LoWPAN",
+      "SMTP",
+      "FTP",
+      "SOAP",
+      "SNMP"
+    ],
+    "correctIndex": 0,
+    "explanation": "6LoWPAN ('IPv6 over Low-Power Wireless Personal Area Networks') bridges IPv6 onto 802.15.4 sensors."
+  },
+  {
+    "id": "m3-q25",
+    "marks": 1,
+    "section": "Sec A (1M) • Mobile Computing",
+    "prompt": "In Mobile IP (RFC 5944), the temporary local IP address assigned to a roaming mobile node on a visited foreign network — serving as the tunnel endpoint for packets forwarded by the Home Agent — is called the:",
+    "options": [
+      "MAC Address",
+      "Care-of-Address (CoA)",
+      "Loopback Address",
+      "Broadcast Address",
+      "DNS Root Address"
+    ],
+    "correctIndex": 1,
+    "explanation": "The Home Agent intercepts traffic for the Home Address and tunnels it to the Mobile Node's Care-of-Address (CoA)."
+  },
+  {
+    "id": "m3-q26",
+    "marks": 2,
+    "section": "Sec B (2M) • Python Slice Trace",
+    "prompt": "What is the exact output of the Python 3 expression `\"SIDBI2026\"[::-2]`?",
+    "options": [
+      "\"6202IBDIS\"",
+      "\"60IDS\"",
+      "\"SDB226\"",
+      "\"62BDI\"",
+      "\"SIDBI\""
+    ],
+    "correctIndex": 1,
+    "explanation": "Step `-2` reverses the string taking every 2nd character starting from the end: index 8(`6`), 6(`0`), 4(`I`), 2(`D`), 0(`S`) => `\"60IDS\"`."
+  },
+  {
+    "id": "m3-q27",
+    "marks": 2,
+    "section": "Sec B (2M) • C Pointer Arithmetic",
+    "prompt": "In C, given `int arr[] = {10, 20, 30, 40, 50}; int *p = arr;`, what value is printed by `printf(\"%d\", *(p + 2) + *(arr + 4));`?",
+    "options": [
+      "30",
+      "50",
+      "70",
+      "80",
+      "60"
+    ],
+    "correctIndex": 3,
+    "explanation": "`*(p + 2)` = `arr[2]` = `30`; `*(arr + 4)` = `arr[4]` = `50`. Sum = `30 + 50 = 80`."
+  },
+  {
+    "id": "m3-q28",
+    "marks": 2,
+    "section": "Sec B (2M) • DSA Postfix Stack",
+    "prompt": "Evaluate the following Postfix (Reverse Polish Notation) arithmetic expression using a Stack: `5 3 + 2 * 4 -`",
+    "options": [
+      "8",
+      "10",
+      "12",
+      "16",
+      "20"
+    ],
+    "correctIndex": 2,
+    "explanation": "`5 3 +` -> `8`; `8 2 *` -> `16`; `16 4 -` -> `12`."
+  },
+  {
+    "id": "m3-q29",
+    "marks": 2,
+    "section": "Sec B (2M) • OS Disk Scheduling (SSTF)",
+    "prompt": "A disk head is initially at cylinder `50` with pending cylinder requests `{40, 65, 20, 80}`. Using Shortest Seek Time First (SSTF) scheduling, what is the TOTAL head movement (in cylinders)?",
+    "options": [
+      "60",
+      "75",
+      "90",
+      "105",
+      "120"
+    ],
+    "correctIndex": 2,
+    "explanation": "Nearest from 50 is 40 (|50−40|=10) -> nearest from 40 is 20 (|40−20|=20) -> nearest from 20 is 65 (|20−65|=45) -> 80 (|65−80|=15). Total = 10 + 20 + 45 + 15 = 90."
+  },
+  {
+    "id": "m3-q30",
+    "marks": 2,
+    "section": "Sec B (2M) • COA Cache AMAT",
+    "prompt": "A CPU cache has a Hit Ratio of `90%` (`0.90`), Cache Access Time of `2 ns`, and on a cache miss the total access time (cache + main memory) is `102 ns`. What is the Average Memory Access Time (AMAT)?",
+    "options": [
+      "10.0 ns",
+      "12.0 ns",
+      "20.0 ns",
+      "52.0 ns",
+      "92.0 ns"
+    ],
+    "correctIndex": 1,
+    "explanation": "AMAT = (0.90 × 2) + (0.10 × 102) = 1.8 + 10.2 = 12.0 ns."
+  },
+  {
+    "id": "m3-q31",
+    "marks": 2,
+    "section": "Sec B (2M) • SQL GROUP BY & HAVING",
+    "prompt": "Why does the query `SELECT dept, AVG(salary) FROM Emp WHERE AVG(salary) > 50000 GROUP BY dept;` fail with an SQL syntax error, and how must it be fixed?",
+    "options": [
+      "Aggregate functions like `AVG()` cannot appear in `WHERE` (which filters rows BEFORE grouping); move `AVG(salary) > 50000` into a `HAVING` clause AFTER `GROUP BY dept`",
+      "`AVG()` works only in `ORDER BY`",
+      "SQL forbids `GROUP BY` with `AVG()`",
+      "Replace `SELECT` with `UPDATE`",
+      "Remove `dept` from `SELECT`"
+    ],
+    "correctIndex": 0,
+    "explanation": "SQL execution order: `FROM -> WHERE (row filter) -> GROUP BY -> HAVING (group aggregate filter) -> SELECT -> ORDER BY -> LIMIT`."
+  },
+  {
+    "id": "m3-q32",
+    "marks": 2,
+    "section": "Sec B (2M) • IPv4 CIDR Subnetting",
+    "prompt": "How many USABLE host IPv4 addresses exist inside a `/27` subnet (subnet mask `255.255.255.224`)?",
+    "options": [
+      "14",
+      "30",
+      "32",
+      "62",
+      "126"
+    ],
+    "correctIndex": 1,
+    "explanation": "Host bits = 32 − 27 = 5. Usable hosts = 2^5 − 2 = 32 − 2 = 30."
+  },
+  {
+    "id": "m3-q33",
+    "marks": 2,
+    "section": "Sec B (2M) • Software Engineering (COCOMO)",
+    "prompt": "Using Barry Boehm's Basic COCOMO Organic formula `E = 2.4 × (KLOC)^1.05`, estimate the effort (in Person-Months) for a `10 KLOC` organic project (given `10^1.05 ≈ 11.22`):",
+    "options": [
+      "24.00 PM",
+      "26.93 PM",
+      "30.00 PM",
+      "36.00 PM",
+      "42.50 PM"
+    ],
+    "correctIndex": 1,
+    "explanation": "E = 2.4 × 11.22 = 26.928 ≈ 26.93 Person-Months."
+  },
+  {
+    "id": "m3-q34",
+    "marks": 2,
+    "section": "Sec B (2M) • Software Risk Management",
+    "prompt": "In an IT upgrade project, a legacy data-migration failure risk has probability `25%` (`0.25`) and estimated financial impact of `₹8,00,000`. What is the Risk Exposure (`RE = P × C`)?",
+    "options": [
+      "₹1,00,000",
+      "₹2,00,000",
+      "₹4,00,000",
+      "₹6,00,000",
+      "₹8,00,000"
+    ],
+    "correctIndex": 1,
+    "explanation": "RE = 0.25 × ₹8,00,000 = ₹2,00,000."
+  },
+  {
+    "id": "m3-q35",
+    "marks": 2,
+    "section": "Sec B (2M) • Deep Learning (MLP Params)",
+    "prompt": "A fully connected Multi-Layer Perceptron (MLP) has `3` input neurons, `1` hidden layer of `4` neurons, and `2` output neurons (every hidden and output neuron has a bias term). What is the TOTAL number of trainable parameters?",
+    "options": [
+      "20",
+      "24",
+      "26",
+      "30",
+      "32"
+    ],
+    "correctIndex": 2,
+    "explanation": "Layer 1 (3->4): 3×4 + 4 = 16. Layer 2 (4->2): 4×2 + 2 = 10. Total = 16 + 10 = 26 parameters."
+  },
+  {
+    "id": "m3-q36",
+    "marks": 2,
+    "section": "Sec B (2M) • NLP Edit Distance",
+    "prompt": "What is the minimum Levenshtein Edit Distance (single-character insert/delete/substitute, each cost 1) between `'flaw'` and `'lawn'`?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "0"
+    ],
+    "correctIndex": 1,
+    "explanation": "`flaw` -> delete `'f'` -> `law` (cost 1) -> insert `'n'` -> `lawn` (cost 2). Total = 2."
+  },
+  {
+    "id": "m3-q37",
+    "marks": 2,
+    "section": "Sec B (2M) • Statistics (CLT Standard Error)",
+    "prompt": "A population has standard deviation `σ = 30`. What is the Standard Error of the Sample Mean (`SE = σ / √n`) for a random sample of size `n = 225`?",
+    "options": [
+      "0.5",
+      "1.5",
+      "2.0",
+      "3.0",
+      "15.0"
+    ],
+    "correctIndex": 2,
+    "explanation": "SE = 30 / √225 = 30 / 15 = 2.0."
+  },
+  {
+    "id": "m3-q38",
+    "marks": 2,
+    "section": "Sec B (2M) • Statistics (Chi-Square df)",
+    "prompt": "A Chi-Square Test of Independence is conducted on a contingency table with `4` rows and `5` columns. How many Degrees of Freedom (`df`) does the test have?",
+    "options": [
+      "9",
+      "12",
+      "15",
+      "19",
+      "20"
+    ],
+    "correctIndex": 1,
+    "explanation": "df = (r − 1)(c − 1) = (4 − 1)(5 − 1) = 3 × 4 = 12."
+  },
+  {
+    "id": "m3-q39",
+    "marks": 2,
+    "section": "Sec B (2M) • Mobile Computing (Cellular Reuse)",
+    "prompt": "In hexagonal cellular frequency reuse (`N = i² + i·j + j²`), what is the cluster size `N` when `i = 2` and `j = 2`?",
+    "options": [
+      "7",
+      "9",
+      "12",
+      "13",
+      "16"
+    ],
+    "correctIndex": 2,
+    "explanation": "N = 2² + (2)(2) + 2² = 4 + 4 + 4 = 12 cells per cluster."
+  },
+  {
+    "id": "m3-q40",
+    "marks": 2,
+    "section": "Sec B (2M) • Data Warehousing (Cuboids)",
+    "prompt": "A 3-dimensional Data Cube has concept hierarchies with `L1 = 2`, `L2 = 3`, and `L3 = 3` levels (excluding 'All'). Using `T = Π (L_i + 1)`, how many total cuboids exist in the full cube lattice?",
+    "options": [
+      "18",
+      "24",
+      "36",
+      "48",
+      "64"
+    ],
+    "correctIndex": 3,
+    "explanation": "T = (2 + 1) × (3 + 1) × (3 + 1) = 3 × 4 × 4 = 48 cuboids."
+  },
+  {
+    "id": "m3-q41",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 1: Cyber Security & VPN",
+    "prompt": "[PASSAGE 1 — Banking SOC, VPN & Web Security Hardening]\nA public-sector financial institution links its 100 branches to its Mumbai Data Center via site-to-site IPsec VPN tunnels, upgrades its customer portal to TLS 1.3, enforces `HttpOnly` session cookies, and deploys a cloud WAF + SIEM/SOAR stack.\n\nQ41. Inside the IPsec VPN suite, why must the bank enable `ESP` (Encapsulating Security Payload) rather than `AH` (Authentication Header) alone?",
+    "options": [
+      "AH provides only integrity/authentication (NO encryption); ESP provides BOTH Confidentiality (encryption) and Integrity/Authentication",
+      "ESP runs only at Layer 7",
+      "AH encrypts payloads but skips authentication",
+      "ESP disables VPN tunneling",
+      "AH cannot work over IPv4"
+    ],
+    "correctIndex": 0,
+    "explanation": "IPsec AH authenticates headers/payload without encrypting; ESP encrypts payload (and inner IP header in Tunnel Mode) for confidentiality."
+  },
+  {
+    "id": "m3-q42",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 1: Cyber Security & VPN",
+    "prompt": "[PASSAGE 1 — Banking SOC, VPN & Web Security Hardening]\nQ42. How does TLS 1.3 guarantee 'Perfect Forward Secrecy (PFS)' even if a bank's long-term RSA private key is compromised years later?",
+    "options": [
+      "By mandating ephemeral Diffie-Hellman (ECDHE) key exchange for every session so unique temporary session keys are never derivable from the static server private key",
+      "By using static MD5 passwords",
+      "By downgrading to SSL 3.0",
+      "By transmitting keys in plaintext",
+      "By disabling certificates"
+    ],
+    "correctIndex": 0,
+    "explanation": "TLS 1.3 removed static RSA key exchange completely, mandating ephemeral ECDHE for Forward Secrecy and faster 1-RTT handshakes."
+  },
+  {
+    "id": "m3-q43",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 1: Cyber Security & VPN",
+    "prompt": "[PASSAGE 1 — Banking SOC, VPN & Web Security Hardening]\nQ43. Setting the `HttpOnly` flag on a banking portal's session cookie directly defends against which classic client-side attack stealing `document.cookie`?",
+    "options": [
+      "Cross-Site Scripting (XSS)",
+      "ARP Spoofing",
+      "Disk Degaussing",
+      "SQL Truncation",
+      "Buffer Underflow"
+    ],
+    "correctIndex": 0,
+    "explanation": "`HttpOnly` blocks browser JavaScript from reading `document.cookie`, preventing XSS payloads from exfiltrating session tokens (while `SameSite` + CSRF tokens defend against CSRF)."
+  },
+  {
+    "id": "m3-q44",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 1: Cyber Security & VPN",
+    "prompt": "[PASSAGE 1 — Banking SOC, VPN & Web Security Hardening]\nQ44. A document-preview API fetches an external URL provided by the user. An attacker passes `http://169.254.169.254/latest/meta-data/` to extract internal cloud IAM credentials. What vulnerability is this?",
+    "options": [
+      "Server-Side Request Forgery (SSRF)",
+      "Cross-Site Scripting (XSS)",
+      "Clickjacking",
+      "Smurf Attack",
+      "Password Spraying"
+    ],
+    "correctIndex": 0,
+    "explanation": "SSRF tricks the backend server into querying internal/link-local metadata endpoints (`169.254.169.254`)."
+  },
+  {
+    "id": "m3-q45",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 1: Cyber Security & VPN",
+    "prompt": "[PASSAGE 1 — Banking SOC, VPN & Web Security Hardening]\nQ45. In the bank's Security Operations Center (SOC), what is the difference between SIEM and SOAR?",
+    "options": [
+      "SIEM aggregates/correlates security logs and raises alerts; SOAR automates incident response playbooks (e.g., auto-blocking a malicious IP or isolating a compromised endpoint)",
+      "SOAR replaces physical firewalls; SIEM replaces SQL databases",
+      "SIEM deletes logs automatically",
+      "Both mean manual spreadsheet tracking",
+      "SOAR is an antivirus signature file only"
+    ],
+    "correctIndex": 0,
+    "explanation": "SIEM = visibility, correlation & alerting; SOAR = Security Orchestration, Automation, and Response."
+  },
+  {
+    "id": "m3-q46",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 2: GenAI RAG & Spark",
+    "prompt": "[PASSAGE 2 — Enterprise GenAI Policy Assistant & Spark Lakehouse]\nA regulatory body builds an internal AI assistant over 50,000 circulars using a Transformer LLM paired with Retrieval-Augmented Generation (RAG) and a Vector Database, while its analytics team processes 20 TB of daily market surveillance trades using Apache Spark and Delta Lake.\n\nQ46. Why does the internal AI assistant use RAG (retrieving top-k embedded circular chunks from a Vector DB into the prompt) instead of relying solely on a pre-trained LLM's parametric memory?",
+    "options": [
+      "RAG grounds answers in verifiable, up-to-date private circulars, drastically reducing Hallucinations without costly full weight retraining",
+      "RAG eliminates the need for text tokenization",
+      "LLMs cannot read English prompts without RAG",
+      "RAG converts Transformers into Decision Trees",
+      "RAG disables GPU acceleration"
+    ],
+    "correctIndex": 0,
+    "explanation": "RAG keeps enterprise answers fresh, citable, and grounded in private regulatory documents."
+  },
+  {
+    "id": "m3-q47",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 2: GenAI RAG & Spark",
+    "prompt": "[PASSAGE 2 — Enterprise GenAI Policy Assistant & Spark Lakehouse]\nQ47. For classifying incoming regulatory complaints into 12 fixed categories (understanding task) vs drafting executive policy summaries (generative task), which Transformer model families are respectively best suited?",
+    "options": [
+      "Encoder-only (BERT / RoBERTa) for classification; Decoder-only (GPT / Llama) or Encoder-Decoder (T5) for generation",
+      "Decoder-only strictly for Porter Stemming; Encoder-only strictly for image generation",
+      "k-Means for both tasks",
+      "Apriori for both tasks",
+      "Single-Layer Perceptron for both tasks"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bidirectional Encoders (BERT) shine on classification/NER; Autoregressive Decoders (GPT) & Enc-Dec (T5) shine on generation."
+  },
+  {
+    "id": "m3-q48",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 2: GenAI RAG & Spark",
+    "prompt": "[PASSAGE 2 — Enterprise GenAI Policy Assistant & Spark Lakehouse]\nQ48. Inside the 20 TB Spark trade-surveillance job, why did replacing `groupByKey()` with `reduceByKey()` cut execution time by 70%?",
+    "options": [
+      "`reduceByKey()` performs map-side local combining BEFORE network shuffle, drastically reducing data transferred across Executors compared to `groupByKey()`",
+      "`reduceByKey()` skips reading 70% of the input files",
+      "`groupByKey()` runs only on 1 CPU core",
+      "`reduceByKey()` disables RDD fault tolerance",
+      "`groupByKey()` cannot aggregate numbers"
+    ],
+    "correctIndex": 0,
+    "explanation": "Map-side pre-aggregation in `reduceByKey()` eliminates massive raw-value network shuffles."
+  },
+  {
+    "id": "m3-q49",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 2: GenAI RAG & Spark",
+    "prompt": "[PASSAGE 2 — Enterprise GenAI Policy Assistant & Spark Lakehouse]\nQ49. When joining the 20 TB `Trades` DataFrame with a tiny 15 MB `Stock_Master` lookup table in Spark SQL, which join strategy avoids shuffling the 20 TB table?",
+    "options": [
+      "Broadcast Hash Join",
+      "Cartesian Cross Join",
+      "Full Shuffle Sort-Merge Join",
+      "Nested Loop Disk Join",
+      "Outer Self-Join"
+    ],
+    "correctIndex": 0,
+    "explanation": "Broadcast Hash Join replicates the small 15 MB lookup table to all Executor RAMs so the 20 TB table is scanned locally with zero shuffle."
+  },
+  {
+    "id": "m3-q50",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 2: GenAI RAG & Spark",
+    "prompt": "[PASSAGE 2 — Enterprise GenAI Policy Assistant & Spark Lakehouse]\nQ50. What core capability does Delta Lake (or Apache Iceberg) add on top of raw cloud Parquet files to create a 'Data Lakehouse'?",
+    "options": [
+      "ACID transactions, schema enforcement/evolution, time-travel versioning, and fast `MERGE`/Upsert/Delete operations directly over open object storage",
+      "Hardware RAID-10 striping",
+      "Automatic HTML5 rendering",
+      "Disabling SQL queries",
+      "Converting Parquet into uncompressed CSV"
+    ],
+    "correctIndex": 0,
+    "explanation": "Open Table Formats (Delta Lake / Iceberg / Hudi) bring full warehouse ACID & time-travel governance onto low-cost cloud Data Lakes."
+  }
+]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

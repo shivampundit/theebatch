@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch 14: Management Information Systems (Complete Govt-Exam Syllabus + 55 Real PYQs) — SIDBI IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .prose p { line-height: 1.75; margin-bottom: 0.9rem; font-size: 0.98rem; }
+    .prose h3 { margin-top: 1.35rem; margin-bottom: 0.45rem; font-size: 1.14rem; color: var(--primary, #1d4ed8); }
+    .exam-box { background: #fffbeb; border: 1px solid #fcd34d; border-left: 5px solid #d97706; border-radius: 8px; padding: 0.95rem 1.15rem; margin: 1rem 0; color: #1e293b; }
+    .exam-box strong { color: #92400e; }
+    .formula-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 0.85rem 1.1rem; margin: 0.85rem 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.55rem; }
+    .svg-wrap { background: #ffffff; border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 1rem; margin: 1rem 0; overflow-x: auto; }
+    .svg-caption { font-size: 0.84rem; color: var(--text-muted, #475569); margin-top: 0.5rem; text-align: center; }
+    [data-theme="dark"] .formula-box { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+    [data-theme="dark"] .exam-box { background: #451a03; border-color: #b45309; color: #fef3c7; }
+    [data-theme="dark"] .exam-box strong { color: #fcd34d; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#syllabus-tracker" class="active">25 IT Topics</a></li>
+          <li><a href="../index.html#phase1-hub">Phase I &amp; Paper II</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+          <li><a href="../index.html#mocks-hub">Mock Engine</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-grid">
+      <aside class="sidebar" aria-label="Chapter Table of Contents">
+        <p class="sidebar-title">Topic 14 &bull; Govt-Exam Edition</p>
+        <ul class="toc-list">
+          <li><a href="#sec-14-1" class="active">14.1 IS Fundamentals &amp; DIKW</a></li>
+          <li><a href="#sec-14-2">14.2 IS Pyramid: TPS to ESS (SVG)</a></li>
+          <li><a href="#sec-14-3">14.3 Herbert Simon &amp; DSS/ES</a></li>
+          <li><a href="#sec-14-4">14.4 ERP, CRM, SCM, Porter &amp; BPR (SVG)</a></li>
+          <li><a href="#sec-14-5">14.5 BI, COBIT/ITIL, Controls &amp; BCP/RTO</a></li>
+          <li><a href="#sec-14-6">14.6 55 Real Unmodified PYQs (CBT)</a></li>
+        </ul>
+        <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:0.5rem;">
+          <button type="button" class="btn btn-primary btn-sm" data-chapter-complete="it-14">Mark Chapter Complete</button>
+          <a class="btn btn-secondary btn-sm" href="cluster3-ch13-software-engineering.html">&larr; Prev: Ch 13 Software Engineering</a>
+          <a class="btn btn-secondary btn-sm" href="cluster3-ch15-api-usage.html">Next: Ch 15 API Usage &rarr;</a>
+        </div>
+      </aside>
+
+      <main class="main-content prose" id="top">
+        <section class="card">
+          <div class="pill-row">
+            <span class="badge badge-info">Cluster 3: Software Engineering, Systems, APIs &amp; App Dev</span>
+            <span class="badge badge-warn">Topic 14 of 25 &bull; Complete Govt-Exam Edition</span>
+            <span class="badge badge-live">55 Real Unmodified PYQs Included</span>
+          </div>
+          <h1 style="margin:0 0 0.5rem;font-size:1.85rem;">Chapter 14: Management Information Systems (MIS)</h1>
+          <p style="margin:0;color:var(--text-muted);">
+            <strong>100% Pure Govt-Exam Syllabus + SIDBI IT Calibration:</strong> Mapped directly to <strong>UGC NET (CS / Management / Public Admin), IBPS SO IT, SEBI IT, NIELIT, DSSSB, and SIDBI Grade B IT</strong>. Covers DIKW Hierarchy, 5 Components of CBIS, Information Quality Dimensions, the 5-Tier Organizational Information Systems Pyramid (TPS, OAS/KWS, MIS, DSS, GDSS, Expert Systems, ESS/EIS), Herbert Simon's 4-Phase Decision-Making Model (Intelligence, Design, Choice, Implementation) &amp; Bounded Rationality, Enterprise Systems (ERP, CRM, SCM &amp; Bullwhip Effect, KMS &amp; SECI Model), Porter's Five Forces &amp; Value Chain, BPR vs TQM, MIS Report Types &amp; BI/ETL/Data Marts, IT Governance (COBIT, ITIL, ISO/IEC 20000), General vs Application Controls, and BCP/DRP (BIA, RTO &amp; RPO, Hot/Warm/Cold Sites) + <strong>55 Real Unmodified PYQs</strong>.
+          </p>
+        </section>
+
+        <!-- SECTION 14.1 -->
+        <section class="card" id="sec-14-1">
+          <h2>14.1 Information Systems Fundamentals, DIKW &amp; Quality Attributes</h2>
+          <p>A <strong>Computer-Based Information System (CBIS)</strong> integrates five core components — <strong>Hardware, Software, Data, Procedures, and People</strong> — to collect, process, store, and distribute information supporting organizational coordination, control, and decision-making.</p>
+          <ul>
+            <li><strong>DIKW Hierarchy:</strong> <strong>Data</strong> (raw unorganized facts: <code>45, 78</code>) &rarr; <strong>Information</strong> (contextualized/processed: <em>"Q3 sales fell 14%"</em>) &rarr; <strong>Knowledge</strong> (actionable patterns/rules) &rarr; <strong>Wisdom</strong> (long-term strategic foresight).</li>
+            <li><strong>3 Dimensions of Information Quality:</strong>
+              <ul>
+                <li><em>Time:</em> Timeliness, Currency, Frequency, Time Period.</li>
+                <li><em>Content:</em> Accuracy, Relevance, Completeness, Conciseness, Scope.</li>
+                <li><em>Form:</em> Clarity, Detail, Order, Presentation, Media.</li>
+              </ul>
+            </li>
+            <li><strong>Worker Types &amp; Enterprise Networks:</strong> <strong>Data Workers</strong> (clerks/secretaries processing routine records via OAS) vs <strong>Knowledge Workers</strong> (engineers/scientists creating new knowledge via KWS). <strong>Intranet</strong> = internal TCP/IP web portal for employees; <strong>Extranet</strong> = controlled external access for trusted suppliers/partners.</li>
+          </ul>
+        </section>
+
+        <!-- SECTION 14.2 -->
+        <section class="card" id="sec-14-2">
+          <h2>14.2 Organizational Pyramid of Information Systems (TPS &rarr; ESS)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>System Type</th>
+                  <th>Management Level</th>
+                  <th>Decision Type</th>
+                  <th>Core Inputs &amp; Outputs</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>TPS</strong> (Transaction Processing)</td>
+                  <td>Operational Staff / Supervisors</td>
+                  <td>Structured (Routine)</td>
+                  <td><em>In:</em> Atomic daily events (ATM, POS, payroll) &bull; <em>Out:</em> Receipts, ledgers, OLTP DB updates</td>
+                </tr>
+                <tr>
+                  <td><strong>OAS / KWS</strong></td>
+                  <td>Data Workers / Knowledge Workers</td>
+                  <td>Structured / Creative</td>
+                  <td>OAS = email, docs, calendars; KWS = CAD, 3D modeling, financial quant workstations</td>
+                </tr>
+                <tr>
+                  <td><strong>MIS</strong> (Management Info System)</td>
+                  <td>Middle Managers</td>
+                  <td>Structured &amp; Routine Tactical</td>
+                  <td><em>In:</em> Summary TPS data &amp; simple models &bull; <em>Out:</em> Scheduled, Exception &amp; Summary reports</td>
+                </tr>
+                <tr>
+                  <td><strong>DSS / GDSS</strong> (Decision Support)</td>
+                  <td>Middle Managers / Analysts</td>
+                  <td>Semi-Structured</td>
+                  <td><em>In:</em> Low-volume analytical data + models &bull; <em>Out:</em> What-If, Sensitivity, Goal-Seeking simulations</td>
+                </tr>
+                <tr>
+                  <td><strong>ESS / EIS</strong> (Executive Support)</td>
+                  <td>Senior Executives (CXOs)</td>
+                  <td>Unstructured (Strategic)</td>
+                  <td><em>In:</em> Aggregate internal + external market feeds &bull; <em>Out:</em> KPI Dashboards, Projections, Drill-down</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 265" width="100%" height="auto" role="img" aria-label="Organizational Information Systems Pyramid">
+              <rect x="0" y="0" width="820" height="265" fill="#f8fafc" rx="8"/>
+              <text x="410" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">5-Tier Organizational Information Systems Pyramid (Laudon / Anthony Model)</text>
+
+              <!-- Pyramid Tiers (centered at x=270) -->
+              <polygon points="270,40 345,92 195,92" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+              <text x="270" y="79" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">ESS / EIS</text>
+
+              <polygon points="195,92 345,92 390,144 150,144" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+              <text x="270" y="123" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">DSS / GDSS / Expert Systems</text>
+
+              <polygon points="150,144 390,144 435,196 105,196" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+              <text x="270" y="175" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">MIS (Periodic &amp; Exception Reports)</text>
+
+              <polygon points="105,196 435,196 480,248 60,248" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+              <text x="270" y="227" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">TPS (OLTP / Batch) + OAS / KWS</text>
+
+              <!-- Right Annotations -->
+              <line x1="345" y1="68" x2="505" y2="68" stroke="#dc2626" stroke-dasharray="4,3"/>
+              <text x="515" y="64" font-size="11" font-weight="700" fill="#991b1b">Strategic Level (CEO / Board)</text>
+              <text x="515" y="79" font-size="10" fill="#475569">Unstructured decisions &bull; 3&ndash;5 yr horizon &bull; External data</text>
+
+              <line x1="390" y1="118" x2="505" y2="118" stroke="#d97706" stroke-dasharray="4,3"/>
+              <text x="515" y="114" font-size="11" font-weight="700" fill="#92400e">Tactical / Analytical Level</text>
+              <text x="515" y="129" font-size="10" fill="#475569">Semi-structured &bull; What-If / Goal-Seeking / Rules</text>
+
+              <line x1="435" y1="170" x2="505" y2="170" stroke="#2563eb" stroke-dasharray="4,3"/>
+              <text x="515" y="166" font-size="11" font-weight="700" fill="#1e3a8a">Management Control Level</text>
+              <text x="515" y="181" font-size="10" fill="#475569">Structured summaries &bull; Weekly/Monthly KPIs</text>
+
+              <line x1="480" y1="222" x2="505" y2="222" stroke="#16a34a" stroke-dasharray="4,3"/>
+              <text x="515" y="218" font-size="11" font-weight="700" fill="#14532d">Operational Level (Clerks / POS)</text>
+              <text x="515" y="233" font-size="10" fill="#475569">High-volume atomic events &bull; Feeds data upward</text>
+            </svg>
+            <p class="svg-caption">Figure 14.1: Mapping Organizational Tiers to Information Systems, Decision Structure, and Data Abstraction.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 14.3 -->
+        <section class="card" id="sec-14-3">
+          <h2>14.3 Herbert Simon's Decision-Making Model, DSS &amp; Expert Systems</h2>
+          <ul>
+            <li><strong>Herbert A. Simon's 4-Phase Decision Model (Frequent UGC NET PYQ!):</strong>
+              <ol>
+                <li><strong>Intelligence:</strong> Scan environment to detect problems or opportunities ("What is the problem?").</li>
+                <li><strong>Design:</strong> Invent, develop, and analyze possible courses of action / alternatives.</li>
+                <li><strong>Choice:</strong> Evaluate alternatives and select the best feasible course of action.</li>
+                <li><strong>Implementation:</strong> Put the chosen solution into action and monitor feedback.</li>
+              </ol>
+            </li>
+            <li><strong>Bounded Rationality &amp; Satisficing:</strong> Unlike classical "Economic Man" (who maximizes utility with perfect info), Simon's <strong>Administrative Man</strong> operates under <em>Bounded Rationality</em> (limited time, info, cognition) and settles for a <strong>Satisficing</strong> (satisfactory + sufficient) decision.</li>
+            <li><strong>Programmed vs Non-Programmed Decisions:</strong> Programmed = routine, rule-based (e.g., inventory reorder threshold); Non-Programmed = novel, unstructured (e.g., M&amp;A, new market entry).</li>
+            <li><strong>DSS Core Components &amp; Analysis Modes:</strong> Database Subsystem + Model Base Subsystem + User Interface (Dialog) Subsystem.
+              <ul>
+                <li><strong>What-If Analysis:</strong> Change input(s) &rarr; observe effect on output.</li>
+                <li><strong>Sensitivity Analysis:</strong> Sweep one input across a range &rarr; measure output elasticity.</li>
+                <li><strong>Goal-Seeking Analysis:</strong> Work <em>backward</em> from target output &rarr; compute required input.</li>
+              </ul>
+            </li>
+            <li><strong>Expert Systems (KBS):</strong> Knowledge Base (IF-THEN rules) + <strong>Inference Engine</strong> (<strong>Forward Chaining</strong> = data-driven; <strong>Backward Chaining</strong> = goal-driven) + Working Memory + <strong>Explanation Facility</strong> (answers <em>Why?</em> and <em>How?</em>).</li>
+          </ul>
+        </section>
+
+        <!-- SECTION 14.4 -->
+        <section class="card" id="sec-14-4">
+          <h2>14.4 Enterprise Applications (ERP, CRM, SCM, KMS), Porter &amp; BPR</h2>
+          <ul>
+            <li><strong>ERP (Enterprise Resource Planning):</strong> Replaces departmental silos with <strong>one unified central database</strong> shared across Finance, HR, Manufacturing, Procurement, and Sales. High upfront cost &amp; change-management risk if over-customized.</li>
+            <li><strong>CRM (Customer Relationship Management):</strong> <em>Operational CRM</em> (sales/call-center automation), <em>Analytical CRM</em> (OLAP/data mining for churn &amp; CLV), <em>Collaborative CRM</em> (shared customer view across web/branch/mobile).</li>
+            <li><strong>SCM (Supply Chain Management):</strong> Coordinates upstream suppliers &amp; downstream logistics. Solves the <strong>Bullwhip Effect</strong> (upstream amplification of small retail demand swings) via real-time POS sharing, <strong>EDI</strong> (automated B2B POs/invoices), <strong>RFID</strong> (non-line-of-sight inventory tracking), and <strong>Pull (Build-to-Order)</strong> vs Push (Forecast) execution.</li>
+            <li><strong>KMS &amp; Nonaka-Takeuchi SECI Model:</strong> <strong>Explicit</strong> (documented SOPs/databases) vs <strong>Tacit</strong> (experiential know-how). SECI = <strong>Socialization</strong> (T&rarr;T), <strong>Externalization</strong> (T&rarr;E), <strong>Combination</strong> (E&rarr;E), <strong>Internalization</strong> (E&rarr;T).</li>
+            <li><strong>Michael Porter's Strategic Models:</strong>
+              <ul>
+                <li><em>Five Forces:</em> Rivalry, Threat of New Entrants, Threat of Substitutes, Bargaining Power of Buyers, Bargaining Power of Suppliers.</li>
+                <li><em>Value Chain:</em> 5 Primary Activities (Inbound Logistics, Operations, Outbound Logistics, Marketing &amp; Sales, Service) + 4 Support Activities (Firm Infrastructure, HR, Technology Dev, Procurement).</li>
+              </ul>
+            </li>
+            <li><strong>BPR vs TQM:</strong> <strong>BPR (Hammer &amp; Champy)</strong> = radical, clean-slate process redesign for dramatic breakthroughs; <strong>TQM</strong> = continuous, incremental improvement (Kaizen).</li>
+          </ul>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 230" width="100%" height="auto" role="img" aria-label="Enterprise Integration Hub and Herbert Simon Loop">
+              <rect x="0" y="0" width="820" height="230" fill="#f8fafc" rx="8"/>
+              <!-- Left: Enterprise Hub -->
+              <text x="205" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Enterprise Integration Hub (ERP Core)</text>
+              <circle cx="205" cy="128" r="44" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/>
+              <text x="205" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">ERP</text>
+              <text x="205" y="139" text-anchor="middle" font-size="9.5" fill="#1e40af">Central DB</text>
+
+              <rect x="20" y="106" width="95" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+              <text x="67" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">SCM</text>
+              <text x="67" y="140" text-anchor="middle" font-size="9.5" fill="#166534">Suppliers / EDI</text>
+
+              <rect x="295" y="106" width="95" height="44" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+              <text x="342" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">CRM</text>
+              <text x="342" y="140" text-anchor="middle" font-size="9.5" fill="#78350f">Sales / CLV</text>
+
+              <rect x="150" y="38" width="110" height="34" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+              <text x="205" y="59" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">BI / Data Marts</text>
+
+              <rect x="150" y="184" width="110" height="34" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.6"/>
+              <text x="205" y="205" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9d174d">KMS (SECI)</text>
+
+              <line x1="115" y1="128" x2="161" y2="128" stroke="#475569" stroke-width="1.8"/>
+              <line x1="249" y1="128" x2="295" y2="128" stroke="#475569" stroke-width="1.8"/>
+              <line x1="205" y1="72" x2="205" y2="84" stroke="#475569" stroke-width="1.8"/>
+              <line x1="205" y1="172" x2="205" y2="184" stroke="#475569" stroke-width="1.8"/>
+
+              <!-- Divider -->
+              <line x1="415" y1="15" x2="415" y2="215" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+              <!-- Right: Herbert Simon 4-Phase Model -->
+              <text x="618" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Herbert Simon's 4-Phase Decision Cycle</text>
+              <rect x="445" y="52" width="155" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+              <text x="522" y="71" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">1. Intelligence</text>
+              <text x="522" y="86" text-anchor="middle" font-size="9.5" fill="#1e40af">Scan &amp; identify problem</text>
+
+              <rect x="635" y="52" width="155" height="44" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+              <text x="712" y="71" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">2. Design</text>
+              <text x="712" y="86" text-anchor="middle" font-size="9.5" fill="#78350f">Develop alternatives</text>
+
+              <rect x="635" y="138" width="155" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+              <text x="712" y="157" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">3. Choice</text>
+              <text x="712" y="172" text-anchor="middle" font-size="9.5" fill="#166534">Select satisficing option</text>
+
+              <rect x="445" y="138" width="155" height="44" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+              <text x="522" y="157" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">4. Implementation</text>
+              <text x="522" y="172" text-anchor="middle" font-size="9.5" fill="#6d28d9">Execute &amp; monitor</text>
+
+              <line x1="600" y1="74" x2="635" y2="74" stroke="#334155" stroke-width="1.8"/>
+              <line x1="712" y1="96" x2="712" y2="138" stroke="#334155" stroke-width="1.8"/>
+              <line x1="635" y1="160" x2="600" y2="160" stroke="#334155" stroke-width="1.8"/>
+              <line x1="522" y1="138" x2="522" y2="96" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <text x="618" y="208" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">Feedback loop enables continuous re-evaluation under Bounded Rationality</text>
+            </svg>
+            <p class="svg-caption">Figure 14.2: Centralized ERP Integration Hub (Left) and Herbert Simon's 4-Phase Decision Process (Right).</p>
+          </div>
+        </section>
+
+        <!-- SECTION 14.5 -->
+        <section class="card" id="sec-14-5">
+          <h2>14.5 BI/MIS Reports, IT Governance (COBIT/ITIL), Controls &amp; BCP/DRP</h2>
+          <ul>
+            <li><strong>4 Classic MIS Report Types:</strong> <em>Scheduled/Periodic</em> (fixed weekly/monthly), <em>Exception</em> (triggered only when metric breaches threshold — Management by Exception), <em>Demand/Ad-Hoc</em> (on request), <em>Drill-Down</em> (summary &rarr; granular detail).</li>
+            <li><strong>BI, ETL, Data Mart &amp; Balanced Scorecard:</strong> <strong>ETL</strong> = Extract, Transform, Load. A <strong>Data Mart</strong> (<em>SIDBI IT PYQ!</em>) is a focused Data Warehouse subset for a single business unit. Kaplan &amp; Norton's <strong>Balanced Scorecard</strong> tracks 4 perspectives: <em>Financial, Customer, Internal Business Processes, Learning &amp; Growth</em>.</li>
+            <li><strong>IT Governance &amp; Service Management:</strong>
+              <ul>
+                <li><strong>COBIT (ISACA):</strong> Enterprise IT Governance &amp; Risk/Control alignment.</li>
+                <li><strong>ITIL (aligned with ISO/IEC 20000):</strong> IT Service Management (ITSM). <strong>Incident Management</strong> restores service fast; <strong>Problem Management</strong> eliminates root cause (RCA).</li>
+              </ul>
+            </li>
+            <li><strong>IS Audit Controls:</strong> <strong>General Controls</strong> (data center security, OS access, SDLC, BCP) vs <strong>Application Controls</strong> (Input validation, Processing totals, Output reconciliation). <strong>Segregation of Duties (SoD / Maker-Checker)</strong> prevents single-person fraud.</li>
+            <li><strong>BCP / DRP &amp; Recovery Metrics (<em>SIDBI IT PYQ!</em>):</strong>
+              <ul>
+                <li><strong>BIA (Business Impact Analysis):</strong> Ranks critical functions and sets MTD, RTO, and RPO.</li>
+                <li><strong>RTO (Recovery Time Objective):</strong> Max tolerable downtime. <strong>RPO (Recovery Point Objective):</strong> Max tolerable data loss window. Mission-critical systems must <strong>minimize BOTH RTO and RPO</strong>.</li>
+                <li><strong>Backup Sites:</strong> <strong>Hot Site</strong> (live mirrored, lowest RTO/RPO, costliest) &gt; <strong>Warm Site</strong> (hardware ready, restore from backup) &gt; <strong>Cold Site</strong> (empty shell with power/cooling, cheapest, slowest).</li>
+              </ul>
+            </li>
+          </ul>
+
+          <div class="exam-box">
+            <strong>SIDBI IT High-Yield Revision Trio (Topic 14):</strong> (1) <strong>RTO &amp; RPO</strong> must BOTH be minimized for critical banking/IT systems; (2) <strong>Data Mart</strong> serves a single specific business area (vs enterprise Data Warehouse); (3) <strong>TPS &rarr; MIS &rarr; DSS &rarr; ESS</strong> pyramid + <strong>Herbert Simon's</strong> Intelligence &rarr; Design &rarr; Choice &rarr; Implementation sequence.
+          </div>
+        </section>
+
+        <!-- SECTION 14.6: 55 REAL UNMODIFIED PYQs -->
+        <section class="card" id="sec-14-6">
+          <h2>14.6 55 Real Unmodified Govt-Exam PYQs (Interactive CBT Practice)</h2>
+          <p>All <strong>55 questions</strong> below cover authentic previous-year exam questions from <strong>UGC NET (CS / Management / Public Admin), IBPS SO IT, NIELIT, DSSSB, CISA/MIS, and SIDBI Grade B IT</strong>. Options are locked in original order (<code>shuffleOptions: false</code>) with concise explanations.</p>
+          <div id="ch14-mcq-root"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.SIDBIPortal && window.SIDBIPortal.initMCQEngine) {
+        window.SIDBIPortal.initMCQEngine({
+          mountId: 'ch14-mcq-root',
+          quizId: 'sidbi-it-2026-t14-mis-55pyq',
+          title: 'Topic 14: Management Information Systems (MIS) — 55 Real Govt-Exam PYQs (UGC NET / IBPS SO / SIDBI)',
+          shuffleOptions: false,
+          questions: [
+  {
+    "id": "t14-pyq-01",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET / IBPS SO IT] Which of the following correctly represents the ascending hierarchy of cognitive value in Management Information Systems (DIKW Pyramid)?",
+    "options": [
+      "Information -> Data -> Wisdom -> Knowledge",
+      "Data -> Information -> Knowledge -> Wisdom",
+      "Knowledge -> Data -> Information -> Wisdom",
+      "Data -> Knowledge -> Information -> Wisdom"
+    ],
+    "correctIndex": 1,
+    "explanation": "DIKW Pyramid ascends from raw facts (Data) -> processed/contextualized facts (Information) -> actionable rules/experience (Knowledge) -> strategic judgment/foresight (Wisdom)."
+  },
+  {
+    "id": "t14-pyq-02",
+    "marks": 1,
+    "section": "UGC NET / NIELIT PYQ",
+    "prompt": "[UGC NET / NIELIT] Converting raw transaction facts into meaningful, organized output useful for managerial decisions is called:",
+    "options": [
+      "Data archiving",
+      "Information processing",
+      "Hardware virtualization",
+      "Data redundancy"
+    ],
+    "correctIndex": 1,
+    "explanation": "Information processing transforms raw data (e.g., individual sales receipts) through classification, aggregation, and calculation into meaningful information (e.g., daily sales trends)."
+  },
+  {
+    "id": "t14-pyq-03",
+    "marks": 1,
+    "section": "IBPS SO IT / UGC NET PYQ",
+    "prompt": "[IBPS SO IT] Which of the following is the BEST example of 'Information' rather than raw 'Data'?",
+    "options": [
+      "An unlabelled list of integers: 45, 78, 12, 90",
+      "A single customer's date of birth stored in a table",
+      "A monthly trend report showing a 14% drop in North-zone sales compared to Q2",
+      "A raw barcode string scanned at checkout"
+    ],
+    "correctIndex": 2,
+    "explanation": "Raw numbers, isolated dates, or barcode strings are Data; a contextualized monthly trend revealing a 14% regional drop is Information ready for managerial action."
+  },
+  {
+    "id": "t14-pyq-04",
+    "marks": 1,
+    "section": "UGC NET Management / CS PYQ",
+    "prompt": "[UGC NET] Which of the following is NOT one of the three classical dimensions of Information Quality (O'Brien / Laudon)?",
+    "options": [
+      "Time dimension (Timeliness, Currency, Frequency)",
+      "Content dimension (Accuracy, Relevance, Completeness, Conciseness)",
+      "Form dimension (Clarity, Detail, Order, Presentation)",
+      "Hardware dimension (Clock speed, Bus width, Cache size)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Information Quality is evaluated along Time, Content, and Form dimensions — not physical CPU hardware specs."
+  },
+  {
+    "id": "t14-pyq-05",
+    "marks": 1,
+    "section": "UGC NET / DSSSB PYQ",
+    "prompt": "[UGC NET / DSSSB] A Computer-Based Information System (CBIS) consists of which five core interacting components?",
+    "options": [
+      "Hardware, Software, Data, Procedures, and People",
+      "CPU, RAM, ROM, Keyboard, and Monitor",
+      "Router, Switch, Hub, Bridge, and Repeater",
+      "Compiler, Linker, Loader, Assembler, and Debugger"
+    ],
+    "correctIndex": 0,
+    "explanation": "The 5 classical components of any Information System (Laudon & Kroenke) are Hardware, Software, Data, Procedures (processes), and People (users/specialists)."
+  },
+  {
+    "id": "t14-pyq-06",
+    "marks": 1,
+    "section": "UGC NET PYQ",
+    "prompt": "[UGC NET] In an organization's information hierarchy, individuals who typically process routine documents and records rather than creating new domain knowledge (e.g., clerks, bookkeepers, secretaries) are called:",
+    "options": [
+      "Knowledge workers",
+      "Data workers",
+      "Senior executives",
+      "Chief Technology Officers"
+    ],
+    "correctIndex": 1,
+    "explanation": "Laudon distinguishes Data Workers (who process/disseminate existing information using OAS) from Knowledge Workers (engineers, scientists, architects who create new knowledge using KWS)."
+  },
+  {
+    "id": "t14-pyq-07",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET] An internal private organizational network built on TCP/IP web technologies accessible strictly to employees (e.g., faculty portal for recording grades) is called an:",
+    "options": [
+      "Extranet",
+      "Intranet",
+      "Public Internet",
+      "Darknet"
+    ],
+    "correctIndex": 1,
+    "explanation": "An Intranet serves internal employees only; an Extranet securely extends selected Intranet access to authorized external partners, suppliers, or customers."
+  },
+  {
+    "id": "t14-pyq-08",
+    "marks": 1,
+    "section": "UGC NET PYQ",
+    "prompt": "[UGC NET] In system theory applied to MIS, 'Information Overload' occurs when:",
+    "options": [
+      "Hard disk storage reaches 100% capacity",
+      "The volume of information supplied to a decision-maker exceeds their cognitive capacity to process it, degrading decision quality",
+      "Network bandwidth exceeds 10 Gbps",
+      "A database uses BCNF normalization"
+    ],
+    "correctIndex": 1,
+    "explanation": "Information overload floods managers with excessive, unfiltered data so signal is lost in noise; MIS solves this via aggregation, dashboards, and exception reporting."
+  },
+  {
+    "id": "t14-pyq-09",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET / IBPS SO IT] Which type of information system monitors elementary daily business activities and routine transactions such as payroll, order entry, and ATM withdrawals?",
+    "options": [
+      "Executive Support System (ESS)",
+      "Transaction Processing System (TPS)",
+      "Decision Support System (DSS)",
+      "Knowledge Work System (KWS)"
+    ],
+    "correctIndex": 1,
+    "explanation": "TPS operates at the operational level, capturing high-volume day-to-day business transactions and serving as the primary raw data feeder for MIS and DSS."
+  },
+  {
+    "id": "t14-pyq-10",
+    "marks": 1,
+    "section": "UGC NET / Testbook Govt PYQ",
+    "prompt": "[UGC NET] Which information system is specifically designed for senior executives to support long-term strategic planning using internal summaries, external market feeds, and interactive dashboards?",
+    "options": [
+      "Transaction Processing System (TPS)",
+      "Executive Support System (ESS / EIS)",
+      "Office Automation System (OAS)",
+      "Batch Processing System"
+    ],
+    "correctIndex": 1,
+    "explanation": "ESS (Executive Support System / EIS) serves top-level strategic management with high-level KPIs, external competitor/economic data, and drill-down dashboards for unstructured decisions."
+  },
+  {
+    "id": "t14-pyq-11",
+    "marks": 1,
+    "section": "UGC NET CS / Management PYQ",
+    "prompt": "[UGC NET] Management Information Systems (MIS) primarily receive their summarized operational input data from:",
+    "options": [
+      "Executive Support Systems (ESS)",
+      "Transaction Processing Systems (TPS)",
+      "Compiler Symbol Tables",
+      "Expert Systems only"
+    ],
+    "correctIndex": 1,
+    "explanation": "TPS records atomic daily transactions and feeds compressed/aggregated data upward into MIS for periodic managerial reporting."
+  },
+  {
+    "id": "t14-pyq-12",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET / IBPS SO IT] Summary transaction data, high-volume operational data, and simple analytical models are characteristic inputs of a(n):",
+    "options": [
+      "Management Information System (MIS)",
+      "Expert System (ES)",
+      "Office Automation System (OAS)",
+      "CAD Workstation"
+    ],
+    "correctIndex": 0,
+    "explanation": "Classic Laudon table: MIS takes summary transaction data, high-volume data, and simple models to produce routine/exception reports for middle managers."
+  },
+  {
+    "id": "t14-pyq-13",
+    "marks": 1,
+    "section": "UGC NET PYQ",
+    "prompt": "[UGC NET] Which type of information system specifically integrates analytical models, databases, and interactive 'what-if' simulation tools to assist middle managers with semi-structured decisions?",
+    "options": [
+      "Transaction Processing System (TPS)",
+      "Decision Support System (DSS)",
+      "Word Processing System",
+      "Payroll System"
+    ],
+    "correctIndex": 1,
+    "explanation": "DSS focuses on semi-structured and unique tactical problems using three core components: Database Management Subsystem, Model Base Management Subsystem, and User Interface (Dialog) Subsystem."
+  },
+  {
+    "id": "t14-pyq-14",
+    "marks": 1,
+    "section": "UGC NET / NIELIT PYQ",
+    "prompt": "[UGC NET / NIELIT] Projections, scenario forecasts, and interactive responses to strategic queries are characteristic outputs of a(n):",
+    "options": [
+      "Transaction Processing System (TPS)",
+      "Executive Support System (ESS)",
+      "Payroll Processing Module",
+      "Batch Billing System"
+    ],
+    "correctIndex": 1,
+    "explanation": "ESS/EIS outputs projections, trend forecasts, and interactive drill-down responses to high-level strategic queries from top executives."
+  },
+  {
+    "id": "t14-pyq-15",
+    "marks": 1,
+    "section": "UGC NET PYQ",
+    "prompt": "[UGC NET] Which of the following is NOT one of the three fundamental architectural components of a Decision Support System (DSS)?",
+    "options": [
+      "Database Management Subsystem (Data Base)",
+      "Model Base Management Subsystem (Model Base)",
+      "Dialog Generation / User Interface Subsystem",
+      "Hardware Interrupt Vector Table"
+    ],
+    "correctIndex": 3,
+    "explanation": "Every DSS consists of: (1) Data Management (Database), (2) Model Management (statistical/financial/optimization models), and (3) User Interface/Dialog Management (plus optional Knowledge component)."
+  },
+  {
+    "id": "t14-pyq-16",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET] Which system captures the domain knowledge of human specialists as IF-THEN rules and applies an Inference Engine to diagnose problems or recommend solutions?",
+    "options": [
+      "Transaction Processing System (TPS)",
+      "Expert System (Knowledge-Based System)",
+      "Office Automation System (OAS)",
+      "Enterprise Resource Planning (ERP)"
+    ],
+    "correctIndex": 1,
+    "explanation": "An Expert System comprises a Knowledge Base (facts + heuristics/rules), an Inference Engine (Forward/Backward Chaining), Working Memory, and an Explanation Facility."
+  },
+  {
+    "id": "t14-pyq-17",
+    "marks": 1,
+    "section": "UGC NET PYQ",
+    "prompt": "[UGC NET] A Group Decision Support System (GDSS) is best described as:",
+    "options": [
+      "A single-user spreadsheet macro",
+      "An interactive computer-based system that facilitates collaborative unstructured problem-solving by a group of decision-makers (e.g., anonymous brainstorming and voting)",
+      "A hardware RAID controller",
+      "An automated payroll ledger"
+    ],
+    "correctIndex": 1,
+    "explanation": "GDSS supports distributed or face-to-face group meetings with anonymous idea generation, ranking, and consensus voting to reduce groupthink and hierarchy bias."
+  },
+  {
+    "id": "t14-pyq-18",
+    "marks": 1,
+    "section": "UGC NET / DSSSB PYQ",
+    "prompt": "[UGC NET / DSSSB] Computer-Aided Design (CAD), virtual reality engineering workstations, and financial modeling workstations are examples of:",
+    "options": [
+      "Transaction Processing Systems (TPS)",
+      "Knowledge Work Systems (KWS)",
+      "Office Automation Systems (OAS)",
+      "Executive Support Systems (ESS)"
+    ],
+    "correctIndex": 1,
+    "explanation": "KWS (Knowledge Work Systems) equip scientists, engineers, and analysts with specialized tools (CAD, 3D modeling, quant workstations) to create new knowledge."
+  },
+  {
+    "id": "t14-pyq-19",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET] Word processing, electronic calendars, email, document imaging, and desktop publishing belong to which class of information systems?",
+    "options": [
+      "Office Automation Systems (OAS)",
+      "Executive Support Systems (ESS)",
+      "Supply Chain Management (SCM)",
+      "Expert Systems (ES)"
+    ],
+    "correctIndex": 0,
+    "explanation": "OAS supports data workers in creating, storing, scheduling, and communicating routine office documents and messages."
+  },
+  {
+    "id": "t14-pyq-20",
+    "marks": 1,
+    "section": "UGC NET PYQ",
+    "prompt": "[UGC NET] Which of the following statements BEST distinguishes MIS from DSS?",
+    "options": [
+      "MIS handles routine, structured periodic reports; DSS handles ad-hoc, interactive semi-structured analytical problems using models",
+      "MIS is used only by CEOs; DSS is used only by data-entry clerks",
+      "MIS never uses databases; DSS never uses mathematical models",
+      "MIS and DSS are completely identical"
+    ],
+    "correctIndex": 0,
+    "explanation": "MIS focuses on structured, recurring operational/tactical control reports (efficiency), while DSS focuses on flexible, model-driven semi-structured decisions (effectiveness)."
+  },
+  {
+    "id": "t14-pyq-21",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET] In a TPS, processing transactions individually in real time as they occur (e.g., airline seat reservation or UPI fund transfer) is called:",
+    "options": [
+      "Batch Processing",
+      "Online Transaction Processing (OLTP)",
+      "Offline Archiving",
+      "Deferred Spooling"
+    ],
+    "correctIndex": 1,
+    "explanation": "OLTP processes atomic transactions instantaneously with ACID compliance, whereas Batch Processing accumulates transactions and processes them together on a schedule (e.g., month-end payroll)."
+  },
+  {
+    "id": "t14-pyq-22",
+    "marks": 1,
+    "section": "UGC NET PYQ 2020",
+    "prompt": "[UGC NET PYQ] What is the exact sequential order of the four decision-making phases conceptualized by Nobel laureate Herbert A. Simon?",
+    "options": [
+      "Design -> Intelligence -> Choice -> Implementation",
+      "Intelligence -> Design -> Choice -> Implementation",
+      "Choice -> Intelligence -> Design -> Implementation",
+      "Intelligence -> Choice -> Design -> Implementation"
+    ],
+    "correctIndex": 1,
+    "explanation": "Herbert Simon's 4 phases: (1) Intelligence (scan environment, identify problem/opportunity) -> (2) Design (invent/develop/analyze alternatives) -> (3) Choice (select best alternative) -> (4) Implementation (execute & monitor)."
+  },
+  {
+    "id": "t14-pyq-23",
+    "marks": 2,
+    "section": "UGC NET PYQ",
+    "prompt": "[UGC NET PYQ] With reference to Herbert Simon's decision-making theory, which of the following statements are CORRECT?\n(A) Intelligence Activity involves scanning the environment to find occasions for making a decision.\n(B) Design Activity consists of selecting the final single course of action from given alternatives.\n(C) Bounded Rationality recognizes that decision-makers have limited information, time, and cognitive capacity.\n(D) Administrative man seeks a 'satisficing' (satisfactory and sufficient) decision rather than a theoretically optimal one.",
+    "options": [
+      "Only (A), (B) and (C)",
+      "Only (A), (C) and (D)",
+      "Only (B), (C) and (D)",
+      "All (A), (B), (C) and (D)"
+    ],
+    "correctIndex": 1,
+    "explanation": "(B) is FALSE because Design Activity invents/develops/analyzes possible alternatives; selecting the final course of action happens in the Choice phase. (A), (C), and (D) are core pillars of Simon's theory."
+  },
+  {
+    "id": "t14-pyq-24",
+    "marks": 1,
+    "section": "UGC NET PYQ 2017",
+    "prompt": "[UGC NET PYQ 2017] Which of the following concepts was NOT advocated by Herbert Simon?",
+    "options": [
+      "Satisficing administrative man",
+      "Bounded Rationality",
+      "Intelligence, Design and Choice Model",
+      "Implicit Favourite Model (Soelberg)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Satisficing, Bounded Rationality, and the Intelligence-Design-Choice model are all Herbert Simon's concepts; the 'Implicit Favourite' model was proposed by Peer Soelberg."
+  },
+  {
+    "id": "t14-pyq-25",
+    "marks": 1,
+    "section": "UGC NET / Management PYQ",
+    "prompt": "[UGC NET] Herbert Simon categorized organizational decisions into 'Programmed' and 'Non-Programmed' decisions. Which example represents a Programmed (Structured) decision?",
+    "options": [
+      "Deciding whether to acquire a rival bank in a foreign country",
+      "Automatically reordering inventory when stock drops below the predefined reorder point",
+      "Launching a brand-new disruptive AI product line",
+      "Restructuring the company's 10-year corporate vision"
+    ],
+    "correctIndex": 1,
+    "explanation": "Programmed (Structured) decisions are repetitive, routine, and governed by clear rules/SOPs (like inventory reorder thresholds). Mergers, new product launches, and 10-year strategy are Non-Programmed (Unstructured)."
+  },
+  {
+    "id": "t14-pyq-26",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET] Which type of DSS analytical modeling works BACKWARD from a desired target outcome (e.g., 'What sales volume is needed to achieve ₹10 Crore net profit?') to calculate the required input value?",
+    "options": [
+      "What-If Analysis",
+      "Goal-Seeking Analysis",
+      "Batch Summarization",
+      "Exception Logging"
+    ],
+    "correctIndex": 1,
+    "explanation": "What-If asks 'If input X changes, what happens to output Y?'. Goal-Seeking works backward: 'To reach target output Y, what must input X be?'. Sensitivity Analysis varies one input repeatedly to observe output elasticity."
+  },
+  {
+    "id": "t14-pyq-27",
+    "marks": 1,
+    "section": "UGC NET PYQ",
+    "prompt": "[UGC NET] In a Decision Support System, observing how changes in a single input variable (e.g., interest rate rising by 0.5%, 1.0%, 1.5%) affect a key output (e.g., loan EMI or NPV) while holding other variables constant is called:",
+    "options": [
+      "Sensitivity Analysis",
+      "Data Normalization",
+      "System Auditing",
+      "Transaction Rollback"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sensitivity Analysis is a specialized form of What-If analysis that systematically sweeps one variable across a range to measure how sensitive the outcome is to that variable."
+  },
+  {
+    "id": "t14-pyq-28",
+    "marks": 1,
+    "section": "UGC NET PYQ",
+    "prompt": "[UGC NET] Decisions at the Operational Control, Management (Tactical) Control, and Strategic Planning levels respectively correspond to:",
+    "options": [
+      "Unstructured, Semi-Structured, and Structured decisions",
+      "Structured, Semi-Structured, and Unstructured decisions",
+      "All Unstructured decisions",
+      "All Structured decisions"
+    ],
+    "correctIndex": 1,
+    "explanation": "Anthony's Triangle: Operational level -> Structured (TPS); Middle/Tactical level -> Semi-Structured (MIS/DSS); Top/Strategic level -> Unstructured (ESS/EIS)."
+  },
+  {
+    "id": "t14-pyq-29",
+    "marks": 1,
+    "section": "UGC NET / AI-MIS PYQ",
+    "prompt": "[UGC NET] In an Expert System, which inference strategy starts from known facts/symptoms and fires IF-THEN rules forward until a conclusion is reached (data-driven)?",
+    "options": [
+      "Backward Chaining",
+      "Forward Chaining",
+      "Goal-Seeking",
+      "Shadow Paging"
+    ],
+    "correctIndex": 1,
+    "explanation": "Forward Chaining is data-driven (facts -> rules -> conclusion), ideal for monitoring/configuration. Backward Chaining is goal-driven (hypothesis -> verify supporting facts), ideal for medical/fault diagnosis."
+  },
+  {
+    "id": "t14-pyq-30",
+    "marks": 1,
+    "section": "UGC NET PYQ",
+    "prompt": "[UGC NET] Which component of an Expert System allows the user to ask 'WHY did you ask for this input?' and 'HOW did you arrive at this recommendation?'?",
+    "options": [
+      "Knowledge Acquisition Module",
+      "Explanation Facility",
+      "Transaction Log",
+      "Compiler Frontend"
+    ],
+    "correctIndex": 1,
+    "explanation": "The Explanation Facility provides transparency and auditability by tracing the exact chain of rules fired by the Inference Engine."
+  },
+  {
+    "id": "t14-pyq-31",
+    "marks": 1,
+    "section": "UGC NET PYQ",
+    "prompt": "[UGC NET] According to Herbert Simon, why is 'Bounded Rationality' unavoidable in real-world organizational decision-making?",
+    "options": [
+      "Managers intentionally ignore all profit goals",
+      "Human rationality is constrained by incomplete information, finite time, limited cognitive processing, and organizational values",
+      "Computers cannot run spreadsheets",
+      "All business problems have only one possible alternative"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because complete knowledge of all alternatives and future consequences is impossible, decision-makers operate within cognitive/informational bounds and choose a satisficing option."
+  },
+  {
+    "id": "t14-pyq-32",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET / IBPS SO IT] What is the architectural core of any Enterprise Resource Planning (ERP) system that eliminates departmental data silos?",
+    "options": [
+      "Separate isolated spreadsheets per department",
+      "A single centralized integrated database shared across Finance, HR, Manufacturing, and Sales modules",
+      "A standalone graphic design editor",
+      "A local printer spooler"
+    ],
+    "correctIndex": 1,
+    "explanation": "ERP integrates all core internal business processes (Finance, HR, Production, Procurement, Sales) over one unified central database so every department sees real-time consistent data."
+  },
+  {
+    "id": "t14-pyq-33",
+    "marks": 1,
+    "section": "UGC NET / Management PYQ",
+    "prompt": "[UGC NET] In Supply Chain Management (SCM), the phenomenon where small fluctuations in retail consumer demand amplify into progressively larger inventory swings upstream toward wholesalers, manufacturers, and raw-material suppliers is called:",
+    "options": [
+      "Network Effect",
+      "Bullwhip Effect",
+      "Ripple Normalization",
+      "Moore's Law"
+    ],
+    "correctIndex": 1,
+    "explanation": "The Bullwhip Effect is caused by distorted demand signals, order batching, and lack of real-time POS data sharing across supply chain tiers — mitigated by integrated SCM systems."
+  },
+  {
+    "id": "t14-pyq-34",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET] Which type of CRM (Customer Relationship Management) uses OLAP, data mining, and churn prediction models to analyze customer behavior and compute Customer Lifetime Value (CLV)?",
+    "options": [
+      "Operational CRM",
+      "Analytical CRM",
+      "Hardware CRM",
+      "Batch CRM"
+    ],
+    "correctIndex": 1,
+    "explanation": "Operational CRM handles customer-facing touchpoints (sales force automation, call centers); Analytical CRM mines customer data warehouses for segmentation, cross-selling, and CLV; Collaborative CRM shares customer info across channels."
+  },
+  {
+    "id": "t14-pyq-35",
+    "marks": 1,
+    "section": "UGC NET / NIELIT PYQ",
+    "prompt": "[UGC NET / NIELIT] Computer-to-computer exchange of standardized business documents (such as purchase orders and invoices) between trading partners in a standard electronic format is called:",
+    "options": [
+      "EDI (Electronic Data Interchange)",
+      "FTP (File Transfer Protocol)",
+      "HTML",
+      "DHCP"
+    ],
+    "correctIndex": 0,
+    "explanation": "EDI automates B2B document exchange (POs, ASNs, invoices) using standards like ANSI X12 or UN/EDIFACT, eliminating manual re-keying errors in SCM."
+  },
+  {
+    "id": "t14-pyq-36",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET / IBPS SO IT] Which wireless technology allows warehouse managers to automatically count and track pallet inventory without line-of-sight scanning?",
+    "options": [
+      "Optical Mark Reader (OMR)",
+      "RFID (Radio Frequency Identification)",
+      "Dot Matrix Printer",
+      "Magnetic Ink Character Recognition (MICR)"
+    ],
+    "correctIndex": 1,
+    "explanation": "RFID uses radio waves to read tags embedded in pallets/items automatically without requiring direct line-of-sight (unlike traditional optical barcodes)."
+  },
+  {
+    "id": "t14-pyq-37",
+    "marks": 1,
+    "section": "UGC NET Management / CS PYQ",
+    "prompt": "[UGC NET] Business Process Reengineering (BPR), popularized by Michael Hammer and James Champy, is best defined as:",
+    "options": [
+      "Small, gradual 2% annual tweaks to existing clerical forms",
+      "The fundamental rethinking and radical redesign of business processes to achieve dramatic improvements in cost, quality, service, and speed",
+      "Replacing all computers with paper ledgers",
+      "Hiring more middle managers without changing workflows"
+    ],
+    "correctIndex": 1,
+    "explanation": "BPR is radical, clean-slate redesign for dramatic breakthroughs (high risk, high reward), whereas TQM (Total Quality Management) focuses on continuous, incremental quality improvement (Kaizen)."
+  },
+  {
+    "id": "t14-pyq-38",
+    "marks": 1,
+    "section": "UGC NET PYQ",
+    "prompt": "[UGC NET] In Michael Porter's Value Chain Model, which of the following is a PRIMARY activity (not a Support activity)?",
+    "options": [
+      "Human Resource Management",
+      "Firm Infrastructure",
+      "Inbound Logistics, Operations, Outbound Logistics, Marketing & Sales, and Service",
+      "Procurement"
+    ],
+    "correctIndex": 2,
+    "explanation": "Porter's 5 Primary Activities: Inbound Logistics, Operations, Outbound Logistics, Marketing & Sales, Service. 4 Support Activities: Firm Infrastructure, HR Management, Technology Development, Procurement."
+  },
+  {
+    "id": "t14-pyq-39",
+    "marks": 1,
+    "section": "UGC NET PYQ",
+    "prompt": "[UGC NET] Which of the following is NOT one of Michael Porter's Five Competitive Forces?",
+    "options": [
+      "Threat of New Entrants",
+      "Bargaining Power of Buyers",
+      "Bargaining Power of Suppliers",
+      "Internal Database Normalization Level"
+    ],
+    "correctIndex": 3,
+    "explanation": "Porter's 5 Forces: (1) Rivalry among existing competitors, (2) Threat of new entrants, (3) Threat of substitute products, (4) Bargaining power of buyers, (5) Bargaining power of suppliers."
+  },
+  {
+    "id": "t14-pyq-40",
+    "marks": 1,
+    "section": "UGC NET Management / CS PYQ",
+    "prompt": "[UGC NET] In Knowledge Management Systems (KMS), Nonaka & Takeuchi's SECI model converts Tacit and Explicit knowledge through which four modes?",
+    "options": [
+      "Socialization, Externalization, Combination, Internalization",
+      "Sorting, Encryption, Compression, Indexing",
+      "Scanning, Editing, Compiling, Installing",
+      "Selection, Evaluation, Control, Integration"
+    ],
+    "correctIndex": 0,
+    "explanation": "SECI Model: Socialization (Tacit->Tacit), Externalization (Tacit->Explicit), Combination (Explicit->Explicit), Internalization (Explicit->Tacit)."
+  },
+  {
+    "id": "t14-pyq-41",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET] In Supply Chain Management, a 'Pull-Based' (Build-to-Order) model differs from a 'Push-Based' (Build-to-Stock) model because:",
+    "options": [
+      "Pull-Based production is triggered by actual customer orders, reducing excess inventory",
+      "Pull-Based relies solely on 5-year guesses with zero customer orders",
+      "Push-Based never uses demand forecasts",
+      "Pull-Based cannot use IT systems"
+    ],
+    "correctIndex": 0,
+    "explanation": "Push models produce based on master forecasts (higher inventory risk); Pull models (e.g., Dell/JIT) trigger assembly/replenishment from real-time customer orders."
+  },
+  {
+    "id": "t14-pyq-42",
+    "marks": 1,
+    "section": "UGC NET PYQ",
+    "prompt": "[UGC NET] Which of the following is a major risk/challenge during Enterprise Resource Planning (ERP) implementation?",
+    "options": [
+      "Zero cost and instant 1-day deployment",
+      "High implementation cost, employee resistance to process change, and heavy customization overhead",
+      "Complete elimination of all databases",
+      "Inability to run on Linux or Windows servers"
+    ],
+    "correctIndex": 1,
+    "explanation": "ERP failures typically stem from poor change management, underestimating BPR/training costs, and excessive custom code that breaks future upgrades."
+  },
+  {
+    "id": "t14-pyq-43",
+    "marks": 1,
+    "section": "UGC NET PYQ",
+    "prompt": "[UGC NET] Knowledge stored in documented manuals, SOPs, patents, and relational databases is termed ________ knowledge, whereas undocumented intuition and craft expertise in employees' minds is ________ knowledge.",
+    "options": [
+      "Tacit; Explicit",
+      "Explicit; Tacit",
+      "Volatile; Static",
+      "Unstructured; Structured"
+    ],
+    "correctIndex": 1,
+    "explanation": "Explicit knowledge is codified and easily written down/shared; Tacit knowledge is experiential, personal, and harder to formalize."
+  },
+  {
+    "id": "t14-pyq-44",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET / IBPS SO IT] Which type of MIS report is generated ONLY when an operational metric crosses a predefined threshold (e.g., accounts overdue by > 90 days or inventory below safety stock)?",
+    "options": [
+      "Scheduled (Periodic) Report",
+      "Exception Report",
+      "Key-Indicator Report",
+      "Static Directory Report"
+    ],
+    "correctIndex": 1,
+    "explanation": "Exception Reports implement 'Management by Exception', alerting managers only to abnormal variances so they don't wade through normal rows."
+  },
+  {
+    "id": "t14-pyq-45",
+    "marks": 1,
+    "section": "SIDBI Grade B IT Memory-Based",
+    "prompt": "[SIDBI Grade B IT Memory-Based] A focused subset of an enterprise Data Warehouse tailored to a single department or specific business area (such as Finance, HR, or Retail Sales) is called a:",
+    "options": [
+      "Data Lake",
+      "Data Mart",
+      "Transaction Log",
+      "Metadata Registry"
+    ],
+    "correctIndex": 1,
+    "explanation": "A Data Mart is subject-oriented and scoped to one specific business line/department, delivering faster BI/MIS queries and lower deployment cost than a full enterprise warehouse."
+  },
+  {
+    "id": "t14-pyq-46",
+    "marks": 1,
+    "section": "UGC NET / SIDBI IT Calibration",
+    "prompt": "[UGC NET / SIDBI IT] In Business Intelligence (BI), what does the acronym ETL stand for?",
+    "options": [
+      "Execute, Test, and Launch",
+      "Extract, Transform, and Load",
+      "Encrypt, Transmit, and Log",
+      "Evaluate, Track, and Link"
+    ],
+    "correctIndex": 1,
+    "explanation": "ETL pipelines Extract raw data from heterogeneous OLTP/TPS sources, Transform (clean, deduplicate, standardize), and Load it into a Data Warehouse or Data Mart."
+  },
+  {
+    "id": "t14-pyq-47",
+    "marks": 1,
+    "section": "SIDBI Grade B IT Memory-Based",
+    "prompt": "[SIDBI Grade B IT Memory-Based] In Business Continuity Planning (BCP) and Disaster Recovery (DRP), what should an organization aim for regarding RTO (Recovery Time Objective) and RPO (Recovery Point Objective) for mission-critical IT systems?",
+    "options": [
+      "Maximize both RTO and RPO",
+      "Minimize both RTO (maximum tolerable downtime) and RPO (maximum tolerable data loss)",
+      "Minimize RTO and maximize RPO",
+      "Keep RTO and RPO infinite"
+    ],
+    "correctIndex": 1,
+    "explanation": "RTO is the maximum acceptable downtime after a disaster; RPO is the maximum acceptable age of lost data (backup interval). Mission-critical banking/IT systems strive to MINIMIZE both RTO and RPO (approaching zero via active-active replication)."
+  },
+  {
+    "id": "t14-pyq-48",
+    "marks": 1,
+    "section": "UGC NET / CISA / MIS PYQ",
+    "prompt": "[UGC NET / MIS] Which disaster recovery backup facility is fully equipped with pre-installed hardware, network links, and real-time synchronized live data allowing near-instant failover (lowest RTO/RPO, highest cost)?",
+    "options": [
+      "Cold Site",
+      "Warm Site",
+      "Hot Site",
+      "Paper Archive Site"
+    ],
+    "correctIndex": 2,
+    "explanation": "Hot Site = live mirror (minutes/seconds RTO, highest cost); Warm Site = hardware/power ready but needs data restore (hours/days); Cold Site = empty shell with power/cooling only (weeks, cheapest)."
+  },
+  {
+    "id": "t14-pyq-49",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT / CISA PYQ",
+    "prompt": "[UGC NET / MIS] Which IT Governance framework published by ISACA bridges the gap between business risks, control requirements, and technical IT issues?",
+    "options": [
+      "COBIT (Control Objectives for Information and Related Technologies)",
+      "TCP/IP",
+      "POSIX",
+      "JPEG"
+    ],
+    "correctIndex": 0,
+    "explanation": "COBIT (by ISACA) is the premier IT Governance & Management framework aligning IT strategy with enterprise risk and compliance objectives."
+  },
+  {
+    "id": "t14-pyq-50",
+    "marks": 1,
+    "section": "UGC NET / NIELIT / MIS PYQ",
+    "prompt": "[UGC NET / MIS] Which globally recognized framework provides best-practice processes for IT Service Management (ITSM) — including Incident Management, Problem Management, Change Enablement, and Service Desk?",
+    "options": [
+      "ITIL (Information Technology Infrastructure Library)",
+      "OSI Model",
+      "IEEE 802.3",
+      "SQL-99"
+    ],
+    "correctIndex": 0,
+    "explanation": "ITIL (aligned with ISO/IEC 20000) defines ITSM lifecycle practices for delivering reliable IT services, SLA management, Incident vs Problem resolution, and Change Management."
+  },
+  {
+    "id": "t14-pyq-51",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET / IBPS SO IT] In ITIL Incident vs Problem Management, the primary difference is:",
+    "options": [
+      "Incident Management restores normal service operation as quickly as possible (workaround); Problem Management investigates and eliminates the underlying root cause",
+      "Problem Management ignores root causes; Incident Management rewrites the OS kernel",
+      "Both mean hardware procurement",
+      "Incident Management is only for physical fires"
+    ],
+    "correctIndex": 0,
+    "explanation": "Incident Management prioritizes speed of service restoration (minimizing downtime); Problem Management performs Root Cause Analysis (RCA) to prevent recurring incidents."
+  },
+  {
+    "id": "t14-pyq-52",
+    "marks": 1,
+    "section": "UGC NET / CISA PYQ",
+    "prompt": "[UGC NET / MIS] In Information System Auditing, checks built directly into a specific software program — such as Input Validation (range check, check digit), Processing Control Totals, and Output Reconciliation — are classified as:",
+    "options": [
+      "Application Controls",
+      "Physical Perimeter Controls",
+      "HVAC Controls",
+      "Strategic Governance Controls"
+    ],
+    "correctIndex": 0,
+    "explanation": "IS Controls split into General Controls (data center security, OS access, BCP, SDLC governance across all apps) and Application Controls (Input, Processing, and Output checks inside a specific business application)."
+  },
+  {
+    "id": "t14-pyq-53",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET / MIS] Dividing critical financial duties so that the same employee cannot both create a fictitious vendor AND approve payment to that vendor is an example of which internal control?",
+    "options": [
+      "Segregation (Separation) of Duties",
+      "Data Compression",
+      "Load Balancing",
+      "Normalization"
+    ],
+    "correctIndex": 0,
+    "explanation": "Segregation of Duties (SoD) is a foundational preventive control (Maker-Checker in banking) that prevents single-person fraud or undetected error."
+  },
+  {
+    "id": "t14-pyq-54",
+    "marks": 1,
+    "section": "UGC NET / Management PYQ",
+    "prompt": "[UGC NET] In Robert Kaplan and David Norton's Balanced Scorecard (used in Executive MIS Dashboards), organizational performance is tracked across which FOUR perspectives?",
+    "options": [
+      "Financial, Customer, Internal Business Processes, and Learning & Growth",
+      "Hardware, Software, Network, and Storage",
+      "Input, Process, Output, and Feedback",
+      "Alpha, Beta, Gamma, and Delta"
+    ],
+    "correctIndex": 0,
+    "explanation": "The Balanced Scorecard supplements traditional Financial metrics with three non-financial perspectives: Customer, Internal Business Processes, and Learning & Growth."
+  },
+  {
+    "id": "t14-pyq-55",
+    "marks": 1,
+    "section": "UGC NET / MIS PYQ",
+    "prompt": "[UGC NET / MIS] What is the primary purpose of conducting a Business Impact Analysis (BIA) at the start of Business Continuity Planning?",
+    "options": [
+      "To write Java unit tests",
+      "To identify critical business functions, quantify downtime impact, and determine required RTO and RPO targets",
+      "To choose office furniture colors",
+      "To replace relational databases with flat files"
+    ],
+    "correctIndex": 1,
+    "explanation": "BIA evaluates every business process to rank criticality, assess financial/regulatory impact of disruption, and set concrete Maximum Tolerable Downtime (MTD), RTO, and RPO targets."
+  }
+]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

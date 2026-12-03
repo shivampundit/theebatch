@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phase I Module 3: Reasoning Ability — SIDBI Grade A/B IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .prose p { line-height: 1.78; margin-bottom: 0.95rem; font-size: 0.99rem; }
+    .prose h3 { margin-top: 1.35rem; margin-bottom: 0.5rem; font-size: 1.15rem; color: var(--primary, #1d4ed8); }
+    .pyq-box { background: #fffbeb; border: 1px solid #fcd34d; border-left: 5px solid #d97706; border-radius: 8px; padding: 1rem 1.15rem; margin: 1rem 0; color: #1e293b; }
+    .pyq-box strong { color: #92400e; }
+    .shortcut-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.85rem; margin: 1rem 0; }
+    .shortcut-card { background: var(--bg-soft, #f8fafc); border: 1px solid var(--border); border-left: 4px solid #7c3aed; border-radius: 8px; padding: 0.85rem 1rem; font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#phase1-hub" class="active">Phase I &amp; Paper II</a></li>
+          <li><a href="../index.html#syllabus-tracker">25 IT Topics</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+          <li><a href="../index.html#mocks-hub">Mock Engine</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-grid">
+      <aside class="sidebar" aria-label="Module Table of Contents">
+        <p class="sidebar-title">Phase I &bull; Module 3 (Reasoning)</p>
+        <ul class="toc-list">
+          <li><a href="#sec-r-1" class="active">3.1 15-Min Order &amp; Syllogism/Inequality</a></li>
+          <li><a href="#sec-r-2">3.2 Puzzles, Blood Rel &amp; Direction (SVG)</a></li>
+          <li><a href="#sec-r-3">3.3 Critical Reasoning &amp; Input-Output</a></li>
+          <li><a href="#sec-r-4">3.4 20 Golden Rules + 20 Exam MCQs</a></li>
+        </ul>
+        <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:0.5rem;">
+          <a class="btn btn-secondary btn-sm" href="p1-m2-quant-di.html">&larr; Prev: M2 Quant &amp; DI</a>
+          <a class="btn btn-secondary btn-sm" href="../index.html#phase1-hub">Phase I &amp; Paper II Hub</a>
+        </div>
+      </aside>
+
+      <main class="main-content prose" id="top">
+        <section class="card">
+          <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.55rem;">
+            <span class="badge badge-info">Phase I Screening (Paper I)</span>
+            <span class="badge badge-warn">Module 3 of 4 &bull; 15 Qs | 15 Marks | 15 Min</span>
+            <span class="badge badge-live">High-Accuracy Banking Reasoning</span>
+          </div>
+          <h1 style="margin:0 0 0.5rem;font-size:1.85rem;">Phase I Module 3: Reasoning Ability</h1>
+          <p style="margin:0;color:var(--text-muted);">
+            <strong>15-Minute Reasoning Playbook:</strong> Banking Reasoning is the highest-accuracy section when attempted in the right sequence: <em>Miscellaneous Bank (Inequalities, Syllogisms, Coding-Decoding, Direction Sense, Blood Relations &mdash; 5 min) &rarr; 1 Clean Floor/Seating Puzzle (5 Qs &mdash; 6 min) &rarr; Critical Reasoning / Data Sufficiency (4 min)</em>. Never spend more than 3 minutes stuck on a dead-end puzzle case!
+          </p>
+
+          <div class="pyq-box" style="margin-top:0.95rem;margin-bottom:0;">
+            <strong>Expected SIDBI Paper I Reasoning Distribution (15 Questions):</strong><br>
+            &bull; <strong>Puzzles &amp; Seating Arrangement (5 Qs):</strong> Floor/Box, Linear North-South, or Circular Inward/Outward.<br>
+            &bull; <strong>Syllogisms &amp; Inequalities (4&ndash;5 Qs):</strong> Modern "Only a few" Syllogisms + Direct/Coded Inequalities.<br>
+            &bull; <strong>Miscellaneous &amp; Critical Reasoning (5&ndash;6 Qs):</strong> Blood Relations, Direction Sense, Coding, Statement-Assumption / Course of Action, Data Sufficiency.
+          </div>
+        </section>
+
+        <!-- ==================== 3.1 ==================== -->
+        <section id="sec-r-1" class="card">
+          <div class="card-header">
+            <h2 class="card-title">3.1 Inequalities &amp; Modern "Only a Few" Syllogism Rules</h2>
+            <span class="badge badge-danger">Zero-Error Speed Bankers</span>
+          </div>
+          <div class="shortcut-grid">
+            <div class="shortcut-card">
+              <strong>1. Inequality Priority Gate</strong><br>
+              Priority: <code>&gt;</code> (King) &gt; <code>&ge;</code> (Soldier) &gt; <code>=</code> (Public).<br>
+              If opposite signs appear between two variables (<code>&gt; ... &lt;</code>), NO definite relation holds &mdash; immediately test for <strong>3-Sign Either-Or</strong> (<code>&gt;, &lt;, =</code> all present)!
+            </div>
+            <div class="shortcut-card">
+              <strong>2. "Only a Few A are B" (Guaranteed!)</strong><br>
+              Means <strong>BOTH</strong>: (i) <code>Some A are B</code> AND (ii) <code>Some A are NOT B</code>.<br>
+              <em>Trap:</em> "All A can be B" is <strong>FALSE</strong>, but "All B can be A" is <strong>TRUE</strong> (as a possibility)!
+            </div>
+            <div class="shortcut-card">
+              <strong>3. "Only A are B" Rule</strong><br>
+              Converts strictly to: <code>All B are A</code>, with the extra lock that <strong>B cannot touch ANY other element C</strong> (not even as a possibility!).
+            </div>
+            <div class="shortcut-card">
+              <strong>4. Syllogism Either-Or Checklist</strong><br>
+              (1) Both conclusions individually False, (2) Same Subject &amp; Predicate, (3) Complementary pair: <code>Some + No</code> or <code>Some + Some Not</code> (NEVER <code>All + No</code>!).
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 3.2 ==================== -->
+        <section id="sec-r-2" class="card">
+          <div class="card-header">
+            <h2 class="card-title">3.2 Syllogism Venn, Inequality Gate &amp; Floor Puzzle Blueprint (SVG)</h2>
+            <span class="badge badge-info">Visual Solving Techniques</span>
+          </div>
+          <ul>
+            <li><strong>Puzzle Parallel-Case Rule:</strong> Start strictly with the most definite anchor clue (fixed floor, corner, or gap count). Draw at most <strong>2 side-by-side cases</strong> so you eliminate wrong branches cleanly in one pass without erasing!</li>
+            <li><strong>Direction Sense Pythagoras Triplets:</strong> Memorize <code>(3, 4, 5)</code>, <code>(5, 12, 13)</code>, <code>(6, 8, 10)</code>, <code>(8, 15, 17)</code>, and <code>(7, 24, 25)</code> to compute shortest displacement in 3 seconds.</li>
+            <li><strong>Blood Relations Family Tree:</strong> Use <code>+</code> (Male), <code>&minus;</code> (Female), <code>=</code> (Married Couple), horizontal line (Siblings), and vertical arrow (Parent &rarr; Child). Never assume gender from a name!</li>
+          </ul>
+
+          <div style="overflow-x:auto;margin:1rem 0;">
+            <svg viewBox="0 0 880 245" width="100%" style="max-width:880px;display:block;margin:0 auto;background:var(--bg-soft,#f8fafc);border:1px solid var(--border);border-radius:10px;" role="img" aria-label="Only a Few Syllogism Venn Diagram and 6-Floor Puzzle Solving Blueprint">
+              <!-- Left Panel: Only a Few Venn + Inequality Gate -->
+              <rect x="14" y="14" width="424" height="217" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+              <text x="226" y="34" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f172a">"Only a Few A are B" Venn &amp; Inequality Priority</text>
+
+              <circle cx="150" cy="108" r="52" fill="#dbeafe" fill-opacity="0.65" stroke="#2563eb" stroke-width="1.8"/>
+              <circle cx="222" cy="108" r="52" fill="#dcfce7" fill-opacity="0.65" stroke="#16a34a" stroke-width="1.8"/>
+              <text x="122" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="#1e40af">A</text>
+              <text x="122" y="120" text-anchor="middle" font-size="7.4" fill="#dc2626">(&times; Not B)</text>
+              <text x="186" y="110" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Some</text>
+              <text x="250" y="110" text-anchor="middle" font-size="9" font-weight="700" fill="#166534">B</text>
+
+              <text x="348" y="84" text-anchor="middle" font-size="8.2" font-weight="700" fill="#166534">&check; Some A are B</text>
+              <text x="348" y="102" text-anchor="middle" font-size="8.2" font-weight="700" fill="#166534">&check; Some A are not B</text>
+              <text x="348" y="120" text-anchor="middle" font-size="8.2" font-weight="700" fill="#dc2626">&times; All A can be B</text>
+              <text x="348" y="138" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0284c7">&check; All B can be A</text>
+
+              <rect x="30" y="174" width="392" height="44" rx="6" fill="#fef3c7" stroke="#d97706"/>
+              <text x="226" y="192" text-anchor="middle" font-size="8.8" font-weight="700" fill="#92400e">Inequality Priority Rule: &gt; (1st) &gt; &ge; (2nd) &gt; = (3rd)</text>
+              <text x="226" y="208" text-anchor="middle" font-size="7.8" fill="#78350f">A &ge; B = C &gt; D &rArr; A &gt; D (True!) | A &gt; B &lt; C &rArr; No definite relation (Test Either-Or)</text>
+
+              <!-- Right Panel: Puzzle Grid Blueprint -->
+              <rect x="452" y="14" width="414" height="217" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+              <text x="659" y="34" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f172a">Banking Floor Puzzle: 2-Case Parallel Elimination</text>
+
+              <rect x="470" y="48" width="176" height="168" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+              <text x="558" y="66" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0f172a">Anchor-First Grid Method</text>
+              <text x="484" y="88" font-size="8" fill="#334155">1. Fix highest-constraint</text>
+              <text x="494" y="101" font-size="8" fill="#334155">even/odd floor clue first.</text>
+              <text x="484" y="122" font-size="8" fill="#334155">2. Place gap clues (e.g.,</text>
+              <text x="494" y="135" font-size="8" fill="#334155">2 floors between C &amp; F).</text>
+              <text x="484" y="156" font-size="8" fill="#334155">3. Cancel invalid Case 2</text>
+              <text x="494" y="169" font-size="8" fill="#334155">instantly if bounds fail.</text>
+              <text x="484" y="190" font-size="8" font-weight="700" fill="#166534">Target: Solve 5 Qs in 4&ndash;5 min!</text>
+
+              <!-- Visual 6-Floor Tower -->
+              <rect x="668" y="50" width="180" height="24" rx="3" fill="#ede9fe" stroke="#7c3aed"/>
+              <text x="758" y="66" text-anchor="middle" font-size="8.2" font-weight="700" fill="#5b21b6">Floor 6: Top Anchor</text>
+              <rect x="668" y="78" width="180" height="24" rx="3" fill="#e0f2fe" stroke="#0284c7"/>
+              <text x="758" y="94" text-anchor="middle" font-size="8.2" fill="#0369a1">Floor 5: Gap Upper</text>
+              <rect x="668" y="106" width="180" height="24" rx="3" fill="#f1f5f9" stroke="#64748b"/>
+              <text x="758" y="122" text-anchor="middle" font-size="8.2" fill="#334155">Floor 4: Adjacent Pair (Top)</text>
+              <rect x="668" y="134" width="180" height="24" rx="3" fill="#f1f5f9" stroke="#64748b"/>
+              <text x="758" y="150" text-anchor="middle" font-size="8.2" fill="#334155">Floor 3: Adjacent Pair (Bot)</text>
+              <rect x="668" y="162" width="180" height="24" rx="3" fill="#dcfce7" stroke="#16a34a"/>
+              <text x="758" y="178" text-anchor="middle" font-size="8.2" font-weight="700" fill="#166534">Floor 2: Even Anchor</text>
+              <rect x="668" y="190" width="180" height="24" rx="3" fill="#fef3c7" stroke="#d97706"/>
+              <text x="758" y="206" text-anchor="middle" font-size="8.2" font-weight="700" fill="#92400e">Floor 1: Ground Odd</text>
+            </svg>
+          </div>
+        </section>
+
+        <!-- ==================== 3.3 ==================== -->
+        <section id="sec-r-3" class="card">
+          <div class="card-header">
+            <h2 class="card-title">3.3 Critical Reasoning, Coding &amp; Data Sufficiency</h2>
+            <span class="badge badge-warn">Tie-Breaker Marks</span>
+          </div>
+          <ul>
+            <li><strong>Statement &amp; Assumption:</strong> An assumption is an <em>unstated belief</em> the author took for granted. Immediately reject options containing extreme words (<code>only</code>, <code>all</code>, <code>never</code>, <code>best</code>) or outside real-world trivia not rooted in the statement.</li>
+            <li><strong>Course of Action:</strong> Must be practical, balanced, and directly mitigate the problem without causing severe collateral harm (e.g., "ban all digital payments to stop cyber fraud" is ALWAYS invalid!).</li>
+            <li><strong>Data Sufficiency Golden Rule:</strong> Never solve for the exact numerical answer if you can already see that a statement yields a <strong>unique</strong> answer! Check Statement I alone, then Statement II alone, and combine ONLY if neither suffices independently.</li>
+            <li><strong>Chinese Coding-Decoding:</strong> Compare two lines sharing a single common word to isolate its code instantly; mark common words with unique symbols (circle, square, underline) on scratch paper.</li>
+          </ul>
+        </section>
+
+        <!-- ==================== 3.4 ==================== -->
+        <section id="sec-r-4" class="card">
+          <div class="card-header">
+            <h2 class="card-title">3.4 20 Golden Reasoning Rules + 20 Exam MCQs</h2>
+            <span class="badge badge-danger">15-Min Timed Screening Drill</span>
+          </div>
+          <ol style="columns:1;padding-left:1.25rem;line-height:1.68;">
+            <li>In Inequalities, <code>&gt;</code> beats <code>&ge;</code> and <code>=</code>; opposite signs break the chain completely.</li>
+            <li>Check <strong>Either-Or</strong> in Inequalities whenever both conclusions are false, elements match, and all 3 signs (<code>&gt;, &lt;, =</code>) are covered.</li>
+            <li><code>"Only a few A are B"</code> strictly means <code>Some A are B</code> + <code>Some A are NOT B</code>.</li>
+            <li><code>"Only A are B"</code> means <code>All B are A</code> and <code>B</code> can have zero overlap with any third entity.</li>
+            <li>In Syllogisms, a definite conclusion between two unrelated circles is False, whereas a <strong>Possibility</strong> is True!</li>
+            <li>Complementary Either-Or pairs in Syllogisms: <strong><code>Some + No</code></strong> and <strong><code>Some + Some Not</code></strong> (NEVER <code>All + No</code>).</li>
+            <li>In Circular Seating facing <strong>Center</strong>: Left = Clockwise, Right = Anti-clockwise (reverse if facing Outside!).</li>
+            <li>In Linear Seating facing <strong>North</strong>: Left = West, Right = East (reverse if facing South!).</li>
+            <li>For Floor/Box puzzles, fix even/odd and gap clues first using max 2 parallel columns.</li>
+            <li>In Blood Relations, never assume a person's gender from their name (e.g., Kiran/A).</li>
+            <li>"A is the only son of B's father" means A is B (if male) or B's brother (if B is female) &mdash; trace carefully!</li>
+            <li>In Direction Sense, two consecutive Right turns (180&deg;) reverse direction; four turns return to the same direction.</li>
+            <li>Morning sunrise casts shadows toward <strong>West</strong>; evening sunset casts shadows toward <strong>East</strong>.</li>
+            <li>Memorize Pythagoras triplets: <code>(3,4,5)</code>, <code>(5,12,13)</code>, <code>(8,15,17)</code>, and <code>(7,24,25)</code>.</li>
+            <li>In Alphabetical Coding, memorize <strong>EJOTY</strong> (<code>E=5, J=10, O=15, T=20, Y=25</code>) and opposite pairs summing to <strong>27</strong> (<code>A&harr;Z, B&harr;Y, M&harr;N</code>).</li>
+            <li>In Ranking/Order: <code>Total = Left + Right &minus; 1</code> (avoid double-counting the same person!).</li>
+            <li>In Machine Input-Output, inspect the Last Step first to decode the sorting rule in 10 seconds.</li>
+            <li>In Critical Reasoning, eliminate extreme words (<code>always, never, only, every</code>) unless explicitly stated.</li>
+            <li>In Data Sufficiency, a definite "No" answer is just as sufficient as a definite "Yes" answer!</li>
+            <li>Skip 3-variable puzzles in the first pass if they look dense; secure 100% accuracy on Inequalities, Syllogisms &amp; clean puzzles first.</li>
+          </ol>
+
+          <hr style="border:none;border-top:1px solid var(--border);margin:1.25rem 0;">
+          <h3 style="margin-bottom:0.5rem;">Phase I Module 3 Timed CBT Drill (20 Questions &bull; 5 Options &bull; 15 Min &bull; &minus;0.25 Neg)</h3>
+          <div id="p1-m3-quiz"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>SIDBI Grade A/B (IT Stream) 2026 Study Portal &bull; Phase I Module 3: Reasoning Ability</p>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.SIDBIPortal && typeof window.SIDBIPortal.initQuiz === 'function') {
+        window.SIDBIPortal.initQuiz({
+          containerId: 'p1-m3-quiz',
+          quizId: 'p1-m3-reasoning',
+          title: 'Phase I Module 3: Reasoning Ability — 20 MCQs',
+          durationMinutes: 15,
+          questions: [
+            {
+              id: 'p1m3-q1',
+              marks: 1,
+              section: 'Inequalities',
+              prompt: 'Statement: P >= Q = R > S <= T. Conclusions: (I) P > S   (II) Q >= T. Which conclusion(s) follow?',
+              options: [
+                'Only I follows',
+                'Only II follows',
+                'Either I or II',
+                'Neither follows',
+                'Both I & II follow'
+              ],
+              correctIndex: 0,
+              explanation: 'From P >= Q = R > S, priority > holds so P > S is True. Between Q and T, opposite signs (> and <=) break the chain, so II is False.'
+            },
+            {
+              id: 'p1m3-q2',
+              marks: 1,
+              section: 'Inequalities',
+              prompt: 'Statement: A < B <= C = D < E. Conclusions: (I) A < E   (II) B < E. Which conclusion(s) follow?',
+              options: [
+                'Only I follows',
+                'Only II follows',
+                'Either I or II',
+                'Neither follows',
+                'Both I & II follow'
+              ],
+              correctIndex: 4,
+              explanation: 'All signs point left (< and <=) with strict < present in both paths A..E and B..E, so BOTH I and II follow.'
+            },
+            {
+              id: 'p1m3-q3',
+              marks: 1,
+              section: 'Inequalities (Either-Or)',
+              prompt: 'Statement: M >= N = O >= P. Conclusions: (I) M > P   (II) M = P. Which conclusion(s) follow?',
+              options: [
+                'Only I follows',
+                'Only II follows',
+                'Either I or II',
+                'Neither follows',
+                'Both I & II follow'
+              ],
+              correctIndex: 2,
+              explanation: 'From the statement, M >= P (meaning either M > P or M = P). Individually neither is certain, so Either I or II follows.'
+            },
+            {
+              id: 'p1m3-q4',
+              marks: 1,
+              section: 'Syllogisms (Only a Few)',
+              prompt: 'Statements: Only a few Banks are Digital. All Digital are Secure. Conclusions: (I) Some Banks are Secure. (II) All Banks can be Digital.',
+              options: [
+                'Only I follows',
+                'Only II follows',
+                'Either I or II',
+                'Neither follows',
+                'Both I & II follow'
+              ],
+              correctIndex: 0,
+              explanation: 'Some Banks are Digital & All Digital are Secure => Some Banks are Secure (True). "Only a few Banks are Digital" forbids All Banks from being Digital (II False).'
+            },
+            {
+              id: 'p1m3-q5',
+              marks: 1,
+              section: 'Syllogisms',
+              prompt: 'Statements: All Loans are Assets. No Asset is Liability. Conclusions: (I) No Loan is Liability. (II) Some Assets are Loans.',
+              options: [
+                'Only I follows',
+                'Only II follows',
+                'Either I or II',
+                'Neither follows',
+                'Both I & II follow'
+              ],
+              correctIndex: 4,
+              explanation: 'Since Loans lie completely inside Assets and Assets never touch Liabilities, No Loan is Liability (True) and Some Assets are Loans (True).'
+            },
+            {
+              id: 'p1m3-q6',
+              marks: 1,
+              section: 'Syllogisms (Either-Or)',
+              prompt: 'Statements: Some MSMEs are Exporters. Some Exporters are Tech. Conclusions: (I) Some MSMEs are Tech. (II) No MSME is Tech.',
+              options: [
+                'Only I follows',
+                'Only II follows',
+                'Either I or II',
+                'Neither follows',
+                'Both I & II follow'
+              ],
+              correctIndex: 2,
+              explanation: 'No direct link between MSMEs and Tech => both I and II are individually false, share identical terms, and form a complementary (Some + No) Either-Or pair.'
+            },
+            {
+              id: 'p1m3-q7',
+              marks: 1,
+              section: 'Direction Sense',
+              prompt: 'Rohan walks 8 km North, turns Right and walks 6 km, then stops. What is the shortest straight-line distance from his starting point?',
+              options: [
+                '10 km',
+                '12 km',
+                '14 km',
+                '15 km',
+                '16 km'
+              ],
+              correctIndex: 0,
+              explanation: '8 km North and 6 km East form a right triangle -> sqrt(8^2 + 6^2) = sqrt(64 + 36) = sqrt(100) = 10 km.'
+            },
+            {
+              id: 'p1m3-q8',
+              marks: 1,
+              section: 'Direction Sense',
+              prompt: 'At sunrise, Ananya is standing facing a flag pole. The shadow of the pole falls exactly to her RIGHT. Which direction is Ananya facing?',
+              options: [
+                'North',
+                'South',
+                'East',
+                'West',
+                'North-East'
+              ],
+              correctIndex: 1,
+              explanation: 'At sunrise (Sun in East), shadows fall toward the West. If West is to Ananya\'s right, she must be facing South.'
+            },
+            {
+              id: 'p1m3-q9',
+              marks: 1,
+              section: 'Blood Relations',
+              prompt: 'Pointing to a photograph, Amit says, "She is the daughter of the only son of my grandfather." How is the girl in the photograph related to Amit?',
+              options: [
+                'Sister',
+                'Mother',
+                'Aunt',
+                'Cousin',
+                'Niece'
+              ],
+              correctIndex: 0,
+              explanation: 'Only son of Amit\'s grandfather = Amit\'s father. Daughter of Amit\'s father = Amit\'s Sister.'
+            },
+            {
+              id: 'p1m3-q10',
+              marks: 1,
+              section: 'Blood Relations',
+              prompt: 'A is the brother of B. C is the mother of A. D is the father of C. How is D related to B?',
+              options: [
+                'Father',
+                'Uncle',
+                'Brother',
+                'Grandfather',
+                'Father-in-law'
+              ],
+              correctIndex: 3,
+              explanation: 'C is mother of both A and B. D is C\'s father -> D is B\'s Maternal Grandfather.'
+            },
+            {
+              id: 'p1m3-q11',
+              marks: 1,
+              section: 'Coding-Decoding',
+              prompt: 'In a certain code language, SIDBI is written as TJECJ. How is MUDRA written in the same code?',
+              options: [
+                'NVESB',
+                'LVCSZ',
+                'NVEQB',
+                'NWESB',
+                'MUDRA'
+              ],
+              correctIndex: 0,
+              explanation: 'Each letter shifts +1 forward: S->T, I->J, D->E, B->C, I->J. Thus M->N, U->V, D->E, R->S, A->B => NVESB.'
+            },
+            {
+              id: 'p1m3-q12',
+              marks: 1,
+              section: 'Ranking & Order',
+              prompt: 'In a row of 45 applicants facing North, Kavita is 18th from the left end. What is her rank from the right end?',
+              options: [
+                '26th',
+                '27th',
+                '28th',
+                '29th',
+                '30th'
+              ],
+              correctIndex: 2,
+              explanation: 'Right rank = Total - Left + 1 = 45 - 18 + 1 = 28th.'
+            },
+            {
+              id: 'p1m3-q13',
+              marks: 1,
+              section: 'Critical Reasoning',
+              prompt: 'Statement: "SIDBI launched the Udyam Assist Platform to bring informal micro enterprises into formal banking." Implicit Assumption:',
+              options: [
+                'Informal micro units benefit from formal credit access',
+                'All large multinational corporations will shut down soon',
+                'Physical bank branches will be legally banned by 2027',
+                'Every informal enterprise already holds a corporate bond',
+                'Digital registration eliminates all business losses forever'
+              ],
+              correctIndex: 0,
+              explanation: 'A valid assumption is the reasonable, non-extreme premise behind the policy — that formalization helps informal micro units access banking credit.'
+            },
+            {
+              id: 'p1m3-q14',
+              marks: 1,
+              section: 'Course of Action',
+              prompt: 'Statement: "Phishing SMS attacks targeting MSME borrowers have risen 40% this quarter." Best Course of Action:',
+              options: [
+                'Run customer awareness alerts & tighten SMS filters',
+                'Permanently shut down all online banking portals today',
+                'Stop sanctioning any new MSME loans for two full years',
+                'Ask borrowers to share their OTPs over open social media',
+                'Delete all historical transaction audit logs immediately'
+              ],
+              correctIndex: 0,
+              explanation: 'A sound Course of Action directly and proportionately mitigates the problem (awareness + technical filtering) without destructive overreaction.'
+            },
+            {
+              id: 'p1m3-q15',
+              marks: 1,
+              section: 'Data Sufficiency',
+              prompt: 'Question: What is the exact code for "credit"? (I) "fast credit" = "ka pa"  (II) "credit limit" = "pa lo". Which statements are sufficient?',
+              options: [
+                'Only I is sufficient',
+                'Only II is sufficient',
+                'Either I or II alone',
+                'Both I & II together',
+                'Neither is sufficient'
+              ],
+              correctIndex: 3,
+              explanation: 'Combining I and II isolates the single common word "credit" = "pa", so BOTH statements together are required.'
+            },
+            {
+              id: 'p1m3-q16',
+              marks: 1,
+              section: '6-Floor Puzzle (Q16-Q20)',
+              prompt: '[6-Floor Puzzle: A,B,C,D,E,F on Floors 1-6. C is on an even floor != 6. Two people live between C and F (F above C). A is immediately above F. B is on an odd floor below C. E is immediately above D.] Who lives on Floor 6 (top floor)?',
+              options: [
+                'A',
+                'C',
+                'D',
+                'E',
+                'F'
+              ],
+              correctIndex: 0,
+              explanation: 'Unique floor order (6 down to 1): 6:A, 5:F, 4:E, 3:D, 2:C, 1:B. Hence A lives on Floor 6.'
+            },
+            {
+              id: 'p1m3-q17',
+              marks: 1,
+              section: '6-Floor Puzzle (Q16-Q20)',
+              prompt: '[6-Floor Puzzle] Which officer lives on Floor 4?',
+              options: [
+                'B',
+                'C',
+                'D',
+                'E',
+                'F'
+              ],
+              correctIndex: 3,
+              explanation: 'Order (6 down to 1): 6:A, 5:F, 4:E, 3:D, 2:C, 1:B. Officer E lives on Floor 4.'
+            },
+            {
+              id: 'p1m3-q18',
+              marks: 1,
+              section: '6-Floor Puzzle (Q16-Q20)',
+              prompt: '[6-Floor Puzzle] How many officers live between A (Floor 6) and D (Floor 3)?',
+              options: [
+                'None',
+                'One',
+                'Two',
+                'Three',
+                'Four'
+              ],
+              correctIndex: 2,
+              explanation: 'Between Floor 6 (A) and Floor 3 (D) live exactly TWO officers: F (Floor 5) and E (Floor 4).'
+            },
+            {
+              id: 'p1m3-q19',
+              marks: 1,
+              section: '6-Floor Puzzle (Q16-Q20)',
+              prompt: '[6-Floor Puzzle] Who lives immediately below C (Floor 2)?',
+              options: [
+                'A',
+                'B',
+                'D',
+                'E',
+                'F'
+              ],
+              correctIndex: 1,
+              explanation: 'B lives on Floor 1, immediately below C on Floor 2.'
+            },
+            {
+              id: 'p1m3-q20',
+              marks: 1,
+              section: '6-Floor Puzzle (Q16-Q20)',
+              prompt: '[6-Floor Puzzle] Four of the following five share a common floor-parity property (even/odd). Find the odd one out:',
+              options: [
+                'A (Floor 6)',
+                'E (Floor 4)',
+                'C (Floor 2)',
+                'F (Floor 5)',
+                'All live on even floors'
+              ],
+              correctIndex: 3,
+              explanation: 'A (6), E (4), and C (2) live on even floors, whereas F (Floor 5) lives on an odd floor!'
+            }
+          ]
+        });
+      }
+    });
+  </script>
+</body>
+</html>
