@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch 15: API Usage (Complete Syllabus + SIDBI Calibration + 55 Real PYQs) — SIDBI IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .prose p { line-height: 1.75; margin-bottom: 0.9rem; font-size: 0.98rem; }
+    .prose h3 { margin-top: 1.35rem; margin-bottom: 0.45rem; font-size: 1.14rem; color: var(--primary, #1d4ed8); }
+    .exam-box { background: #fffbeb; border: 1px solid #fcd34d; border-left: 5px solid #d97706; border-radius: 8px; padding: 0.95rem 1.15rem; margin: 1rem 0; color: #1e293b; }
+    .exam-box strong { color: #92400e; }
+    .formula-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 0.85rem 1.1rem; margin: 0.85rem 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.55rem; }
+    .svg-wrap { background: #ffffff; border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 1rem; margin: 1rem 0; overflow-x: auto; }
+    .svg-caption { font-size: 0.84rem; color: var(--text-muted, #475569); margin-top: 0.5rem; text-align: center; }
+    [data-theme="dark"] .formula-box { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+    [data-theme="dark"] .exam-box { background: #451a03; border-color: #b45309; color: #fef3c7; }
+    [data-theme="dark"] .exam-box strong { color: #fcd34d; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#syllabus-tracker" class="active">25 IT Topics</a></li>
+          <li><a href="../index.html#phase1-hub">Phase I &amp; Paper II</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+          <li><a href="../index.html#mocks-hub">Mock Engine</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-grid">
+      <aside class="sidebar" aria-label="Chapter Table of Contents">
+        <p class="sidebar-title">Topic 15 &bull; Govt-Exam + SIDBI Edition</p>
+        <ul class="toc-list">
+          <li><a href="#sec-15-1" class="active">15.1 API Types, HTTP Methods &amp; Codes</a></li>
+          <li><a href="#sec-15-2">15.2 REST, SOAP, GraphQL, gRPC (SVG)</a></li>
+          <li><a href="#sec-15-3">15.3 API Gateway, Throttling &amp; Caching (SVG)</a></li>
+          <li><a href="#sec-15-4">15.4 API Security: OAuth, JWT &amp; OWASP</a></li>
+          <li><a href="#sec-15-5">15.5 55 Real PYQs &amp; Practice (CBT)</a></li>
+        </ul>
+        <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:0.5rem;">
+          <button type="button" class="btn btn-primary btn-sm" data-chapter-complete="it-15">Mark Chapter Complete</button>
+          <a class="btn btn-secondary btn-sm" href="cluster3-ch14-mis.html">&larr; Prev: Ch 14 MIS</a>
+          <a class="btn btn-secondary btn-sm" href="cluster3-ch16-app-development.html">Next: Ch 16 App Development &rarr;</a>
+        </div>
+      </aside>
+
+      <main class="main-content prose" id="top">
+        <section class="card">
+          <div class="pill-row">
+            <span class="badge badge-info">Cluster 3: Software Engineering, Systems, APIs &amp; App Dev</span>
+            <span class="badge badge-warn">Topic 15 of 25 &bull; High-Weight SIDBI IT Topic</span>
+            <span class="badge badge-live">55 Real PYQs &amp; SIDBI Calibrated Qs</span>
+          </div>
+          <h1 style="margin:0 0 0.5rem;font-size:1.85rem;">Chapter 15: API Usage &amp; Web Services Architecture</h1>
+          <p style="margin:0;color:var(--text-muted);">
+            <strong>100% Pure Govt-Exam Syllabus + SIDBI Grade B IT High-Yield Calibration:</strong> Directly covers SIDBI IT's tested areas — <strong>API &amp; Types of API (10-Mark Descriptive)</strong>, <strong>API Throttling / Fixed Window Algorithm (2-Mark Objective)</strong>, <strong>API vs Service &amp; Microservices (Interview)</strong>, and <strong>Secure API Design beyond OAuth 2.0/OIDC (Interview)</strong> — alongside full govt-exam coverage of HTTP/1.1/2/3 (QUIC), HTTP Method Safety/Idempotency, Status Codes (401/403/429/502/503/504), REST (Roy Fielding's 6 constraints + HATEOAS), SOAP/WSDL/UDDI, GraphQL, gRPC, WebSockets/Webhooks/SSE, Rate Limiting (Fixed Window, Sliding Window, Token Bucket, Leaky Bucket), Pagination, ETag Caching, OpenAPI, JWT, mTLS, CORS, and OWASP API Security Top 10 + <strong>55 Interactive PYQs</strong>.
+          </p>
+        </section>
+
+        <!-- SECTION 15.1 -->
+        <section class="card" id="sec-15-1">
+          <h2>15.1 API Fundamentals, 4 Types of APIs, HTTP Methods &amp; Status Codes</h2>
+          <p>An <strong>Application Programming Interface (API)</strong> is a formal contract defining how two software components communicate via requests and responses. <strong>API vs Web Service:</strong> Every Web Service is a network-accessible API, whereas an API can also be local (OS syscalls, JVM/SDK libraries).</p>
+          <ul>
+            <li><strong>4 Types of APIs by Access &amp; Scope (<em>SIDBI IT 10M Descriptive!</em>):</strong>
+              <ol>
+                <li><strong>Open (Public) APIs:</strong> Publicly accessible to external developers with minimal friction (e.g., Google Maps, Weather, Open Banking Sandbox).</li>
+                <li><strong>Partner APIs:</strong> Shared selectively with vetted B2B partners via API keys/OAuth/mTLS (e.g., payment gateways, credit bureau APIs).</li>
+                <li><strong>Internal (Private) APIs:</strong> Hidden behind firewalls for intra-enterprise microservice integration and data sharing.</li>
+                <li><strong>Composite APIs:</strong> Chain/aggregate multiple backend API calls into one single request to minimize client-server latency.</li>
+              </ol>
+            </li>
+            <li><strong>HTTP Evolution:</strong> <strong>HTTP/1.1</strong> (text, persistent TCP, head-of-line blocking) &rarr; <strong>HTTP/2</strong> (binary framing, HPACK header compression, multiplexed streams over single TCP) &rarr; <strong>HTTP/3</strong> (runs over <strong>QUIC/UDP</strong> with built-in TLS 1.3 — eliminates TCP HOL blocking).</li>
+          </ul>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>HTTP Method</th>
+                  <th>Purpose</th>
+                  <th>Safe (Read-Only)?</th>
+                  <th>Idempotent?</th>
+                  <th>Key Exam Note</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>GET</strong></td><td>Retrieve resource</td><td>Yes</td><td>Yes</td><td>Cacheable; use plural nouns (<code>/loans/101</code>)</td></tr>
+                <tr><td><strong>HEAD</strong></td><td>Retrieve headers only</td><td>Yes</td><td>Yes</td><td>Checks existence / ETag without body</td></tr>
+                <tr><td><strong>OPTIONS</strong></td><td>Query supported methods</td><td>Yes</td><td>Yes</td><td>Used in browser <strong>CORS Preflight</strong></td></tr>
+                <tr><td><strong>POST</strong></td><td>Create new resource</td><td>No</td><td><strong>No</strong></td><td>Returns <code>201 Created</code>; use <code>Idempotency-Key</code> for payments</td></tr>
+                <tr><td><strong>PUT</strong></td><td>Full replacement / upsert</td><td>No</td><td>Yes</td><td>Replaces entire representation</td></tr>
+                <tr><td><strong>PATCH</strong></td><td>Partial field update</td><td>No</td><td>No*</td><td>Sends delta/partial fields only</td></tr>
+                <tr><td><strong>DELETE</strong></td><td>Remove resource</td><td>No</td><td>Yes</td><td>Often returns <code>204 No Content</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="formula-box">
+            <strong>Must-Know HTTP Status Codes:</strong><br>
+            &bull; <strong>2xx Success:</strong> 200 OK | 201 Created | 204 No Content<br>
+            &bull; <strong>3xx Redirect/Cache:</strong> 301 Permanent Redirect | 302 Found | <strong>304 Not Modified</strong> (ETag cache hit)<br>
+            &bull; <strong>4xx Client Error:</strong> 400 Bad Request | <strong>401 Unauthorized</strong> (Unauthenticated!) | <strong>403 Forbidden</strong> (No Permission!) | 404 Not Found | 405 Method Not Allowed | 409 Conflict | <strong>429 Too Many Requests</strong> (Rate Limit!)<br>
+            &bull; <strong>5xx Server Error:</strong> 500 Internal Error | 502 Bad Gateway | 503 Service Unavailable | 504 Gateway Timeout
+          </div>
+        </section>
+
+        <!-- SECTION 15.2 -->
+        <section class="card" id="sec-15-2">
+          <h2>15.2 API Architectural Styles: REST, SOAP, GraphQL, gRPC &amp; Real-Time</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Style / Protocol</th>
+                  <th>Payload &amp; Transport</th>
+                  <th>Contract / Discovery</th>
+                  <th>Best Use Case &amp; Key Trait</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>REST</strong></td>
+                  <td>JSON / XML over HTTP(S)</td>
+                  <td>OpenAPI (Swagger) YAML/JSON</td>
+                  <td>Public/Web/Mobile APIs; Roy Fielding's 6 constraints (<strong>Stateless</strong>, Cacheable, Uniform Interface + <strong>HATEOAS</strong>)</td>
+                </tr>
+                <tr>
+                  <td><strong>SOAP</strong></td>
+                  <td>Strict XML (<code>Envelope/Header/Body/Fault</code>) over HTTP/SMTP/JMS</td>
+                  <td><strong>WSDL</strong> + <strong>UDDI</strong> (SOA Triad)</td>
+                  <td>Legacy banking/enterprise; built-in <strong>WS-Security</strong> &amp; ACID-style WS-ReliableMessaging</td>
+                </tr>
+                <tr>
+                  <td><strong>GraphQL</strong></td>
+                  <td>JSON over HTTP (single endpoint)</td>
+                  <td>Strongly-typed GraphQL Schema</td>
+                  <td>Solves <strong>Over-fetching &amp; Under-fetching</strong>; Query / Mutation / Subscription</td>
+                </tr>
+                <tr>
+                  <td><strong>gRPC</strong></td>
+                  <td>Binary <strong>Protocol Buffers</strong> over <strong>HTTP/2</strong></td>
+                  <td><code>.proto</code> IDL files</td>
+                  <td>Ultra-fast internal microservice-to-microservice calls &amp; bidirectional streaming</td>
+                </tr>
+                <tr>
+                  <td><strong>WebSockets / SSE / Webhooks</strong></td>
+                  <td>WS (<code>101</code> full-duplex TCP), SSE (1-way HTTP), Webhook (event HTTP POST)</td>
+                  <td>Event/Callback specs</td>
+                  <td>WS = live chat/tickers; SSE = server feeds; Webhook = payment gateway push callbacks</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 215" width="100%" height="auto" role="img" aria-label="Comparison of REST, SOAP, GraphQL, and gRPC">
+              <rect x="0" y="0" width="820" height="215" fill="#f8fafc" rx="8"/>
+              <text x="410" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">Modern API Architectural Styles at a Glance</text>
+
+              <!-- 4 Cards -->
+              <rect x="18" y="42" width="185" height="156" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+              <text x="110" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">REST</text>
+              <text x="110" y="84" text-anchor="middle" font-size="10" fill="#1e40af">HTTP + JSON (Stateless)</text>
+              <text x="110" y="106" text-anchor="middle" font-size="10" fill="#0f172a">Multiple Resource URIs</text>
+              <text x="110" y="124" text-anchor="middle" font-size="10" fill="#0f172a">GET / POST / PUT / DEL</text>
+              <text x="110" y="144" text-anchor="middle" font-size="10" font-weight="600" fill="#1d4ed8">OpenAPI + HATEOAS</text>
+              <text x="110" y="178" text-anchor="middle" font-size="9.5" fill="#475569">Web, Mobile, Public APIs</text>
+
+              <rect x="218" y="42" width="185" height="156" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+              <text x="310" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">SOAP</text>
+              <text x="310" y="84" text-anchor="middle" font-size="10" fill="#78350f">Strict XML Envelope</text>
+              <text x="310" y="106" text-anchor="middle" font-size="10" fill="#0f172a">HTTP / SMTP / JMS</text>
+              <text x="310" y="124" text-anchor="middle" font-size="10" fill="#0f172a">Header + Body + Fault</text>
+              <text x="310" y="144" text-anchor="middle" font-size="10" font-weight="600" fill="#b45309">WSDL + UDDI + WS-Sec</text>
+              <text x="310" y="178" text-anchor="middle" font-size="9.5" fill="#475569">Enterprise / Core Banking</text>
+
+              <rect x="418" y="42" width="185" height="156" rx="8" fill="#fce7f3" stroke="#db2777" stroke-width="1.6"/>
+              <text x="510" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9d174d">GraphQL</text>
+              <text x="510" y="84" text-anchor="middle" font-size="10" fill="#831843">Single /graphql Endpoint</text>
+              <text x="510" y="106" text-anchor="middle" font-size="10" fill="#0f172a">Client picks exact fields</text>
+              <text x="510" y="124" text-anchor="middle" font-size="10" fill="#0f172a">Query / Mutation / Sub</text>
+              <text x="510" y="144" text-anchor="middle" font-size="10" font-weight="600" fill="#be185d">No Over/Under-fetching</text>
+              <text x="510" y="178" text-anchor="middle" font-size="9.5" fill="#475569">Complex UI / Aggregators</text>
+
+              <rect x="618" y="42" width="185" height="156" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+              <text x="710" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">gRPC</text>
+              <text x="710" y="84" text-anchor="middle" font-size="10" fill="#166534">HTTP/2 + Binary Protobuf</text>
+              <text x="710" y="106" text-anchor="middle" font-size="10" fill="#0f172a">Ultra-low latency RPC</text>
+              <text x="710" y="124" text-anchor="middle" font-size="10" fill="#0f172a">Unary &amp; Bi-Dir Streaming</text>
+              <text x="710" y="144" text-anchor="middle" font-size="10" font-weight="600" fill="#15803d">.proto Strongly Typed</text>
+              <text x="710" y="178" text-anchor="middle" font-size="9.5" fill="#475569">Internal Microservices</text>
+            </svg>
+            <p class="svg-caption">Figure 15.1: Architectural Comparison of REST, SOAP, GraphQL, and gRPC.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 15.3 -->
+        <section class="card" id="sec-15-3">
+          <h2>15.3 API Gateway, Throttling/Rate Limiting, Pagination &amp; Resilience</h2>
+          <p>Production APIs sit behind an <strong>API Gateway</strong> (e.g., Kong, Apigee, AWS API Gateway) that enforces TLS termination, authentication, routing, observability, and rate limiting.</p>
+          <ul>
+            <li><strong>4 Core API Throttling / Rate-Limiting Algorithms (<em>SIDBI IT 2M PYQ!</em>):</strong>
+              <ul>
+                <li><strong>Fixed Window Counter:</strong> Divides time into discrete buckets (e.g., 100 req/min) and resets counter at window edge. Simple O(1), but allows <strong>2&times; boundary burst spike</strong> straddling the reset edge.</li>
+                <li><strong>Sliding Window Log / Counter:</strong> Tracks rolling past 60 seconds (or weighted previous+current buckets) to smooth out boundary spikes.</li>
+                <li><strong>Token Bucket:</strong> Tokens refill at steady rate up to bucket capacity; allows controlled short bursts.</li>
+                <li><strong>Leaky Bucket:</strong> Queues requests and drains them at a strict constant outflow rate (smooths bursty traffic).</li>
+              </ul>
+            </li>
+            <li><strong>Scalability &amp; Caching:</strong> Use <strong>Cursor/Keyset Pagination</strong> (over Offset) on live datasets; use <strong>ETag + If-None-Match</strong> (<code>304 Not Modified</code>) for caching, and <strong><code>Cache-Control: no-store</code></strong> for sensitive banking/PII payloads.</li>
+            <li><strong>Resilience:</strong> <strong>Exponential Backoff + Jitter</strong> prevents Thundering Herd on retries; <strong>Circuit Breaker</strong> fails fast to stop cascading microservice failures.</li>
+          </ul>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 155" width="100%" height="auto" role="img" aria-label="API Gateway Security and Rate-Limiting Pipeline">
+              <rect x="0" y="0" width="820" height="155" fill="#f8fafc" rx="8"/>
+              <text x="410" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Production API Gateway Request Pipeline (Defense-in-Depth)</text>
+
+              <rect x="18" y="50" width="110" height="58" rx="7" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+              <text x="73" y="75" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Client App</text>
+              <text x="73" y="92" text-anchor="middle" font-size="9.5" fill="#334155">HTTPS / mTLS</text>
+
+              <rect x="155" y="50" width="135" height="58" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+              <text x="222" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">1. AuthN / AuthZ</text>
+              <text x="222" y="92" text-anchor="middle" font-size="9.5" fill="#1e40af">OAuth2 / JWT / 401-403</text>
+
+              <rect x="318" y="50" width="150" height="58" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+              <text x="393" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">2. Rate Limiter</text>
+              <text x="393" y="92" text-anchor="middle" font-size="9.5" fill="#78350f">Fixed Win / Bucket (429)</text>
+
+              <rect x="496" y="50" width="145" height="58" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+              <text x="568" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">3. Schema &amp; WAF</text>
+              <text x="568" y="92" text-anchor="middle" font-size="9.5" fill="#7f1d1d">OpenAPI / SQLi / BOLA</text>
+
+              <rect x="668" y="50" width="135" height="58" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+              <text x="735" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">4. Microservice</text>
+              <text x="735" y="92" text-anchor="middle" font-size="9.5" fill="#166534">Circuit Breaker + DB</text>
+
+              <line x1="128" y1="79" x2="155" y2="79" stroke="#334155" stroke-width="1.8"/>
+              <line x1="290" y1="79" x2="318" y2="79" stroke="#334155" stroke-width="1.8"/>
+              <line x1="468" y1="79" x2="496" y2="79" stroke="#334155" stroke-width="1.8"/>
+              <line x1="641" y1="79" x2="668" y2="79" stroke="#334155" stroke-width="1.8"/>
+              <text x="410" y="136" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">Every hop logs a correlation request_id; internal stack traces are never leaked to callers.</text>
+            </svg>
+            <p class="svg-caption">Figure 15.2: End-to-End API Gateway Security, Rate-Limiting, and Microservice Routing Pipeline.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 15.4 -->
+        <section class="card" id="sec-15-4">
+          <h2>15.4 API Security: OAuth 2.0, OIDC, JWT, mTLS, CORS &amp; OWASP API Top 10</h2>
+          <ul>
+            <li><strong>OAuth 2.0 vs OIDC:</strong> <strong>OAuth 2.0</strong> = Authorization delegation (Access Tokens; use <em>Authorization Code + PKCE</em> for SPAs/mobile, <em>Client Credentials</em> for M2M services). <strong>OIDC</strong> = Authentication identity layer on top of OAuth 2.0 (issues JWT <strong>ID Token</strong>).</li>
+            <li><strong>JWT (JSON Web Token):</strong> <code>Base64URL(Header).Base64URL(Payload).Signature</code>. <em>Exam Trap:</em> Signed JWTs (JWS) guarantee integrity, <strong>NOT confidentiality</strong> — payloads are trivially Base64URL-decoded! Keep Access Tokens short-lived (5&ndash;15 min) with Refresh Token rotation.</li>
+            <li><strong>Beyond OAuth/OIDC — Secure API Checklist (<em>SIDBI IT Interview!</em>):</strong>
+              <ul>
+                <li><strong>Transport &amp; Identity:</strong> TLS 1.3 + <strong>Mutual TLS (mTLS)</strong> for banking/partner APIs; <strong>HMAC-SHA256</strong> signing for Webhooks.</li>
+                <li><strong>OWASP API Security Top 10 (2023):</strong> <strong>API1: BOLA (IDOR)</strong> — enforce server-side object ownership checks; <strong>API3: Broken Object Property Level Auth (Mass Assignment)</strong> — use strict DTO allow-lists; <strong>API4: Unrestricted Resource Consumption</strong> — rate limits &amp; pagination caps; <strong>API7: SSRF</strong> — allow-list outbound URLs &amp; block <code>169.254.169.254</code>.</li>
+                <li><strong>CORS:</strong> Browser sends <code>OPTIONS</code> preflight; restrict <code>Access-Control-Allow-Origin</code> to trusted domains (never wildcard <code>*</code> with credentials).</li>
+              </ul>
+            </li>
+          </ul>
+
+          <div class="exam-box">
+            <strong>SIDBI IT 10-Mark Descriptive Blueprint — "API &amp; Types of API":</strong> (1) Concise definition + real-world banking analogy (UPI / Aadhaar eKYC), (2) 4 Types by Access/Scope (Open, Partner, Internal, Composite), (3) 4 Architectural Styles (REST, SOAP, GraphQL, gRPC) in a compact comparison table, (4) Core API Governance pillars (Versioning, Rate Limiting/Fixed Window, OAuth 2.0/mTLS, OWASP BOLA protection).
+          </div>
+        </section>
+
+        <!-- SECTION 15.5: 55 REAL PYQs -->
+        <section class="card" id="sec-15-5">
+          <h2>15.5 55 Real Govt-Exam &amp; SIDBI-Calibrated PYQs (Interactive CBT Practice)</h2>
+          <p>All <strong>55 questions</strong> below cover authentic govt-exam &amp; practical IT questions on <strong>HTTP Methods/Status Codes, REST/SOAP/WSDL/UDDI, GraphQL/gRPC/WebSockets/Webhooks, API Throttling (Fixed Window / Token Bucket), OAuth 2.0/OIDC/JWT, mTLS, CORS, and OWASP API Security Top 10</strong>. Options are locked in original order (<code>shuffleOptions: false</code>).</p>
+          <div id="ch15-mcq-root"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.SIDBIPortal && window.SIDBIPortal.initMCQEngine) {
+        window.SIDBIPortal.initMCQEngine({
+          mountId: 'ch15-mcq-root',
+          quizId: 'sidbi-it-2026-t15-api-55pyq',
+          title: 'Topic 15: API Usage — 55 Real Govt-Exam & SIDBI-Calibrated PYQs',
+          shuffleOptions: false,
+          questions: [
+  {
+    "id": "t15-pyq-01",
+    "marks": 1,
+    "section": "SIDBI IT / IBPS SO IT PYQ",
+    "prompt": "[SIDBI IT / IBPS SO IT] Which type of API combines multiple sequential backend API calls into a single client request to reduce network round-trips (especially for mobile/microservices)?",
+    "options": [
+      "Open (Public) API",
+      "Composite API",
+      "Hardware BIOS API",
+      "Local File API"
+    ],
+    "correctIndex": 1,
+    "explanation": "The 4 standard API access/scope types are Open/Public, Partner (B2B gated), Internal/Private (intra-org), and Composite APIs (chaining/aggregating multiple service calls in one round-trip)."
+  },
+  {
+    "id": "t15-pyq-02",
+    "marks": 1,
+    "section": "GATE / UGC NET / REST PYQ",
+    "prompt": "[UGC NET / REST API] Which HTTP method is NOT idempotent (i.e., repeating the exact same request multiple times can create multiple distinct resources)?",
+    "options": [
+      "GET",
+      "PUT",
+      "DELETE",
+      "POST"
+    ],
+    "correctIndex": 3,
+    "explanation": "GET, HEAD, OPTIONS, PUT, and DELETE are idempotent (repeating them leaves the server in the same final state). POST is NOT idempotent (repeating POST /orders creates duplicate orders unless an Idempotency-Key is enforced)."
+  },
+  {
+    "id": "t15-pyq-03",
+    "marks": 1,
+    "section": "UGC NET / NIELIT PYQ",
+    "prompt": "[UGC NET / NIELIT] Which pair of HTTP methods are BOTH 'Safe' (do not alter server resource state) and 'Idempotent'?",
+    "options": [
+      "POST and PATCH",
+      "GET and HEAD",
+      "PUT and DELETE",
+      "POST and DELETE"
+    ],
+    "correctIndex": 1,
+    "explanation": "Safe methods (GET, HEAD, OPTIONS) perform read-only operations without modifying server state; all Safe methods are automatically Idempotent. PUT and DELETE are Idempotent but NOT Safe."
+  },
+  {
+    "id": "t15-pyq-04",
+    "marks": 1,
+    "section": "IBPS SO IT / SEBI IT PYQ",
+    "prompt": "[IBPS SO IT / SEBI IT] What is the key semantic difference between HTTP PUT and HTTP PATCH?",
+    "options": [
+      "PUT deletes a resource; PATCH creates a new table",
+      "PUT replaces the entire target resource representation; PATCH applies a partial update to specific fields",
+      "PATCH is always read-only; PUT is read-only",
+      "PUT works only over SMTP; PATCH works only over FTP"
+    ],
+    "correctIndex": 1,
+    "explanation": "PUT requires sending the full updated resource representation (idempotent replacement), whereas PATCH sends only the changed fields (partial modification)."
+  },
+  {
+    "id": "t15-pyq-05",
+    "marks": 1,
+    "section": "UGC NET / NIELIT / REST PYQ",
+    "prompt": "[UGC NET / REST API] Which HTTP status code pair accurately distinguishes 'Unauthenticated (missing/invalid credentials)' from 'Authenticated but Unauthorized (insufficient permissions)'?",
+    "options": [
+      "400 Bad Request vs 404 Not Found",
+      "401 Unauthorized vs 403 Forbidden",
+      "403 Forbidden vs 401 Unauthorized",
+      "500 Internal Server Error vs 502 Bad Gateway"
+    ],
+    "correctIndex": 1,
+    "explanation": "Despite its historical name, HTTP 401 means Authentication failed/missing (who are you?), whereas HTTP 403 Forbidden means the server knows who you are, but you lack Authorization (permission) to access the resource."
+  },
+  {
+    "id": "t15-pyq-06",
+    "marks": 1,
+    "section": "SIDBI IT / API Rate Limiting PYQ",
+    "prompt": "[SIDBI IT / REST API] Which HTTP status code MUST a server or API Gateway return when a client exceeds its allocated API rate limit / throttling quota?",
+    "options": [
+      "404 Not Found",
+      "409 Conflict",
+      "429 Too Many Requests",
+      "501 Not Implemented"
+    ],
+    "correctIndex": 2,
+    "explanation": "RFC 6585 defines HTTP 429 (Too Many Requests) for API throttling/rate limiting, typically accompanied by a Retry-After header."
+  },
+  {
+    "id": "t15-pyq-07",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET / IBPS SO IT] When a POST request successfully creates a brand-new resource on a REST server, which HTTP status code is the standard best practice to return?",
+    "options": [
+      "201 Created (with Location header)",
+      "204 No Content",
+      "304 Not Modified",
+      "400 Bad Request"
+    ],
+    "correctIndex": 0,
+    "explanation": "201 Created confirms a new resource was created (pointing to its URI in the Location header). 204 No Content is typically returned after a successful DELETE or PUT with no response body."
+  },
+  {
+    "id": "t15-pyq-08",
+    "marks": 1,
+    "section": "UGC NET / GATE CS PYQ",
+    "prompt": "[UGC NET / GATE CS] Which HTTP status code indicates that a cached representation is still fresh (after conditional validation via ETag / If-None-Match) so the server sends no response body?",
+    "options": [
+      "200 OK",
+      "301 Moved Permanently",
+      "304 Not Modified",
+      "412 Precondition Failed"
+    ],
+    "correctIndex": 2,
+    "explanation": "When a client sends If-None-Match matching the server's current ETag, the server replies 304 Not Modified with an empty body, saving bandwidth."
+  },
+  {
+    "id": "t15-pyq-09",
+    "marks": 1,
+    "section": "NIELIT / IBPS SO IT PYQ",
+    "prompt": "[NIELIT / IBPS SO IT] What is the difference between HTTP 502 (Bad Gateway), 503 (Service Unavailable), and 504 (Gateway Timeout)?",
+    "options": [
+      "All three are client-side syntax errors",
+      "502 = invalid response from upstream server; 503 = server overloaded/down for maintenance; 504 = upstream server failed to respond in time",
+      "502 = missing JWT; 503 = wrong URL; 504 = rate limit exceeded",
+      "All three indicate permanent URL redirects"
+    ],
+    "correctIndex": 1,
+    "explanation": "5xx codes indicate server/gateway errors: 500 Internal Server Error, 502 Bad Gateway (malformed upstream response), 503 Service Unavailable (overloaded/maintenance), 504 Gateway Timeout (upstream timed out)."
+  },
+  {
+    "id": "t15-pyq-10",
+    "marks": 1,
+    "section": "UGC NET / Networking PYQ",
+    "prompt": "[UGC NET / Networking] HTTP/3 eliminates TCP head-of-line blocking by running over which UDP-based transport protocol?",
+    "options": [
+      "SCTP",
+      "QUIC",
+      "ICMP",
+      "ARP"
+    ],
+    "correctIndex": 1,
+    "explanation": "HTTP/1.1 uses text over TCP; HTTP/2 uses binary framing & stream multiplexing over TCP; HTTP/3 runs over QUIC (UDP-based with built-in TLS 1.3 and independent streams)."
+  },
+  {
+    "id": "t15-pyq-11",
+    "marks": 1,
+    "section": "SIDBI IT Interview Calibration",
+    "prompt": "[SIDBI IT Calibration] How does an 'API' conceptually differ from a 'Web Service'?",
+    "options": [
+      "Every API is a Web Service, but no Web Service is an API",
+      "Every Web Service is an API exposed over a network, whereas an API is a broader interface contract that can also be local (e.g., OS/library API) without requiring a network",
+      "Web Services never use HTTP; APIs only use SOAP",
+      "APIs cannot return JSON"
+    ],
+    "correctIndex": 1,
+    "explanation": "An API is any software-to-software interface contract (local SDK, OS syscall, or networked). A Web Service is specifically a network-accessible service (SOAP/REST) — hence all Web Services are APIs, but not all APIs are Web Services."
+  },
+  {
+    "id": "t15-pyq-12",
+    "marks": 1,
+    "section": "SIDBI IT Interview Calibration",
+    "prompt": "[SIDBI IT Calibration] Why do large-scale enterprises adopt Microservices over a traditional monolithic service architecture?",
+    "options": [
+      "To eliminate all network communication completely",
+      "To enable independent deployment, fault isolation, technology heterogeneity, and fine-grained horizontal scaling of individual business capabilities",
+      "To force all teams to share a single locked database schema",
+      "Because microservices require zero monitoring or logging"
+    ],
+    "correctIndex": 1,
+    "explanation": "Microservices decompose an application into loosely coupled, independently deployable/scalable services owning their own data — trading simpler local calls for distributed orchestration and independent scaling."
+  },
+  {
+    "id": "t15-pyq-13",
+    "marks": 1,
+    "section": "UGC NET / REST PYQ",
+    "prompt": "[UGC NET / REST API] In RESTful URL naming conventions, endpoints should represent:",
+    "options": [
+      "Action verbs like /getAllUsers and /deleteUserById",
+      "Plural resource nouns like /users and /users/123, while HTTP methods (GET/POST/PUT/DELETE) carry the action verbs",
+      "Raw SQL queries in the URL path",
+      "Random hexadecimal memory addresses"
+    ],
+    "correctIndex": 1,
+    "explanation": "REST models resources as nouns (/orders/42) and uses standard HTTP verbs (GET, POST, PUT, PATCH, DELETE) to express operations."
+  },
+  {
+    "id": "t15-pyq-14",
+    "marks": 1,
+    "section": "UGC NET / Web Tech PYQ",
+    "prompt": "[UGC NET / Web Tech] Which HTTP request header tells the server which media type (e.g., application/json or application/xml) the CLIENT wants to receive in the response?",
+    "options": [
+      "Content-Type",
+      "Accept",
+      "User-Agent",
+      "Host"
+    ],
+    "correctIndex": 1,
+    "explanation": "Accept specifies the response MIME types the client can process (content negotiation); Content-Type declares the MIME type of the request/response body actually being sent."
+  },
+  {
+    "id": "t15-pyq-15",
+    "marks": 1,
+    "section": "IBPS SO IT / API Design PYQ",
+    "prompt": "[IBPS SO IT / API Design] Why do financial/payment APIs require clients to pass a unique 'Idempotency-Key' header on POST /payments requests?",
+    "options": [
+      "To encrypt the TCP header",
+      "To ensure that if a client retries a timed-out payment request, the server returns the original result instead of charging the customer twice",
+      "To bypass authentication",
+      "To compress JSON into XML"
+    ],
+    "correctIndex": 1,
+    "explanation": "Since POST is not natively idempotent, an Idempotency-Key (UUID) lets the server deduplicate network retries and prevent double-charging."
+  },
+  {
+    "id": "t15-pyq-16",
+    "marks": 1,
+    "section": "UGC NET / DSSSB / NIELIT PYQ",
+    "prompt": "[UGC NET / DSSSB] In Web Services, SOAP stands for:",
+    "options": [
+      "Service Oriented Access Protocol",
+      "Simple Object Access Protocol",
+      "Secure Open API Protocol",
+      "Structured Operation Access Platform"
+    ],
+    "correctIndex": 1,
+    "explanation": "SOAP (Simple Object Access Protocol) is a strict XML-based messaging protocol for exchanging structured information in web services."
+  },
+  {
+    "id": "t15-pyq-17",
+    "marks": 1,
+    "section": "UGC NET / ISRO / Web Services PYQ",
+    "prompt": "[UGC NET / Web Services] Which of the following is the mandatory outermost root XML element of every SOAP message?",
+    "options": [
+      "<Header>",
+      "<Body>",
+      "<Envelope>",
+      "<Fault>"
+    ],
+    "correctIndex": 2,
+    "explanation": "A SOAP XML document consists of a mandatory <Envelope> root element, an optional <Header> (metadata/WS-Security), a mandatory <Body> (payload), and an optional <Fault> inside Body (errors)."
+  },
+  {
+    "id": "t15-pyq-18",
+    "marks": 1,
+    "section": "UGC NET / DSSSB PYQ",
+    "prompt": "[UGC NET / DSSSB] In traditional SOA / SOAP web services, what are the respective roles of WSDL and UDDI?",
+    "options": [
+      "WSDL encrypts passwords; UDDI replaces HTTP",
+      "WSDL (Web Services Description Language) describes the service's XML interface/operations/endpoints; UDDI is the registry/directory for publishing and discovering web services",
+      "WSDL is a database engine; UDDI is a JavaScript library",
+      "WSDL compresses JSON; UDDI handles DNS caching"
+    ],
+    "correctIndex": 1,
+    "explanation": "SOA Triad: SOAP (messaging protocol), WSDL (XML contract describing operations, messages, bindings), and UDDI (Universal Description, Discovery, and Integration directory)."
+  },
+  {
+    "id": "t15-pyq-19",
+    "marks": 1,
+    "section": "UGC NET / Web Services PYQ",
+    "prompt": "[UGC NET] Which architectural constraint of REST (defined by Roy Fielding) mandates that every client request must contain ALL information necessary to understand and process it, without relying on server-stored session state?",
+    "options": [
+      "Code-on-Demand",
+      "Statelessness",
+      "Stateful Session Affinity",
+      "Tight Coupling"
+    ],
+    "correctIndex": 1,
+    "explanation": "Roy Fielding's 6 REST constraints: (1) Client-Server, (2) Stateless, (3) Cacheable, (4) Uniform Interface, (5) Layered System, (6) Code-on-Demand (optional)."
+  },
+  {
+    "id": "t15-pyq-20",
+    "marks": 1,
+    "section": "UGC NET / REST API PYQ",
+    "prompt": "[UGC NET / REST API] In REST's Uniform Interface constraint, what does the acronym HATEOAS stand for?",
+    "options": [
+      "Hypertext As The Engine Of Application State",
+      "HTTP Authentication Token Encryption Over Active Sockets",
+      "Hybrid API Transport Engine Over Async Streams",
+      "High Availability Transaction Execution On Application Servers"
+    ],
+    "correctIndex": 0,
+    "explanation": "HATEOAS (Richardson Maturity Model Level 3) embeds hypermedia links inside API responses so clients dynamically discover valid next actions/transitions."
+  },
+  {
+    "id": "t15-pyq-21",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET / IBPS SO IT] Which statement accurately compares SOAP and REST?",
+    "options": [
+      "SOAP is a protocol supporting XML only and is transport-independent (HTTP/SMTP/JMS); REST is an architectural style over HTTP supporting JSON, XML, HTML, and plain text",
+      "REST supports XML only; SOAP supports JSON only",
+      "SOAP cannot support WS-Security; REST enforces strict WSDL contracts",
+      "REST is always stateful; SOAP is always binary"
+    ],
+    "correctIndex": 0,
+    "explanation": "SOAP is a formal XML-only protocol with built-in WS-Security/WS-ReliableMessaging across HTTP/SMTP/JMS; REST is a lightweight architectural style over HTTP typically using JSON."
+  },
+  {
+    "id": "t15-pyq-22",
+    "marks": 1,
+    "section": "Modern API / SEBI / SIDBI Calibration",
+    "prompt": "[Modern API / SIDBI Calibration] What two classic REST performance problems does GraphQL (created by Facebook/Meta) directly solve?",
+    "options": [
+      "TCP handshake latency and DNS spoofing",
+      "Over-fetching (receiving unneeded fields) and Under-fetching (needing multiple round-trip endpoints to gather related data)",
+      "SQL injection and buffer overflow",
+      "Disk fragmentation and memory leaks"
+    ],
+    "correctIndex": 1,
+    "explanation": "GraphQL exposes a single strongly-typed schema endpoint where the client declaratively requests the exact nested fields it needs in one query, eliminating over-fetching and under-fetching."
+  },
+  {
+    "id": "t15-pyq-23",
+    "marks": 1,
+    "section": "Modern API PYQ",
+    "prompt": "[Modern API] In GraphQL, the three root operation types for reading data, modifying data, and receiving real-time pushed updates are respectively:",
+    "options": [
+      "GET, POST, and PUT",
+      "Query, Mutation, and Subscription",
+      "Select, Insert, and Trigger",
+      "Envelope, Header, and Body"
+    ],
+    "correctIndex": 1,
+    "explanation": "GraphQL defines Queries (read), Mutations (create/update/delete), and Subscriptions (real-time event streams, typically over WebSockets)."
+  },
+  {
+    "id": "t15-pyq-24",
+    "marks": 1,
+    "section": "Modern API / Cloud Microservices PYQ",
+    "prompt": "[Modern API] gRPC (developed by Google) achieves significantly higher performance than JSON/REST for internal microservice-to-microservice calls primarily because it uses:",
+    "options": [
+      "XML over HTTP/1.0",
+      "HTTP/2 multiplexing combined with compact binary Protocol Buffers (Protobuf) serialization",
+      "Plain-text CSV over SMTP",
+      "FTP active mode"
+    ],
+    "correctIndex": 1,
+    "explanation": "gRPC uses strongly typed .proto schemas compiled into compact binary Protocol Buffers over HTTP/2, supporting unary, server-streaming, client-streaming, and bidirectional streaming."
+  },
+  {
+    "id": "t15-pyq-25",
+    "marks": 1,
+    "section": "UGC NET / Web Tech PYQ",
+    "prompt": "[UGC NET / Web Tech] Which communication mechanism provides full-duplex, persistent bidirectional communication over a single long-lived TCP connection (upgraded from HTTP via status 101 Switching Protocols)?",
+    "options": [
+      "REST Polling",
+      "WebSockets (ws:// / wss://)",
+      "SOAP WSDL",
+      "SMTP Relay"
+    ],
+    "correctIndex": 1,
+    "explanation": "WebSockets upgrade an initial HTTP handshake (101 Switching Protocols) into a persistent full-duplex channel ideal for live stock tickers, chat, and real-time gaming."
+  },
+  {
+    "id": "t15-pyq-26",
+    "marks": 1,
+    "section": "Modern API / SIDBI Calibration",
+    "prompt": "[Modern API] How does a Webhook (often called a 'Reverse API') differ from traditional client polling?",
+    "options": [
+      "A Webhook forces the client to send GET requests every 1 second",
+      "In a Webhook, the server proactively pushes an HTTP POST event payload to a pre-registered client callback URL as soon as an event occurs",
+      "Webhooks work only without HTTP",
+      "Webhooks are exclusively for database backups"
+    ],
+    "correctIndex": 1,
+    "explanation": "Webhooks invert control (event-driven push): e.g., a payment gateway sends an HTTP POST (signed with HMAC) to the merchant's callback URL the instant a transaction settles."
+  },
+  {
+    "id": "t15-pyq-27",
+    "marks": 1,
+    "section": "Web Tech / API PYQ",
+    "prompt": "[Web Tech] Server-Sent Events (SSE) differ from WebSockets because SSE provides:",
+    "options": [
+      "Unidirectional real-time event streaming from Server to Client over standard HTTP (text/event-stream)",
+      "Full-duplex binary peer-to-peer UDP",
+      "Client-to-server file upload only",
+      "SOAP envelope routing"
+    ],
+    "correctIndex": 0,
+    "explanation": "SSE streams UTF-8 events one-way (Server -> Client) over regular HTTP with built-in auto-reconnect, making it lighter than WebSockets when client-to-server streaming isn't needed."
+  },
+  {
+    "id": "t15-pyq-28",
+    "marks": 1,
+    "section": "UGC NET / Web Services PYQ",
+    "prompt": "[UGC NET] Which industry-standard specification (formerly known as Swagger) defines a machine-readable YAML/JSON contract for documenting, generating SDKs, and testing RESTful APIs?",
+    "options": [
+      "OpenAPI Specification (OAS)",
+      "WSDL 1.1",
+      "ASN.1",
+      "MIB-II"
+    ],
+    "correctIndex": 0,
+    "explanation": "OpenAPI Specification (OAS / Swagger) describes REST paths, parameters, request/response schemas, status codes, and security schemes in YAML or JSON."
+  },
+  {
+    "id": "t15-pyq-29",
+    "marks": 1,
+    "section": "UGC NET / Web Services PYQ",
+    "prompt": "[UGC NET] In a SOAP message, which optional element carries application-independent metadata such as WS-Security authentication tokens, digital signatures, or transaction IDs?",
+    "options": [
+      "<soap:Fault>",
+      "<soap:Header>",
+      "<soap:Footer>",
+      "<soap:Trailer>"
+    ],
+    "correctIndex": 1,
+    "explanation": "<soap:Header> carries routing, security (WS-Security), and transaction metadata, while <soap:Body> carries the actual RPC/document payload."
+  },
+  {
+    "id": "t15-pyq-30",
+    "marks": 1,
+    "section": "UGC NET / Web Tech PYQ",
+    "prompt": "[UGC NET] Which data-interchange format is natively lightweight, key-value/array based, human-readable, and does NOT support comments or closing tags like XML?",
+    "options": [
+      "JSON (JavaScript Object Notation)",
+      "SGML",
+      "ASN.1 DER",
+      "HTML5"
+    ],
+    "correctIndex": 0,
+    "explanation": "JSON (RFC 8259) supports objects, arrays, strings, numbers, booleans, and null — far less verbose than XML, and standard JSON forbids comments."
+  },
+  {
+    "id": "t15-pyq-31",
+    "marks": 1,
+    "section": "UGC NET / SOA PYQ",
+    "prompt": "[UGC NET] What are the three core participating roles in a classical Service-Oriented Architecture (SOA) triangle?",
+    "options": [
+      "Compiler, Assembler, and Linker",
+      "Service Provider, Service Consumer (Requestor), and Service Registry (Broker)",
+      "Router, Switch, and Firewall",
+      "Primary Key, Foreign Key, and Candidate Key"
+    ],
+    "correctIndex": 1,
+    "explanation": "In SOA: Service Provider publishes WSDL to Service Registry (UDDI); Service Consumer finds the service in the Registry and binds/invokes the Provider via SOAP."
+  },
+  {
+    "id": "t15-pyq-32",
+    "marks": 2,
+    "section": "SIDBI Grade B IT Memory-Based (2M)",
+    "prompt": "[SIDBI Grade B IT Memory-Based] Which API throttling / rate-limiting algorithm divides time into discrete, fixed-duration intervals (e.g., 1 minute), maintains a single counter per window, and resets the counter to zero at the start of each new interval?",
+    "options": [
+      "Fixed Window Counter Algorithm",
+      "Dijkstra's Shortest Path Algorithm",
+      "Banker's Deadlock Avoidance Algorithm",
+      "Diffie-Hellman Key Exchange"
+    ],
+    "correctIndex": 0,
+    "explanation": "Fixed Window Counter is simple and memory-efficient (O(1) per client via Redis INCR + EXPIRE), but suffers from a boundary-burst edge case where up to 2x the limit can slip through right around the window reset boundary."
+  },
+  {
+    "id": "t15-pyq-33",
+    "marks": 2,
+    "section": "API Design / System Design PYQ",
+    "prompt": "[System Design / SIDBI Calibration] What is the well-known weakness of the Fixed Window Counter rate-limiting algorithm (say, limit = 100 requests/minute)?",
+    "options": [
+      "It requires storing every request timestamp forever",
+      "Boundary Burst Spike: a client can send 100 requests at 00:59 and another 100 requests at 01:01 — pushing 200 requests in 2 seconds across the window edge",
+      "It blocks all GET requests permanently",
+      "It cannot work with HTTP 429"
+    ],
+    "correctIndex": 1,
+    "explanation": "Fixed Window allows up to 2× burst traffic straddling the window boundary. Sliding Window Log or Sliding Window Counter smooths out this boundary spike."
+  },
+  {
+    "id": "t15-pyq-34",
+    "marks": 1,
+    "section": "API Design / Networking PYQ",
+    "prompt": "[Networking / API Design] How does the Token Bucket algorithm differ from the Leaky Bucket algorithm in API rate limiting and traffic shaping?",
+    "options": [
+      "Token Bucket allows controlled short traffic bursts up to bucket capacity while enforcing an average refill rate; Leaky Bucket outputs requests at a strict constant smoothed rate",
+      "Leaky Bucket allows unlimited bursts; Token Bucket blocks all bursts",
+      "Token Bucket works only on Layer 1 cables",
+      "Both algorithms are completely identical"
+    ],
+    "correctIndex": 0,
+    "explanation": "Token Bucket accumulates tokens up to capacity B (permitting bursts up to B), whereas Leaky Bucket queues requests and drains them at a fixed constant rate."
+  },
+  {
+    "id": "t15-pyq-35",
+    "marks": 1,
+    "section": "Microservices / API Gateway PYQ",
+    "prompt": "[Microservices / API Design] Which architectural component sits as a single entry point in front of backend microservices to handle cross-cutting concerns like TLS termination, JWT validation, rate limiting, routing, and logging?",
+    "options": [
+      "API Gateway",
+      "ARP Table",
+      "Local Print Spooler",
+      "BIOS Bootloader"
+    ],
+    "correctIndex": 0,
+    "explanation": "An API Gateway (e.g., Kong, AWS API Gateway, Apigee, NGINX) centralizes routing, auth, rate limiting, SSL/TLS termination, request transformation, and observability."
+  },
+  {
+    "id": "t15-pyq-36",
+    "marks": 1,
+    "section": "API Design / Scalability PYQ",
+    "prompt": "[API Design] Why is Cursor-Based (Keyset) Pagination preferred over Offset-Based Pagination (?page=500&limit=20) for large, rapidly changing datasets?",
+    "options": [
+      "Cursor pagination avoids O(N) offset scans and prevents skipped or duplicate records when new rows are inserted mid-scroll",
+      "Offset pagination cannot work with SQL databases",
+      "Cursor pagination disables HTTP caching",
+      "Offset pagination returns XML only"
+    ],
+    "correctIndex": 0,
+    "explanation": "Offset pagination degrades on deep pages (OFFSET 100000) and shifts rows when items are inserted/deleted; Cursor/Keyset pagination uses an indexed pointer for O(1)/O(log N) stable traversal."
+  },
+  {
+    "id": "t15-pyq-37",
+    "marks": 1,
+    "section": "REST API / HTTP Caching PYQ",
+    "prompt": "[REST API] Which HTTP response header provides a version hash/fingerprint of a resource so clients can perform conditional GET requests (If-None-Match) or optimistic concurrency updates (If-Match)?",
+    "options": [
+      "ETag (Entity Tag)",
+      "X-Powered-By",
+      "Set-Cookie",
+      "User-Agent"
+    ],
+    "correctIndex": 0,
+    "explanation": "ETag uniquely identifies a specific version of a resource — enabling 304 Not Modified caching (If-None-Match) and preventing lost updates via 412 Precondition Failed (If-Match)."
+  },
+  {
+    "id": "t15-pyq-38",
+    "marks": 1,
+    "section": "API Reliability / Distributed Systems PYQ",
+    "prompt": "[Distributed Systems / API] When retrying transient API failures (HTTP 503 or 429), why should clients add random 'Jitter' to Exponential Backoff?",
+    "options": [
+      "To increase CPU temperature",
+      "To prevent the 'Thundering Herd' problem where thousands of failed clients retry at the exact same millisecond and crash the recovering server again",
+      "To bypass TLS certificate verification",
+      "To convert POST into GET"
+    ],
+    "correctIndex": 1,
+    "explanation": "Exponential backoff (1s -> 2s -> 4s -> 8s) plus randomized jitter spreads retry traffic across time so recovering backend services aren't overwhelmed simultaneously."
+  },
+  {
+    "id": "t15-pyq-39",
+    "marks": 1,
+    "section": "Microservices / Resilience PYQ",
+    "prompt": "[Microservices] What is the role of the Circuit Breaker pattern in API-to-API microservice calls?",
+    "options": [
+      "To cut physical AC power to the server rack",
+      "To detect repeated downstream failures, 'trip open' to fail fast immediately without waiting for timeouts, and prevent cascading failures across services",
+      "To encrypt JSON fields",
+      "To schedule nightly SQL backups"
+    ],
+    "correctIndex": 1,
+    "explanation": "A Circuit Breaker transitions Closed -> Open (fail-fast after threshold failures) -> Half-Open (test probe) -> Closed once the downstream API recovers."
+  },
+  {
+    "id": "t15-pyq-40",
+    "marks": 1,
+    "section": "REST API Design PYQ",
+    "prompt": "[REST API Design] Which of the following is a widely used strategy for API Versioning to avoid breaking existing clients when introducing non-backward-compatible schema changes?",
+    "options": [
+      "URI Path versioning (/api/v1/loans), Query Parameter (?version=2), or Custom/Accept Header versioning",
+      "Changing the server IP address every week",
+      "Deleting old fields silently without notice",
+      "Switching from JSON to binary randomly"
+    ],
+    "correctIndex": 0,
+    "explanation": "URI versioning (/v1/...), Query param, and Accept-header content negotiation allow old and new API versions to coexist safely during client migration."
+  },
+  {
+    "id": "t15-pyq-41",
+    "marks": 1,
+    "section": "HTTP / API Caching PYQ",
+    "prompt": "[HTTP / API] Which Cache-Control directive strictly forbids ANY browser or intermediate CDN/proxy from storing sensitive banking API responses on disk or memory?",
+    "options": [
+      "Cache-Control: public, max-age=3600",
+      "Cache-Control: no-store",
+      "Cache-Control: immutable",
+      "Cache-Control: stale-while-revalidate"
+    ],
+    "correctIndex": 1,
+    "explanation": "no-store prohibits all caching anywhere (essential for sensitive banking/PII payloads). (Note: no-cache still stores the copy but forces revalidation with the origin server!)"
+  },
+  {
+    "id": "t15-pyq-42",
+    "marks": 1,
+    "section": "API Rate Limiting Headers PYQ",
+    "prompt": "[API Design] Which standard/common response headers inform an API consumer about their current rate-limit quota and when it will reset?",
+    "options": [
+      "X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset (and Retry-After on 429)",
+      "Content-Length, Host, and Referer",
+      "Access-Control-Allow-Origin and ETag",
+      "Set-Cookie and Location"
+    ],
+    "correctIndex": 0,
+    "explanation": "Rate-limit headers communicate max quota, remaining calls, and reset timestamp so well-behaved clients can throttle themselves proactively."
+  },
+  {
+    "id": "t15-pyq-43",
+    "marks": 1,
+    "section": "SIDBI Grade B IT Memory-Based",
+    "prompt": "[SIDBI Grade B IT Memory-Based] What is the fundamental distinction between OAuth 2.0 and OpenID Connect (OIDC)?",
+    "options": [
+      "OAuth 2.0 is an Authorization delegation framework (Access Tokens); OpenID Connect (OIDC) is an Authentication identity layer built on top of OAuth 2.0 (ID Tokens)",
+      "OAuth 2.0 is for encryption; OIDC is for SQL queries",
+      "OIDC replaces HTTPS/TLS completely",
+      "OAuth 2.0 is only for SOAP; OIDC is only for FTP"
+    ],
+    "correctIndex": 0,
+    "explanation": "OAuth 2.0 answers 'What resources can this app access?' (Authorization via Access Token). OIDC adds an identity layer answering 'Who is the logged-in user?' (Authentication via JWT ID Token)."
+  },
+  {
+    "id": "t15-pyq-44",
+    "marks": 1,
+    "section": "API Security / JWT PYQ",
+    "prompt": "[API Security] A standard signed JSON Web Token (JWS/JWT) consists of three Base64URL-encoded parts separated by dots (.). What are they?",
+    "options": [
+      "Username.Password.Salt",
+      "Header.Payload.Signature",
+      "Envelope.Body.Fault",
+      "Protocol.Host.Port"
+    ],
+    "correctIndex": 1,
+    "explanation": "JWT format: Base64URL(Header).Base64URL(Payload).Signature. Critical security trap: Standard JWS payloads are Base64URL-encoded (readable by anyone!), NOT encrypted — never put secrets/passwords inside a plain JWT payload (use JWE if confidentiality is needed)."
+  },
+  {
+    "id": "t15-pyq-45",
+    "marks": 1,
+    "section": "API Security / OAuth 2.0 PYQ",
+    "prompt": "[API Security] Which OAuth 2.0 grant flow is specifically designed for secure machine-to-machine (backend microservice-to-microservice) API calls where no human user is involved?",
+    "options": [
+      "Implicit Grant Flow",
+      "Client Credentials Grant Flow",
+      "Resource Owner Password Flow",
+      "Device Code Flow"
+    ],
+    "correctIndex": 1,
+    "explanation": "Client Credentials Flow authenticates the service itself using client_id + client_secret (or mTLS/private_key_jwt) to obtain an Access Token for M2M APIs. For browser/mobile apps with human users, Authorization Code + PKCE is the recommended standard."
+  },
+  {
+    "id": "t15-pyq-46",
+    "marks": 1,
+    "section": "API Security / OAuth 2.0 PYQ",
+    "prompt": "[API Security] Why is PKCE (Proof Key for Code Exchange) mandatory for public OAuth 2.0 clients such as mobile apps and Single-Page Applications (SPAs)?",
+    "options": [
+      "To prevent Authorization Code Interception attacks when a client cannot safely store a static client_secret",
+      "To disable HTTPS encryption",
+      "To allow unlimited token lifetime",
+      "To convert XML into JSON"
+    ],
+    "correctIndex": 0,
+    "explanation": "PKCE binds the authorization request (code_challenge = SHA256(code_verifier)) to the token exchange (code_verifier), ensuring a stolen authorization code cannot be redeemed by an attacker."
+  },
+  {
+    "id": "t15-pyq-47",
+    "marks": 2,
+    "section": "OWASP API Security Top 10 (2023)",
+    "prompt": "[OWASP API Security Top 10] An authenticated user modifies an API URL from GET /api/v1/accounts/1001 to GET /api/v1/accounts/1002 and successfully views another customer's bank statement because the server failed to check object ownership. What is this #1 OWASP API vulnerability called?",
+    "options": [
+      "Cross-Site Scripting (XSS)",
+      "Broken Object Level Authorization (BOLA / IDOR)",
+      "DNS Cache Poisoning",
+      "ARP Spoofing"
+    ],
+    "correctIndex": 1,
+    "explanation": "OWASP API1:2023 is Broken Object Level Authorization (BOLA, formerly IDOR) — the #1 most critical API vulnerability. Always verify that the authenticated principal owns or is authorized for the requested object ID on the server."
+  },
+  {
+    "id": "t15-pyq-48",
+    "marks": 1,
+    "section": "SIDBI IT Interview Calibration",
+    "prompt": "[SIDBI IT Interview Calibration] Beyond OAuth 2.0 and OIDC (which handle authentication/delegation), which combination of controls is essential to build a truly SECURE production API?",
+    "options": [
+      "HTTP without TLS and returning full database stack traces",
+      "TLS 1.3 / mTLS encryption in transit, strict input/schema validation, object-level RBAC/ABAC checks (preventing BOLA), rate limiting/throttling, HMAC integrity checks, and sanitized error responses",
+      "Putting database passwords in URL query strings",
+      "Disabling CORS and allowing wildcard admin access"
+    ],
+    "correctIndex": 1,
+    "explanation": "True API security requires Defense-in-Depth beyond AuthN/AuthZ: transport encryption (TLS 1.3/mTLS), strict input/schema validation, BOLA/BFLA authorization enforcement, rate limiting (429), audit logging, and hiding internal stack traces."
+  },
+  {
+    "id": "t15-pyq-49",
+    "marks": 1,
+    "section": "API Security / Banking Open APIs PYQ",
+    "prompt": "[Banking API Security] In high-security banking APIs (such as Open Banking / UPI / inter-bank settlement), what does Mutual TLS (mTLS) enforce?",
+    "options": [
+      "Only the server presents an X.509 certificate",
+      "BOTH the client and the server present and cryptographically verify each other's X.509 digital certificates during the TLS handshake",
+      "Passwords are sent in Base64 plain text",
+      "Traffic is routed over unencrypted HTTP"
+    ],
+    "correctIndex": 1,
+    "explanation": "Standard TLS authenticates only the server; Mutual TLS (mTLS) requires bidirectional X.509 certificate verification, giving strong cryptographic client identity and preventing stolen-token replay."
+  },
+  {
+    "id": "t15-pyq-50",
+    "marks": 1,
+    "section": "Web Security / CORS PYQ",
+    "prompt": "[Web Security / API] When a browser web app at https://app.example.com sends a cross-origin PUT/DELETE or custom-header API call to https://api.bank.in, what HTTP method does the browser automatically send FIRST as a CORS Preflight check?",
+    "options": [
+      "HEAD",
+      "OPTIONS",
+      "TRACE",
+      "CONNECT"
+    ],
+    "correctIndex": 1,
+    "explanation": "Browsers send an HTTP OPTIONS preflight request (with Origin and Access-Control-Request-Method headers) to confirm the API server permits the cross-origin call via Access-Control-Allow-Origin."
+  },
+  {
+    "id": "t15-pyq-51",
+    "marks": 1,
+    "section": "OWASP API Security PYQ",
+    "prompt": "[OWASP API Security] An API endpoint accepts a JSON body to update a user profile and blindly binds all incoming JSON fields directly to the database model — allowing an attacker to inject {\"isAdmin\": true} and escalate privileges. This vulnerability is called:",
+    "options": [
+      "Mass Assignment (Broken Object Property Level Authorization)",
+      "Buffer Underflow",
+      "Clickjacking",
+      "ARP Poisoning"
+    ],
+    "correctIndex": 0,
+    "explanation": "Mass Assignment (grouped under OWASP API3:2023 Broken Object Property Level Authorization) is prevented by using explicit DTO allow-lists instead of binding raw JSON directly to ORM entities."
+  },
+  {
+    "id": "t15-pyq-52",
+    "marks": 1,
+    "section": "API Security / JWT PYQ",
+    "prompt": "[API Security] Why is it a critical security mistake to store a user's unencrypted credit card number or password inside the Payload section of a standard signed JWT (JWS)?",
+    "options": [
+      "JWT payloads cannot contain numbers",
+      "JWT payloads are only Base64URL-encoded (trivially decoded by anyone), NOT encrypted — the signature ensures integrity, not confidentiality",
+      "JWTs expire in 1 millisecond",
+      "Browsers reject JSON payloads"
+    ],
+    "correctIndex": 1,
+    "explanation": "JWS (signed JWT) protects integrity/authenticity via HMAC/RSA/ECDSA signature, but the payload is readable plaintext once Base64URL-decoded. Never store secrets in a JWS payload."
+  },
+  {
+    "id": "t15-pyq-53",
+    "marks": 1,
+    "section": "API Security / Webhooks PYQ",
+    "prompt": "[API Security] How does a receiving server verify that an incoming Webhook HTTP POST genuinely came from the trusted payment gateway and was not tampered with in transit?",
+    "options": [
+      "By checking the User-Agent string alone",
+      "By recomputing an HMAC-SHA256 signature over the raw request body (plus timestamp) using a shared webhook secret and comparing it in constant time to the signature header",
+      "By accepting every POST from any IP",
+      "By disabling HTTPS"
+    ],
+    "correctIndex": 1,
+    "explanation": "HMAC-SHA256 verification (with timestamp replay protection and constant-time comparison) proves authenticity and integrity of webhook payloads."
+  },
+  {
+    "id": "t15-pyq-54",
+    "marks": 1,
+    "section": "OWASP API Security PYQ",
+    "prompt": "[OWASP API Security] Which OWASP API Top 10 risk occurs when an API fetches a remote URL supplied by a user (e.g., profile avatar URL) without validating the destination, enabling attackers to probe internal cloud metadata services like 169.254.169.254?",
+    "options": [
+      "Server-Side Request Forgery (SSRF — API7:2023)",
+      "Cross-Site Request Forgery (CSRF)",
+      "SQL Injection",
+      "Directory Traversal"
+    ],
+    "correctIndex": 0,
+    "explanation": "SSRF (OWASP API7:2023) tricks the API server into making requests to internal network hosts or cloud metadata endpoints; defend via strict URL allow-lists and blocking private/link-local IP ranges."
+  },
+  {
+    "id": "t15-pyq-55",
+    "marks": 1,
+    "section": "API Security / Auth PYQ",
+    "prompt": "[API Security] Why should Access Tokens (JWTs) have a SHORT expiration time (e.g., 5–15 minutes) paired with a securely stored Refresh Token?",
+    "options": [
+      "Because stateless JWTs cannot be easily revoked before expiry, so short lifetimes minimize the exposure window if an Access Token is compromised",
+      "Because HTTP headers delete tokens after 15 minutes automatically",
+      "To force users to re-type their password every 5 minutes",
+      "To slow down API throughput"
+    ],
+    "correctIndex": 0,
+    "explanation": "Short-lived stateless Access Tokens limit damage from token theft, while revocable Refresh Tokens (with rotation) allow seamless silent re-issuance."
+  }
+]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

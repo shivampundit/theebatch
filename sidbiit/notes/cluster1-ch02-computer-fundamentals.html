@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch 2: Computer Fundamentals (Complete Govt-Exam Syllabus + 50 Real PYQs) — SIDBI IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .prose p { line-height: 1.75; margin-bottom: 0.9rem; font-size: 0.98rem; }
+    .prose h3 { margin-top: 1.35rem; margin-bottom: 0.45rem; font-size: 1.14rem; color: var(--primary, #1d4ed8); }
+    .exam-box { background: #fffbeb; border: 1px solid #fcd34d; border-left: 5px solid #d97706; border-radius: 8px; padding: 0.95rem 1.15rem; margin: 1rem 0; color: #1e293b; }
+    .exam-box strong { color: #92400e; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.55rem; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#syllabus-tracker" class="active">25 IT Topics</a></li>
+          <li><a href="../index.html#phase1-hub">Phase I &amp; Paper II</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+          <li><a href="../index.html#mocks-hub">Mock Engine</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-grid">
+      <aside class="sidebar" aria-label="Chapter Table of Contents">
+        <p class="sidebar-title">Topic 2 &bull; Govt-Exam Edition</p>
+        <ul class="toc-list">
+          <li><a href="#sec-2-1" class="active">2.1 Von Neumann, CPU &amp; Buses (SVG)</a></li>
+          <li><a href="#sec-2-2">2.2 Number Systems, 2's Comp &amp; Codes</a></li>
+          <li><a href="#sec-2-3">2.3 Boolean Algebra, Gates &amp; K-Map</a></li>
+          <li><a href="#sec-2-4">2.4 Combinational Circuits (Adder/MUX)</a></li>
+          <li><a href="#sec-2-5">2.5 Sequential Circuits (FFs &amp; Counters)</a></li>
+          <li><a href="#sec-2-6">2.6 Memory Hierarchy, SRAM/DRAM &amp; Cache</a></li>
+          <li><a href="#sec-2-7">2.7 50 Real Unmodified PYQs (CBT)</a></li>
+        </ul>
+        <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:0.5rem;">
+          <button type="button" class="btn btn-primary btn-sm" data-chapter-complete="it-02">Mark Chapter Complete</button>
+          <a class="btn btn-secondary btn-sm" href="cluster1-ch01-intro-software.html">&larr; Prev: Ch 1 Intro to Software</a>
+          <a class="btn btn-secondary btn-sm" href="cluster1-ch03-data-structures.html">Next: Ch 3 Data Structures &rarr;</a>
+        </div>
+      </aside>
+
+      <main class="main-content prose" id="top">
+        <section class="card">
+          <div class="pill-row">
+            <span class="badge badge-info">Cluster 1: Core CS &amp; Programming</span>
+            <span class="badge badge-warn">Topic 2 of 25 &bull; Complete Govt-Exam CS Edition</span>
+            <span class="badge badge-live">50 Real Unmodified PYQs Included</span>
+          </div>
+          <h1 style="margin:0 0 0.5rem;font-size:1.85rem;">Chapter 2: Computer Fundamentals (Digital Logic, Number Systems, CPU &amp; Memory)</h1>
+          <p style="margin:0;color:var(--text-muted);">
+            <strong>100% Exam-Oriented Coverage (Zero Fluff):</strong> Mapped directly against official syllabi and PYQs of <strong>GATE CS, UGC NET CS, ISRO Scientist CS, UPSC ESE, NIC Scientist B, NIELIT, SSC CGL Tier-II, and SIDBI IT</strong>. Covers every testable sub-topic from Von Neumann architecture, CPU registers, DMA, Number systems, 2's complement, BCD/Excess-3/Gray/IEEE 754, Boolean laws, Universal NAND/NOR counts, K-Maps, Adders/MUX/Decoders, Flip-Flops/Race-Around/Counters, and Memory/Cache calculations.
+          </p>
+
+          <div class="exam-box" style="margin-top:0.9rem;margin-bottom:0;">
+            <strong>What Govt IT Exams Actually Ask From Topic 2:</strong><br>
+            &bull; <strong>GATE CS / ISRO / UGC NET CS:</strong> 2's Complement sign-extension, overflow &amp; multiplication, Base conversions, Excess-3 (self-complementing) &amp; Gray code, IEEE 754 binary32/64, Minimum NAND/NOR gates, K-Map Essential Prime Implicants, Half/Full Adder propagation delay, MUX/Decoder/Priority Encoder, JK Race-Around &amp; Master-Slave, Ripple Counter frequency division (`f / 2^n`), Cache Tag/Set/Offset bits &amp; Speedup, DMA CPU cycles.<br>
+            &bull; <strong>IBPS SO / NIC / SSC / UGC NET Paper 1:</strong> Von Neumann CPU components (`ALU`, `CU`, `MAR`), Memory access-time hierarchy (`Registers &lt; SRAM &lt; DRAM &lt; SSD &lt; Optical`), SRAM vs DRAM, Mask ROM/PROM/EPROM/EEPROM, Locality of Reference.
+          </div>
+        </section>
+
+        <!-- ==================== 2.1 ==================== -->
+        <section id="sec-2-1" class="card">
+          <div class="card-header">
+            <h2 class="card-title">2.1 Von Neumann Architecture, CPU Registers, Buses &amp; I/O Modes (SVG)</h2>
+            <span class="badge badge-danger">Core Hardware Organization</span>
+          </div>
+          <ul>
+            <li><strong>Von Neumann (Stored-Program) Architecture:</strong> Both program instructions and data share a <strong>single main memory</strong> and shared bus &rarr; causes the <strong>Von Neumann Bottleneck</strong>. <strong>Harvard Architecture</strong> uses physically separate instruction and data memories/buses (used in DSPs, microcontrollers, and split L1 I-Cache / D-Cache).</li>
+            <li><strong>CPU Core Components (<code>[UGC NET Jun 2023]</code>):</strong> <strong>ALU</strong> (arithmetic &amp; logic), <strong>Control Unit (CU)</strong> (Hardwired = fast combinational logic, RISC; Microprogrammed = flexible control memory, CISC), and <strong>CPU Registers</strong> (NOT HDD/SSD!).</li>
+            <li><strong>Essential CPU Registers:</strong>
+              <strong>PC (Program Counter):</strong> Holds address of the <em>next</em> instruction to fetch.
+              <strong>IR (Instruction Register):</strong> Holds the <em>currently</em> executing instruction.
+              <strong>MAR (Memory Address Register):</strong> Holds memory address to read/write (connects to unidirectional <em>Address Bus</em>).
+              <strong>MBR / MDR (Memory Buffer/Data Register):</strong> Holds data moving to/from RAM (connects to bidirectional <em>Data Bus</em>).
+              <strong>AC (Accumulator):</strong> Holds intermediate ALU results.
+              <strong>SP (Stack Pointer):</strong> Points to top of runtime stack.
+              <strong>PSW / Flag Register:</strong> Status bits &mdash; Carry (<code>CF</code>), Zero (<code>ZF</code>), Sign (<code>SF</code>), Overflow (<code>OF</code>), Parity (<code>PF</code>).</li>
+            <li><strong>Instruction Cycle &amp; I/O Transfer Modes:</strong> <em>Fetch &rarr; Decode &rarr; Execute &rarr; (Interrupt Check)</em>. Three I/O modes: <strong>Programmed I/O</strong> (CPU polls busy-wait), <strong>Interrupt-Driven I/O</strong> (device interrupts CPU when ready), and <strong>DMA (Direct Memory Access)</strong> (DMA controller transfers entire blocks directly between I/O and RAM via <em>Cycle Stealing / Burst Mode</em>, costing CPU only setup + final interrupt cycles &mdash; <code>[UGC NET Jan 2026]</code>!).</li>
+          </ul>
+
+          <div style="overflow-x:auto;margin:1rem 0;">
+            <svg viewBox="0 0 880 235" width="100%" style="max-width:880px;display:block;margin:0 auto;background:var(--bg-soft,#f8fafc);border:1px solid var(--border);border-radius:10px;" role="img" aria-label="Von Neumann CPU Architecture and Memory Hierarchy Speed Pyramid">
+              <defs>
+                <marker id="ch2-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+                </marker>
+              </defs>
+              <!-- Left Panel: Von Neumann -->
+              <rect x="14" y="14" width="446" height="207" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+              <text x="237" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Von Neumann Stored-Program CPU &amp; System Bus</text>
+
+              <rect x="28" y="48" width="218" height="108" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+              <text x="137" y="64" text-anchor="middle" font-size="9" font-weight="700" fill="#1e40af">Central Processing Unit (CPU)</text>
+              <rect x="40" y="72" width="90" height="34" rx="4" fill="#dbeafe" stroke="#3b82f6"/>
+              <text x="85" y="93" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1e3a8a">ALU</text>
+              <rect x="144" y="72" width="90" height="34" rx="4" fill="#dbeafe" stroke="#3b82f6"/>
+              <text x="189" y="93" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1e3a8a">Control Unit</text>
+              <rect x="40" y="114" width="194" height="32" rx="4" fill="#fef3c7" stroke="#d97706"/>
+              <text x="137" y="134" text-anchor="middle" font-size="8" font-weight="700" fill="#92400e">Registers: PC, IR, MAR, MBR, AC, SP</text>
+
+              <rect x="278" y="48" width="166" height="50" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+              <text x="361" y="70" text-anchor="middle" font-size="8.8" font-weight="700" fill="#166534">Main Memory (RAM)</text>
+              <text x="361" y="85" text-anchor="middle" font-size="7.6" fill="#14532d">Shared Code + Data</text>
+
+              <rect x="278" y="106" width="166" height="50" rx="6" fill="#ede9fe" stroke="#7c3aed"/>
+              <text x="361" y="128" text-anchor="middle" font-size="8.8" font-weight="700" fill="#5b21b6">I/O &amp; DMA Controller</text>
+              <text x="361" y="143" text-anchor="middle" font-size="7.6" fill="#4c1d95">Direct Block Transfer</text>
+
+              <rect x="28" y="172" width="416" height="36" rx="5" fill="#f1f5f9" stroke="#475569"/>
+              <text x="236" y="188" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0f172a">System Bus: Address (Uni) &bull; Data (Bi) &bull; Control (Bi)</text>
+              <text x="236" y="201" text-anchor="middle" font-size="7.4" fill="#475569">n-bit Address Bus addresses 2&#8319; memory locations</text>
+              <line x1="137" y1="156" x2="137" y2="170" stroke="#334155" stroke-width="1.4" marker-end="url(#ch2-arr)"/>
+              <line x1="361" y1="156" x2="361" y2="170" stroke="#334155" stroke-width="1.4" marker-end="url(#ch2-arr)"/>
+
+              <!-- Right Panel: Memory Hierarchy -->
+              <rect x="474" y="14" width="392" height="207" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+              <text x="670" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Memory Hierarchy (Fastest &rarr; Slowest Access Time)</text>
+
+              <rect x="590" y="46" width="160" height="26" rx="4" fill="#fee2e2" stroke="#dc2626"/>
+              <text x="670" y="63" text-anchor="middle" font-size="8.3" font-weight="700" fill="#991b1b">1. CPU Registers (&lt;1 ns)</text>
+
+              <rect x="562" y="78" width="216" height="26" rx="4" fill="#fef3c7" stroke="#d97706"/>
+              <text x="670" y="95" text-anchor="middle" font-size="8.3" font-weight="700" fill="#92400e">2. Cache Memory &mdash; SRAM (1&ndash;10 ns)</text>
+
+              <rect x="534" y="110" width="272" height="26" rx="4" fill="#e0f2fe" stroke="#0284c7"/>
+              <text x="670" y="127" text-anchor="middle" font-size="8.3" font-weight="700" fill="#0369a1">3. Main Memory &mdash; DRAM (50&ndash;100 ns)</text>
+
+              <rect x="506" y="142" width="328" height="26" rx="4" fill="#dcfce7" stroke="#16a34a"/>
+              <text x="670" y="159" text-anchor="middle" font-size="8.3" font-weight="700" fill="#166534">4. Secondary Storage &mdash; SSD / HDD (&mu;s&ndash;ms)</text>
+
+              <rect x="486" y="174" width="368" height="26" rx="4" fill="#f1f5f9" stroke="#64748b"/>
+              <text x="670" y="191" text-anchor="middle" font-size="8.3" font-weight="700" fill="#334155">5. Optical Disks / Magnetic Tape (Slowest, Cheapest)</text>
+            </svg>
+          </div>
+        </section>
+
+        <!-- ==================== 2.2 ==================== -->
+        <section id="sec-2-2" class="card">
+          <div class="card-header">
+            <h2 class="card-title">2.2 Number Systems, 2's Complement, Codes &amp; IEEE 754</h2>
+            <span class="badge badge-live">High Numerical Yield</span>
+          </div>
+          <ul>
+            <li><strong>Positional Conversions:</strong> Binary (base 2), Octal (base 8 = <strong>3-bit groups</strong>), Decimal (base 10), Hexadecimal (base 16 = <strong>4-bit groups</strong>, <code>A=10..F=15</code>). Fractional decimal-to-binary multiplies by 2 repeatedly and takes integer carries top-to-bottom.</li>
+            <li><strong>Signed Integer Representations (<code>n</code> bits):</strong>
+              <strong>Sign-Magnitude:</strong> <code>&minus;(2<sup>n&minus;1</sup>&minus;1)</code> to <code>+(2<sup>n&minus;1</sup>&minus;1)</code> (two zeros: <code>+0</code> &amp; <code>&minus;0</code>).
+              <strong>1's Complement:</strong> Flip all bits; same range &amp; two zeros.
+              <strong><mark>2's Complement (Universal CPU Standard!)</mark>:</strong> Flip all bits + add 1 (or copy from LSB up to first <code>1</code>, then flip remaining left bits). Range: <strong><code>&minus;2<sup>n&minus;1</sup></code> to <code>+(2<sup>n&minus;1</sup>&minus;1)</code></strong>; unique zero; subtraction done via addition (<code>[UGC NET 2018]</code>).
+              <strong>Sign Extension:</strong> To widen a 2's complement negative number (e.g., 4-bit <code>1010 = &minus;6</code>) to 8 or 16 bits, replicate the MSB sign bit (<code>1111 1010</code> &mdash; <code>[GATE CS 2025]</code>!).
+              <strong>Overflow Rule:</strong> Occurs in signed addition ONLY when adding two same-sign numbers produces an opposite-sign result (equivalently <code>C<sub>in</sub> &oplus; C<sub>out</sub> = 1</code> at the MSB!).</li>
+            <li><strong>Binary Codes &amp; Error Correction:</strong>
+              <strong>BCD (8421):</strong> Each decimal digit encoded in 4 bits (<code>0000&ndash;1001</code>; <code>1010&ndash;1111</code> invalid).
+              <strong>Excess-3:</strong> Unweighted <strong>Self-Complementing Code</strong> (BCD + 3; 1's complement of Excess-3 gives 9's complement of the decimal digit &mdash; <code>[ISRO 2018]</code>, <code>[Bihar STET 2025]</code>).
+              <strong>Gray Code:</strong> Unit-distance / reflected binary code where consecutive numbers differ by <strong>exactly 1 bit</strong> (minimizes switch glitches). Binary &rarr; Gray: <code>G<sub>n</sub> = B<sub>n</sub></code>, <code>G<sub>i</sub> = B<sub>i+1</sub> &oplus; B<sub>i</sub></code>.
+              <strong>Character Codes:</strong> ASCII (7-bit, 128 chars), Extended ASCII (8-bit), EBCDIC (8-bit IBM), Unicode (UTF-8 variable 1&ndash;4 bytes, backward-compatible with ASCII).
+              <strong>Hamming Code:</strong> Single-bit error correction + double-bit detection using <code>r</code> parity bits at powers of 2 where <code>2<sup>r</sup> &ge; m + r + 1</code>.</li>
+            <li><strong>IEEE 754 Floating-Point:</strong> Single (<code>binary32</code>): 1 sign + 8 exp (bias <strong>127</strong>) + 23 mantissa. Double (<code>binary64</code>): 1 sign + 11 exp (bias <strong>1023</strong>) + 52 mantissa. Value = <code>(&minus;1)<sup>S</sup> &times; 1.M &times; 2<sup>E &minus; Bias</sup></code>.</li>
+          </ul>
+        </section>
+
+        <!-- ==================== 2.3 ==================== -->
+        <section id="sec-2-3" class="card">
+          <div class="card-header">
+            <h2 class="card-title">2.3 Boolean Algebra, Universal Gates &amp; K-Map Minimization</h2>
+            <span class="badge badge-warn">GATE / ISRO / ESE Favorite</span>
+          </div>
+          <ul>
+            <li><strong>Core Boolean Laws:</strong> <strong>De Morgan's:</strong> <code>(A+B)' = A'B'</code> and <code>(AB)' = A'+B'</code>. <strong>Absorption:</strong> <code>A + AB = A</code>, <code>A + A'B = A + B</code>. <strong>Consensus Theorem:</strong> <code>AB + A'C + BC = AB + A'C</code>. <strong>Self-Dual Functions:</strong> <code>f(A,B,C) = f<sup>D</sup>(A,B,C)</code>; total Boolean functions of <code>n</code> variables = <strong><code>2<sup>2^n</sup></code></strong> (for <code>n = 3</code>, <code>2<sup>8</sup> = 256</code>).</li>
+            <li><strong>Universal Gates (NAND &amp; NOR):</strong> Any Boolean function can be built using ONLY NAND gates or ONLY NOR gates (XOR is <em>NOT</em> universal &mdash; <code>[ESE 2016]</code>). Memorize minimum 2-input gate counts:
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Target Gate</th><th>Min 2-Input NAND Gates</th><th>Min 2-Input NOR Gates</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>NOT</strong></td><td>1</td><td>1</td></tr>
+                    <tr><td><strong>AND</strong></td><td>2</td><td>3</td></tr>
+                    <tr><td><strong>OR</strong></td><td>3</td><td>2</td></tr>
+                    <tr><td><strong>XOR</strong></td><td><strong>4</strong></td><td><strong>5</strong></td></tr>
+                    <tr><td><strong>XNOR</strong></td><td><strong>5</strong></td><td><strong>4</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
+            <li><strong>K-Map (Karnaugh Map) Minimization:</strong> Uses Gray-code ordering so adjacent cells differ by 1 variable. Group <code>1</code>s (SOP) or <code>0</code>s (POS) in powers of 2 (1, 2, 4, 8...). A <strong>Prime Implicant (PI)</strong> is a maximal valid group; an <strong>Essential Prime Implicant (EPI)</strong> covers at least one minterm covered by <em>no other</em> PI (must be included in minimal expression!). Don't-Care cells (<code>X/d</code>) may be grouped to maximize loop sizes.</li>
+          </ul>
+        </section>
+
+        <!-- ==================== 2.4 ==================== -->
+        <section id="sec-2-4" class="card">
+          <div class="card-header">
+            <h2 class="card-title">2.4 Combinational Circuits (Adders, MUX, Decoder, Priority Encoder)</h2>
+            <span class="badge badge-info">Zero-Memory Logic</span>
+          </div>
+          <ul>
+            <li><strong>Adders &amp; Subtractors:</strong>
+              <strong>Half Adder (HA):</strong> 2 inputs (<code>A, B</code>) &rarr; <code>Sum = A &oplus; B</code>, <code>Carry = A&middot;B</code> (needs 5 NAND/NOR gates).
+              <strong>Full Adder (FA):</strong> 3 inputs (<code>A, B, C<sub>in</sub></code>) = <strong>2 Half Adders + 1 OR gate</strong>; <code>Sum = A &oplus; B &oplus; C<sub>in</sub></code>, <code>C<sub>out</sub> = AB + C<sub>in</sub>(A &oplus; B)</code> (needs 9 NAND/NOR gates).
+              <strong>Ripple-Carry Adder:</strong> Delay grows linearly <code>O(n)</code> with bit-width (<code>[GATE CS 2015]</code>). <strong>Carry-Lookahead Adder (CLA)</strong> computes carries in parallel in <code>O(1)</code> gate levels using Generate (<code>G<sub>i</sub> = A<sub>i</sub>B<sub>i</sub></code>) and Propagate (<code>P<sub>i</sub> = A<sub>i</sub> &oplus; B<sub>i</sub></code>).
+              <strong>2's Complement Adder/Subtractor:</strong> Feed <code>B<sub>i</sub> &oplus; M</code> and <code>C<sub>in</sub> = M</code> into a Full Adder &mdash; when <code>M = 0</code> it adds; when <code>M = 1</code> it subtracts! (<code>[GATE 2025]</code>).</li>
+            <li><strong>Multiplexer (MUX &mdash; Data Selector):</strong> <code>2<sup>n</sup></code> data inputs, <code>n</code> select lines, 1 output. A <strong><code>2<sup>n</sup>:1</code> MUX</strong> can implement ANY Boolean function of <code>n + 1</code> variables (universal combinational block!). Number of <code>2:1</code> MUXes needed to build a <code>2<sup>n</sup>:1</code> MUX = <strong><code>2<sup>n</sup> &minus; 1</code></strong>.</li>
+            <li><strong>Demultiplexer (<code>1:2<sup>n</sup></code>), Decoder (<code>n:2<sup>n</sup></code>) &amp; Priority Encoder:</strong> A Decoder activates 1 of <code>2<sup>n</sup></code> output minterm lines (an <code>n:2<sup>n</sup></code> decoder with an Enable pin acts as a <code>1:2<sup>n</sup></code> DeMUX). A <strong>Priority Encoder</strong> outputs the binary index of the highest-priority active input plus a Valid bit <code>V = 1</code> (<code>[GATE CS 2013]</code>).</li>
+          </ul>
+        </section>
+
+        <!-- ==================== 2.5 ==================== -->
+        <section id="sec-2-5" class="card">
+          <div class="card-header">
+            <h2 class="card-title">2.5 Sequential Circuits: Flip-Flops, Race-Around, Registers &amp; Counters</h2>
+            <span class="badge badge-danger">State &amp; Clocking Core</span>
+          </div>
+          <ul>
+            <li><strong>Latch vs Flip-Flop:</strong> A <strong>Latch</strong> is <em>level-triggered</em> (transparent while clock/enable is high &mdash; e.g., 2:1 MUX with output fed back acts as a <strong>D-Latch</strong> <code>[GATE CS 2023]</code>). A <strong>Flip-Flop</strong> is <em>edge-triggered</em> (changes state only on rising/falling clock edge) and stores <strong>1 bit</strong>.</li>
+            <li><strong>4 Flip-Flop Characteristic Equations:</strong>
+              <strong>SR:</strong> <code>Q<sup>+</sup> = S + R'Q</code> (<code>S=R=1</code> invalid/forbidden).
+              <strong>D (Delay/Data):</strong> <code>Q<sup>+</sup> = D</code> (used in Registers).
+              <strong>JK:</strong> <code>Q<sup>+</sup> = JQ' + K'Q</code> (<code>J=K=1</code> toggles!).
+              <strong>T (Toggle):</strong> <code>Q<sup>+</sup> = T &oplus; Q</code> (used in Counters).</li>
+            <li><strong>Race-Around Condition (Guaranteed PYQ!):</strong> In a level-triggered JK flip-flop with <code>J = K = 1</code>, if clock pulse width <code>t<sub>p</sub> &gt;</code> propagation delay <code>&Delta;t</code>, the output toggles uncontrollably multiple times within one clock pulse. Fixed by <strong>Master&ndash;Slave JK Flip-Flop</strong> or <strong>Edge-Triggering</strong> (<code>[ESE 2016]</code>, <code>[PSPCL JE 2025]</code>).</li>
+            <li><strong>Registers &amp; Counters:</strong>
+              <strong>Shift Registers:</strong> SISO (<code>n</code> clocks to load, <code>n&minus;1</code> to shift out), SIPO, PISO, PIPO (fastest: 1 clock).
+              <strong>Counters:</strong> A Mod-<code>N</code> counter requires <strong><code>&lceil;log<sub>2</sub> N&rceil;</code></strong> flip-flops. An <code>n</code>-bit <strong>Ripple (Asynchronous) Counter</strong> divides input clock frequency by <strong><code>2<sup>n</sup></code></strong> (<code>f<sub>out</sub> = f<sub>in</sub> / 2<sup>n</sup></code>; <code>[GATE CS 2025]</code>). An <code>n</code>-FF <strong>Ring Counter</strong> has <strong><code>n</code></strong> states; a <strong>Johnson (Twisted Ring) Counter</strong> has <strong><code>2n</code></strong> states.</li>
+          </ul>
+        </section>
+
+        <!-- ==================== 2.6 ==================== -->
+        <section id="sec-2-6" class="card">
+          <div class="card-header">
+            <h2 class="card-title">2.6 Memory Hierarchy, SRAM vs DRAM, ROM Variants &amp; Cache Formulas</h2>
+            <span class="badge badge-live">High Formula &amp; Concept Yield</span>
+          </div>
+          <ul>
+            <li><strong>SRAM vs DRAM (<code>[ESE 2014]</code>):</strong> <strong>SRAM</strong> uses 6-transistor flip-flops, stores bits as voltage states, needs NO refresh, is faster, pricier, lower density &rarr; used in <strong>CPU Cache</strong>. <strong>DRAM</strong> uses 1 transistor + 1 capacitor, stores charge (leaks &rarr; needs periodic refresh), cheaper, higher density &rarr; used in <strong>Main RAM</strong>.</li>
+            <li><strong>ROM Variants (<code>[SSC CGL 2025]</code>, <code>[KEA VAO 2024]</code>):</strong> <strong>Mask ROM</strong> (factory hardcoded), <strong>PROM</strong> (user-programmable once via fuses), <strong>EPROM</strong> (erased via <strong>UV light</strong> through quartz window), <strong>EEPROM / Flash</strong> (erased &amp; reprogrammed <strong>electrically</strong> in-circuit).</li>
+            <li><strong>Cache Memory Formulas (<code>[ISRO CS 2007/2013/2017]</code>):</strong> Justified by <strong>Locality of Reference</strong> (Temporal = recently used; Spatial = nearby addresses).
+              <strong>Average Memory Access Time (AMAT):</strong> <code>T<sub>avg</sub> = H&middot;T<sub>cache</sub> + (1&minus;H)&middot;(T<sub>cache</sub> + T<sub>mem</sub>)</code> (or <code>H&middot;T<sub>c</sub> + (1&minus;H)&middot;T<sub>m</sub></code> for parallel lookup).
+              <strong>k-Way Set-Associative Address Split:</strong> <code>Physical Address Bits = Tag + Set Index + Block Offset</code>, where <code>Offset = log<sub>2</sub>(Block Size)</code>, <code>Number of Sets = Cache Size / (k &times; Block Size)</code>, <code>Set Bits = log<sub>2</sub>(Sets)</code>, and <code>Tag = Addr Bits &minus; Set Bits &minus; Offset</code>!</li>
+          </ul>
+        </section>
+
+        <!-- ==================== 2.7 ==================== -->
+        <section id="sec-2-7" class="card">
+          <div class="card-header">
+            <h2 class="card-title">2.7 50 Real, Unmodified Govt-Exam PYQs (GATE, UGC NET, ISRO, ESE, SSC, NIC)</h2>
+            <span class="badge badge-danger">50 Authentic PYQs &bull; Interactive CBT</span>
+          </div>
+          <p>
+            All 50 questions below are <strong>authentic govt-exam PYQs</strong> (GATE CS, UGC NET CS &amp; Paper 1, ISRO Scientist CS, UPSC ESE, SSC CGL Tier-II, KEA VAO, Bihar STET, PSPCL JE) presented in clean CBT mode with exact `[Exam Year]` tags and full step-by-step explanations.
+          </p>
+          <div id="ch02-pyq-50"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>SIDBI Grade A/B (IT Stream) 2026 Study Portal &bull; Topic 2: Computer Fundamentals (Complete Govt-Exam Syllabus + 50 Real PYQs)</p>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.SIDBIPortal && typeof window.SIDBIPortal.initQuiz === 'function') {
+        window.SIDBIPortal.initQuiz({
+          containerId: 'ch02-pyq-50',
+          quizId: 'ch02-computer-fundamentals-50pyq',
+          title: 'Topic 2: Computer Fundamentals — 50 Real Unmodified Govt-Exam PYQs',
+          durationMinutes: 50,
+          shuffleOptions: false,
+          questions: [
+            {
+              id: 't2-pyq-01',
+              marks: 1,
+              section: 'GATE CS 2025 Set-1',
+              prompt: '[GATE CS 2025 Set-1] The number -6 can be represented as 1010 in 4-bit 2\'s complement representation. Which of the following is the CORRECT 8-bit 2\'s complement representation of -6?',
+              options: [
+                '1000 1010',
+                '1111 1010',
+                '0000 1010',
+                '1111 0110'
+              ],
+              correctIndex: 1,
+              explanation: 'Sign extension in 2\'s complement copies the MSB sign bit (1) into all upper bits: 1010 (4-bit) -> 1111 1010 (8-bit) and 1111 1111 1111 1010 (16-bit).'
+            },
+            {
+              id: 't2-pyq-02',
+              marks: 2,
+              section: 'GATE CS 2025 Set-2',
+              prompt: '[GATE CS 2025 Set-2] In a 4-bit ripple counter, if the period of the waveform at the last flip-flop is 64 microseconds, then the frequency of the ripple counter (input clock) in kHz is:',
+              options: [
+                '125 kHz',
+                '250 kHz',
+                '500 kHz',
+                '64 kHz'
+              ],
+              correctIndex: 1,
+              explanation: 'A 4-bit ripple counter divides clock frequency by 2^4 = 16 (multiplies period by 16). T_in = 64 us / 16 = 4 us -> f_in = 1 / (4 * 10^-6) = 250 kHz.'
+            },
+            {
+              id: 't2-pyq-03',
+              marks: 1,
+              section: 'GATE ECE 2025',
+              prompt: '[GATE 2025] A full adder and an XOR gate are connected with inputs X, Y, and Z (where Z feeds both the XOR gate with Y and carry-in of the full adder). If Z is set to logic 1, the circuit functions as:',
+              options: [
+                'an adder',
+                'a subtractor',
+                'a multiplier',
+                'a binary to Gray code converter'
+              ],
+              correctIndex: 1,
+              explanation: 'When Z = 1, Y XOR 1 = Y\' (1\'s complement of Y) and Cin = 1 adds 1 -> X + Y\' + 1 = X - Y (2\'s complement subtractor!).'
+            },
+            {
+              id: 't2-pyq-04',
+              marks: 1,
+              section: 'GATE CS 2023',
+              prompt: '[GATE CS 2023] The output of a 2-input multiplexer is connected back to one of its inputs (with select line as clock/enable). This circuit is functionally equivalent to a:',
+              options: [
+                'D Flip flop',
+                'D Latch',
+                'Half Adder',
+                'Demultiplexer'
+              ],
+              correctIndex: 1,
+              explanation: 'When Select = 1, output follows input D; when Select = 0, output feeds back and holds its previous state — the exact level-sensitive behavior of a D Latch.'
+            },
+            {
+              id: 't2-pyq-05',
+              marks: 1,
+              section: 'GATE CS 2016 Set-1',
+              prompt: '[GATE CS 2016 Set-1] The 16-bit 2\'s complement representation of an integer is 1111 1111 1111 0101; its decimal representation is:',
+              options: [
+                '10',
+                '11',
+                '-10',
+                '-11'
+              ],
+              correctIndex: 3,
+              explanation: 'MSB is 1 (negative). Take 2\'s complement: flip bits -> 0000 0000 0000 1010 (10), add 1 -> 1011 (11). Hence decimal value = -11.'
+            },
+            {
+              id: 't2-pyq-06',
+              marks: 2,
+              section: 'GATE CS 2015 Set-2',
+              prompt: '[GATE CS 2015 Set-2] A full adder uses 2 half adders (XOR + AND) and 1 OR gate. XOR delay is 2x AND/OR delay (1.2 us). Total propagation time of a 4-bit ripple-carry adder using four full adders (in microseconds) is:',
+              options: [
+                '9.6',
+                '14.4',
+                '19.2',
+                '24.0'
+              ],
+              correctIndex: 2,
+              explanation: 'XOR delay = 2.4 us, AND/OR delay = 1.2 us. Each Full Adder carry path = 2.4 + 1.2 + 1.2 = 4.8 us. For 4 ripple full adders: 4 * 4.8 = 19.2 microseconds.'
+            },
+            {
+              id: 't2-pyq-07',
+              marks: 1,
+              section: 'GATE CS 2013',
+              prompt: '[GATE CS 2013] A combinational circuit truth table has 4 data inputs (D3..D0), 2 binary output bits, and a valid bit V = 1 if and only if at least one input is 1, with higher-indexed inputs overriding lower-indexed ones. What function does it represent?',
+              options: [
+                'Priority encoder',
+                'Decoder',
+                'Multiplexer',
+                'Demultiplexer'
+              ],
+              correctIndex: 0,
+              explanation: 'A Priority Encoder encodes the highest-priority active input line into binary and asserts Valid bit V = 1 when any input is active.'
+            },
+            {
+              id: 't2-pyq-08',
+              marks: 2,
+              section: 'GATE CS 2004',
+              prompt: '[GATE CS 2004] Let A = 1111 1010 and B = 0000 1010 be two 8-bit 2\'s complement numbers. Their product in 8-bit 2\'s complement is:',
+              options: [
+                '1100 0100',
+                '1001 1100',
+                '1010 0101',
+                '1101 0101'
+              ],
+              correctIndex: 0,
+              explanation: 'A = -6 (since 2\'s comp of 1111 1010 is 0000 0110 = 6); B = +10. Product = -60. +60 = 0011 1100 -> 2\'s comp = 1100 0100.'
+            },
+            {
+              id: 't2-pyq-09',
+              marks: 1,
+              section: 'UGC NET CS Jan 2026',
+              prompt: '[UGC NET CS Jan 2026] A system transfers a 2000-byte block. Programmed I/O takes 6 CPU cycles/byte. With DMA, the block transfer takes 3000 bus cycles total with a CPU setup overhead of 200 cycles. How many CPU cycles are spent with DMA?',
+              options: [
+                '200 cycles',
+                '3000 cycles',
+                '3200 cycles',
+                '12000 cycles'
+              ],
+              correctIndex: 0,
+              explanation: 'In DMA, the DMA controller handles the 3000-cycle memory transfer independently; the CPU only spends the 200 setup/teardown overhead cycles!'
+            },
+            {
+              id: 't2-pyq-10',
+              marks: 1,
+              section: 'UGC NET CS Jan 2025',
+              prompt: '[UGC NET CS Jan 2025] Arrange in increasing order with respect to access time: (A) Solid State Drive, (B) Optical Disks, (C) DRAMs, (D) SRAMs, (E) Registers.',
+              options: [
+                'D, C, A, B, E',
+                'B, D, C, A, E',
+                'A, E, B, D, C',
+                'E, D, C, A, B'
+              ],
+              correctIndex: 3,
+              explanation: 'Smallest (fastest) to largest (slowest) access time: Registers (E) < SRAMs (D) < DRAMs (C) < SSD (A) < Optical Disks (B).'
+            },
+            {
+              id: 't2-pyq-11',
+              marks: 1,
+              section: 'UGC NET Paper 1 Jun 2023',
+              prompt: '[UGC NET Jun 2023] Which of the following components are part of the CPU in the Von Neumann model? (A) ALU, (B) HDD, (C) MAR, (D) SSD, (E) Control Unit.',
+              options: [
+                'A and E only',
+                'A, B and E only',
+                'B, C and D only',
+                'A, C and E only'
+              ],
+              correctIndex: 3,
+              explanation: 'ALU (A), Memory Address Register (C), and Control Unit (E) reside inside the CPU; HDD and SSD are external secondary storage.'
+            },
+            {
+              id: 't2-pyq-12',
+              marks: 1,
+              section: 'UGC NET Paper 1 Nov 2021',
+              prompt: '[UGC NET Nov 2021] Identify the correct sequence of computer memory types ranked from SLOWEST to FASTEST in terms of access time:',
+              options: [
+                'Register < Cache < RAM < Hard Disk < CD-ROM',
+                'CD-ROM < Hard Disk < RAM < Cache < Register',
+                'RAM < Cache < Hard Disk < CD-ROM < Register',
+                'Hard Disk < CD-ROM < Cache < RAM < Register'
+              ],
+              correctIndex: 1,
+              explanation: 'Slowest to fastest: CD-ROM (optical) < Hard Disk < RAM < Cache < CPU Register.'
+            },
+            {
+              id: 't2-pyq-13',
+              marks: 1,
+              section: 'UGC NET CS Dec 2018',
+              prompt: '[UGC NET CS Dec 2018] In computers, subtraction is generally carried out by:',
+              options: [
+                '1\'s complement',
+                '10\'s complement',
+                '2\'s complement',
+                '9\'s complement'
+              ],
+              correctIndex: 2,
+              explanation: 'Modern ALUs perform subtraction A - B as A + (2\'s complement of B) using the same adder hardware with no end-around carry.'
+            },
+            {
+              id: 't2-pyq-14',
+              marks: 2,
+              section: 'ISRO CS Dec 2017',
+              prompt: '[ISRO CS Dec 2017] A 2-way set-associative cache of capacity 16 KB uses a block size of 8 words (word length = 32 bits). Physical address space is 4 GB. The number of bits in the TAG and SET fields are:',
+              options: [
+                '18, 9',
+                '19, 8',
+                '20, 7',
+                '21, 6'
+              ],
+              correctIndex: 1,
+              explanation: 'Block size = 8 * 4 B = 32 B (Offset = 5 bits). Sets = 16 KB / (2 * 32 B) = 256 sets (Set = 8 bits). 4 GB = 32-bit addr -> Tag = 32 - 8 - 5 = 19 bits -> (19, 8).'
+            },
+            {
+              id: 't2-pyq-15',
+              marks: 1,
+              section: 'ISRO CS 2016',
+              prompt: '[ISRO CS 2016] Which of the following 4-bit binary numbers is the same as its 2\'s complement?',
+              options: [
+                '1010',
+                '0101',
+                '1000',
+                '1001'
+              ],
+              correctIndex: 2,
+              explanation: '2\'s complement of 1000 (-8 in 4-bit) = 0111 + 1 = 1000! (0000 and 1000 are the only 4-bit numbers equal to their own 2\'s complement.)'
+            },
+            {
+              id: 't2-pyq-16',
+              marks: 1,
+              section: 'ISRO CS 2013',
+              prompt: '[ISRO CS 2013] Two 8-bit 2\'s complement bytes 1100 0011 and 0100 1100 are added. What are the values of the Overflow, Carry, and Zero flags respectively?',
+              options: [
+                '0, 1, 1',
+                '1, 1, 0',
+                '1, 0, 1',
+                '0, 1, 0'
+              ],
+              correctIndex: 3,
+              explanation: '1100 0011 (-61) + 0100 1100 (+76) = (1) 0000 1111 (+15). Carry = 1, Result != 0 so Zero = 0, opposite-sign operands so Overflow = 0 -> (0, 1, 0).'
+            },
+            {
+              id: 't2-pyq-17',
+              marks: 1,
+              section: 'ISRO CS 2007',
+              prompt: '[ISRO CS 2007] The principle of locality of reference justifies the use of:',
+              options: [
+                'virtual memory',
+                'interrupts',
+                'main memory',
+                'cache memory'
+              ],
+              correctIndex: 3,
+              explanation: 'Temporal and spatial locality of reference ensure that keeping recently and nearby accessed blocks in fast SRAM Cache yields high hit rates.'
+            },
+            {
+              id: 't2-pyq-18',
+              marks: 1,
+              section: 'ISRO Tech Asst 2018',
+              prompt: '[ISRO 2018] Excess-3 code is also known as:',
+              options: [
+                'Weighted code',
+                'Cyclic redundancy code',
+                'Self-complementing code',
+                'Algebraic code'
+              ],
+              correctIndex: 2,
+              explanation: 'Excess-3 is an unweighted, self-complementing code: inverting its bits produces the Excess-3 code of the 9\'s complement of the decimal digit.'
+            },
+            {
+              id: 't2-pyq-19',
+              marks: 1,
+              section: 'Bihar STET CS 2025',
+              prompt: '[Bihar STET CS 2025] In Excess-3 Code, why is the code considered self-complementing?',
+              options: [
+                'Because it can be converted to ASCII directly',
+                'Because the 9\'s complement of each digit can be obtained by inverting its bits',
+                'Because it is used for financial calculations',
+                'Because it is a form of Gray code'
+              ],
+              correctIndex: 1,
+              explanation: 'Taking the 1\'s complement (bit inversion) of an Excess-3 digit directly yields the 9\'s complement in Excess-3, simplifying decimal subtraction.'
+            },
+            {
+              id: 't2-pyq-20',
+              marks: 1,
+              section: 'UPSC ESE 2016',
+              prompt: '[UPSC ESE 2016] Consider: (1) Race-around condition occurs in a JK flip-flop when inputs are 1, 1. (2) A flip-flop stores 1 bit. (3) A transparent latch consists of D-type latch behavior. (4) Master-slave configuration stores 2 bits. Which are correct?',
+              options: [
+                '1, 2 and 3 only',
+                '1, 2 and 4 only',
+                '3 and 4 only',
+                '1, 2, 3 and 4'
+              ],
+              correctIndex: 0,
+              explanation: 'Statements 1, 2, and 3 are correct. Statement 4 is FALSE: a Master-Slave flip-flop still stores only 1 bit (it uses 2 latches solely to eliminate race-around).'
+            },
+            {
+              id: 't2-pyq-21',
+              marks: 1,
+              section: 'UPSC ESE 2016',
+              prompt: '[UPSC ESE 2016] Statement (I): XOR gate is not a universal gate. Statement (II): It is not possible to realize all Boolean functions using XOR gates only.',
+              options: [
+                'Both I and II are true and II is the correct explanation of I',
+                'Both I and II are true but II is NOT the correct explanation of I',
+                'Statement I is true but Statement II is false',
+                'Statement I is false but Statement II is true'
+              ],
+              correctIndex: 0,
+              explanation: 'XOR is linear/affine and cannot synthesize non-linear functions like AND/OR on its own; only NAND and NOR are single-gate universal.'
+            },
+            {
+              id: 't2-pyq-22',
+              marks: 1,
+              section: 'UPSC ESE 2014',
+              prompt: '[UPSC ESE 2014] Statement (I): A NAND gate represents a universal logic family. Statement (II): Only two NAND gates are sufficient to accomplish any of the basic gates.',
+              options: [
+                'Both I and II are true and II is the correct explanation of I',
+                'Both I and II are true but II is NOT the correct explanation of I',
+                'Statement I is true but Statement II is false',
+                'Statement I is false but Statement II is true'
+              ],
+              correctIndex: 2,
+              explanation: 'Statement I is True (NAND is universal). Statement II is False because implementing a basic OR gate requires THREE 2-input NAND gates (not two!).'
+            },
+            {
+              id: 't2-pyq-23',
+              marks: 1,
+              section: 'UPSC ESE 2014',
+              prompt: '[UPSC ESE 2014] Consider: (1) SRAM is made up of flip-flops. (2) SRAM stores bit as voltage. (3) DRAM has high speed and low density. (4) DRAM is cheaper than SRAM. Which are correct?',
+              options: [
+                '1, 2 and 3',
+                '1, 3 and 4',
+                '2, 3 and 4',
+                '1, 2 and 4'
+              ],
+              correctIndex: 3,
+              explanation: '1, 2, and 4 are True. Statement 3 is False: DRAM has LOWER speed and HIGHER density than SRAM.'
+            },
+            {
+              id: 't2-pyq-24',
+              marks: 1,
+              section: 'PSPCL JE 2025',
+              prompt: '[PSPCL JE 2025] To eliminate the race-around condition, which flip-flop configuration is used?',
+              options: [
+                'T flip-flop',
+                'Master-Slave JK',
+                'SR flip-flop',
+                'D flip-flop'
+              ],
+              correctIndex: 1,
+              explanation: 'Master-Slave JK flip-flop isolates input sampling (Master on high clock) from output update (Slave on low clock), allowing at most one toggle per clock cycle.'
+            },
+            {
+              id: 't2-pyq-25',
+              marks: 1,
+              section: 'SSC CGL Tier-II 2025',
+              prompt: '[SSC CGL Tier-II 2025] Which of the following is a type of ROM that can be electronically erased and reprogrammed multiple times?',
+              options: [
+                'EEPROM',
+                'PROM',
+                'EPROM',
+                'Mask ROM'
+              ],
+              correctIndex: 0,
+              explanation: 'EEPROM (Electrically Erasable Programmable Read-Only Memory) can be erased and rewritten electrically without removing the chip (unlike UV-erased EPROM).'
+            },
+            {
+              id: 't2-pyq-26',
+              marks: 1,
+              section: 'KEA VAO 2024',
+              prompt: '[KEA VAO 2024] Regarding ROM: (a) Data in ROM/PROM cannot be altered by user. (b) User can erase EPROM. (c) EEPROM is related to flash memory. (d) In EEPROM data cannot be erased. Which are true?',
+              options: [
+                'a, b and c are correct',
+                'a, c and d are correct',
+                'b, c and d are correct',
+                'All a, b, c, d are correct'
+              ],
+              correctIndex: 0,
+              explanation: 'Statements a, b (UV erase), and c are correct; statement d is false because EEPROM is specifically designed to be electrically erasable.'
+            },
+            {
+              id: 't2-pyq-27',
+              marks: 1,
+              section: 'GATE CS PYQ',
+              prompt: '[GATE CS] What is the minimum number of 2-input NAND gates required to implement a 2-input XOR gate?',
+              options: [
+                '2',
+                '3',
+                '4',
+                '5'
+              ],
+              correctIndex: 2,
+              explanation: 'A 2-input XOR gate requires a minimum of 4 two-input NAND gates (and 5 two-input NOR gates).'
+            },
+            {
+              id: 't2-pyq-28',
+              marks: 1,
+              section: 'GATE CS PYQ',
+              prompt: '[GATE CS] What is the minimum number of 2-input NOR gates required to implement a 2-input XNOR gate?',
+              options: [
+                '3',
+                '4',
+                '5',
+                '6'
+              ],
+              correctIndex: 1,
+              explanation: 'By duality, a 2-input XNOR gate requires a minimum of 4 two-input NOR gates (and 5 two-input NAND gates).'
+            },
+            {
+              id: 't2-pyq-29',
+              marks: 1,
+              section: 'GATE CS PYQ',
+              prompt: '[GATE CS] How many 2-to-1 multiplexers are required to construct a 16-to-1 multiplexer?',
+              options: [
+                '8',
+                '14',
+                '15',
+                '16'
+              ],
+              correctIndex: 2,
+              explanation: 'A 2^n : 1 MUX built from 2:1 MUXes always requires 2^n - 1 = 16 - 1 = 15 (8 + 4 + 2 + 1 = 15).'
+            },
+            {
+              id: 't2-pyq-30',
+              marks: 1,
+              section: 'UGC NET CS PYQ',
+              prompt: '[UGC NET CS] What is the total number of distinct Boolean functions possible with n = 3 Boolean variables?',
+              options: [
+                '8',
+                '16',
+                '64',
+                '256'
+              ],
+              correctIndex: 3,
+              explanation: 'With n variables there are 2^n truth-table rows, giving 2^(2^n) distinct Boolean functions. For n = 3: 2^(2^3) = 2^8 = 256.'
+            },
+            {
+              id: 't2-pyq-31',
+              marks: 1,
+              section: 'ISRO CS PYQ',
+              prompt: '[ISRO CS] What is the Gray code equivalent of the binary number 1011?',
+              options: [
+                '1110',
+                '1100',
+                '1001',
+                '0100'
+              ],
+              correctIndex: 0,
+              explanation: 'Keep MSB: G3 = 1; G2 = 1 XOR 0 = 1; G1 = 0 XOR 1 = 1; G0 = 1 XOR 1 = 0 -> Gray code = 1110.'
+            },
+            {
+              id: 't2-pyq-32',
+              marks: 1,
+              section: 'UGC NET CS PYQ',
+              prompt: '[UGC NET CS] What is the decimal equivalent of the hexadecimal number (2F)16?',
+              options: [
+                '39',
+                '45',
+                '47',
+                '51'
+              ],
+              correctIndex: 2,
+              explanation: '(2F)16 = 2 * 16^1 + 15 * 16^0 = 32 + 15 = 47.'
+            },
+            {
+              id: 't2-pyq-33',
+              marks: 1,
+              section: 'GATE CS PYQ',
+              prompt: '[GATE CS] What is the minimum number of flip-flops required to design a Mod-12 synchronous counter?',
+              options: [
+                '3',
+                '4',
+                '6',
+                '12'
+              ],
+              correctIndex: 1,
+              explanation: 'A Mod-N counter requires ceil(log2(N)) flip-flops. Since 2^3 = 8 < 12 <= 16 = 2^4, exactly 4 flip-flops are required.'
+            },
+            {
+              id: 't2-pyq-34',
+              marks: 1,
+              section: 'ISRO CS PYQ',
+              prompt: '[ISRO CS] A 4-bit Johnson (twisted ring) counter has how many unique valid states?',
+              options: [
+                '4',
+                '8',
+                '12',
+                '16'
+              ],
+              correctIndex: 1,
+              explanation: 'An n-bit Ring counter has n states, whereas an n-bit Johnson counter has 2n states -> 2 * 4 = 8 states.'
+            },
+            {
+              id: 't2-pyq-35',
+              marks: 1,
+              section: 'GATE CS PYQ',
+              prompt: '[GATE CS] In a Karnaugh Map (K-Map), a Prime Implicant that covers at least one minterm NOT covered by any other Prime Implicant is called:',
+              options: [
+                'Redundant Prime Implicant',
+                'Selective Prime Implicant',
+                'Essential Prime Implicant',
+                'Canonical Maxterm'
+              ],
+              correctIndex: 2,
+              explanation: 'An Essential Prime Implicant (EPI) uniquely covers at least one minterm and MUST be included in every minimal SOP expression.'
+            },
+            {
+              id: 't2-pyq-36',
+              marks: 1,
+              section: 'UGC NET CS PYQ',
+              prompt: '[UGC NET CS] According to the Consensus Theorem in Boolean Algebra, the expression AB + A\'C + BC simplifies to:',
+              options: [
+                'AB + BC',
+                'AB + A\'C',
+                'A\'C + BC',
+                'A + B + C'
+              ],
+              correctIndex: 1,
+              explanation: 'By Consensus Theorem, BC is the redundant consensus term of AB and A\'C, so AB + A\'C + BC = AB + A\'C.'
+            },
+            {
+              id: 't2-pyq-37',
+              marks: 1,
+              section: 'ISRO CS PYQ',
+              prompt: '[ISRO CS] Which Boolean expression represents De Morgan\'s law?',
+              options: [
+                '(A + B)\' = A\' + B\'',
+                '(A + B)\' = A\' . B\'',
+                '(A . B)\' = A\' . B\'',
+                'A + (B . C) = (A + B) . C'
+              ],
+              correctIndex: 1,
+              explanation: 'De Morgan\'s laws state: (A + B)\' = A\' . B\' and (A . B)\' = A\' + B\' ("break the line, change the sign").'
+            },
+            {
+              id: 't2-pyq-38',
+              marks: 1,
+              section: 'GATE CS PYQ',
+              prompt: '[GATE CS] How many selection lines are required for a 1-to-8 Demultiplexer (or an 8-to-1 Multiplexer)?',
+              options: [
+                '2',
+                '3',
+                '4',
+                '8'
+              ],
+              correctIndex: 1,
+              explanation: 'Number of select lines = log2(8) = 3.'
+            },
+            {
+              id: 't2-pyq-39',
+              marks: 1,
+              section: 'UGC NET CS PYQ',
+              prompt: '[UGC NET CS] What is the range of integers representable in an 8-bit 2\'s complement system?',
+              options: [
+                '-127 to +127',
+                '-128 to +127',
+                '-128 to +128',
+                '0 to 255'
+              ],
+              correctIndex: 1,
+              explanation: 'n-bit 2\'s complement range is -2^(n-1) to +(2^(n-1) - 1) -> for n = 8, -128 to +127.'
+            },
+            {
+              id: 't2-pyq-40',
+              marks: 1,
+              section: 'NIC / NIELIT PYQ',
+              prompt: '[NIELIT / NIC] Which CPU register holds the memory address of the NEXT instruction to be fetched and executed?',
+              options: [
+                'Instruction Register (IR)',
+                'Program Counter (PC)',
+                'Memory Buffer Register (MBR)',
+                'Accumulator (AC)'
+              ],
+              correctIndex: 1,
+              explanation: 'The Program Counter (PC) holds the address of the next instruction to fetch; IR holds the currently fetched instruction.'
+            },
+            {
+              id: 't2-pyq-41',
+              marks: 1,
+              section: 'NIC / IBPS SO IT PYQ',
+              prompt: '[NIC / IBPS SO IT] Which system bus is UNIDIRECTIONAL (carries signals strictly from CPU to memory and I/O devices)?',
+              options: [
+                'Data Bus',
+                'Address Bus',
+                'Control Bus',
+                'System Power Bus'
+              ],
+              correctIndex: 1,
+              explanation: 'The Address Bus is unidirectional (CPU outputs target memory/I/O addresses), whereas Data and Control buses are bidirectional.'
+            },
+            {
+              id: 't2-pyq-42',
+              marks: 1,
+              section: 'GATE CS PYQ',
+              prompt: '[GATE CS] A CPU has a 24-bit address bus and byte-addressable memory. What is the maximum physical memory size it can directly address?',
+              options: [
+                '4 MB',
+                '8 MB',
+                '16 MB',
+                '32 MB'
+              ],
+              correctIndex: 2,
+              explanation: '2^24 bytes = 2^4 * 2^20 bytes = 16 MB.'
+            },
+            {
+              id: 't2-pyq-43',
+              marks: 1,
+              section: 'ISRO CS PYQ',
+              prompt: '[ISRO CS] In an SR flip-flop constructed with NOR gates, which input combination (S, R) leads to an invalid/forbidden state?',
+              options: [
+                'S = 0, R = 0',
+                'S = 0, R = 1',
+                'S = 1, R = 0',
+                'S = 1, R = 1'
+              ],
+              correctIndex: 3,
+              explanation: 'In a NOR-based SR flip-flop, S = 1 and R = 1 forces both Q and Q\' to 0 simultaneously (invalid/indeterminate state).'
+            },
+            {
+              id: 't2-pyq-44',
+              marks: 1,
+              section: 'UGC NET CS PYQ',
+              prompt: '[UGC NET CS] How many parity bits r are required in a Hamming Code to correct single-bit errors in an 8-bit data word (m = 8)?',
+              options: [
+                '3',
+                '4',
+                '5',
+                '6'
+              ],
+              correctIndex: 1,
+              explanation: 'Condition: 2^r >= m + r + 1. For m = 8: r = 3 gives 8 < 12 (fails); r = 4 gives 16 >= 8 + 4 + 1 = 13 (passes!). Hence r = 4.'
+            },
+            {
+              id: 't2-pyq-45',
+              marks: 1,
+              section: 'GATE CS PYQ',
+              prompt: '[GATE CS] In IEEE 754 single-precision (32-bit) floating-point format, what is the bias added to the 8-bit exponent?',
+              options: [
+                '126',
+                '127',
+                '128',
+                '1023'
+              ],
+              correctIndex: 1,
+              explanation: 'IEEE 754 binary32 uses 8 exponent bits with bias = 2^(8-1) - 1 = 127 (binary64 uses 11 bits with bias 1023).'
+            },
+            {
+              id: 't2-pyq-46',
+              marks: 1,
+              section: 'ISRO CS PYQ',
+              prompt: '[ISRO CS] What is the main architectural difference between Harvard Architecture and Von Neumann Architecture?',
+              options: [
+                'Harvard uses separate memory and buses for instructions and data',
+                'Von Neumann cannot execute arithmetic operations in its ALU',
+                'Harvard eliminates all CPU registers from the processor',
+                'Von Neumann uses optical storage instead of main RAM'
+              ],
+              correctIndex: 0,
+              explanation: 'Harvard Architecture physically separates instruction memory/bus from data memory/bus, eliminating the Von Neumann fetch-data bottleneck.'
+            },
+            {
+              id: 't2-pyq-47',
+              marks: 1,
+              section: 'UGC NET CS PYQ',
+              prompt: '[UGC NET CS] Which type of Shift Register loads all n bits simultaneously in 1 clock cycle and outputs all n bits simultaneously?',
+              options: [
+                'SISO (Serial-In Serial-Out)',
+                'SIPO (Serial-In Parallel-Out)',
+                'PISO (Parallel-In Serial-Out)',
+                'PIPO (Parallel-In Parallel-Out)'
+              ],
+              correctIndex: 3,
+              explanation: 'PIPO (Parallel-In Parallel-Out) loads and reads all n bits in parallel in a single clock pulse.'
+            },
+            {
+              id: 't2-pyq-48',
+              marks: 1,
+              section: 'IBPS SO IT / NIELIT PYQ',
+              prompt: '[NIELIT / IBPS SO IT] Standard ASCII uses how many bits per character, allowing how many unique characters?',
+              options: [
+                '7 bits; 128 characters',
+                '8 bits; 128 characters',
+                '16 bits; 256 characters',
+                '6 bits; 64 characters'
+              ],
+              correctIndex: 0,
+              explanation: 'Standard ASCII is a 7-bit character encoding supporting 2^7 = 128 characters (Extended ASCII uses 8 bits for 256 characters).'
+            },
+            {
+              id: 't2-pyq-49',
+              marks: 1,
+              section: 'ISRO CS PYQ',
+              prompt: '[ISRO CS] In a Full Adder, the Carry-Out (Cout) expression in terms of inputs A, B, and Cin is:',
+              options: [
+                'A XOR B XOR Cin',
+                'AB + BCin + ACin',
+                'A + B + Cin',
+                'A\'B\' + Cin\''
+              ],
+              correctIndex: 1,
+              explanation: 'Full Adder Sum = A XOR B XOR Cin, and Carry-Out Cout = AB + BCin + ACin (equivalently AB + Cin(A XOR B)).'
+            },
+            {
+              id: 't2-pyq-50',
+              marks: 1,
+              section: 'GATE CS PYQ',
+              prompt: '[GATE CS] In a cache memory system with hit ratio H = 0.9, cache access time = 10 ns, and main memory access time = 100 ns (sequential access: cache checked first), what is the Average Memory Access Time (AMAT)?',
+              options: [
+                '19 ns',
+                '20 ns',
+                '21 ns',
+                '29 ns'
+              ],
+              correctIndex: 1,
+              explanation: 'Sequential AMAT = T_cache + (1 - H) * T_mem = 10 + 0.1 * 100 = 10 + 10 = 20 ns.'
+            }
+          ]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

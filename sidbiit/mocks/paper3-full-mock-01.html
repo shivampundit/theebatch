@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paper III (Part A) — Full-Length IT CBT Mock 01 (50 Qs | 75 Marks | 60 Min) — SIDBI IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.55rem; }
+    .mock-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; margin-top: 0.85rem; }
+    .mock-stat { background: var(--surface-alt, #f8fafc); border: 1px solid var(--border, #e2e8f0); border-radius: 8px; padding: 0.75rem 0.9rem; }
+    .mock-stat strong { display: block; font-size: 1.05rem; color: var(--primary, #1d4ed8); }
+    .mock-stat span { font-size: 0.82rem; color: var(--text-muted, #475569); }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#syllabus-tracker">25 IT Topics</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+          <li><a href="../index.html#mocks-hub" class="active">Mock Engine</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container" style="max-width: 1080px; padding-top: 1.25rem; padding-bottom: 2.5rem;">
+    <section class="card" style="margin-bottom: 1.25rem;">
+      <div class="pill-row">
+        <span class="badge badge-info">Phase II &bull; Paper III (Part A — IT Objective)</span>
+        <span class="badge badge-warn">Full-Length CBT Mock 01 of 05</span>
+        <span class="badge badge-live">Exact SIDBI Blueprint: 25&times;1M + 25&times;2M</span>
+      </div>
+      <h1 style="margin:0 0 0.45rem;font-size:1.75rem;">SIDBI Grade A/B IT 2026 — Full-Length Objective Mock 01</h1>
+      <p style="margin:0;color:var(--text-muted);font-size:0.95rem;">
+        Calibrated directly to SIDBI Grade B IT's real exam pattern: <strong>25 standalone 1-Mark conceptual &amp; practical IT MCQs (Q1&ndash;Q25)</strong> + <strong>15 standalone 2-Mark code-trace, SQL, networking &amp; numerical MCQs (Q26&ndash;Q40)</strong> + <strong>10 Passage/Caselet 2-Mark MCQs across 2 realistic enterprise IT scenarios (Q41&ndash;Q50)</strong>. Five options (A&ndash;E) dynamically shuffled on every attempt, 60-minute countdown timer, question palette, and full step-by-step solutions.
+      </p>
+      <div class="mock-meta-grid">
+        <div class="mock-stat"><strong>50 Questions</strong><span>5 Options (A&ndash;E) Shuffled</span></div>
+        <div class="mock-stat"><strong>75 Marks Total</strong><span>25&times;1M + 25&times;2M Mix</span></div>
+        <div class="mock-stat"><strong>60 Minutes</strong><span>Auto-Submit CBT Timer</span></div>
+        <div class="mock-stat"><strong>&minus;0.25 Penalty</strong><span>Per Wrong Answer</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div id="mock-01-root"></div>
+    </section>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.SIDBIPortal && window.SIDBIPortal.initMCQEngine) {
+        window.SIDBIPortal.initMCQEngine({
+          mountId: 'mock-01-root',
+          quizId: 'sidbi-it-2026-paper3-mock-01',
+          title: 'Paper III (Part A) — Full-Length IT Objective Mock 01 (75 Marks)',
+          durationMinutes: 60,
+          negativeMark: 0.25,
+          shuffleOptions: true,
+          questions: [
+  {
+    "id": "m1-q01",
+    "marks": 1,
+    "section": "Sec A (1M) • DSA",
+    "prompt": "Which shortest-path algorithm computes the shortest paths between ALL pairs of vertices in a weighted directed graph (supporting negative edge weights with no negative cycles) in O(V³) time?",
+    "options": [
+      "Dijkstra's Algorithm",
+      "Floyd-Warshall Algorithm",
+      "Prim's Algorithm",
+      "Kruskal's Algorithm",
+      "Breadth-First Search"
+    ],
+    "correctIndex": 1,
+    "explanation": "Floyd-Warshall uses dynamic programming over intermediate vertices to compute All-Pairs Shortest Paths in O(V³) time."
+  },
+  {
+    "id": "m1-q02",
+    "marks": 1,
+    "section": "Sec A (1M) • DSA",
+    "prompt": "In a Binary Search Tree (BST), which tree traversal visits all nodes in strictly NON-DECREASING (sorted ascending) order?",
+    "options": [
+      "Preorder Traversal",
+      "Postorder Traversal",
+      "Inorder Traversal",
+      "Level-Order Traversal",
+      "Reverse Preorder Traversal"
+    ],
+    "correctIndex": 2,
+    "explanation": "Inorder traversal (Left -> Root -> Right) of any valid BST always produces keys in sorted ascending order."
+  },
+  {
+    "id": "m1-q03",
+    "marks": 1,
+    "section": "Sec A (1M) • OOPs",
+    "prompt": "Defining multiple methods with the EXACT SAME name inside the same class but differing in their number or types of parameters is known as:",
+    "options": [
+      "Method Overriding (Runtime Polymorphism)",
+      "Method Overloading (Compile-Time Polymorphism)",
+      "Encapsulation",
+      "Data Hiding",
+      "Multiple Inheritance"
+    ],
+    "correctIndex": 1,
+    "explanation": "Method Overloading resolves at compile time based on method signature (parameter count/types); Method Overriding occurs across subclass-superclass at runtime."
+  },
+  {
+    "id": "m1-q04",
+    "marks": 1,
+    "section": "Sec A (1M) • Operating Systems",
+    "prompt": "Which CPU scheduling algorithm is prone to the 'Convoy Effect', where many short I/O-bound processes wait behind one long CPU-bound process?",
+    "options": [
+      "Round Robin (RR)",
+      "Shortest Remaining Time First (SRTF)",
+      "First-Come, First-Served (FCFS)",
+      "Multilevel Feedback Queue",
+      "Earliest Deadline First (EDF)"
+    ],
+    "correctIndex": 2,
+    "explanation": "FCFS is non-preemptive, so a single long CPU-bound job hogs the CPU and creates a convoy of waiting short processes."
+  },
+  {
+    "id": "m1-q05",
+    "marks": 1,
+    "section": "Sec A (1M) • Operating Systems",
+    "prompt": "In a Unix/Linux terminal, which command displays the FIRST 10 lines of a log file named `server.log` by default?",
+    "options": [
+      "tail -10 server.log",
+      "head -10 server.log",
+      "grep -10 server.log",
+      "cat -f server.log",
+      "wc -l server.log"
+    ],
+    "correctIndex": 1,
+    "explanation": "`head` outputs the first 10 lines by default (`head -n 10` or `head -10`); `tail` outputs the last 10 lines."
+  },
+  {
+    "id": "m1-q06",
+    "marks": 1,
+    "section": "Sec A (1M) • DBMS & SQL",
+    "prompt": "Which SQL command removes ALL rows from a table rapidly while preserving the table's structure/schema (and typically cannot be rolled back in most RDBMS as a DDL operation)?",
+    "options": [
+      "DROP TABLE",
+      "TRUNCATE TABLE",
+      "ALTER TABLE",
+      "REVOKE TABLE",
+      "COMMIT TABLE"
+    ],
+    "correctIndex": 1,
+    "explanation": "`TRUNCATE` deletes all rows while retaining table schema/columns/constraints; `DROP` deletes both data and table definition permanently."
+  },
+  {
+    "id": "m1-q07",
+    "marks": 1,
+    "section": "Sec A (1M) • DBMS",
+    "prompt": "In ACID database transaction properties, which property guarantees that once a transaction executes `COMMIT`, its updates survive subsequent power outages or system crashes?",
+    "options": [
+      "Atomicity",
+      "Consistency",
+      "Isolation",
+      "Durability",
+      "Concurrency"
+    ],
+    "correctIndex": 3,
+    "explanation": "Durability ensures committed changes are permanently persisted in non-volatile storage/WAL logs even across system failures."
+  },
+  {
+    "id": "m1-q08",
+    "marks": 1,
+    "section": "Sec A (1M) • DBMS",
+    "prompt": "In Relational Algebra, which operator returns all tuples from relation R(A, B) that are associated with EVERY single tuple in relation S(B) (e.g., 'Find students enrolled in ALL courses')?",
+    "options": [
+      "Natural Join (⋈)",
+      "Cartesian Product (×)",
+      "Division Operator (÷)",
+      "Set Difference (−)",
+      "Projection (π)"
+    ],
+    "correctIndex": 2,
+    "explanation": "Relational Division (`R ÷ S`) directly expresses universal quantification ('for all')."
+  },
+  {
+    "id": "m1-q09",
+    "marks": 1,
+    "section": "Sec A (1M) • Computer Networks",
+    "prompt": "At which layer of the OSI 7-layer model does a standard Ethernet Switch operate (forwarding frames based on MAC addresses) and where is the Frame Check Sequence (FCS) verified?",
+    "options": [
+      "Physical Layer (Layer 1)",
+      "Data Link Layer (Layer 2)",
+      "Network Layer (Layer 3)",
+      "Transport Layer (Layer 4)",
+      "Session Layer (Layer 5)"
+    ],
+    "correctIndex": 1,
+    "explanation": "Layer 2 (Data Link Layer) handles MAC addressing, Ethernet switching, Spanning Tree Protocol (STP), and FCS/CRC frame error detection."
+  },
+  {
+    "id": "m1-q10",
+    "marks": 1,
+    "section": "Sec A (1M) • Computer Networks",
+    "prompt": "Which network protocol dynamically assigns IPv4 addresses, subnet masks, default gateways, and DNS server details to newly connected hosts on a LAN?",
+    "options": [
+      "ARP",
+      "DHCP",
+      "ICMP",
+      "SNMP",
+      "NTP"
+    ],
+    "correctIndex": 1,
+    "explanation": "DHCP (Dynamic Host Configuration Protocol — DORA: Discover, Offer, Request, Acknowledge) automates IP configuration."
+  },
+  {
+    "id": "m1-q11",
+    "marks": 1,
+    "section": "Sec A (1M) • Computer Networks",
+    "prompt": "What is the default well-known TCP port number for the FTP Control connection (command channel)?",
+    "options": [
+      "Port 20",
+      "Port 21",
+      "Port 22",
+      "Port 25",
+      "Port 53"
+    ],
+    "correctIndex": 1,
+    "explanation": "FTP uses Port 21 for Control commands and Port 20 for Active-mode Data transfer (22=SSH, 25=SMTP, 53=DNS)."
+  },
+  {
+    "id": "m1-q12",
+    "marks": 1,
+    "section": "Sec A (1M) • Computer Architecture",
+    "prompt": "What is the MINIMUM number of physical hard drives required to configure a RAID 10 (RAID 1+0 — striped mirrors) storage array?",
+    "options": [
+      "2 drives",
+      "3 drives",
+      "4 drives",
+      "5 drives",
+      "6 drives"
+    ],
+    "correctIndex": 2,
+    "explanation": "RAID 10 combines at least two mirrored pairs (2 × 2 = 4 drives minimum) striped together for high IOPS and fault tolerance."
+  },
+  {
+    "id": "m1-q13",
+    "marks": 1,
+    "section": "Sec A (1M) • Cyber Security",
+    "prompt": "Which defense is the single MOST effective primary mitigation against SQL Injection attacks in web and banking applications?",
+    "options": [
+      "Using Parameterized Queries / Prepared Statements",
+      "Hiding HTML form buttons with CSS",
+      "Renaming database tables weekly",
+      "Disabling HTTPS certificates",
+      "Using MD5 hashes on SQL keywords"
+    ],
+    "correctIndex": 0,
+    "explanation": "Prepared Statements strictly separate SQL code structure from untrusted user data parameters so injected quotes/SQL keywords are never executed."
+  },
+  {
+    "id": "m1-q14",
+    "marks": 1,
+    "section": "Sec A (1M) • Cyber Security",
+    "prompt": "What is the fixed output hash digest length produced by the legacy MD5 cryptographic hash function?",
+    "options": [
+      "64 bits",
+      "128 bits",
+      "160 bits",
+      "256 bits",
+      "512 bits"
+    ],
+    "correctIndex": 1,
+    "explanation": "MD5 outputs a 128-bit (32 hex chars) digest; SHA-1 = 160 bits; SHA-256 = 256 bits."
+  },
+  {
+    "id": "m1-q15",
+    "marks": 1,
+    "section": "Sec A (1M) • Cyber Security",
+    "prompt": "Which permanent media sanitization technique applies a strong alternating magnetic field to completely erase data from magnetic hard drives and backup tapes?",
+    "options": [
+      "Disk Defragmentation",
+      "Disk Degaussing",
+      "Disk Partitioning",
+      "Disk Striping",
+      "Disk Mirroring"
+    ],
+    "correctIndex": 1,
+    "explanation": "Degaussing destroys magnetic domains on HDDs/tapes (note: degaussing does NOT work on flash-based SSDs — use cryptographic erasure or physical shredding for SSDs)."
+  },
+  {
+    "id": "m1-q16",
+    "marks": 1,
+    "section": "Sec A (1M) • Software Engineering",
+    "prompt": "Which SEI Capability Maturity Model (CMM) level is characterized by standardized, documented organization-wide software engineering processes?",
+    "options": [
+      "Level 1 — Initial",
+      "Level 2 — Repeatable",
+      "Level 3 — Defined",
+      "Level 4 — Managed",
+      "Level 5 — Optimizing"
+    ],
+    "correctIndex": 2,
+    "explanation": "CMM 5 Levels: 1-Initial -> 2-Repeatable -> 3-Defined (org-wide standard process) -> 4-Managed (quantitative) -> 5-Optimizing."
+  },
+  {
+    "id": "m1-q17",
+    "marks": 1,
+    "section": "Sec A (1M) • MIS & BCP",
+    "prompt": "In Business Continuity and Disaster Recovery Planning (BCP/DRP), what should an enterprise aim for regarding RTO (Recovery Time Objective) and RPO (Recovery Point Objective)?",
+    "options": [
+      "Maximize both RTO and RPO",
+      "Minimize both RTO and RPO",
+      "Maximize RTO and minimize RPO",
+      "Minimize RTO and maximize RPO",
+      "Keep both equal to 30 days"
+    ],
+    "correctIndex": 1,
+    "explanation": "Both downtime (RTO) and tolerable data loss (RPO) must be MINIMIZED for mission-critical banking IT systems."
+  },
+  {
+    "id": "m1-q18",
+    "marks": 1,
+    "section": "Sec A (1M) • Application Development",
+    "prompt": "Oracle WebLogic Server is an enterprise application server designed specifically to host applications built on which specification?",
+    "options": [
+      "J2EE / Jakarta EE (Java Enterprise Edition)",
+      "Ruby on Rails",
+      "PHP LAMP Stack",
+      "Python Flask",
+      "Rust Actix"
+    ],
+    "correctIndex": 0,
+    "explanation": "Oracle WebLogic Server is a leading J2EE/Jakarta EE enterprise application server."
+  },
+  {
+    "id": "m1-q19",
+    "marks": 1,
+    "section": "Sec A (1M) • AI & Machine Learning",
+    "prompt": "Principal Component Analysis (PCA) is classified under which paradigm of Machine Learning?",
+    "options": [
+      "Supervised Classification",
+      "Unsupervised Dimensionality Reduction",
+      "Reinforcement Learning",
+      "Supervised Time-Series Forecasting",
+      "Rule-Based Expert Systems"
+    ],
+    "correctIndex": 1,
+    "explanation": "PCA is an Unsupervised linear technique projecting data onto orthogonal variance-maximizing eigenvectors of the covariance matrix."
+  },
+  {
+    "id": "m1-q20",
+    "marks": 1,
+    "section": "Sec A (1M) • NLP",
+    "prompt": "In Python, which widely used open-source library provides tokenizers, Porter/Snowball stemmers, WordNet lemmatizers, and corpora specifically for Natural Language Processing?",
+    "options": [
+      "NLTK (Natural Language Toolkit)",
+      "Matplotlib",
+      "OpenCV",
+      "PyGame",
+      "SQLAlchemy"
+    ],
+    "correctIndex": 0,
+    "explanation": "NLTK is Python's flagship academic/general-purpose NLP toolkit."
+  },
+  {
+    "id": "m1-q21",
+    "marks": 1,
+    "section": "Sec A (1M) • Big Data",
+    "prompt": "Apache CouchDB is an open-source NoSQL database belonging to which family?",
+    "options": [
+      "Relational RDBMS",
+      "Document-Oriented Database (JSON over HTTP REST)",
+      "Graph Database",
+      "In-Memory Queue Only",
+      "Hierarchical Flat File"
+    ],
+    "correctIndex": 1,
+    "explanation": "CouchDB (like MongoDB) is a Document-Oriented NoSQL database storing flexible JSON documents."
+  },
+  {
+    "id": "m1-q22",
+    "marks": 1,
+    "section": "Sec A (1M) • Data Visualisation",
+    "prompt": "Which chart groups continuous numerical observations into contiguous non-overlapping 'Bins' (with no gaps between adjacent bars) to visualize frequency distribution?",
+    "options": [
+      "Bar Chart",
+      "Histogram",
+      "Pie Chart",
+      "Radar Chart",
+      "Gantt Chart"
+    ],
+    "correctIndex": 1,
+    "explanation": "Histograms plot continuous numeric intervals ('Bins') with touching bars; Bar Charts compare discrete categories with gaps."
+  },
+  {
+    "id": "m1-q23",
+    "marks": 1,
+    "section": "Sec A (1M) • Data Warehousing",
+    "prompt": "A focused subset of an enterprise Data Warehouse dedicated to a single department or specific business line (e.g., Retail Loans or Treasury) is known as a:",
+    "options": [
+      "Data Swamp",
+      "Data Mart",
+      "Operational Log",
+      "Transaction Buffer",
+      "Staging Dump"
+    ],
+    "correctIndex": 1,
+    "explanation": "A Data Mart serves a specific business area with faster targeted BI queries."
+  },
+  {
+    "id": "m1-q24",
+    "marks": 1,
+    "section": "Sec A (1M) • Statistical Computing",
+    "prompt": "In the R programming language, which Tidyverse package provides core data-frame manipulation verbs such as `filter()`, `select()`, `mutate()`, and `summarise()`?",
+    "options": [
+      "dplyr",
+      "datasets",
+      "tools",
+      "stats4",
+      "splines"
+    ],
+    "correctIndex": 0,
+    "explanation": "`dplyr` handles tabular manipulation; `datasets` provides built-in sample data; `tools` provides package development utilities."
+  },
+  {
+    "id": "m1-q25",
+    "marks": 1,
+    "section": "Sec A (1M) • Mobile & Wireless",
+    "prompt": "Which IEEE 802 standard family defines Wireless Local Area Networks (Wi-Fi)?",
+    "options": [
+      "IEEE 802.3",
+      "IEEE 802.5",
+      "IEEE 802.11",
+      "IEEE 802.15.4",
+      "IEEE 802.1Q"
+    ],
+    "correctIndex": 2,
+    "explanation": "IEEE 802.11 = Wi-Fi; 802.3 = Ethernet; 802.5 = Token Ring; 802.15.4 = Zigbee/LR-WPAN; 802.1Q = VLAN tagging."
+  },
+  {
+    "id": "m1-q26",
+    "marks": 2,
+    "section": "Sec B (2M) • Python Code Trace",
+    "prompt": "What is the exact output of the following Python 3 code snippet?\n```python\nt = (10, 20, 30, 40, 50, 60)\nprint(t[-5:-2])\n```",
+    "options": [
+      "(10, 20, 30)",
+      "(20, 30, 40)",
+      "(20, 30, 40, 50)",
+      "(40, 30, 20)",
+      "IndexError"
+    ],
+    "correctIndex": 1,
+    "explanation": "Negative indices: -6=10, -5=20, -4=30, -3=40, -2=50, -1=60. Slice `[-5:-2]` includes `-5, -4, -3` (stop index `-2` is exclusive) => `(20, 30, 40)`."
+  },
+  {
+    "id": "m1-q27",
+    "marks": 2,
+    "section": "Sec B (2M) • Python Aliasing Trace",
+    "prompt": "What is printed by the following Python 3 snippet?\n```python\na = [1, 2, 3]\nb = a\nb.append(10)\nprint(a, b)\n```",
+    "options": [
+      "[1, 2, 3] [1, 2, 3, 10]",
+      "[1, 2, 3, 10] [1, 2, 3, 10]",
+      "[1, 2, 3] [10]",
+      "[1, 2, 3, 10] [1, 2, 3]",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "In Python, `b = a` copies the object reference (aliasing), NOT the list! Mutating `b` in-place via `.append(10)` mutates the single shared list object seen by both `a` and `b`."
+  },
+  {
+    "id": "m1-q28",
+    "marks": 2,
+    "section": "Sec B (2M) • Regex Evaluation",
+    "prompt": "Which of the following strings is EXACTLY matched by the regular expression `^SIDBI[0-9]{2}[A-Z]?$`?",
+    "options": [
+      "SIDBI2026",
+      "SIDBI26A",
+      "SIDBI2AB",
+      "SIDBI_26",
+      "SIDBIA"
+    ],
+    "correctIndex": 1,
+    "explanation": "`^SIDBI` literal + `[0-9]{2}` (exact 2 digits) + `[A-Z]?` (0 or 1 uppercase letter) + `$` end anchor => `SIDBI26A` matches cleanly."
+  },
+  {
+    "id": "m1-q29",
+    "marks": 2,
+    "section": "Sec B (2M) • C++ / OOPs",
+    "prompt": "In C++, when Class `D` inherits from BOTH Class `B` and Class `C`, and both `B` and `C` inherit from a common base Class `A` (the 'Diamond Problem'), how is duplicate sub-object ambiguity cleanly resolved?",
+    "options": [
+      "By declaring `B` and `C` as `virtual` base inheritance from `A` (`class B : virtual public A`)",
+      "By deleting Class `A` at runtime",
+      "By using `goto` statements inside constructors",
+      "By replacing classes with `union`",
+      "C++ automatically forbids inheritance beyond 1 level"
+    ],
+    "correctIndex": 0,
+    "explanation": "Virtual inheritance ensures Class `D` contains only ONE shared single instance of common ancestor `A`."
+  },
+  {
+    "id": "m1-q30",
+    "marks": 2,
+    "section": "Sec B (2M) • IPv4 Subnetting",
+    "prompt": "A branch office is allocated the CIDR block `192.168.10.0/26`. How many USABLE host IPv4 addresses are available inside this subnet?",
+    "options": [
+      "30",
+      "62",
+      "64",
+      "126",
+      "254"
+    ],
+    "correctIndex": 1,
+    "explanation": "Host bits = 32 − 26 = 6. Total addresses = 2^6 = 64. Subtracting Network ID and Broadcast address gives 64 − 2 = 62 usable host IPs."
+  },
+  {
+    "id": "m1-q31",
+    "marks": 2,
+    "section": "Sec B (2M) • SQL Joins & Limits",
+    "prompt": "Table `Dept(dept_id)` has 3 rows `{10, 20, 30}` and Table `Emp(emp_id, dept_id)` has 2 rows `{(1, 10), (2, 40)}`. How many rows are returned by `SELECT * FROM Dept FULL OUTER JOIN Emp ON Dept.dept_id = Emp.dept_id`?",
+    "options": [
+      "1 row",
+      "2 rows",
+      "3 rows",
+      "4 rows (matching 10, plus unmatched 20 & 30 from Dept, plus unmatched 40 from Emp with NULLs)",
+      "6 rows"
+    ],
+    "correctIndex": 3,
+    "explanation": "FULL OUTER JOIN preserves all matched rows (dept 10) PLUS all unmatched rows from BOTH left (20, 30) and right (40) padded with NULLs => 4 rows."
+  },
+  {
+    "id": "m1-q32",
+    "marks": 2,
+    "section": "Sec B (2M) • Software Engineering (CFG)",
+    "prompt": "A single-module Control Flow Graph (CFG) has `N = 10` nodes and `E = 14` directed edges. What is its McCabe Cyclomatic Complexity `V(G)`?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "8",
+      "12"
+    ],
+    "correctIndex": 2,
+    "explanation": "McCabe's formula: V(G) = E − N + 2P = 14 − 10 + 2(1) = 6 linearly independent basis paths."
+  },
+  {
+    "id": "m1-q33",
+    "marks": 2,
+    "section": "Sec B (2M) • OS Concurrency",
+    "prompt": "In multithreaded Operating Systems, variables accessed and modified concurrently inside a Critical Section by multiple threads MUST reside in which shared scope (requiring Mutex/Semaphore synchronization to avoid Race Conditions)?",
+    "options": [
+      "Thread-private stack local variables only",
+      "Global / Heap shared variables (or shared static variables)",
+      "CPU Instruction Register only",
+      "Read-only ROM constants",
+      "Private L1 instruction cache"
+    ],
+    "correctIndex": 1,
+    "explanation": "Each thread gets its own private stack for local variables; Race Conditions in a Critical Section happen on shared Global/Heap/Static memory."
+  },
+  {
+    "id": "m1-q34",
+    "marks": 2,
+    "section": "Sec B (2M) • Software Estimation (FPA)",
+    "prompt": "A software project has Unadjusted Function Points `UFP = 400`, and the sum of its 14 General System Characteristics is `ΣFi = 35`. Using `VAF = 0.65 + 0.01 × ΣFi`, what is the final Function Point (`FP`) count?",
+    "options": [
+      "365.0",
+      "400.0",
+      "435.0",
+      "465.0",
+      "540.0"
+    ],
+    "correctIndex": 1,
+    "explanation": "VAF = 0.65 + 0.01(35) = 0.65 + 0.35 = 1.00. Therefore FP = UFP × VAF = 400 × 1.00 = 400.0."
+  },
+  {
+    "id": "m1-q35",
+    "marks": 2,
+    "section": "Sec B (2M) • Cyber Security (PHP/Web)",
+    "prompt": "A vulnerable PHP endpoint executes `include($_GET['page']);` without sanitizing user input, allowing an attacker to request `?page=../../../../etc/passwd` and read sensitive server files. What is this attack called?",
+    "options": [
+      "Directory (Path) Traversal / Local File Inclusion (LFI)",
+      "Cross-Site Request Forgery (CSRF)",
+      "ARP Cache Poisoning",
+      "DNS Amplification",
+      "SYN Flood"
+    ],
+    "correctIndex": 0,
+    "explanation": "Using `../` dot-dot-slash sequences to escape the web root and access arbitrary OS files is Directory (Path) Traversal / LFI."
+  },
+  {
+    "id": "m1-q36",
+    "marks": 2,
+    "section": "Sec B (2M) • ML Evaluation Metrics",
+    "prompt": "A binary classifier evaluated on 1,000 imbalanced loan records yields `TP = 40, FP = 10, FN = 10, TN = 940`. What is its F1-Score?",
+    "options": [
+      "0.40",
+      "0.60",
+      "0.80",
+      "0.94",
+      "0.98"
+    ],
+    "correctIndex": 2,
+    "explanation": "Precision = 40/(40+10) = 0.80; Recall = 40/(40+10) = 0.80; F1 = 2(0.80×0.80)/(0.80+0.80) = 0.80."
+  },
+  {
+    "id": "m1-q37",
+    "marks": 2,
+    "section": "Sec B (2M) • Data Warehousing (OLAP)",
+    "prompt": "An enterprise Data Cube has 4 dimensions `(Branch, Product, Customer_Type, Year)` with NO concept hierarchies. How many distinct cuboids are generated by `GROUP BY CUBE(Branch, Product, Customer_Type, Year)` vs `GROUP BY ROLLUP(Branch, Product, Customer_Type, Year)` respectively?",
+    "options": [
+      "CUBE: 4; ROLLUP: 16",
+      "CUBE: 16; ROLLUP: 5",
+      "CUBE: 8; ROLLUP: 4",
+      "CUBE: 16; ROLLUP: 16",
+      "CUBE: 24; ROLLUP: 5"
+    ],
+    "correctIndex": 1,
+    "explanation": "CUBE generates 2^n = 2^4 = 16 cuboids; ROLLUP generates (n + 1) = 4 + 1 = 5 hierarchical prefix groupings."
+  },
+  {
+    "id": "m1-q38",
+    "marks": 2,
+    "section": "Sec B (2M) • Software Reliability",
+    "prompt": "A payment gateway cluster has a Mean Time To Failure (MTTF) of 475 hours and a Mean Time To Repair (MTTR) of 25 hours. What are its MTBF and Steady-State Availability?",
+    "options": [
+      "MTBF = 450 h, Availability = 90%",
+      "MTBF = 500 h, Availability = 95%",
+      "MTBF = 500 h, Availability = 90%",
+      "MTBF = 475 h, Availability = 95%",
+      "MTBF = 525 h, Availability = 98%"
+    ],
+    "correctIndex": 1,
+    "explanation": "MTBF = MTTF + MTTR = 475 + 25 = 500 h. Availability = MTTF / MTBF = 475 / 500 = 0.95 = 95%."
+  },
+  {
+    "id": "m1-q39",
+    "marks": 2,
+    "section": "Sec B (2M) • Networking (DNS & NTP)",
+    "prompt": "Which statement correctly describes the transport protocols used by DNS and the core purpose of NTP?",
+    "options": [
+      "DNS uses ONLY TCP; NTP transfers emails",
+      "DNS uses BOTH UDP (standard queries) and TCP (zone transfers / large responses >512B); NTP synchronizes system clocks across networked servers",
+      "DNS uses ICMP; NTP encrypts Wi-Fi",
+      "DNS uses ONLY UDP; NTP assigns IP addresses",
+      "Both DNS and NTP run strictly at Layer 2"
+    ],
+    "correctIndex": 1,
+    "explanation": "DNS uses UDP port 53 for fast lookups and TCP port 53 for AXFR zone transfers & large DNSSEC responses; NTP (UDP 123) keeps distributed logs/certificates time-synchronized."
+  },
+  {
+    "id": "m1-q40",
+    "marks": 2,
+    "section": "Sec B (2M) • OS Virtual Memory",
+    "prompt": "A system uses 32-bit virtual addresses and a page size of 4 KB (`2^12` bytes). How many bits are used for the Virtual Page Number (VPN), and what is the maximum number of pages in a process's virtual address space?",
+    "options": [
+      "12 bits; 2^12 pages",
+      "20 bits; 2^20 pages (1 Million pages)",
+      "16 bits; 2^16 pages",
+      "24 bits; 2^24 pages",
+      "32 bits; 2^32 pages"
+    ],
+    "correctIndex": 1,
+    "explanation": "Page offset = log2(4 KB) = 12 bits. Remaining VPN bits = 32 − 12 = 20 bits => maximum 2^20 virtual pages."
+  },
+  {
+    "id": "m1-q41",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 1: Banking API & K8s",
+    "prompt": "[PASSAGE 1 — Banking API & Cloud Migration]\nA national development bank is migrating its legacy monolithic MSME Loan Portal into Spring Boot microservices deployed on Linux Kubernetes nodes behind a central API Gateway. Partner NBFCs invoke `POST /api/v1/disbursements` over HTTPS, protected by OAuth 2.0, OIDC, mTLS, and a Redis-backed rate limiter.\n\nQ41. To protect the disbursement API from traffic bursts, the API Gateway initially uses a Fixed Window Counter (100 req/min). What HTTP status code must it return when a partner exceeds the quota, and what edge-case flaw does Fixed Window suffer from?",
+    "options": [
+      "HTTP 404; deletes Redis keys randomly",
+      "HTTP 429 Too Many Requests; Boundary Burst Spike (up to 2× limit across window reset edges)",
+      "HTTP 502 Bad Gateway; blocks all GET calls",
+      "HTTP 201 Created; doubles database rows",
+      "HTTP 304 Not Modified; disables TLS"
+    ],
+    "correctIndex": 1,
+    "explanation": "RFC 6585 mandates HTTP 429 for rate limiting; Fixed Window can let 100 requests in at 00:59 and 100 at 01:01 (200 in 2 seconds)."
+  },
+  {
+    "id": "m1-q42",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 1: Banking API & K8s",
+    "prompt": "[PASSAGE 1 — Banking API & Cloud Migration]\nQ42. Because `POST /api/v1/disbursements` is NOT natively idempotent, what API design pattern MUST the bank enforce so that a partner's automated retry after a network timeout never disburses the same loan TWICE?",
+    "options": [
+      "Require a client-generated unique `Idempotency-Key` header (UUID) cached on the server so retries return the original stored outcome",
+      "Switch the endpoint to `GET /disburse`",
+      "Disable TCP acknowledgments",
+      "Return HTTP 500 on every call",
+      "Remove OAuth 2.0 authentication"
+    ],
+    "correctIndex": 0,
+    "explanation": "Idempotency-Key deduplication is mandatory in financial payment/disbursement POST APIs."
+  },
+  {
+    "id": "m1-q43",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 1: Banking API & K8s",
+    "prompt": "[PASSAGE 1 — Banking API & Cloud Migration]\nQ43. During a security audit, a partner authenticated via OAuth 2.0 successfully views ANOTHER NBFC's loan status simply by changing `/loans/9001` to `/loans/9002`. Which #1 OWASP API Security Top 10 vulnerability is this?",
+    "options": [
+      "Cross-Site Scripting (XSS)",
+      "Broken Object Level Authorization (BOLA / IDOR)",
+      "DNS Cache Poisoning",
+      "Buffer Underflow",
+      "Clickjacking"
+    ],
+    "correctIndex": 1,
+    "explanation": "OWASP API1:2023 (BOLA/IDOR) occurs when an API fails to verify object ownership for the authenticated caller on the server."
+  },
+  {
+    "id": "m1-q44",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 1: Banking API & K8s",
+    "prompt": "[PASSAGE 1 — Banking API & Cloud Migration]\nQ44. On financial year-end (March 31), loan API traffic jumps 8×. Which Kubernetes component automatically increases Spring Boot Pod replicas based on CPU/RPS load, and how does Kubernetes handle Load Balancing?",
+    "options": [
+      "HPA (Horizontal Pod Autoscaler); supports BOTH Internal load balancing (`ClusterIP` Service) and External load balancing (`LoadBalancer` / L7 `Ingress`)",
+      "DNS only; supports strictly internal load balancing",
+      "Manual SSH only; supports strictly external load balancing",
+      "BIOS Firmware; disables Pod scaling",
+      "SMTP Relay; uses Token Ring"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kubernetes scales Pods via HPA (and nodes via Cluster Autoscaler) and balances both east-west (`ClusterIP`) and north-south (`LoadBalancer`/`Ingress`) traffic."
+  },
+  {
+    "id": "m1-q45",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 1: Banking API & K8s",
+    "prompt": "[PASSAGE 1 — Banking API & Cloud Migration]\nQ45. Why did the bank's architecture board mandate Mutual TLS (mTLS) in addition to OAuth 2.0 / OIDC for partner NBFC connections?",
+    "options": [
+      "mTLS requires BOTH the bank server AND the partner client to present and verify X.509 certificates during the TLS handshake, preventing stolen bearer-token replay",
+      "mTLS disables HTTPS encryption for speed",
+      "OAuth 2.0 cannot run over TCP",
+      "mTLS replaces SQL primary keys",
+      "mTLS compresses JSON into BMP"
+    ],
+    "correctIndex": 0,
+    "explanation": "Certificate-bound mTLS cryptographically authenticates the calling partner machine itself, blocking stolen-token abuse."
+  },
+  {
+    "id": "m1-q46",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 2: IoT, Edge & Big Data",
+    "prompt": "[PASSAGE 2 — Smart Warehouse IoT & Real-Time Analytics]\nAn MSME cold-chain logistics network financed by the bank deploys 10,000 temperature/humidity IoT sensors across refrigerated warehouses. Local gateways run Edge Computing filters before streaming alerts via MQTT into Apache Kafka, Spark MLlib fraud/anomaly pipelines, and a cloud Data Lakehouse with OLAP dashboards.\n\nQ46. Why does the logistics network run anomaly-threshold filtering on local Edge gateways BEFORE uploading telemetry to the cloud?",
+    "options": [
+      "Edge Computing delivers millisecond local alarm latency, cuts cloud WAN bandwidth costs, preserves offline resilience during internet outages, and keeps sensitive raw video/data local",
+      "Cloud servers cannot store temperature numbers",
+      "Edge Computing intentionally increases latency to 5 minutes",
+      "IoT sensors cannot use electricity without cloud GPUs",
+      "Edge Computing disables all encryption"
+    ],
+    "correctIndex": 0,
+    "explanation": "Core benefits of Edge Computing in IoT: ultra-low latency, reduced WAN bandwidth/cost, offline autonomy, and local privacy."
+  },
+  {
+    "id": "m1-q47",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 2: IoT, Edge & Big Data",
+    "prompt": "[PASSAGE 2 — Smart Warehouse IoT & Real-Time Analytics]\nQ47. For critical 'Freezer Temperature Breach' alerts published over MQTT (TCP), which MQTT Quality of Service level guarantees EXACTLY-ONCE delivery with zero duplicate emergency dispatches?",
+    "options": [
+      "QoS 0",
+      "QoS 1",
+      "QoS 2",
+      "QoS 4",
+      "UDP Best-Effort"
+    ],
+    "correctIndex": 2,
+    "explanation": "MQTT QoS 0 = at most once; QoS 1 = at least once; QoS 2 = exactly once (4-step handshake)."
+  },
+  {
+    "id": "m1-q48",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 2: IoT, Edge & Big Data",
+    "prompt": "[PASSAGE 2 — Smart Warehouse IoT & Real-Time Analytics]\nQ48. Inside the Spark pipeline, why is Apache Parquet chosen over raw JSON for storing 5 years of historical sensor telemetry in the Data Lakehouse?",
+    "options": [
+      "Parquet is a columnar storage format enabling column pruning, min/max zone-map skipping, and superior compression for fast analytical scans",
+      "Parquet is an uncompressed plain-text format",
+      "JSON cannot represent timestamps",
+      "Parquet disables Spark SQL",
+      "Parquet runs only on 32-bit Windows"
+    ],
+    "correctIndex": 0,
+    "explanation": "Columnar Parquet/ORC dramatically slash I/O and cloud scan costs on analytical OLAP workloads."
+  },
+  {
+    "id": "m1-q49",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 2: IoT, Edge & Big Data",
+    "prompt": "[PASSAGE 2 — Smart Warehouse IoT & Real-Time Analytics]\nQ49. Equipment compressor failures occur in only 0.5% of hourly readings. Which evaluation metric AND which deep-learning architecture are MOST appropriate for modeling sequential sensor time-series failures?",
+    "options": [
+      "Plain Accuracy + Single-Layer Perceptron",
+      "F1-Score (or PR-AUC) + Recurrent Neural Network (RNN / LSTM)",
+      "R² + Apriori",
+      "Silhouette Score + k-Means",
+      "BLEU Score + Naive Bayes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Imbalanced rare events require F1-Score/PR-AUC (not plain accuracy), and sequential time-series patterns are modeled by RNN/LSTM architectures."
+  },
+  {
+    "id": "m1-q50",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 2: IoT, Edge & Big Data",
+    "prompt": "[PASSAGE 2 — Smart Warehouse IoT & Real-Time Analytics]\nQ50. On the executive OLAP dashboard, the VP aggregates hourly warehouse spoilage metrics upward into State-level quarterly summaries (`Warehouse -> City -> State`) and then swaps Rows (`State`) with Columns (`Quarter`). Which two OLAP operations were performed?",
+    "options": [
+      "Drill-down followed by Slice",
+      "Roll-up followed by Pivot",
+      "Dice followed by Normalization",
+      "Slice followed by Sharding",
+      "Pivot followed by Drill-down"
+    ],
+    "correctIndex": 1,
+    "explanation": "Climbing up a concept hierarchy = Roll-up; rotating rows and columns = Pivot."
+  }
+]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIDBI Grade A/B (IT Stream) 2026 — Exam-Grade Study &amp; CBT Mock Portal</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    :root {
+      --portal-navy: #0f172a;
+      --portal-blue: #1d4ed8;
+      --portal-blue-soft: #eff6ff;
+      --portal-emerald: #059669;
+    }
+    .cmd-hero {
+      background: linear-gradient(135deg, #0b132b 0%, #172554 52%, #1d4ed8 100%);
+      color: #fff; border-radius: 18px; padding: 1.85rem 2.1rem; margin-bottom: 1.5rem;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18);
+    }
+    .cmd-hero-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1.25rem;
+    }
+    .cmd-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #a7f3d0; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em;
+      text-transform: uppercase; padding: 0.28rem 0.75rem; border-radius: 999px; margin-bottom: 0.65rem;
+    }
+    .cmd-hero h1 { margin: 0 0 0.45rem; font-size: 1.9rem; color: #fff; line-height: 1.2; }
+    .cmd-hero p { margin: 0; color: #dbeafe; max-width: 700px; font-size: 0.96rem; line-height: 1.55; }
+    .cmd-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.15rem; }
+    .btn-hero-primary {
+      background: #10b981; color: #052e16 !important; font-weight: 800; padding: 0.65rem 1.15rem;
+      border-radius: 9px; text-decoration: none; font-size: 0.9rem; box-shadow: 0 4px 12px rgba(16,185,129,0.3);
+    }
+    .btn-hero-primary:hover { background: #34d399; }
+    .btn-hero-ghost {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.28); color: #fff !important;
+      font-weight: 700; padding: 0.65rem 1.05rem; border-radius: 9px; text-decoration: none; font-size: 0.9rem;
+    }
+    .btn-hero-ghost:hover { background: rgba(255,255,255,0.22); }
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 0.75rem; margin-top: 1.35rem;
+    }
+    .kpi-box {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 10px; padding: 0.75rem 0.95rem;
+    }
+    .kpi-box strong { display: block; font-size: 1.22rem; color: #fff; }
+    .kpi-box span { font-size: 0.78rem; color: #cbd5e1; }
+    .progress-bar-card {
+      background: var(--surface, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px;
+      padding: 1rem 1.25rem; margin-bottom: 1.65rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem;
+    }
+    .progress-track { flex: 1; min-width: 200px; height: 11px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #1d4ed8, #10b981); width: 0%; transition: width 0.25s ease; }
+    .section-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 0.75rem;
+      margin: 2rem 0 1rem; padding-bottom: 0.55rem; border-bottom: 2px solid var(--border, #e2e8f0);
+    }
+    .section-head h2 { margin: 0; font-size: 1.38rem; }
+    .section-head p { margin: 0.2rem 0 0; font-size: 0.88rem; color: var(--text-muted, #475569); }
+    .sub-label {
+      font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--primary, #1d4ed8); margin: 1.1rem 0 0.65rem;
+    }
+    .p1-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem; margin-bottom: 1.25rem; }
+    .p1-card {
+      background: var(--surface, #fff); border: 1px solid var(--border, #cbd5e1); border-left: 4px solid #1d4ed8;
+      border-radius: 11px; padding: 1rem 1.1rem; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .p1-card h4 { margin: 0.35rem 0 0.35rem; font-size: 1rem; }
+    .p1-card p { margin: 0 0 0.75rem; font-size: 0.85rem; color: var(--text-muted, #475569); line-height: 1.48; }
+    .notes-toolbar {
+      display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; justify-content: space-between; margin-bottom: 0.95rem;
+    }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .c-pill {
+      border: 1px solid var(--border, #cbd5e1); background: var(--surface, #fff); color: var(--text, #0f172a);
+      padding: 0.38rem 0.8rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .c-pill.active, .c-pill:hover { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    .notes-search {
+      padding: 0.45rem 0.85rem; border-radius: 8px; border: 1px solid var(--border, #cbd5e1);
+      background: var(--surface, #fff); color: var(--text, #0f172a); font-size: 0.86rem; min-width: 230px;
+    }
+    .notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 0.85rem; }
+    .note-card {
+      background: var(--surface, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 11px;
+      padding: 0.95rem 1.05rem; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .note-card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.45rem; }
+    .note-code { font-size: 0.72rem; font-weight: 800; padding: 0.18rem 0.5rem; border-radius: 5px; text-transform: uppercase; }
+    .note-code.cluster1 { background: #dbeafe; color: #1e40af; }
+    .note-code.cluster2 { background: #dcfce7; color: #166534; }
+    .note-code.cluster3 { background: #fef3c7; color: #92400e; }
+    .note-code.cluster4 { background: #ede9fe; color: #5b21b6; }
+    .done-toggle { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.78rem; color: var(--text-muted, #475569); cursor: pointer; }
+    .note-card h4 { margin: 0 0 0.3rem; font-size: 0.96rem; }
+    .note-card p { margin: 0 0 0.75rem; font-size: 0.82rem; color: var(--text-muted, #475569); line-height: 1.45; }
+    .note-open-btn {
+      display: inline-block; text-decoration: none; font-weight: 700; font-size: 0.83rem;
+      color: #1d4ed8; padding: 0.4rem 0;
+    }
+    .note-open-btn:hover { text-decoration: underline; }
+    .mocks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.9rem; }
+    .mock-tile {
+      background: var(--surface, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px;
+      padding: 1rem 1.15rem; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .mock-tile h4 { margin: 0.3rem 0 0.35rem; font-size: 0.98rem; }
+    .mock-tile p { margin: 0 0 0.75rem; font-size: 0.83rem; color: var(--text-muted, #475569); line-height: 1.45; }
+    .mock-btn {
+      display: inline-flex; align-items: center; justify-content: center; background: #1d4ed8; color: #fff !important;
+      text-decoration: none; font-weight: 700; font-size: 0.85rem; padding: 0.52rem 0.9rem; border-radius: 8px;
+    }
+    .mock-btn:hover { background: #1e40af; }
+    .rev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 0.9rem; }
+    .rev-card {
+      background: var(--surface, #fff); border: 1px solid var(--border, #e2e8f0); border-top: 3px solid #059669;
+      border-radius: 11px; padding: 1rem 1.15rem; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .rev-card h4 { margin: 0.25rem 0 0.35rem; font-size: 0.98rem; }
+    .rev-card p { margin: 0 0 0.8rem; font-size: 0.83rem; color: var(--text-muted, #475569); line-height: 1.45; }
+    .rev-btn {
+      display: inline-flex; align-items: center; justify-content: center; background: #059669; color: #fff !important;
+      text-decoration: none; font-weight: 700; font-size: 0.85rem; padding: 0.5rem 0.9rem; border-radius: 8px;
+    }
+    .rev-btn:hover { background: #047857; }
+    .desc-banner {
+      background: var(--surface, #fff); border: 1px solid var(--border, #e2e8f0); border-left: 5px solid #7c3aed;
+      border-radius: 12px; padding: 1.25rem 1.45rem; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 1rem; margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html" class="active">Dashboard</a></li>
+          <li><a href="#notes-hub">Study Notes</a></li>
+          <li><a href="mocks/index.html">Mock Exam Center</a></li>
+          <li><a href="revision/master-revision-hub.html">Revision Hub</a></li>
+          <li><a href="descriptive/practice-lab.html">Descriptive Lab</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle Dark Mode">🌓</button>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="max-width: 1260px; padding-top: 1.3rem; padding-bottom: 3rem;">
+    <!-- HERO COMMAND STRIP -->
+    <section class="cmd-hero">
+      <div class="cmd-hero-top">
+        <div>
+          <span class="cmd-badge">● 100% Live Portal • Zero Pending Modules</span>
+          <h1>SIDBI Grade A/B (IT Stream) 2026 Command Center</h1>
+          <p>Complete Phase I &amp; Phase II preparation platform: unified Study Notes (4 Phase I + 25 IT Chapters), Real IBPS/TCS iON CBT Mock Exam Center (11 Live Mocks • 490 Qs), 26-Subject Tabbed Revision Hub + 5 Rapid Cheatsheets, and 20-Question Descriptive Lab.</p>
+          <div class="cmd-actions">
+            <a class="btn-hero-primary" href="mocks/index.html">🎯 Open CBT Mock Exam Center (11 Live)</a>
+            <a class="btn-hero-ghost" href="mocks/phase1-full-mock-01.html">⚡ Launch Phase I Mock 01</a>
+            <a class="btn-hero-ghost" href="revision/master-revision-hub.html">📚 26-Tab Master Revision Hub</a>
+          </div>
+        </div>
+      </div>
+      <div class="kpi-strip">
+        <div class="kpi-box"><strong>29 Study Modules</strong><span>4 Phase I + 25 IT Chapters</span></div>
+        <div class="kpi-box"><strong>11 Live CBT Mocks</strong><span>490 Exam-Calibrated Qs</span></div>
+        <div class="kpi-box"><strong>1,455+ Practice PYQs</strong><span>Embedded in Notes + GA</span></div>
+        <div class="kpi-box"><strong>6 Revision Sheets</strong><span>26-Tab Hub + 5 Cheatsheets</span></div>
+        <div class="kpi-box"><strong>20 Descriptive Prompts</strong><span>Paper II &amp; Paper III Lab</span></div>
+      </div>
+    </section>
+
+    <!-- LIVE SYLLABUS PROGRESS -->
+    <section class="progress-bar-card" aria-label="Syllabus Mastery Tracker">
+      <div>
+        <strong style="font-size: 0.96rem;">📈 25-Chapter IT Syllabus Mastery</strong>
+        <div style="font-size: 0.82rem; color: var(--text-muted, #475569);" id="progress-label">0 / 25 chapters marked complete (saved in browser)</div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 1: UNIFIED STUDY NOTES (Phase I + All 25 IT Chapters)    -->
+    <!-- ================================================================ -->
+    <section id="notes-hub">
+      <div class="section-head">
+        <div>
+          <h2>📖 Unified Study Notes Library</h2>
+          <p>All Phase I Screening modules and all 25 Phase II Paper III IT chapters organized together in one clean workspace.</p>
+        </div>
+      </div>
+
+      <div class="sub-label">Phase I Screening &amp; Paper II Foundation (4 Complete Modules)</div>
+      <div class="p1-grid">
+        <article class="p1-card">
+          <div>
+            <span class="note-code cluster1">Phase I • Module 1 (Upgraded)</span>
+            <h4>GA, SIDBI/MSME Schemes, RBI &amp; Banking Economy</h4>
+            <p>Budget 2025-26 MSME limits, GST Sahay, UAP, CGTMSE, TReDS, RBI MPC/LAF, Basel III, Digital Payments, 5 AIFIs, CERT-In/DPDP + <strong>55 CBT MCQs</strong>.</p>
+          </div>
+          <a class="note-open-btn" href="phase1/p1-m1-ga-sidbi-msme.html">Open Upgraded GA Notes &amp; 55 MCQs →</a>
+        </article>
+        <article class="p1-card">
+          <div>
+            <span class="note-code cluster1">Phase I • Module 2</span>
+            <h4>Quantitative Aptitude &amp; Data Interpretation</h4>
+            <p>Number series, quadratic equations, percentage/SI-CI/ratio shortcuts, time &amp; work, probability &amp; exam-grade DI sets.</p>
+          </div>
+          <a class="note-open-btn" href="phase1/p1-m2-quant-di.html">Open Quant &amp; DI Notes →</a>
+        </article>
+        <article class="p1-card">
+          <div>
+            <span class="note-code cluster1">Phase I • Module 3</span>
+            <h4>Reasoning Ability &amp; Puzzles</h4>
+            <p>Syllogisms (Only a Few), coded inequalities, linear/circular seating, floor/box puzzles, blood relations &amp; data sufficiency.</p>
+          </div>
+          <a class="note-open-btn" href="phase1/p1-m3-reasoning.html">Open Reasoning Notes →</a>
+        </article>
+        <article class="p1-card">
+          <div>
+            <span class="note-code cluster1">Phase I &amp; Paper II • Module 4</span>
+            <h4>English Language &amp; Descriptive Blueprint</h4>
+            <p>Reading comprehension, error spotting rules, para-jumbles, vocabulary, plus Paper II Essay, Precis &amp; Business Letter templates.</p>
+          </div>
+          <a class="note-open-btn" href="phase1/p1-m4-english-paper2.html">Open English &amp; Paper II Notes →</a>
+        </article>
+      </div>
+
+      <div class="sub-label">Phase II Paper III — All 25 IT Chapters (Clusters 1 to 4 • 1,400 Embedded PYQs)</div>
+      <div class="notes-toolbar">
+        <div class="pill-group" role="group" aria-label="Filter IT chapters by cluster">
+          <button type="button" class="c-pill active" data-cl="all">All 25 Chapters</button>
+          <button type="button" class="c-pill" data-cl="Cluster 1">Cluster 1 (Ch 01–07)</button>
+          <button type="button" class="c-pill" data-cl="Cluster 2">Cluster 2 (Ch 08–11)</button>
+          <button type="button" class="c-pill" data-cl="Cluster 3">Cluster 3 (Ch 12–16)</button>
+          <button type="button" class="c-pill" data-cl="Cluster 4">Cluster 4 (Ch 17–25)</button>
+        </div>
+        <input type="search" id="notes-search" class="notes-search" placeholder="Search 25 IT chapters (e.g. SQL, OS, NLP)..." aria-label="Search IT chapters">
+      </div>
+
+      <div class="notes-grid" id="notes-grid">
+
+        <article class="note-card" data-cluster="Cluster 1" data-search="01 introduction to software & systems os layers, compilers, interpreters, firmware & system software cluster 1">
+          <div class="note-card-top">
+            <span class="note-code cluster1">CH 01 • Cluster 1</span>
+            <label class="done-toggle" title="Mark chapter revised">
+              <input type="checkbox" class="syllabus-check" data-id="ch01"> <span>Done</span>
+            </label>
+          </div>
+          <h4>Introduction to Software & Systems</h4>
+          <p>OS layers, compilers, interpreters, firmware & system software</p>
+          <a class="note-open-btn" href="notes/cluster1-ch01-intro-software.html">Open Study Notes &amp; PYQs →</a>
+        </article>
+        <article class="note-card" data-cluster="Cluster 1" data-search="02 computer fundamentals number systems, 2's complement, logic gates, memory hierarchy cluster 1">
+          <div class="note-card-top">
+            <span class="note-code cluster1">CH 02 • Cluster 1</span>
+            <label class="done-toggle" title="Mark chapter revised">
+              <input type="checkbox" class="syllabus-check" data-id="ch02"> <span>Done</span>
+            </label>
+          </div>
+          <h4>Computer Fundamentals</h4>
+          <p>Number systems, 2's complement, logic gates, memory hierarchy</p>
+          <a class="note-open-btn" href="notes/cluster1-ch02-computer-fundamentals.html">Open Study Notes &amp; PYQs →</a>
+        </article>
+        <article class="note-card" data-cluster="Cluster 1" data-search="03 data structures arrays, stacks, queues, trees, bst/avl, heaps, hashing & graphs cluster 1">
+          <div class="note-card-top">
+            <span class="note-code cluster1">CH 03 • Cluster 1</span>
+            <label class="done-toggle" title="Mark chapter revised">
+              <input type="checkbox" class="syllabus-check" data-id="ch03"> <span>Done</span>
+            </label>
+          </div>
+          <h4>Data Structures</h4>
+          <p>Arrays, stacks, queues, trees, BST/AVL, heaps, hashing & graphs</p>
+          <a class="note-open-btn" href="notes/cluster1-ch03-data-structures.html">Open Study Notes &amp; PYQs →</a>
+        </article>
+        <article class="note-card" data-cluster="Cluster 1" data-search="04 programming languages c, c++, java, python paradigms, pointers, memory & execution cluster 1">
+          <div class="note-card-top">
+            <span class="note-code cluster1">CH 04 • Cluster 1</span>
+            <label class="done-toggle" title="Mark chapter revised">
+              <input type="checkbox" class="syllabus-check" data-id="ch04"> <span>Done</span>
+            </label>
+          </div>
+          <h4>Programming Languages</h4>
+          <p>C, C++, Java, Python paradigms, pointers, memory & execution</p>
+          <a class="note-open-btn" href="notes/cluster1-ch04-programming-languages.html">Open Study Notes &amp; PYQs →</a>
+        </article>
+        <article class="note-card" data-cluster="Cluster 1" data-search="05 object-oriented programming (oops) encapsulation, inheritance, polymorphism, virtual functions & solid cluster 1">
+          <div class="note-card-top">
+            <span class="note-code cluster1">CH 05 • Cluster 1</span>
+            <label class="done-toggle" title="Mark chapter revised">
+              <input type="checkbox" class="syllabus-check" data-id="ch05"> <span>Done</span>
+            </label>
+          </div>
+          <h4>Object-Oriented Programming (OOPs)</h4>
+          <p>Encapsulation, inheritance, polymorphism, virtual functions & SOLID</p>
+          <a class="note-open-btn" href="notes/cluster1-ch05-oops.html">Open Study Notes &amp; PYQs →</a>
+        </article>
+        <article class="note-card" data-cluster="Cluster 1" data-search="06 design & analysis of algorithms (daa) master theorem, sorting, greedy, dp, shortest paths, mst & np cluster 1">
+          <div class="note-card-top">
+            <span class="note-code cluster1">CH 06 • Cluster 1</span>
+            <label class="done-toggle" title="Mark chapter revised">
+              <input type="checkbox" class="syllabus-check" data-id="ch06"> <span>Done</span>
+            </label>
+          </div>
+          <h4>Design & Analysis of Algorithms (DAA)</h4>
+          <p>Master theorem, sorting, Greedy, DP, shortest paths, MST & NP</p>
+          <a class="note-open-btn" href="notes/cluster1-ch06-daa.html">Open Study Notes &amp; PYQs →</a>
+        </article>
+        <article class="note-card" data-cluster="Cluster 1" data-search="07 operating systems cpu scheduling, deadlocks, paging, virtual memory & disk scheduling cluster 1">
+          <div class="note-card-top">
+            <span class="note-code cluster1">CH 07 • Cluster 1</span>
+            <label class="done-toggle" title="Mark chapter revised">
+              <input type="checkbox" class="syllabus-check" data-id="ch07"> <span>Done</span>
+            </label>
+          </div>
+          <h4>Operating Systems</h4>
+          <p>CPU scheduling, deadlocks, paging, virtual memory & disk scheduling</p>
+          <a class="note-open-btn" href="notes/cluster1-ch07-operating-systems.html">Open Study Notes &amp; PYQs →</a>
+        </article>
+        <article class="note-card" data-cluster="Cluster 2" data-search="08 dbms, rdbms & sql normalization (1nf–bcnf), sql queries, acid, 2pl & b+ trees cluster 2">
+          <div class="note-card-top">
+            <span class="note-code cluster2">CH 08 • Cluster 2</span>
+            <label class="done-toggle" title="Mark chapter revised">
+              <input type="checkbox" class="syllabus-check" data-id="ch08"> <span>Done</span>
+            </label>
+          </div>
+          <h4>DBMS, RDBMS & SQL</h4>
+          <p>Normalization (1NF–BCNF), SQL queries, ACID, 2PL & B+ Trees</p>
+          <a class="note-open-btn" href="notes/cluster2-ch08-dbms-rdbms.html">Open Study Notes &amp; PYQs →</a>
+        </article>
+        <article class="note-card" data-cluster="Cluster 2" data-search="09 computer networking osi/tcp-ip, subnetting/cidr, tcp handshake, ospf, bgp & ports cluster 2">
+          <div class="note-card-top">
+            <span class="note-code cluster2">CH 09 • Cluster 2</span>
+            <label class="done-toggle" title="Mark chapter revised">
+              <input type="checkbox" class="syllabus-check" data-id="ch09"> <span>Done</span>
+            </label>
+          </div>
+          <h4>Computer Networking</h4>
+          <p>OSI/TCP-IP, subnetting/CIDR, TCP handshake, OSPF, BGP & ports</p>
+          <a class="note-open-btn" href="notes/cluster2-ch09-networking.html">Open Study Notes &amp; PYQs →</a>
+        </article>
+        <article class="note-card" data-cluster="Cluster 2" data-search="10 computer architecture pipelining, hazards, cache mapping, addressing modes, dma & raid cluster 2">
+          <div class="note-card-top">
+            <span class="note-code cluster2">CH 10 • Cluster 2</span>
+            <label class="done-toggle" title="Mark chapter revised">
+              <input type="checkbox" class="syllabus-check" data-id="ch10"> <span>Done</span>
+            </label>
+          </div>
+          <h4>Computer Architecture</h4>
+          <p>Pipelining, hazards, cache mapping, addressing modes, DMA & RAID</p>
+          <a class="note-open-btn" href="notes/cluster2-ch10-architecture.html">Open Study Notes &amp; PYQs →</a>
+        </article>
+        <article class="note-card" data-cluster="Cluster 2" data-search="11 cyber security & regulatory compliance pki/tls, owasp top 10, soc/siem, cert-in 2022 & dpdp act 2023 cluster 2">
+          <div class="note-card-top">
+            <span class="note-code cluster2">CH 11 • Cluster 2</span>
+            <label class="done-toggle" title="Mark chapter revised">
+              <input type="checkbox" class="syllabus-check" data-id="ch11"> <span>Done</span>
+            </label>
+          </div>
+          <h4>Cyber Security & Regulatory Compliance</h4>
+          <p>PKI/TLS, OWASP Top 10, SOC/SIEM, CERT-In 2022 & DPDP Act 2023</p>
+          <a class="note-open-btn" href="notes/cluster2-ch11-cyber-security.html">Open Study Notes &amp; PYQs →</a>
+        </article>
+        <article class="note-card" data-cluster="Cluster 3" data-search="12 system analysis & design (sad) dfds, context diagrams, telos feasibility, jad & decision tables cluster 3">
+          <div class="note-card-top">
+            <span class="note-code cluster3">CH 12 • Cluster 3</span>
+            <label class="done-toggle" title="Mark chapter revised">
+              <input type="checkbox" class="syllabus-check" data-id="ch12"> <span>Done</span>
+            </label>
+          </div>
+          <h4>System Analysis & Design (SAD)</h4>
+          <p>DFDs, context diagrams, TELOS feasibility, JAD & decision tables</p>
+          <a class="note-open-btn" href="notes/cluster3-ch12-sad.html">Open Study Notes &amp; PYQs →</a>
+        </article>
+        <article class="note-card" data-cluster="Cluster 3" data-search="13 software engineering & testing sdlc, agile/scrum, cocomo, cohesion/coupling, cyclomatic & testing cluster 3">
+          <div class="note-card-top">
+            <span class="note-code cluster3">CH 13 • Cluster 3</span>
+            <label class="done-toggle" title="Mark chapter revised">
+              <input type="checkbox" class="syllabus-check" data-id="ch13"> <span>Done</span>
+            </label>
+          </div>
+          <h4>Software Engineering & Testing</h4>
+          <p>SDLC, Agile/Scrum, COCOMO, cohesion/coupling, cyclomatic & testing</p>
+          <a class="note-open-btn" href="notes/cluster3-ch13-software-engineering.html">Open Study Notes &amp; PYQs →</a>
+        </article>
+        <article class="note-card" data-cluster="Cluster 3" data-search="14 management information systems (mis) tps, mis, dss, eis, erp/crm & balanced scorecard cluster 3">
+          <div class="note-card-top">
+            <span class="note-code cluster3">CH 14 • Cluster 3</span>
+            <label class="done-toggle" title="Mark chapter revised">
+              <input type="checkbox" class="syllabus-check" data-id="ch14"> <span>Done</span>
+            </label>
+          </div>
+          <h4>Management Information Systems (MIS)</h4>
+          <p>TPS, MIS, DSS, EIS, ERP/CRM & Balanced Scorecard</p>
+          <a class="note-open-btn" href="notes/cluster3-ch14-mis.html">Open Study Notes &amp; PYQs →</a>
+        </article>
+        <article class="note-card" data-cluster="Cluster 3" data-search="15 api usage & integration rest, http idempotency/status, oauth 2.0, jwt, graphql & grpc cluster 3">
+          <div class="note-card-top">
+            <span class="note-code cluster3">CH 15 • Cluster 3</span>
+            <label class="done-toggle" title="Mark chapter revised">
+              <input type="checkbox" class="syllabus-check" data-id="ch15"> <span>Done</span>
+            </label>
+          </div>
+          <h4>API Usage & Integration</h4>
+          <p>REST, HTTP idempotency/status, OAuth 2.0, JWT, GraphQL & gRPC</p>
+          <a class="note-open-btn" href="notes/cluster3-ch15-api-usage.html">Open Study Notes &amp; PYQs →</a>
+        </article>
+        <article class="note-card" data-cluster="Cluster 3" data-search="16 application development & devops mvc, docker/kubernetes, ci/cd, blue-green, git & design patterns cluster 3">
+          <div class="note-card-top">
+            <span class="note-code cluster3">CH 16 • Cluster 3</span>
+            <label class="done-toggle" title="Mark chapter revised">
+              <input type="checkbox" class="syllabus-check" data-id="ch16"> <span>Done</span>
+            </label>
+          </div>
+          <h4>Application Development & DevOps</h4>
+          <p>MVC, Docker/Kubernetes, CI/CD, Blue-Green, Git & design patterns</p>
+          <a class="note-open-btn" href="notes/cluster3-ch16-app-development.html">Open Study Notes &amp; PYQs →</a>
+        </article>
+        <article class="note-card" data-cluster="Cluster 4" data-search="17 artificial intelligence & machine learning bias-variance, l1/l2, trees, xgboost, svm, pca & f1/pr-auc cluster 4">
+          <div class="note-card-top">
+            <span class="note-code cluster4">CH 17 • Cluster 4</span>
+            <label class="done-toggle" title="Mark chapter revised">
+              <input type="checkbox" class="syllabus-check" data-id="ch17"> <span>Done</span>
+            </label>
+          </div>
+          <h4>Artificial Intelligence & Machine Learning</h4>
+          <p>Bias-variance, L1/L2, trees, XGBoost, SVM, PCA & F1/PR-AUC</p>
+          <a class="note-open-btn" href="notes/cluster4-ch17-ai-ml.html">Open Study Notes &amp; PYQs →</a>
+        </article>
+        <article class="note-card" data-cluster="Cluster 4" data-search="18 natural language processing (nlp) tf-idf, embeddings, ner, lemmatization & transformer self-attention cluster 4">
+          <div class="note-card-top">
+            <span class="note-code cluster4">CH 18 • Cluster 4</span>
+            <label class="done-toggle" title="Mark chapter revised">
+              <input type="checkbox" class="syllabus-check" data-id="ch18"> <span>Done</span>
+            </label>
+          </div>
+          <h4>Natural Language Processing (NLP)</h4>
+          <p>TF-IDF, embeddings, NER, lemmatization & Transformer self-attention</p>
+          <a class="note-open-btn" href="notes/cluster4-ch18-nlp.html">Open Study Notes &amp; PYQs →</a>
+        </article>
+        <article class="note-card" data-cluster="Cluster 4" data-search="19 big data ecosystems hdfs, mapreduce, apache spark dags, kafka & cap theorem cluster 4">
+          <div class="note-card-top">
+            <span class="note-code cluster4">CH 19 • Cluster 4</span>
+            <label class="done-toggle" title="Mark chapter revised">
+              <input type="checkbox" class="syllabus-check" data-id="ch19"> <span>Done</span>
+            </label>
+          </div>
+          <h4>Big Data Ecosystems</h4>
+          <p>HDFS, MapReduce, Apache Spark DAGs, Kafka & CAP theorem</p>
+          <a class="note-open-btn" href="notes/cluster4-ch19-big-data.html">Open Study Notes &amp; PYQs →</a>
+        </article>
+        <article class="note-card" data-cluster="Cluster 4" data-search="20 data modelling conceptual/logical/physical er models, weak entities & cardinality cluster 4">
+          <div class="note-card-top">
+            <span class="note-code cluster4">CH 20 • Cluster 4</span>
+            <label class="done-toggle" title="Mark chapter revised">
+              <input type="checkbox" class="syllabus-check" data-id="ch20"> <span>Done</span>
+            </label>
+          </div>
+          <h4>Data Modelling</h4>
+          <p>Conceptual/Logical/Physical ER models, weak entities & cardinality</p>
+          <a class="note-open-btn" href="notes/cluster4-ch20-data-modelling.html">Open Study Notes &amp; PYQs →</a>
+        </article>
+        <article class="note-card" data-cluster="Cluster 4" data-search="21 data visualisation chart selection, box/scatter plots, tufte data-ink & bi dashboards cluster 4">
+          <div class="note-card-top">
+            <span class="note-code cluster4">CH 21 • Cluster 4</span>
+            <label class="done-toggle" title="Mark chapter revised">
+              <input type="checkbox" class="syllabus-check" data-id="ch21"> <span>Done</span>
+            </label>
+          </div>
+          <h4>Data Visualisation</h4>
+          <p>Chart selection, Box/Scatter plots, Tufte Data-Ink & BI dashboards</p>
+          <a class="note-open-btn" href="notes/cluster4-ch21-data-visualisation.html">Open Study Notes &amp; PYQs →</a>
+        </article>
+        <article class="note-card" data-cluster="Cluster 4" data-search="22 data warehousing & olap inmon traits, star vs snowflake, scd type 1/2/3 & olap ops cluster 4">
+          <div class="note-card-top">
+            <span class="note-code cluster4">CH 22 • Cluster 4</span>
+            <label class="done-toggle" title="Mark chapter revised">
+              <input type="checkbox" class="syllabus-check" data-id="ch22"> <span>Done</span>
+            </label>
+          </div>
+          <h4>Data Warehousing & OLAP</h4>
+          <p>Inmon traits, Star vs Snowflake, SCD Type 1/2/3 & OLAP ops</p>
+          <a class="note-open-btn" href="notes/cluster4-ch22-data-warehousing.html">Open Study Notes &amp; PYQs →</a>
+        </article>
+        <article class="note-card" data-cluster="Cluster 4" data-search="23 statistical computing hypothesis tests, type i/ii errors, clt, poisson & correlation cluster 4">
+          <div class="note-card-top">
+            <span class="note-code cluster4">CH 23 • Cluster 4</span>
+            <label class="done-toggle" title="Mark chapter revised">
+              <input type="checkbox" class="syllabus-check" data-id="ch23"> <span>Done</span>
+            </label>
+          </div>
+          <h4>Statistical Computing</h4>
+          <p>Hypothesis tests, Type I/II errors, CLT, Poisson & correlation</p>
+          <a class="note-open-btn" href="notes/cluster4-ch23-statistical-computing.html">Open Study Notes &amp; PYQs →</a>
+        </article>
+        <article class="note-card" data-cluster="Cluster 4" data-search="24 internet of things (iot) mqtt, coap/udp, 6lowpan, edge computing & iiot security cluster 4">
+          <div class="note-card-top">
+            <span class="note-code cluster4">CH 24 • Cluster 4</span>
+            <label class="done-toggle" title="Mark chapter revised">
+              <input type="checkbox" class="syllabus-check" data-id="ch24"> <span>Done</span>
+            </label>
+          </div>
+          <h4>Internet of Things (IoT)</h4>
+          <p>MQTT, CoAP/UDP, 6LoWPAN, Edge computing & IIoT security</p>
+          <a class="note-open-btn" href="notes/cluster4-ch24-iot.html">Open Study Notes &amp; PYQs →</a>
+        </article>
+        <article class="note-card" data-cluster="Cluster 4" data-search="25 mobile computing & 5g cellular handover, mobile ip, 5g (embb/urllc/mmtc) & mdm cluster 4">
+          <div class="note-card-top">
+            <span class="note-code cluster4">CH 25 • Cluster 4</span>
+            <label class="done-toggle" title="Mark chapter revised">
+              <input type="checkbox" class="syllabus-check" data-id="ch25"> <span>Done</span>
+            </label>
+          </div>
+          <h4>Mobile Computing & 5G</h4>
+          <p>Cellular handover, Mobile IP, 5G (eMBB/URLLC/mMTC) & MDM</p>
+          <a class="note-open-btn" href="notes/cluster4-ch25-mobile-computing.html">Open Study Notes &amp; PYQs →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 2: REAL CBT MOCK EXAM CENTER (ALL 11 LIVE MOCKS)         -->
+    <!-- ================================================================ -->
+    <section id="mocks-hub">
+      <div class="section-head">
+        <div>
+          <h2>🎯 Real CBT Mock Exam Center (11 Live Mocks • 490 Questions)</h2>
+          <p>Actual IBPS / TCS iON exam interface: Section Tabs, live countdown timer, sticky 5-state Question Palette, Mark for Review, and Section-Wise Scorecard.</p>
+        </div>
+        <a class="mock-btn" href="mocks/index.html" style="padding: 0.55rem 1.05rem;">Open Dedicated Exam Hall →</a>
+      </div>
+
+      <div class="mocks-grid">
+        <article class="mock-tile">
+          <div>
+            <span class="note-code cluster1">Phase I Screening • 60 Qs • 60 Min</span>
+            <h4>Phase I Full Screening Mock 01</h4>
+            <p>20 GA (SIDBI/RBI/Banking) + 15 Quant + 15 Reasoning + 10 English • −0.25 Neg.</p>
+          </div>
+          <a class="mock-btn" href="mocks/phase1-full-mock-01.html">Start Phase I Mock 01 →</a>
+        </article>
+        <article class="mock-tile">
+          <div>
+            <span class="note-code cluster1">Phase I Screening • 60 Qs • 60 Min</span>
+            <h4>Phase I Full Screening Mock 02</h4>
+            <p>100% distinct Set-2: Budget 2025-26, AIFIs, UPI Lite, CERT-In, DI, Seating &amp; RC.</p>
+          </div>
+          <a class="mock-btn" href="mocks/phase1-full-mock-02.html">Start Phase I Mock 02 →</a>
+        </article>
+        <article class="mock-tile">
+          <div>
+            <span class="note-code cluster4">Cluster 1 Sectional • 30 Qs • 30 Min</span>
+            <h4>Cluster 1 IT Mock (Ch 01–07)</h4>
+            <p>Fundamentals, Data Structures, C/Java/Python, OOPs, DAA &amp; Operating Systems.</p>
+          </div>
+          <a class="mock-btn" href="mocks/paper3-cluster1-mock.html">Start Cluster 1 Mock →</a>
+        </article>
+        <article class="mock-tile">
+          <div>
+            <span class="note-code cluster4">Cluster 2 Sectional • 30 Qs • 30 Min</span>
+            <h4>Cluster 2 IT Mock (Ch 08–11)</h4>
+            <p>DBMS/SQL, Networking &amp; Subnetting, Architecture &amp; Cyber Security (CERT-In/DPDP).</p>
+          </div>
+          <a class="mock-btn" href="mocks/paper3-cluster2-mock.html">Start Cluster 2 Mock →</a>
+        </article>
+        <article class="mock-tile">
+          <div>
+            <span class="note-code cluster4">Cluster 3 Sectional • 30 Qs • 30 Min</span>
+            <h4>Cluster 3 IT Mock (Ch 12–16)</h4>
+            <p>SAD, Software Engineering &amp; Testing, MIS, REST/GraphQL/JWT APIs &amp; DevOps.</p>
+          </div>
+          <a class="mock-btn" href="mocks/paper3-cluster3-mock.html">Start Cluster 3 Mock →</a>
+        </article>
+        <article class="mock-tile">
+          <div>
+            <span class="note-code cluster4">Cluster 4 Sectional • 30 Qs • 30 Min</span>
+            <h4>Cluster 4 IT Mock (Ch 17–25)</h4>
+            <p>AI/ML, NLP, Big Data, Data Warehousing/OLAP, Visualisation, Stats, IoT &amp; 5G.</p>
+          </div>
+          <a class="mock-btn" href="mocks/paper3-cluster4-mock.html">Start Cluster 4 Mock →</a>
+        </article>
+        <article class="mock-tile">
+          <div>
+            <span class="note-code cluster2">Paper III Full • 50 Qs • 75 Marks</span>
+            <h4>Paper III Full IT Mock 01</h4>
+            <p>25×1M + 25×2M incl. 2 technical passages • 60 Min • −0.25 Neg.</p>
+          </div>
+          <a class="mock-btn" href="mocks/paper3-full-mock-01.html">Start Paper III Mock 01 →</a>
+        </article>
+        <article class="mock-tile">
+          <div>
+            <span class="note-code cluster2">Paper III Full • 50 Qs • 75 Marks</span>
+            <h4>Paper III Full IT Mock 02</h4>
+            <p>25×1M + 25×2M incl. SQL/ACID, Networking, Cloud Security &amp; ML passages.</p>
+          </div>
+          <a class="mock-btn" href="mocks/paper3-full-mock-02.html">Start Paper III Mock 02 →</a>
+        </article>
+        <article class="mock-tile">
+          <div>
+            <span class="note-code cluster2">Paper III Full • 50 Qs • 75 Marks</span>
+            <h4>Paper III Full IT Mock 03</h4>
+            <p>25×1M + 25×2M incl. Banking APIs, OS Memory &amp; Data Warehousing.</p>
+          </div>
+          <a class="mock-btn" href="mocks/paper3-full-mock-03.html">Start Paper III Mock 03 →</a>
+        </article>
+        <article class="mock-tile">
+          <div>
+            <span class="note-code cluster2">Paper III Full • 50 Qs • 75 Marks</span>
+            <h4>Paper III Full IT Mock 04</h4>
+            <p>25×1M + 25×2M incl. Zero Trust, Microservices, Big Data &amp; Statistics.</p>
+          </div>
+          <a class="mock-btn" href="mocks/paper3-full-mock-04.html">Start Paper III Mock 04 →</a>
+        </article>
+        <article class="mock-tile">
+          <div>
+            <span class="note-code cluster2">Paper III Full • 50 Qs • 75 Marks</span>
+            <h4>Paper III Full IT Mock 05</h4>
+            <p>Final grand IT rehearsal (25×1M + 25×2M) across all 4 syllabus clusters.</p>
+          </div>
+          <a class="mock-btn" href="mocks/paper3-full-mock-05.html">Start Paper III Mock 05 →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 3: MASTER REVISION HUB (ALL 6 LIVE SHEETS)               -->
+    <!-- ================================================================ -->
+    <section id="revision-hub">
+      <div class="section-head">
+        <div>
+          <h2>⚡ Rapid Revision Hub (All 6 Revision Sheets Live)</h2>
+          <p>High-density last-7-days revision tables, formulas, ports, SQL syntax, regulatory limits, and SIDBI/MSME schemes.</p>
+        </div>
+      </div>
+
+      <div class="rev-grid">
+        <article class="rev-card">
+          <div>
+            <span class="note-code cluster2">Master Hub • 26 Tabs</span>
+            <h4>26-Subject Tabbed Master Revision Hub</h4>
+            <p>All 25 IT chapters + Phase I GA/RBI/SIDBI tab in one searchable, cluster-filtered tabbed dashboard with "Show All 26 Tables".</p>
+          </div>
+          <a class="rev-btn" href="revision/master-revision-hub.html">Open 26-Tab Hub →</a>
+        </article>
+        <article class="rev-card">
+          <div>
+            <span class="note-code cluster2">Rapid Sheet 01</span>
+            <h4>SQL, Joins, Window Functions &amp; Normalization</h4>
+            <p>SQL execution order, JOIN matrix, RANK/DENSE_RANK/ROW_NUMBER, ACID isolation anomalies &amp; 1NF–BCNF rules.</p>
+          </div>
+          <a class="rev-btn" href="revision/sql-cheatsheet.html">Open SQL Cheatsheet →</a>
+        </article>
+        <article class="rev-card">
+          <div>
+            <span class="note-code cluster2">Rapid Sheet 02</span>
+            <h4>Networking Ports, OSI Layers &amp; CIDR Subnetting</h4>
+            <p>TCP/UDP port table, OSI vs TCP/IP mapping, /24–/30 subnetting cheat table, TCP congestion &amp; routing protocols.</p>
+          </div>
+          <a class="rev-btn" href="revision/networking-ports-subnetting.html">Open Networking Sheet →</a>
+        </article>
+        <article class="rev-card">
+          <div>
+            <span class="note-code cluster2">Rapid Sheet 03</span>
+            <h4>OS Formulas, CPU Scheduling &amp; Virtual Memory</h4>
+            <p>TAT/WT formulas, Banker's safety check, TLB Effective Access Time (EAT), Belady's anomaly &amp; disk scheduling.</p>
+          </div>
+          <a class="rev-btn" href="revision/os-formulas-scheduling.html">Open OS Formulas Sheet →</a>
+        </article>
+        <article class="rev-card">
+          <div>
+            <span class="note-code cluster2">Rapid Sheet 04</span>
+            <h4>Cyber Security, RBI IT Governance, CERT-In &amp; DPDP</h4>
+            <p>CERT-In 6-hr / 180-day mandates, DPDP Act 2023 penalties (up to ₹250 Cr), RBI AIFI IT Governance &amp; OWASP Top 10.</p>
+          </div>
+          <a class="rev-btn" href="revision/cyber-rbi-certin-dpdp.html">Open Cyber &amp; Regulatory Sheet →</a>
+        </article>
+        <article class="rev-card">
+          <div>
+            <span class="note-code cluster2">Rapid Sheet 05</span>
+            <h4>SIDBI, MSME Schemes &amp; Budget 2025-26 Limits</h4>
+            <p>Revised MSME limits (Micro/Small/Medium), GST Sahay, UAP, CGTMSE ₹10 Cr, PMMY Tarun Plus ₹20L, TReDS &amp; 5 AIFIs.</p>
+          </div>
+          <a class="rev-btn" href="revision/sidbi-msme-schemes.html">Open SIDBI &amp; MSME Sheet →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 4: DESCRIPTIVE TYPING & EVALUATION LAB                   -->
+    <!-- ================================================================ -->
+    <section id="descriptive-hub">
+      <div class="section-head">
+        <div>
+          <h2>✍️ Paper II &amp; Paper III Descriptive Writing Lab</h2>
+          <p>Exam-mode typing workspace with live word counter, countdown timer, model outlines, and self-evaluation rubrics.</p>
+        </div>
+      </div>
+      <div class="desc-banner">
+        <div>
+          <h3 style="margin: 0 0 0.35rem; font-size: 1.1rem;">20 Calibrated Descriptive Prompts (5 Paper II + 15 Paper III IT 15M/10M)</h3>
+          <p style="margin: 0; font-size: 0.88rem; color: var(--text-muted, #475569);">Includes actual SIDBI IT descriptive blueprints: Zero-Trust Banking, Cloud DR/BCP, DPDP Compliance, Account Aggregator/OCEN, AI Governance &amp; Paper II Essays/Precis/Letters.</p>
+        </div>
+        <a class="mock-btn" href="descriptive/practice-lab.html" style="background: #7c3aed; padding: 0.65rem 1.2rem;">Open Descriptive Lab →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>SIDBI Grade A/B (IT Stream) 2026 Static Web Portal &bull; Pure HTML5/CSS3/Vanilla JS &bull; GitHub Pages Ready</p>
+  </footer>
+
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      // Cluster filter & search for 25 IT chapters
+      const pills = document.querySelectorAll('.c-pill');
+      const cards = document.querySelectorAll('#notes-grid .note-card');
+      const searchInput = document.getElementById('notes-search');
+      let activeCluster = 'all';
+
+      function filterNotes() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        cards.forEach(card => {
+          const cm = activeCluster === 'all' || card.dataset.cluster === activeCluster;
+          const tm = !q || card.dataset.search.includes(q);
+          card.style.display = (cm && tm) ? '' : 'none';
+        });
+      }
+      pills.forEach(p => {
+        p.addEventListener('click', () => {
+          pills.forEach(x => x.classList.remove('active'));
+          p.classList.add('active');
+          activeCluster = p.dataset.cl;
+          filterNotes();
+        });
+      });
+      searchInput.addEventListener('input', filterNotes);
+
+      // Persistent 25-chapter mastery checkboxes
+      const STORE_KEY = 'sidbi2026_syllabus_progress_v1';
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (e) {}
+      const checks = document.querySelectorAll('.syllabus-check');
+      const fill = document.getElementById('progress-fill');
+      const lbl = document.getElementById('progress-label');
+
+      function updateProgress() {
+        let done = 0;
+        checks.forEach(cb => { if (cb.checked) done++; });
+        const pct = Math.round((done / checks.length) * 100);
+        fill.style.width = pct + '%';
+        lbl.textContent = done + ' / ' + checks.length + ' chapters marked complete (' + pct + '%)';
+      }
+
+      checks.forEach(cb => {
+        if (saved[cb.dataset.id]) cb.checked = true;
+        cb.addEventListener('change', () => {
+          saved[cb.dataset.id] = cb.checked;
+          try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch (e) {}
+          updateProgress();
+        });
+      });
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>

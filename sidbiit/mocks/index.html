@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real CBT Mock Exam Center (11 Live Mocks • 490 Qs) — SIDBI Grade A/B IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .exam-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #1d4ed8 100%);
+      color: #fff; border-radius: 16px; padding: 1.75rem 2rem; margin-bottom: 1.5rem;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+    }
+    .exam-hero h1 { margin: 0 0 0.45rem; font-size: 1.75rem; color: #fff; }
+    .exam-hero p { margin: 0; color: #dbeafe; max-width: 780px; line-height: 1.55; }
+    .hero-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-top: 1.15rem; }
+    .hero-kpi { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 0.75rem 0.95rem; }
+    .hero-kpi strong { display: block; font-size: 1.25rem; color: #fff; }
+    .hero-kpi span { font-size: 0.8rem; color: #cbd5e1; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; align-items: center; }
+    .filter-pill {
+      border: 1px solid var(--border, #cbd5e1); background: var(--surface, #fff); color: var(--text, #0f172a);
+      padding: 0.48rem 0.95rem; border-radius: 999px; font-weight: 600; font-size: 0.86rem; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-pill.active, .filter-pill:hover { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    .mock-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .mock-card {
+      background: var(--surface, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px;
+      padding: 1.15rem 1.25rem; display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.04); transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .mock-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15,23,42,0.08); }
+    .mock-tag {
+      display: inline-block; font-size: 0.74rem; font-weight: 700; text-transform: uppercase;
+      padding: 0.2rem 0.55rem; border-radius: 6px; margin-bottom: 0.55rem; letter-spacing: 0.03em;
+    }
+    .tag-p1 { background: #dbeafe; color: #1e40af; }
+    .tag-cluster { background: #ede9fe; color: #5b21b6; }
+    .tag-p3 { background: #dcfce7; color: #166534; }
+    .mock-card h3 { margin: 0 0 0.4rem; font-size: 1.06rem; }
+    .mock-card p { margin: 0 0 0.85rem; font-size: 0.88rem; color: var(--text-muted, #475569); line-height: 1.5; }
+    .mock-specs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.95rem; font-size: 0.78rem; color: var(--text-muted, #475569); }
+    .mock-specs span { background: var(--surface-alt, #f1f5f9); padding: 0.2rem 0.5rem; border-radius: 5px; font-weight: 600; }
+    .launch-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; width: 100%;
+      background: #1d4ed8; color: #fff !important; text-decoration: none; font-weight: 700; font-size: 0.9rem;
+      padding: 0.62rem 1rem; border-radius: 8px; transition: background 0.15s ease;
+    }
+    .launch-btn:hover { background: #1e40af; }
+    .ui-features {
+      background: var(--surface, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px;
+      padding: 1.15rem 1.35rem; margin-bottom: 1.5rem;
+    }
+    .ui-features h2 { margin: 0 0 0.6rem; font-size: 1.08rem; }
+    .feat-list { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .feat-chip { font-size: 0.83rem; font-weight: 600; padding: 0.35rem 0.7rem; border-radius: 8px; background: var(--surface-alt, #f8fafc); border: 1px solid var(--border, #e2e8f0); }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#notes-hub">Study Notes</a></li>
+          <li><a href="./index.html" class="active">Mock Exam Center</a></li>
+          <li><a href="../revision/master-revision-hub.html">Revision Hub</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle Dark Mode">🌓</button>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="max-width: 1240px; padding-top: 1.35rem; padding-bottom: 3rem;">
+    <section class="exam-hero">
+      <h1>🎯 Real CBT Mock Exam Center</h1>
+      <p>Actual IBPS / TCS iON computer-based test experience with clickable Section Tabs, live countdown timer, sticky 5-state color Question Palette, Mark for Review, −0.25 negative marking, and instant Section-Wise Scorecard analytics.</p>
+      <div class="hero-kpis">
+        <div class="hero-kpi"><strong>11 Live Mocks</strong><span>100% Active • 0 Queued</span></div>
+        <div class="hero-kpi"><strong>490 CBT Questions</strong><span>5 Options • −0.25 Neg</span></div>
+        <div class="hero-kpi"><strong>2 Phase I Mocks</strong><span>60 Qs • 4 Sections Each</span></div>
+        <div class="hero-kpi"><strong>9 Paper III IT Mocks</strong><span>4 Cluster + 5 Full-Length</span></div>
+      </div>
+    </section>
+
+    <section class="ui-features">
+      <h2>IBPS / TCS iON Exam Interface Built Into Every Mock</h2>
+      <div class="feat-list">
+        <span class="feat-chip">🟦 Top Exam Header &amp; Live Timer</span>
+        <span class="feat-chip">📑 Clickable Section Tabs</span>
+        <span class="feat-chip">🟩 5-State Color Question Palette</span>
+        <span class="feat-chip">🟣 Mark for Review &amp; Next</span>
+        <span class="feat-chip">🧹 Clear Response</span>
+        <span class="feat-chip">📊 Section-Wise Scorecard Table</span>
+      </div>
+    </section>
+
+    <div class="filter-bar" role="group" aria-label="Filter mock tests">
+      <button type="button" class="filter-pill active" data-filter="all">All 11 Live Mocks (490 Qs)</button>
+      <button type="button" class="filter-pill" data-filter="phase1">Phase I Screening (2 Mocks)</button>
+      <button type="button" class="filter-pill" data-filter="cluster">Cluster Sectional IT (4 Mocks)</button>
+      <button type="button" class="filter-pill" data-filter="paper3">Paper III Full IT (5 Mocks)</button>
+    </div>
+
+    <div class="mock-grid" id="mock-grid">
+      <!-- Phase I Full Mocks -->
+      <article class="mock-card" data-cat="phase1">
+        <div>
+          <span class="mock-tag tag-p1">Phase I • Full Screening</span>
+          <h3>Phase I Full Screening Mock 01</h3>
+          <p>4-section IBPS simulation: 20 GA (SIDBI/MSME/RBI/Banking) + 15 Quant + 15 Reasoning + 10 English.</p>
+          <div class="mock-specs"><span>60 Qs</span><span>60 Marks</span><span>60 Min</span><span>−0.25 Neg</span></div>
+        </div>
+        <a class="launch-btn" href="./phase1-full-mock-01.html">Start CBT Mock 01 →</a>
+      </article>
+
+      <article class="mock-card" data-cat="phase1">
+        <div>
+          <span class="mock-tag tag-p1">Phase I • Full Screening</span>
+          <h3>Phase I Full Screening Mock 02</h3>
+          <p>100% distinct Set-2 simulation: Budget 2025-26, AIFIs, NPCI/UPI Lite, CERT-In, DI, Puzzles &amp; RC.</p>
+          <div class="mock-specs"><span>60 Qs</span><span>60 Marks</span><span>60 Min</span><span>−0.25 Neg</span></div>
+        </div>
+        <a class="launch-btn" href="./phase1-full-mock-02.html">Start CBT Mock 02 →</a>
+      </article>
+
+      <!-- Cluster Sectional Mocks -->
+      <article class="mock-card" data-cat="cluster">
+        <div>
+          <span class="mock-tag tag-cluster">Paper III • Cluster 1 Sectional</span>
+          <h3>Cluster 1 Mock: Core CS Foundations</h3>
+          <p>Ch 01–07: Software &amp; Computer Fundamentals, Data Structures, Programming, OOPs, DAA &amp; Operating Systems.</p>
+          <div class="mock-specs"><span>30 Qs</span><span>30 Marks</span><span>30 Min</span><span>−0.25 Neg</span></div>
+        </div>
+        <a class="launch-btn" href="./paper3-cluster1-mock.html">Start Cluster 1 Mock →</a>
+      </article>
+
+      <article class="mock-card" data-cat="cluster">
+        <div>
+          <span class="mock-tag tag-cluster">Paper III • Cluster 2 Sectional</span>
+          <h3>Cluster 2 Mock: Infrastructure &amp; Security</h3>
+          <p>Ch 08–11: DBMS/RDBMS &amp; SQL, Networking &amp; Subnetting, Computer Architecture &amp; Cyber Security (CERT-In/DPDP).</p>
+          <div class="mock-specs"><span>30 Qs</span><span>30 Marks</span><span>30 Min</span><span>−0.25 Neg</span></div>
+        </div>
+        <a class="launch-btn" href="./paper3-cluster2-mock.html">Start Cluster 2 Mock →</a>
+      </article>
+
+      <article class="mock-card" data-cat="cluster">
+        <div>
+          <span class="mock-tag tag-cluster">Paper III • Cluster 3 Sectional</span>
+          <h3>Cluster 3 Mock: Enterprise Engg &amp; APIs</h3>
+          <p>Ch 12–16: SAD, Software Engineering &amp; Testing, MIS, REST/GraphQL/JWT API Usage &amp; App Development.</p>
+          <div class="mock-specs"><span>30 Qs</span><span>30 Marks</span><span>30 Min</span><span>−0.25 Neg</span></div>
+        </div>
+        <a class="launch-btn" href="./paper3-cluster3-mock.html">Start Cluster 3 Mock →</a>
+      </article>
+
+      <article class="mock-card" data-cat="cluster">
+        <div>
+          <span class="mock-tag tag-cluster">Paper III • Cluster 4 Sectional</span>
+          <h3>Cluster 4 Mock: Data, AI &amp; Emerging Tech</h3>
+          <p>Ch 17–25: AI/ML, NLP, Big Data, Data Warehousing/OLAP, Visualisation, Statistics, IoT &amp; Mobile Computing.</p>
+          <div class="mock-specs"><span>30 Qs</span><span>30 Marks</span><span>30 Min</span><span>−0.25 Neg</span></div>
+        </div>
+        <a class="launch-btn" href="./paper3-cluster4-mock.html">Start Cluster 4 Mock →</a>
+      </article>
+
+      <!-- Paper III Full IT Mocks -->
+      <article class="mock-card" data-cat="paper3">
+        <div>
+          <span class="mock-tag tag-p3">Paper III (Part A) • Full IT</span>
+          <h3>Paper III Full-Length IT Mock 01</h3>
+          <p>Exact SIDBI blueprint: 25×1M + 25×2M incl. 2 technical case-study passages across all 25 IT chapters.</p>
+          <div class="mock-specs"><span>50 Qs</span><span>75 Marks</span><span>60 Min</span><span>−0.25 Neg</span></div>
+        </div>
+        <a class="launch-btn" href="./paper3-full-mock-01.html">Start Paper III Mock 01 →</a>
+      </article>
+
+      <article class="mock-card" data-cat="paper3">
+        <div>
+          <span class="mock-tag tag-p3">Paper III (Part A) • Full IT</span>
+          <h3>Paper III Full-Length IT Mock 02</h3>
+          <p>25×1M + 25×2M calibrated IT objective set featuring SQL/ACID, Networking, Cloud Security &amp; ML passages.</p>
+          <div class="mock-specs"><span>50 Qs</span><span>75 Marks</span><span>60 Min</span><span>−0.25 Neg</span></div>
+        </div>
+        <a class="launch-btn" href="./paper3-full-mock-02.html">Start Paper III Mock 02 →</a>
+      </article>
+
+      <article class="mock-card" data-cat="paper3">
+        <div>
+          <span class="mock-tag tag-p3">Paper III (Part A) • Full IT</span>
+          <h3>Paper III Full-Length IT Mock 03</h3>
+          <p>25×1M + 25×2M calibrated IT objective set with Banking APIs, OS Memory/Scheduling &amp; Data Warehousing.</p>
+          <div class="mock-specs"><span>50 Qs</span><span>75 Marks</span><span>60 Min</span><span>−0.25 Neg</span></div>
+        </div>
+        <a class="launch-btn" href="./paper3-full-mock-03.html">Start Paper III Mock 03 →</a>
+      </article>
+
+      <article class="mock-card" data-cat="paper3">
+        <div>
+          <span class="mock-tag tag-p3">Paper III (Part A) • Full IT</span>
+          <h3>Paper III Full-Length IT Mock 04</h3>
+          <p>25×1M + 25×2M calibrated IT objective set covering Zero Trust, Microservices, Big Data &amp; Statistical Tests.</p>
+          <div class="mock-specs"><span>50 Qs</span><span>75 Marks</span><span>60 Min</span><span>−0.25 Neg</span></div>
+        </div>
+        <a class="launch-btn" href="./paper3-full-mock-04.html">Start Paper III Mock 04 →</a>
+      </article>
+
+      <article class="mock-card" data-cat="paper3">
+        <div>
+          <span class="mock-tag tag-p3">Paper III (Part A) • Full IT</span>
+          <h3>Paper III Full-Length IT Mock 05</h3>
+          <p>Final grand IT rehearsal (25×1M + 25×2M) simulating exam-day difficulty across all 4 syllabus clusters.</p>
+          <div class="mock-specs"><span>50 Qs</span><span>75 Marks</span><span>60 Min</span><span>−0.25 Neg</span></div>
+        </div>
+        <a class="launch-btn" href="./paper3-full-mock-05.html">Start Paper III Mock 05 →</a>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    (function () {
+      const pills = document.querySelectorAll('.filter-pill');
+      const cards = document.querySelectorAll('#mock-grid .mock-card');
+      pills.forEach(p => {
+        p.addEventListener('click', () => {
+          pills.forEach(x => x.classList.remove('active'));
+          p.classList.add('active');
+          const f = p.dataset.filter;
+          cards.forEach(c => {
+            c.style.display = (f === 'all' || c.dataset.cat === f) ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

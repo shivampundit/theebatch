@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch 6: Design &amp; Analysis of Algorithms (Complete Govt-Exam Syllabus + 60 Real PYQs) — SIDBI IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .prose p { line-height: 1.75; margin-bottom: 0.9rem; font-size: 0.98rem; }
+    .prose h3 { margin-top: 1.35rem; margin-bottom: 0.45rem; font-size: 1.14rem; color: var(--primary, #1d4ed8); }
+    .exam-box { background: #fffbeb; border: 1px solid #fcd34d; border-left: 5px solid #d97706; border-radius: 8px; padding: 0.95rem 1.15rem; margin: 1rem 0; color: #1e293b; }
+    .exam-box strong { color: #92400e; }
+    .formula-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 0.85rem 1.1rem; margin: 0.85rem 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.55rem; }
+    .svg-wrap { background: #ffffff; border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 1rem; margin: 1rem 0; overflow-x: auto; }
+    .svg-caption { font-size: 0.84rem; color: var(--text-muted, #475569); margin-top: 0.5rem; text-align: center; }
+    [data-theme="dark"] .formula-box { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+    [data-theme="dark"] .exam-box { background: #451a03; border-color: #b45309; color: #fef3c7; }
+    [data-theme="dark"] .exam-box strong { color: #fcd34d; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#syllabus-tracker" class="active">25 IT Topics</a></li>
+          <li><a href="../index.html#phase1-hub">Phase I &amp; Paper II</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+          <li><a href="../index.html#mocks-hub">Mock Engine</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-grid">
+      <aside class="sidebar" aria-label="Chapter Table of Contents">
+        <p class="sidebar-title">Topic 6 &bull; Govt-Exam Edition</p>
+        <ul class="toc-list">
+          <li><a href="#sec-6-1" class="active">6.1 Asymptotic &amp; Amortized Analysis</a></li>
+          <li><a href="#sec-6-2">6.2 Recurrences &amp; Master Theorem (SVG)</a></li>
+          <li><a href="#sec-6-3">6.3 Divide &amp; Conquer &amp; All Sorts</a></li>
+          <li><a href="#sec-6-4">6.4 Greedy, MST &amp; Dijkstra</a></li>
+          <li><a href="#sec-6-5">6.5 Dynamic Programming &amp; Shortest Paths</a></li>
+          <li><a href="#sec-6-6">6.6 Graph Traversals, SCC &amp; Max-Flow</a></li>
+          <li><a href="#sec-6-7">6.7 Backtracking, B&amp;B &amp; String Matching</a></li>
+          <li><a href="#sec-6-8">6.8 P, NP, NPC, NP-Hard &amp; Approx (SVG)</a></li>
+          <li><a href="#sec-6-9">6.9 60 Real Unmodified PYQs (CBT)</a></li>
+        </ul>
+        <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:0.5rem;">
+          <button type="button" class="btn btn-primary btn-sm" data-chapter-complete="it-06">Mark Chapter Complete</button>
+          <a class="btn btn-secondary btn-sm" href="cluster1-ch05-oops.html">&larr; Prev: Ch 5 OOPS</a>
+          <a class="btn btn-secondary btn-sm" href="cluster1-ch07-operating-systems.html">Next: Ch 7 Operating Systems &rarr;</a>
+        </div>
+      </aside>
+
+      <main class="main-content prose" id="top">
+        <section class="card">
+          <div class="pill-row">
+            <span class="badge badge-info">Cluster 1: Core CS &amp; Programming</span>
+            <span class="badge badge-warn">Topic 6 of 25 &bull; Complete Govt-Exam CS Edition</span>
+            <span class="badge badge-live">60 Real Unmodified PYQs Included</span>
+          </div>
+          <h1 style="margin:0 0 0.5rem;font-size:1.85rem;">Chapter 6: Design and Analysis of Algorithms (DAA)</h1>
+          <p style="margin:0;color:var(--text-muted);">
+            <strong>100% Pure Govt-Exam CS Coverage (Zero Fluff):</strong> Mapped directly to <strong>GATE CS, UGC NET CS, ISRO Scientist CS, NIC/NIELIT Scientist B, DSSSB/KVS, Bihar STET, CUET PG, CIL MT, IBPS SO IT, and SIDBI IT</strong>. Covers Asymptotic Notations &amp; Amortized Analysis, Recurrences &amp; Extended Master Theorem, Divide &amp; Conquer + All 10 Sorting Algorithms &amp; Lower Bounds, Greedy (Huffman, Optimal Merge, Kruskal, Prim, Dijkstra), Dynamic Programming (0/1 Knapsack, MCM, LCS, LIS, OBST, Bellman-Ford, Floyd-Warshall, Johnson's), Graph Algorithms (BFS/DFS Edges, Topological Sort, Kosaraju/Tarjan SCC, Articulation Points, Ford-Fulkerson/Edmonds-Karp), Backtracking, Branch &amp; Bound, String Matching (Naive, Rabin-Karp, KMP), and P/NP/NP-Complete/NP-Hard + Approximation Algorithms + <strong>60 Real Unmodified PYQs</strong>.
+          </p>
+
+          <div class="exam-box" style="margin-top:0.9rem;margin-bottom:0;">
+            <strong>What Govt IT Exams Actually Ask From Topic 6 (DAA):</strong><br>
+            &bull; <strong>Asymptotic &amp; Recurrences (GATE/NET/ISRO):</strong> Growth ordering (<code>n log n &lt; n^(3/2) &lt; n^(log n) &lt; 2^n</code>), Master Theorem all 3 cases + variable substitution (<code>T(n)=2T(&radic;n)+1</code> &rarr; <code>&Theta;(log n)</code>), recursion tree (<code>T(n/2)+T(2n/5)+7n</code> &rarr; <code>&Theta;(n)</code>), and <code>T(n)=2T(n-1)+n&middot;2^n</code> (<code>GATE 2025</code>).<br>
+            &bull; <strong>Sorting &amp; D&amp;C:</strong> Already-sorted input traps (QuickSort <code>&Theta;(n&sup2;)</code>, Insertion Sort <code>&Theta;(n)</code>), stability table, comparison sort lower bound <code>&lceil;log2(n!)&rceil; = &Omega;(n log n)</code>, Radix Sort pass tracing, Strassen's <code>O(n^2.81)</code>.<br>
+            &bull; <strong>Greedy vs DP vs Graphs:</strong> Huffman total bits &amp; prefix property, MST uniqueness (distinct weights / unique cut light edge &mdash; <code>GATE 2019</code>), adding an edge to MST (<code>&Theta;(V)</code> &mdash; <code>GATE 2020</code>), Dijkstra non-negative weight trap, Bellman-Ford <code>O(VE)</code>, Floyd-Warshall <code>O(V&sup3;)</code>, MCM &amp; LCS DP tables, DFS articulation points &amp; topological sort, Rabin-Karp worst-case <code>O((n-m+1)m)</code> vs KMP <code>O(n+m)</code>.<br>
+            &bull; <strong>Complexity Classes:</strong> <code>Q1 &le;p 3-SAT &le;p Q2</code> (<code>Q1 &isin; NP, Q2 &isin; NP-Hard</code>), Halting Problem (Undecidable &amp; NP-Hard, NOT NPC), 2-approx Vertex Cover &amp; Metric TSP.
+          </div>
+        </section>
+
+        <!-- ==================== 6.1 ==================== -->
+        <section id="sec-6-1" class="card">
+          <div class="card-header">
+            <h2 class="card-title">6.1 Asymptotic Analysis, Growth Hierarchy &amp; Amortized Analysis</h2>
+            <span class="badge badge-info">GATE / UGC NET High-Yield</span>
+          </div>
+          <p>Algorithm analysis measures <strong>Time Complexity</strong> (elementary operations as a function of input size <code>n</code>) and <strong>Space Complexity</strong> (input space + auxiliary working space) independent of hardware/compiler constants.</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Notation</th>
+                  <th>Bound Type</th>
+                  <th>Formal Definition (for asymptotically positive f, g)</th>
+                  <th>Limit Test: lim<sub>n&rarr;&infin;</sub> f(n)/g(n)</th>
+                  <th>Analogy</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>O(g(n))</strong> (Big-Oh)</td><td>Asymptotic Upper Bound</td><td>&exist; c &gt; 0, n<sub>0</sub> &gt; 0 : 0 &le; f(n) &le; c&middot;g(n) &forall; n &ge; n<sub>0</sub></td><td>&lt; &infin; (0 or finite constant)</td><td>f &le; g</td></tr>
+                <tr><td><strong>&Omega;(g(n))</strong> (Big-Omega)</td><td>Asymptotic Lower Bound</td><td>&exist; c &gt; 0, n<sub>0</sub> &gt; 0 : 0 &le; c&middot;g(n) &le; f(n) &forall; n &ge; n<sub>0</sub></td><td>&gt; 0 (finite constant or &infin;)</td><td>f &ge; g</td></tr>
+                <tr><td><strong>&Theta;(g(n))</strong> (Big-Theta)</td><td>Asymptotic Tight Bound</td><td>&exist; c<sub>1</sub>, c<sub>2</sub>, n<sub>0</sub> &gt; 0 : c<sub>1</sub>g(n) &le; f(n) &le; c<sub>2</sub>g(n)</td><td>0 &lt; L &lt; &infin;</td><td>f = g</td></tr>
+                <tr><td><strong>o(g(n))</strong> (Little-oh)</td><td>Strict Upper Bound</td><td>&forall; c &gt; 0, &exist; n<sub>0</sub> : 0 &le; f(n) &lt; c&middot;g(n)</td><td>= 0</td><td>f &lt; g</td></tr>
+                <tr><td><strong>&omega;(g(n))</strong> (Little-omega)</td><td>Strict Lower Bound</td><td>&forall; c &gt; 0, &exist; n<sub>0</sub> : 0 &le; c&middot;g(n) &lt; f(n)</td><td>= &infin;</td><td>f &gt; g</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Key Properties &amp; Standard Growth Hierarchy</h3>
+          <ul>
+            <li><strong>Reflexivity:</strong> <code>O</code>, <code>&Omega;</code>, <code>&Theta;</code> are reflexive (<code>f = O(f)</code>); <code>o</code>, <code>&omega;</code> are NOT reflexive.</li>
+            <li><strong>Symmetry:</strong> Only <code>&Theta;</code> is symmetric (<code>f = &Theta;(g) &hArr; g = &Theta;(f)</code>).</li>
+            <li><strong>Transpose Symmetry:</strong> <code>f = O(g) &hArr; g = &Omega;(f)</code> and <code>f = o(g) &hArr; g = &omega;(f)</code>.</li>
+            <li><strong>Transitivity:</strong> All five notations (<code>O, &Omega;, &Theta;, o, &omega;</code>) are transitive.</li>
+            <li><strong>Strict Increasing Growth Order (Memorize for GATE/NET):</strong></li>
+          </ul>
+          <div class="formula-box">
+            1 &lt; log(log n) &lt; log n &lt; (log n)^k &lt; n^&epsilon; (0&lt;&epsilon;&lt;1) &lt; &radic;n &lt; n &lt; n log n &lt; n^(3/2) &lt; n^2 &lt; n^3 &lt; n^(log n) &lt; 2^n &lt; 3^n &lt; n! &lt; n^n
+          </div>
+          <p><strong>Stirling's Approximation:</strong> <code>n! &approx; &radic;(2&pi;n)(n/e)^n</code> &rArr; <code>log(n!) = &Theta;(n log n)</code>. Also <code>2^(log2 n) = n</code>, and <code>a^(log_b c) = c^(log_b a)</code>.</p>
+
+          <h3>Amortized Analysis (3 Methods)</h3>
+          <p>Unlike average-case analysis (which assumes an input probability distribution), <strong>amortized analysis</strong> guarantees the average cost per operation over ANY worst-case sequence of <code>n</code> operations:</p>
+          <ul>
+            <li><strong>Aggregate Method:</strong> Compute total worst-case cost <code>T(n)</code> of <code>n</code> operations &rArr; amortized cost = <code>T(n)/n</code>. Example: <em>k-bit Binary Counter</em> incrementing <code>n</code> times flips &lt; 2n bits &rArr; <strong>O(1)</strong> amortized per increment.</li>
+            <li><strong>Accounting (Banker's) Method:</strong> Overcharge cheap operations and store credit on objects to pay for expensive operations later (credit must never go negative). Example: <em>Dynamic Table Doubling</em> charges $3 per insert ($1 actual + $2 credit) &rArr; <strong>O(1)</strong> amortized.</li>
+            <li><strong>Potential Method:</strong> Define potential function <code>&Phi;(D_i) &ge; &Phi;(D_0)</code>; amortized cost <code>c&#770;_i = c_i + &Phi;(D_i) &minus; &Phi;(D_{i-1})</code>. Example: <em>Multi-pop Stack</em> (<code>&Phi; = stack size</code>) &rArr; <strong>O(1)</strong> amortized for Push, Pop, and Multipop.</li>
+          </ul>
+        </section>
+
+        <!-- ==================== 6.2 ==================== -->
+        <section id="sec-6-2" class="card">
+          <div class="card-header">
+            <h2 class="card-title">6.2 Recurrence Relations &amp; Extended Master Theorem</h2>
+            <span class="badge badge-warn">Guaranteed 1–2 Questions</span>
+          </div>
+          <p>For divide-and-conquer recurrences of the form <code>T(n) = aT(n/b) + f(n)</code> where <code>a &ge; 1</code>, <code>b &gt; 1</code>, compute the critical exponent <code>c_crit = log_b(a)</code> and compare <code>f(n)</code> against <code>n^(log_b a)</code>:</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Master Theorem Case</th>
+                  <th>Condition Comparing f(n) vs n<sup>log<sub>b</sub>a</sup></th>
+                  <th>Closed-Form Solution T(n)</th>
+                  <th>Classic Example</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Case 1</strong> (Leaves dominate)</td>
+                  <td><code>f(n) = O(n^(log_b a &minus; &epsilon;))</code> for some <code>&epsilon; &gt; 0</code></td>
+                  <td><code>&Theta;(n^(log_b a))</code></td>
+                  <td><code>T(n) = 8T(n/2) + cn</code> &rArr; <code>&Theta;(n&sup3;)</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Case 2 (Extended)</strong> (Balanced)</td>
+                  <td><code>f(n) = &Theta;(n^(log_b a) &middot; log^k n)</code> for <code>k &ge; 0</code></td>
+                  <td><code>&Theta;(n^(log_b a) &middot; log^(k+1) n)</code></td>
+                  <td><code>T(n) = 2T(n/2) + n log n</code> &rArr; <code>&Theta;(n log&sup2; n)</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Case 3</strong> (Root dominates)</td>
+                  <td><code>f(n) = &Omega;(n^(log_b a + &epsilon;))</code> AND regularity <code>a&middot;f(n/b) &le; c&middot;f(n)</code> (<code>c &lt; 1</code>)</td>
+                  <td><code>&Theta;(f(n))</code></td>
+                  <td><code>T(n) = 3T(n/4) + n log n</code> &rArr; <code>&Theta;(n log n)</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="exam-box">
+            <strong>Master Theorem Failure Traps (GATE Favorites):</strong><br>
+            1. <strong>Polynomial gap missing:</strong> <code>T(n) = 2T(n/2) + n / log n</code> &mdash; ratio is <code>1/log n</code> (not polynomially smaller than <code>n^1</code>), so Master Theorem fails! Recursion tree gives <code>&Theta;(n log log n)</code>.<br>
+            2. <strong>Non-constant <code>a</code>:</strong> <code>T(n) = 2^n T(n/2) + n^n</code> &mdash; Master Theorem does NOT apply.<br>
+            3. <strong>Variable Substitution Trick:</strong> For <code>T(n) = 2T(&radic;n) + 1</code> or <code>2T(&radic;n) + log n</code>, substitute <code>n = 2^m</code> (<code>m = log2 n</code>) &rArr; <code>S(m) = 2S(m/2) + 1</code> &rArr; <code>&Theta;(m) = &Theta;(log n)</code> (or <code>&Theta;(m log m) = &Theta;(log n &middot; log log n)</code> when <code>+ log n</code>).<br>
+            4. <strong>Unequal Splits (Akra-Bazzi / Recursion Tree):</strong> For <code>T(n) = T(n/2) + T(2n/5) + 7n</code>, sum of fractions <code>1/2 + 2/5 = 9/10 &lt; 1</code> &rArr; geometric decay &rArr; <code>&Theta;(n)</code>. If sum = 1 (e.g., <code>T(n/3)+T(2n/3)+n</code>), cost is <code>&Theta;(n log n)</code>.
+          </div>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 295" width="100%" role="img" aria-label="Asymptotic Growth Curves and Master Theorem Decision Flow">
+              <rect x="0" y="0" width="820" height="295" fill="#f8fafc" rx="10"/>
+              <!-- Left Panel: Growth Curves -->
+              <rect x="16" y="16" width="380" height="263" fill="#ffffff" stroke="#cbd5e1" rx="8"/>
+              <text x="206" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Asymptotic Growth Rate Comparison</text>
+              <!-- Axes -->
+              <line x1="52" y1="242" x2="375" y2="242" stroke="#334155" stroke-width="1.5"/>
+              <line x1="52" y1="242" x2="52" y2="55" stroke="#334155" stroke-width="1.5"/>
+              <text x="368" y="258" font-size="11" fill="#475569">n</text>
+              <text x="26" y="64" font-size="11" fill="#475569">T(n)</text>
+              <!-- Curves -->
+              <path d="M52,232 L365,232" stroke="#059669" stroke-width="2" fill="none"/>
+              <text x="328" y="227" font-size="10" font-weight="700" fill="#059669">O(1)</text>
+              <path d="M52,238 Q120,210 365,198" stroke="#0284c7" stroke-width="2" fill="none"/>
+              <text x="315" y="192" font-size="10" font-weight="700" fill="#0284c7">O(log n)</text>
+              <path d="M52,240 L365,148" stroke="#2563eb" stroke-width="2" fill="none"/>
+              <text x="325" y="143" font-size="10" font-weight="700" fill="#2563eb">O(n)</text>
+              <path d="M52,241 Q210,185 350,95" stroke="#7c3aed" stroke-width="2" fill="none"/>
+              <text x="296" y="92" font-size="10" font-weight="700" fill="#7c3aed">O(n log n)</text>
+              <path d="M52,241 Q165,215 245,62" stroke="#d97706" stroke-width="2.2" fill="none"/>
+              <text x="224" y="58" font-size="10" font-weight="700" fill="#d97706">O(n²)</text>
+              <path d="M52,241 Q110,235 142,60" stroke="#dc2626" stroke-width="2.4" fill="none"/>
+              <text x="118" y="58" font-size="10" font-weight="700" fill="#dc2626">O(2ⁿ)</text>
+              <text x="206" y="272" text-anchor="middle" font-size="10" fill="#64748b">Tractable (P): O(1) to O(nᵏ)  |  Intractable: O(2ⁿ), O(n!)</text>
+
+              <!-- Right Panel: Master Theorem Decision -->
+              <rect x="412" y="16" width="392" height="263" fill="#ffffff" stroke="#cbd5e1" rx="8"/>
+              <text x="608" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Master Theorem: T(n) = aT(n/b) + f(n)</text>
+              <rect x="488" y="50" width="240" height="36" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+              <text x="608" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">Compare f(n) vs n^(log_b a)</text>
+
+              <!-- 3 Arrows -->
+              <line x1="530" y1="86" x2="480" y2="122" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="608" y1="86" x2="608" y2="122" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="686" y1="86" x2="736" y2="122" stroke="#64748b" stroke-width="1.5"/>
+
+              <!-- Case 1 -->
+              <rect x="424" y="122" width="114" height="138" rx="6" fill="#fef3c7" stroke="#d97706"/>
+              <text x="481" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Case 1</text>
+              <text x="481" y="160" text-anchor="middle" font-size="10" fill="#1e293b">f(n) smaller by</text>
+              <text x="481" y="174" text-anchor="middle" font-size="10" fill="#1e293b">factor n^ε</text>
+              <rect x="433" y="190" width="96" height="30" rx="4" fill="#ffffff" stroke="#d97706"/>
+              <text x="481" y="209" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Θ(n^(log_b a))</text>
+              <text x="481" y="242" text-anchor="middle" font-size="9.5" fill="#78350f">Leaves dominate</text>
+
+              <!-- Case 2 -->
+              <rect x="550" y="122" width="116" height="138" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+              <text x="608" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">Case 2</text>
+              <text x="608" y="160" text-anchor="middle" font-size="10" fill="#1e293b">f(n) = Θ(n^c·logᵏn)</text>
+              <text x="608" y="174" text-anchor="middle" font-size="10" fill="#1e293b">(k ≥ 0)</text>
+              <rect x="557" y="190" width="102" height="30" rx="4" fill="#ffffff" stroke="#16a34a"/>
+              <text x="608" y="209" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">Θ(n^c·log^(k+1)n)</text>
+              <text x="608" y="242" text-anchor="middle" font-size="9.5" fill="#14532d">All levels equal</text>
+
+              <!-- Case 3 -->
+              <rect x="678" y="122" width="114" height="138" rx="6" fill="#ede9fe" stroke="#7c3aed"/>
+              <text x="735" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">Case 3</text>
+              <text x="735" y="160" text-anchor="middle" font-size="10" fill="#1e293b">f(n) larger by n^ε</text>
+              <text x="735" y="174" text-anchor="middle" font-size="10" fill="#1e293b">+ a·f(n/b) ≤ c·f(n)</text>
+              <rect x="687" y="190" width="96" height="30" rx="4" fill="#ffffff" stroke="#7c3aed"/>
+              <text x="735" y="209" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">Θ(f(n))</text>
+              <text x="735" y="242" text-anchor="middle" font-size="9.5" fill="#4c1d95">Root dominates</text>
+            </svg>
+            <p class="svg-caption">Figure 6.1: Asymptotic Complexity Growth Hierarchy &amp; Extended Master Theorem Decision Map.</p>
+          </div>
+        </section>
+
+        <!-- ==================== 6.3 ==================== -->
+        <section id="sec-6-3" class="card">
+          <div class="card-header">
+            <h2 class="card-title">6.3 Divide &amp; Conquer, All Sorting Algorithms &amp; Lower Bounds</h2>
+            <span class="badge badge-info">Master Comparison Table</span>
+          </div>
+          <p><strong>Divide &amp; Conquer</strong> splits a problem into independent subproblems, solves them recursively, and combines solutions. Key D&amp;C algorithms:</p>
+          <ul>
+            <li><strong>Binary Search:</strong> <code>T(n) = T(n/2) + O(1) = O(log n)</code>. Requires sorted random-access array.</li>
+            <li><strong>Strassen's Matrix Multiplication:</strong> Reduces 8 sub-matrix multiplications to <strong>7</strong> &rArr; <code>T(n) = 7T(n/2) + &Theta;(n&sup2;) = &Theta;(n^(log2 7)) &approx; O(n^2.81)</code> (vs standard <code>O(n&sup3;)</code>).</li>
+            <li><strong>Karatsuba Integer Multiplication:</strong> Reduces 4 multiplications to 3 &rArr; <code>T(n) = 3T(n/2) + O(n) = O(n^1.585)</code>.</li>
+            <li><strong>Closest Pair of Points (2D):</strong> Presort + strip check (at most 7 points per box) &rArr; <code>O(n log n)</code>.</li>
+            <li><strong>Order Statistics (k-th Smallest):</strong> Randomized QuickSelect = expected <code>O(n)</code>, worst <code>O(n&sup2;)</code>. <strong>BFPRT (Median of Medians, groups of 5)</strong> = worst-case <strong>O(n)</strong> via <code>T(n) &le; T(n/5) + T(7n/10) + O(n)</code>.</li>
+            <li><strong>Comparison-Based Sorting Lower Bound:</strong> A decision tree for <code>n</code> distinct elements has <code>n!</code> leaves &rArr; minimum worst-case comparisons = <strong>&lceil;log<sub>2</sub>(n!)&rceil; = &Omega;(n log n)</strong>. Only non-comparison sorts (Counting, Radix, Bucket) beat <code>&Omega;(n log n)</code> under key assumptions.</li>
+          </ul>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sorting Algorithm</th>
+                  <th>Best Case</th>
+                  <th>Average Case</th>
+                  <th>Worst Case</th>
+                  <th>Aux Space</th>
+                  <th>Stable?</th>
+                  <th>In-Place?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Bubble Sort</strong> (with flag)</td><td>&Omega;(n)</td><td>&Theta;(n&sup2;)</td><td>O(n&sup2;)</td><td>O(1)</td><td>Yes</td><td>Yes</td></tr>
+                <tr><td><strong>Insertion Sort</strong></td><td>&Omega;(n)</td><td>&Theta;(n&sup2;)</td><td>O(n&sup2;)</td><td>O(1)</td><td>Yes</td><td>Yes</td></tr>
+                <tr><td><strong>Selection Sort</strong></td><td>&Omega;(n&sup2;)</td><td>&Theta;(n&sup2;)</td><td>O(n&sup2;)</td><td>O(1)</td><td>No*</td><td>Yes</td></tr>
+                <tr><td><strong>Merge Sort</strong></td><td>&Omega;(n log n)</td><td>&Theta;(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>Yes</td><td>No</td></tr>
+                <tr><td><strong>Quick Sort</strong> (deterministic)</td><td>&Omega;(n log n)</td><td>&Theta;(n log n)</td><td>O(n&sup2;)</td><td>O(log n) avg / O(n) worst</td><td>No</td><td>Yes</td></tr>
+                <tr><td><strong>Heap Sort</strong></td><td>&Omega;(n log n)</td><td>&Theta;(n log n)</td><td>O(n log n)</td><td>O(1)</td><td>No</td><td>Yes</td></tr>
+                <tr><td><strong>Counting Sort</strong> (range <code>k</code>)</td><td>&Omega;(n + k)</td><td>&Theta;(n + k)</td><td>O(n + k)</td><td>O(n + k)</td><td>Yes</td><td>No</td></tr>
+                <tr><td><strong>Radix Sort</strong> (<code>d</code> digits, base <code>b</code>)</td><td>&Omega;(d(n+b))</td><td>&Theta;(d(n+b))</td><td>O(d(n+b))</td><td>O(n + b)</td><td>Yes</td><td>No</td></tr>
+                <tr><td><strong>Bucket Sort</strong> (uniform)</td><td>&Omega;(n + k)</td><td>&Theta;(n + k)</td><td>O(n&sup2;)</td><td>O(n + k)</td><td>Yes</td><td>No</td></tr>
+                <tr><td><strong>Timsort</strong> (Python/Java)</td><td>&Omega;(n)</td><td>&Theta;(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>Yes</td><td>No</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:0.86rem;color:var(--text-muted);"><em>*Selection Sort makes at most <code>n&minus;1</code> swaps (minimum writes among comparison sorts) and is unstable with swaps, though it can be coded stably using shifts. Insertion Sort runs in <code>O(n + I)</code> where <code>I</code> is the number of inversions.</em></p>
+        </section>
+
+        <!-- ==================== 6.4 ==================== -->
+        <section id="sec-6-4" class="card">
+          <div class="card-header">
+            <h2 class="card-title">6.4 Greedy Algorithms, Minimum Spanning Trees &amp; Dijkstra</h2>
+            <span class="badge badge-warn">High-Frequency PYQ Zone</span>
+          </div>
+          <p>Greedy algorithms build a solution step-by-step by making the <strong>locally optimal choice</strong> at each stage. They are globally optimal ONLY when the problem has both <strong>Greedy-Choice Property</strong> and <strong>Optimal Substructure</strong>.</p>
+          <ul>
+            <li><strong>Activity Selection:</strong> Sort activities by <strong>earliest finish time</strong> &rArr; <code>O(n log n)</code> (or <code>O(n)</code> if pre-sorted). Sorting by start time or shortest duration fails!</li>
+            <li><strong>Fractional Knapsack:</strong> Sort items by descending <strong>value/weight ratio (v<sub>i</sub>/w<sub>i</sub>)</strong> &rArr; <code>O(n log n)</code>. Works because fractions are allowed (fails for 0/1 Knapsack).</li>
+            <li><strong>Job Sequencing with Deadlines:</strong> Sort by descending profit, schedule each job in the latest available slot &le; deadline &rArr; <code>O(n&sup2;)</code> naive, <code>O(n log n)</code> with DSU.</li>
+            <li><strong>Huffman Coding &amp; Optimal Merge Pattern:</strong> Repeatedly extract two minimum-frequency nodes from a Min-Heap and merge them &rArr; <code>O(n log n)</code>. Produces an <strong>optimal prefix-free binary code</strong> (no codeword is a prefix of another; full binary tree with <code>n</code> leaves and <code>n&minus;1</code> internal nodes).</li>
+            <li><strong>Minimum Spanning Tree (MST) Properties:</strong>
+              <ul>
+                <li>An MST of a connected undirected graph has exactly <code>|V| &minus; 1</code> edges and minimum total edge weight.</li>
+                <li><strong>Cut Property:</strong> For any cut <code>(S, V&minus;S)</code>, a minimum-weight edge crossing the cut belongs to some MST. If unique for every cut, the MST is unique.</li>
+                <li><strong>Cycle Property:</strong> The strictly heaviest edge in any cycle can NEVER belong to any MST.</li>
+                <li><strong>Distinct Weights Theorem:</strong> If all edge weights are distinct, the MST is <strong>unique</strong> (converse is false).</li>
+                <li><strong>Kruskal's Algorithm:</strong> Sort all edges <code>O(E log E)</code>, add smallest edge not forming a cycle using <strong>Union-Find (path compression + union by rank)</strong> &rArr; <strong>O(E log V)</strong>. Best for sparse graphs.</li>
+                <li><strong>Prim's Algorithm:</strong> Grow single tree from start vertex by picking min-weight edge crossing cut &rArr; <strong>O(V&sup2;)</strong> (adj matrix), <strong>O((V+E) log V)</strong> (binary heap), <strong>O(E + V log V)</strong> (Fibonacci heap). Best for dense graphs.</li>
+              </ul>
+            </li>
+            <li><strong>Dijkstra's Single-Source Shortest Path:</strong> Greedy relaxation from source <code>s</code>. Complexity: <strong>O(V&sup2;)</strong> (array), <strong>O((V+E) log V)</strong> (binary heap), <strong>O(E + V log V)</strong> (Fibonacci heap). <strong>CRITICAL TRAP:</strong> Fails on <strong>negative edge weights</strong> (even without negative cycles), because once a vertex is finalized its distance is never re-relaxed.</li>
+          </ul>
+        </section>
+
+        <!-- ==================== 6.5 ==================== -->
+        <section id="sec-6-5" class="card">
+          <div class="card-header">
+            <h2 class="card-title">6.5 Dynamic Programming (DP) &amp; Shortest Path Algorithms</h2>
+            <span class="badge badge-info">Optimal Substructure + Overlapping Subproblems</span>
+          </div>
+          <p><strong>Dynamic Programming</strong> solves problems with <strong>Optimal Substructure</strong> and <strong>Overlapping Subproblems</strong> by caching subproblem results either Top-Down (<strong>Memoization</strong>) or Bottom-Up (<strong>Tabulation</strong>).</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>DP Problem / Algorithm</th>
+                  <th>State Recurrence / Core Idea</th>
+                  <th>Time Complexity</th>
+                  <th>Space</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>0/1 Knapsack</strong></td><td><code>dp[i][w] = max(dp[i-1][w], v_i + dp[i-1][w-w_i])</code></td><td>&Theta;(nW) <em>(pseudo-poly)</em></td><td>O(nW) / O(W)</td></tr>
+                <tr><td><strong>Matrix Chain Multiplication</strong></td><td><code>m[i,j] = min<sub>i&le;k&lt;j</sub>(m[i,k]+m[k+1,j]+p<sub>i-1</sub>p<sub>k</sub>p<sub>j</sub>)</code></td><td>&Theta;(n&sup3;)</td><td>&Theta;(n&sup2;)</td></tr>
+                <tr><td><strong>Longest Common Subsequence (LCS)</strong></td><td>Match: <code>1 + L[i-1,j-1]</code>; else <code>max(L[i-1,j], L[i,j-1])</code></td><td>&Theta;(mn)</td><td>&Theta;(mn) / O(min(m,n))</td></tr>
+                <tr><td><strong>Longest Increasing Subsequence (LIS)</strong></td><td>DP: <code>L[i] = 1 + max<sub>j&lt;i, A[j]&lt;A[i]</sub> L[j]</code> (or Patience BS)</td><td>O(n&sup2;) DP / O(n log n) BS</td><td>O(n)</td></tr>
+                <tr><td><strong>Edit Distance (Levenshtein)</strong></td><td>Min of Insert, Delete, Replace operations</td><td>&Theta;(mn)</td><td>&Theta;(mn)</td></tr>
+                <tr><td><strong>Optimal BST (OBST)</strong></td><td><code>e[i,j] = min<sub>r</sub>(e[i,r-1] + e[r+1,j] + w(i,j))</code></td><td>&Theta;(n&sup3;)</td><td>&Theta;(n&sup2;)</td></tr>
+                <tr><td><strong>Bellman-Ford (SSSP)</strong></td><td>Relax ALL <code>E</code> edges <code>|V|&minus;1</code> times; <code>|V|</code>-th pass detects negative cycle</td><td>O(VE)</td><td>O(V)</td></tr>
+                <tr><td><strong>Floyd-Warshall (APSP)</strong></td><td><code>d[i][j] = min(d[i][j], d[i][k] + d[k][j])</code> for <code>k=1..V</code></td><td>&Theta;(V&sup3;)</td><td>&Theta;(V&sup2;)</td></tr>
+                <tr><td><strong>Johnson's Algorithm (APSP)</strong></td><td>Bellman-Ford reweighting (eliminates neg edges) + <code>V</code> runs of Dijkstra</td><td>O(V&sup2; log V + VE)</td><td>O(V&sup2;)</td></tr>
+                <tr><td><strong>TSP (Held-Karp Bitmask DP)</strong></td><td><code>dp[mask][u] = min(dp[mask\{u}][v] + w(v,u))</code></td><td>O(n&sup2;&middot;2<sup>n</sup>)</td><td>O(n&middot;2<sup>n</sup>)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Catalan Number Fact:</strong> The number of ways to fully parenthesize a chain of <code>n</code> matrices is <code>C_{n-1} = (1/n) &middot; &sup2;<sup>n&minus;2</sup>C<sub>n&minus;1</sub></code> (e.g., for 4 matrices, <code>C_3 = 5</code> ways).</p>
+        </section>
+
+        <!-- ==================== 6.6 ==================== -->
+        <section id="sec-6-6" class="card">
+          <div class="card-header">
+            <h2 class="card-title">6.6 Graph Traversals, Topological Sort, SCC, Articulation Points &amp; Max-Flow</h2>
+            <span class="badge badge-info">Graph Theory Core</span>
+          </div>
+          <ul>
+            <li><strong>BFS (Queue):</strong> <code>O(V + E)</code> (adj list) / <code>O(V&sup2;)</code> (adj matrix). Guarantees <strong>shortest path in unweighted graphs</strong>; checks <strong>bipartiteness</strong> (2-colorability).</li>
+            <li><strong>DFS (Stack / Recursion):</strong> <code>O(V + E)</code> (adj list) / <code>O(V&sup2;)</code> (adj matrix). Assigns discovery <code>d[u]</code> and finish <code>f[u]</code> timestamps (Parenthesis Theorem). Classifies edges in directed graphs into <strong>Tree, Back, Forward, Cross</strong> edges. In undirected graphs, ONLY <strong>Tree and Back</strong> edges exist. <strong>A graph has a cycle iff DFS finds a Back edge.</strong></li>
+            <li><strong>Topological Sort (DAG Only):</strong> Linear ordering where every directed edge <code>(u, v)</code> has <code>u</code> before <code>v</code>. Two <code>O(V + E)</code> methods: (1) <strong>DFS reverse finish-time order</strong>, (2) <strong>Kahn's BFS in-degree = 0 queue</strong>.</li>
+            <li><strong>Strongly Connected Components (SCC):</strong> Maximal subgraphs where every vertex reaches every other vertex. Found in <strong>O(V + E)</strong> by <strong>Kosaraju's algorithm</strong> (DFS on <code>G</code> &rarr; reverse graph <code>G^T</code> &rarr; DFS in decreasing finish time) or <strong>Tarjan's single-pass DFS</strong> (using <code>disc[]</code> and <code>low[]</code>).</li>
+            <li><strong>Articulation Points (Cut Vertices) &amp; Bridges:</strong> Found in <strong>O(V + E)</strong> via DFS <code>disc[]</code>/<code>low[]</code>:
+              <ul>
+                <li>Root of DFS tree is an articulation point <strong>iff it has &ge; 2 children in the DFS tree</strong>.</li>
+                <li>Non-root <code>u</code> is an articulation point iff it has a child <code>v</code> with <code>low[v] &ge; disc[u]</code>.</li>
+                <li>Edge <code>(u, v)</code> is a <strong>Bridge</strong> iff <code>low[v] &gt; disc[u]</code>.</li>
+              </ul>
+            </li>
+            <li><strong>Maximum Flow &amp; Min-Cut:</strong>
+              <ul>
+                <li><strong>Max-Flow Min-Cut Theorem:</strong> Maximum flow value from <code>s</code> to <code>t</code> equals the minimum capacity of any <code>s-t</code> cut.</li>
+                <li><strong>Ford-Fulkerson Method:</strong> Repeatedly augments flow along any augmenting path in residual graph &rArr; <code>O(E &middot; |f*|)</code> for integer capacities (may not terminate for irrational capacities).</li>
+                <li><strong>Edmonds-Karp Algorithm:</strong> Ford-Fulkerson using <strong>BFS</strong> (shortest augmenting path in edge count) &rArr; strongly polynomial <strong>O(VE&sup2;)</strong>.</li>
+                <li><strong>Maximum Bipartite Matching:</strong> Reduces directly to Max-Flow with unit capacities (<code>O(VE)</code>).</li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+
+        <!-- ==================== 6.7 ==================== -->
+        <section id="sec-6-7" class="card">
+          <div class="card-header">
+            <h2 class="card-title">6.7 Backtracking, Branch &amp; Bound &amp; String Matching Algorithms</h2>
+            <span class="badge badge-info">State-Space Search &amp; Strings</span>
+          </div>
+          <ul>
+            <li><strong>Backtracking (DFS on State-Space Tree):</strong> Builds candidates incrementally and prunes infeasible subtrees via bounding/constraint functions. Used for <strong>decision/feasibility</strong> problems: <strong>N-Queens</strong>, <strong>Graph M-Coloring</strong>, <strong>Hamiltonian Cycle</strong>, <strong>Sum of Subsets</strong>, Sudoku.</li>
+            <li><strong>Branch &amp; Bound (BFS / Best-First / Least-Cost):</strong> Used for <strong>optimization</strong> problems (min/max cost) by computing a lower/upper bound at each node to prune suboptimal branches: <strong>TSP</strong>, <strong>0/1 Knapsack</strong>, <strong>Job Assignment</strong>.</li>
+          </ul>
+
+          <h3>String Matching Algorithms (Text length <code>n</code>, Pattern length <code>m</code>)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Algorithm</th>
+                  <th>Preprocessing</th>
+                  <th>Matching Time</th>
+                  <th>Key Mechanism / Exam Trap</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Naive (Brute Force)</strong></td><td>0</td><td>O((n &minus; m + 1)m)</td><td>Slides pattern 1 char at a time; worst case <code>a^n</code> vs <code>a^(m-1)b</code></td></tr>
+                <tr><td><strong>Rabin-Karp</strong></td><td>&Theta;(m)</td><td>Avg O(n + m); Worst <strong>&Theta;((n&minus;m+1)m)</strong></td><td>Rolling hash mod prime <code>q</code>; worst case occurs on <strong>spurious hits</strong></td></tr>
+                <tr><td><strong>Finite Automaton</strong></td><td>O(m|&Sigma;|)</td><td>&Theta;(n)</td><td>Precomputes DFA transition table &delta;(q, a)</td></tr>
+                <tr><td><strong>KMP (Knuth-Morris-Pratt)</strong></td><td>&Theta;(m)</td><td><strong>&Theta;(n)</strong> (Total <strong>O(n + m)</strong>)</td><td>Builds <strong>LPS / Prefix Function &pi;</strong>; never moves text pointer backward</td></tr>
+                <tr><td><strong>Boyer-Moore</strong></td><td>O(m + |&Sigma;|)</td><td>Best &Omega;(n/m); Worst O(nm)</td><td>Right-to-left scan with Bad Character &amp; Good Suffix heuristics</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== 6.8 ==================== -->
+        <section id="sec-6-8" class="card">
+          <div class="card-header">
+            <h2 class="card-title">6.8 Complexity Classes (P, NP, NP-Complete, NP-Hard) &amp; Approximation</h2>
+            <span class="badge badge-warn">GATE / UGC NET Must-Master</span>
+          </div>
+          <ul>
+            <li><strong>Class P:</strong> Decision problems <em>solvable</em> by a Deterministic Turing Machine (DTM) in polynomial time <code>O(n^k)</code> (e.g., Sorting, MST, Shortest Path, 2-SAT, Eulerian Circuit, Undirected Cycle, Primality/AKS).</li>
+            <li><strong>Class NP:</strong> Decision problems whose YES-certificate is <em>verifiable</em> by a DTM in polynomial time (equivalently, solvable by a Non-Deterministic TM in polynomial time). Clearly <strong>P &sube; NP</strong>.</li>
+            <li><strong>Polynomial-Time Reduction (<code>A &le;p B</code>):</strong> Transforms any instance of <code>A</code> into an instance of <code>B</code> in poly-time such that <code>x &isin; A &hArr; f(x) &isin; B</code>. Means <strong>"B is at least as hard as A"</strong>.
+              <ul>
+                <li>If <code>A &le;p B</code> and <code>B &isin; P</code> &rArr; <code>A &isin; P</code>.</li>
+                <li>If <code>A &le;p B</code> and <code>A</code> is NP-Hard &rArr; <code>B</code> is NP-Hard.</li>
+              </ul>
+            </li>
+            <li><strong>Class NP-Hard:</strong> Problem <code>H</code> is NP-Hard if EVERY problem <code>L &isin; NP</code> reduces to <code>H</code> in poly-time (<code>L &le;p H</code>). Need NOT be in NP, and can even be <strong>undecidable</strong> (e.g., <strong>Halting Problem</strong>, Optimization TSP).</li>
+            <li><strong>Class NP-Complete (NPC):</strong> <code>NPC = NP &cap; NP-Hard</code>. The hardest problems in NP. If ANY single NPC problem is solved in polynomial time, then <strong>P = NP</strong>.</li>
+            <li><strong>Cook-Levin Theorem (1971):</strong> <strong>Boolean Satisfiability (SAT)</strong> was the first problem proved NP-Complete.</li>
+            <li><strong>Classic NP-Complete vs P Contrasts (Exam Gold):</strong>
+              <ul>
+                <li><strong>2-SAT &isin; P</strong> vs <strong>3-SAT &isin; NPC</strong></li>
+                <li><strong>Eulerian Path/Circuit &isin; P</strong> vs <strong>Hamiltonian Path/Cycle &isin; NPC</strong></li>
+                <li><strong>Shortest Simple Path &isin; P</strong> (no neg cycles) vs <strong>Longest Simple Path &isin; NPC</strong></li>
+                <li><strong>2-Coloring (Bipartite) &isin; P</strong> vs <strong>3-Coloring &isin; NPC</strong></li>
+                <li><strong>Min-Cut &isin; P</strong> vs <strong>Max-Cut &isin; NPC</strong></li>
+                <li><strong>Other Karp NPC Classics:</strong> Clique (general <code>k</code>), Independent Set, Vertex Cover, Set Cover, Subset Sum, Partition, 0/1 Knapsack (decision), TSP (decision), Bin Packing.</li>
+              </ul>
+            </li>
+            <li><strong>Approximation Algorithms (Standard Ratios):</strong>
+              <ul>
+                <li><strong>Vertex Cover:</strong> Greedy maximal matching gives <strong>2-approximation</strong> in <code>O(V + E)</code>.</li>
+                <li><strong>Metric TSP (Triangle Inequality):</strong> MST preorder-walk gives <strong>2-approximation</strong>; <strong>Christofides algorithm</strong> gives <strong>1.5-approximation</strong>. General TSP has NO constant-factor poly-time approximation unless P = NP.</li>
+                <li><strong>Set Cover:</strong> Greedy gives <code>O(ln n)</code>-approximation.</li>
+              </ul>
+            </li>
+          </ul>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 285" width="100%" role="img" aria-label="P, NP, NP-Complete, NP-Hard Venn Diagram and Reduction Chain">
+              <rect x="0" y="0" width="820" height="285" fill="#f8fafc" rx="10"/>
+              <!-- Left Panel: Venn Diagram (Assuming P != NP) -->
+              <rect x="16" y="16" width="385" height="253" fill="#ffffff" stroke="#cbd5e1" rx="8"/>
+              <text x="208" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Complexity Classes (Assuming P ≠ NP)</text>
+              <!-- NP-Hard upper ellipse -->
+              <ellipse cx="208" cy="112" rx="140" ry="62" fill="#fee2e2" fill-opacity="0.65" stroke="#dc2626" stroke-width="1.8"/>
+              <text x="208" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">NP-Hard</text>
+              <text x="208" y="90" text-anchor="middle" font-size="10" fill="#7f1d1d">(Halting Problem, Opt-TSP)</text>
+              <!-- NP lower ellipse -->
+              <ellipse cx="208" cy="184" rx="140" ry="72" fill="#dbeafe" fill-opacity="0.6" stroke="#2563eb" stroke-width="1.8"/>
+              <text x="98" y="190" font-size="12" font-weight="700" fill="#1e3a8a">NP</text>
+              <!-- Intersection: NP-Complete -->
+              <rect x="128" y="120" width="160" height="44" rx="18" fill="#fef08a" stroke="#ca8a04" stroke-width="1.8"/>
+              <text x="208" y="139" text-anchor="middle" font-size="11.5" font-weight="700" fill="#854d0e">NP-Complete (NP ∩ NP-Hard)</text>
+              <text x="208" y="154" text-anchor="middle" font-size="9.5" fill="#713f12">SAT, 3-SAT, Clique, VC, TSP-Dec</text>
+              <!-- P circle inside NP -->
+              <ellipse cx="208" cy="214" rx="82" ry="30" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+              <text x="208" y="211" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">P</text>
+              <text x="208" y="226" text-anchor="middle" font-size="9.5" fill="#14532d">2-SAT, MST, Euler, Sorting</text>
+
+              <!-- Right Panel: Karp Reduction Chain -->
+              <rect x="415" y="16" width="389" height="253" fill="#ffffff" stroke="#cbd5e1" rx="8"/>
+              <text x="610" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Canonical Polynomial Reduction Chain (≤p)</text>
+
+              <rect x="530" y="50" width="160" height="28" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+              <text x="610" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Circuit-SAT (Cook-Levin)</text>
+              <line x1="610" y1="78" x2="610" y2="96" stroke="#475569" stroke-width="1.5"/>
+              <text x="626" y="91" font-size="9.5" fill="#475569">≤p</text>
+
+              <rect x="530" y="96" width="160" height="28" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+              <text x="610" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">SAT  ≤p  3-SAT</text>
+
+              <!-- Branching arrows from 3-SAT -->
+              <line x1="560" y1="124" x2="495" y2="152" stroke="#475569" stroke-width="1.5"/>
+              <line x1="660" y1="124" x2="720" y2="152" stroke="#475569" stroke-width="1.5"/>
+
+              <rect x="432" y="152" width="136" height="28" rx="6" fill="#ede9fe" stroke="#7c3aed"/>
+              <text x="500" y="170" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">CLIQUE / IND-SET</text>
+
+              <rect x="646" y="152" width="142" height="28" rx="6" fill="#ede9fe" stroke="#7c3aed"/>
+              <text x="717" y="170" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">SUBSET SUM / 3-COL</text>
+
+              <line x1="500" y1="180" x2="500" y2="202" stroke="#475569" stroke-width="1.5"/>
+              <line x1="717" y1="180" x2="717" y2="202" stroke="#475569" stroke-width="1.5"/>
+
+              <rect x="432" y="202" width="136" height="28" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+              <text x="500" y="220" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">VERTEX COVER</text>
+
+              <rect x="646" y="202" width="142" height="28" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+              <text x="717" y="220" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">HAM-CYCLE ≤p TSP</text>
+
+              <text x="610" y="254" text-anchor="middle" font-size="10" fill="#475569">Remember: A ≤p B means "B is at least as hard as A"</text>
+            </svg>
+            <p class="svg-caption">Figure 6.2: Complexity Classes Venn Diagram (P &ne; NP) and Classic Polynomial-Time Reduction Hierarchy.</p>
+          </div>
+        </section>
+
+        <!-- ==================== 6.9: 60 REAL PYQs ==================== -->
+        <section id="sec-6-9" class="card">
+          <div class="card-header">
+            <h2 class="card-title">6.9 60 Real, Unmodified Govt-Exam PYQs (GATE, UGC NET, ISRO, NIELIT, DSSSB, Bihar STET, CUET PG)</h2>
+            <span class="badge badge-live">60 Authentic PYQs &bull; Interactive CBT</span>
+          </div>
+          <p style="margin-bottom:0.85rem;color:var(--text-muted);">
+            All <strong>60 questions</strong> below are authentic, unmodified govt-exam PYQs (<strong>GATE CS 2011&ndash;2025, UGC NET CS 2017&ndash;Jan 2026, ISRO Scientist CS 2015&ndash;Oct 2025, NIELIT 2020&ndash;2021, DSSSB TGT CS 2018&ndash;Sept 2025, Bihar STET 2024&ndash;Nov 2025, CUET PG 2025, CIL MT 2020, LMRC, UP Police</strong>) covering all 8 DAA syllabus areas with original options preserved and step-by-step explanations.
+          </p>
+          <div id="ch06-mcq-root"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <footer class="footer">
+    SIDBI Grade A/B (IT Stream) 2026 &mdash; Topic 6: Design &amp; Analysis of Algorithms (Complete Govt-Exam Syllabus + 60 Real PYQs)
+  </footer>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.SIDBIPortal && window.SIDBIPortal.initMCQEngine) {
+        window.SIDBIPortal.initMCQEngine({
+          mountId: 'ch06-mcq-root',
+          quizId: 'sidbi-it-2026-t06-daa-60pyq',
+          title: 'Topic 6: DAA — 60 Real Govt-Exam PYQs (GATE / UGC NET / ISRO / NIELIT / DSSSB)',
+          shuffleOptions: false,
+          questions: [
+  {
+    "id": "t6-pyq-01",
+    "marks": 1,
+    "section": "GATE CS 2021 (Shift 1)",
+    "prompt": "[GATE CS 2021 Shift 1] Consider the following three functions:\nf1 = 10^n,   f2 = n^(log n),   f3 = n^(√n)\nWhich one of the following options arranges the functions in the increasing order of asymptotic growth rate?",
+    "options": [
+      "f1, f2, f3",
+      "f2, f1, f3",
+      "f3, f2, f1",
+      "f2, f3, f1"
+    ],
+    "correctIndex": 3,
+    "explanation": "Take log2 of each function: log(f1) = n·log2(10) = Θ(n); log(f2) = (log n)²; log(f3) = √n · log n. Since (log n)² < √n · log n < n for large n, the increasing order is f2 < f3 < f1."
+  },
+  {
+    "id": "t6-pyq-02",
+    "marks": 1,
+    "section": "UGC NET CS Nov 2021",
+    "prompt": "[UGC NET CS Nov 2021] Which of the given options provides the increasing order of asymptotic complexity of functions f1, f2, f3 and f4?\nA. f1(n) = 2^n   B. f2(n) = n^(3/2)   C. f3(n) = n log n   D. f4(n) = n^(log n)",
+    "options": [
+      "C, B, D, A",
+      "C, B, A, D",
+      "B, C, A, D",
+      "B, C, D, A"
+    ],
+    "correctIndex": 0,
+    "explanation": "For large n: n log n < n^(3/2) < n^(log n) [quasi-polynomial] < 2^n [exponential]. Hence C < B < D < A."
+  },
+  {
+    "id": "t6-pyq-03",
+    "marks": 1,
+    "section": "UGC NET CS 2020",
+    "prompt": "[UGC NET CS 2020] The running time of an algorithm is Θ(g(n)) if and only if:\n(A) its worst-case running time is O(g(n)) and its best-case running time is Ω(g(n)).\n(B) its worst-case running time is Ω(g(n)) and its best-case running time is O(g(n)).\n(C) O(g(n)) = Ω(g(n)).\n(D) O(g(n)) ∩ ω(g(n)) is a non-empty set.",
+    "options": [
+      "(A) only",
+      "(B) only",
+      "(C) only",
+      "(D) only"
+    ],
+    "correctIndex": 0,
+    "explanation": "By CLRS definition, T(n) = Θ(g(n)) iff T(n) = O(g(n)) (upper bound on worst case) AND T(n) = Ω(g(n)) (lower bound on best case). Also O(g(n)) ∩ ω(g(n)) = ∅ (empty set)."
+  },
+  {
+    "id": "t6-pyq-04",
+    "marks": 1,
+    "section": "UGC NET CS June 2023",
+    "prompt": "[UGC NET CS June 2023] Let f(n) and g(n) be asymptotically positive functions. Consider the following statements:\nStatement I: f(n) ≥ 1 and f(n) = O(g(n)) ⇒ g(n) = Ω(f(n)).\nStatement II: f(n) = O(g(n)) ⇒ lg(f(n)) = O(lg(g(n))), where lg(g(n)) ≥ 1 for all sufficiently large n.",
+    "options": [
+      "Both Statement I and Statement II are correct",
+      "Both Statement I and Statement II are incorrect",
+      "Statement I is correct but Statement II is incorrect",
+      "Statement I is incorrect but Statement II is correct"
+    ],
+    "correctIndex": 0,
+    "explanation": "Statement I is the Transpose Symmetry property of asymptotic notation. Statement II holds because f(n) ≤ c·g(n) ⇒ lg f(n) ≤ lg c + lg g(n) ≤ (|lg c| + 1)·lg g(n) when lg g(n) ≥ 1."
+  },
+  {
+    "id": "t6-pyq-05",
+    "marks": 1,
+    "section": "DSSSB TGT CS Sept 2025",
+    "prompt": "[DSSSB TGT CS Sept 2025] Consider the following pseudo code:\nexponentiate(int x, int n) {\n  int m = n, power = 1, z = x;\n  while (m > 0) {\n    while (m % 2 == 0) { m = m / 2; z = z * z; }\n    m = m - 1; power = power * z;\n  }\n  return power;\n}\nWhat will the time complexity of function exponentiate() be?",
+    "options": [
+      "Θ(n²)",
+      "Θ(log n)",
+      "Θ(n log n)",
+      "Θ(n)"
+    ],
+    "correctIndex": 1,
+    "explanation": "This is Exponentiation by Squaring (Binary Exponentiation). Each even step halves m, and an odd step decrements m by 1 making it immediately even, so m halves at least once every two iterations ⇒ Θ(log n)."
+  },
+  {
+    "id": "t6-pyq-06",
+    "marks": 1,
+    "section": "DSSSB TGT CS Sept 2025",
+    "prompt": "[DSSSB TGT CS Sept 2025] A measure of the amount of memory required to execute an algorithm is known as:",
+    "options": [
+      "Time complexity of an algorithm",
+      "Space complexity of an algorithm",
+      "Cyclomatic complexity of an algorithm",
+      "Amortized cost of an algorithm"
+    ],
+    "correctIndex": 1,
+    "explanation": "Space complexity measures total memory (input space + auxiliary space) needed by an algorithm as a function of input size n."
+  },
+  {
+    "id": "t6-pyq-07",
+    "marks": 1,
+    "section": "GATE CS / ISRO PYQ",
+    "prompt": "[GATE CS / ISRO] What is the worst-case time complexity of the following C code fragment?\nfor (i = 0; i < n - 1; i++)\n  for (j = i; j <= n - 1; j++)\n    for (k = 1; k <= n; k = k * 2)\n      printf(\"Hello\");",
+    "options": [
+      "O(n²)",
+      "O(n² log n)",
+      "O(n³)",
+      "O(n log² n)"
+    ],
+    "correctIndex": 1,
+    "explanation": "The two outer loops run n + (n-1) + ... + 2 = Θ(n²) times. For each (i, j) pair, the inner k loop doubles k from 1 to n, executing Θ(log n) times. Total = Θ(n² log n)."
+  },
+  {
+    "id": "t6-pyq-08",
+    "marks": 1,
+    "section": "GATE CS / UGC NET PYQ",
+    "prompt": "[GATE CS / UGC NET] In a dynamic array (table doubling strategy) where capacity doubles whenever full, what is the amortized time complexity of a single append (insert-at-end) operation?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n log n)"
+    ],
+    "correctIndex": 0,
+    "explanation": "Over n insertions, copying occurs at sizes 1, 2, 4, ..., 2^k (< n). Total copy cost = 1 + 2 + 4 + ... + n = 2n - 1. Including n insertions, total cost < 3n ⇒ amortized cost = 3n / n = O(1) per append."
+  },
+  {
+    "id": "t6-pyq-09",
+    "marks": 2,
+    "section": "GATE CS 2025 (Set 1)",
+    "prompt": "[GATE CS 2025 Set 1] Consider the following recurrence relation:\nT(n) = 2T(n − 1) + n·2^n for n > 0,   T(0) = 1.\nWhich ONE of the following options is CORRECT?",
+    "options": [
+      "T(n) = Θ(n² · 2^n)",
+      "T(n) = Θ(n · 2^n)",
+      "T(n) = Θ((log n)² · 2^n)",
+      "T(n) = Θ(4^n)"
+    ],
+    "correctIndex": 0,
+    "explanation": "Divide both sides by 2^n: let S(n) = T(n)/2^n. Then S(n) = S(n−1) + n with S(0) = 1. Thus S(n) = 1 + n(n+1)/2 = Θ(n²), giving T(n) = Θ(n² · 2^n)."
+  },
+  {
+    "id": "t6-pyq-10",
+    "marks": 1,
+    "section": "UGC NET Jan 2026 (Shift 1)",
+    "prompt": "[UGC NET Jan 2026 Shift 1] Which of the following is the correct solution of the given recurrence relation?\nT(n) = 3T(n / 4) + n log n",
+    "options": [
+      "Θ(n log n)",
+      "Θ(n² log n)",
+      "Θ(n (log n)²)",
+      "Θ(n^(log_4 3))"
+    ],
+    "correctIndex": 0,
+    "explanation": "Here a = 3, b = 4 ⇒ n^(log_4 3) ≈ n^0.793. Since f(n) = n log n = Ω(n^(0.793 + ε)) and regularity condition 3·(n/4)·log(n/4) ≤ c·n log n holds for c = 3/4 < 1, Master Theorem Case 3 gives T(n) = Θ(f(n)) = Θ(n log n)."
+  },
+  {
+    "id": "t6-pyq-11",
+    "marks": 2,
+    "section": "GATE CS 2021 (Shift 1)",
+    "prompt": "[GATE CS 2021 Shift 1] Consider the following recurrence relation:\nT(n) = T(n/2) + T(2n/5) + 7n   if n > 0\nT(0) = 1\nWhich one of the following options is correct?",
+    "options": [
+      "T(n) = Θ(n log n)",
+      "T(n) = Θ(n^(5/2))",
+      "T(n) = Θ((log n)^(5/2))",
+      "T(n) = Θ(n)"
+    ],
+    "correctIndex": 3,
+    "explanation": "By recursion tree, level 0 cost = 7n; level 1 cost = 7(n/2 + 2n/5) = 7n(9/10); level k cost = 7n(9/10)^k. Since 9/10 < 1, the geometric series converges to ≤ 7n / (1 − 0.9) = 70n = O(n), and root work is 7n = Ω(n) ⇒ T(n) = Θ(n)."
+  },
+  {
+    "id": "t6-pyq-12",
+    "marks": 2,
+    "section": "GATE CS 2017 (Shift 2)",
+    "prompt": "[GATE CS 2017 Shift 2] Consider the recurrence function:\nT(n) = 2T(√n) + 1   for n > 2\nT(n) = 2   for 0 < n ≤ 2\nThen T(n) in terms of Θ notation is:",
+    "options": [
+      "Θ(log log n)",
+      "Θ(log n)",
+      "Θ(√n)",
+      "Θ(n)"
+    ],
+    "correctIndex": 1,
+    "explanation": "Substitute n = 2^m (so m = log2 n) and let S(m) = T(2^m). Then S(m) = 2S(m/2) + 1. By Master Theorem Case 1 (a=2, b=2 ⇒ m^1 > 1), S(m) = Θ(m) = Θ(log n)."
+  },
+  {
+    "id": "t6-pyq-13",
+    "marks": 1,
+    "section": "UGC NET CS Nov 2017",
+    "prompt": "[UGC NET CS Nov 2017] Consider the recurrence relation:\nT(n) = 8T(n/2) + cn, if n > 1;   T(1) = b (where b and c are constants).\nThe order of the algorithm corresponding to the above recurrence relation is:",
+    "options": [
+      "n",
+      "n²",
+      "n log n",
+      "n³"
+    ],
+    "correctIndex": 3,
+    "explanation": "Master Theorem: a = 8, b = 2 ⇒ n^(log_2 8) = n³. Since f(n) = cn = O(n^(3−ε)), Case 1 applies ⇒ T(n) = Θ(n³)."
+  },
+  {
+    "id": "t6-pyq-14",
+    "marks": 1,
+    "section": "Bihar STET CS June 2024",
+    "prompt": "[Bihar STET CS June 2024] The recurrence equation T(n) = 2T(n/2) + n represents the time complexity of which algorithmic paradigm? Using the Master Theorem, what are the values of a, b, and f(n)?",
+    "options": [
+      "Divide and Conquer; a = 2, b = 2, f(n) = n",
+      "Greedy Algorithms; a = 2, b = 2, f(n) = n",
+      "Dynamic Programming; a = 2, b = 2, f(n) = n",
+      "Brute Force; a = 2, b = 2, f(n) = n"
+    ],
+    "correctIndex": 0,
+    "explanation": "T(n) = 2T(n/2) + n models Merge Sort (Divide & Conquer) with a = 2 subproblems, each of size n/2 (b = 2), and combine cost f(n) = n, solving to Θ(n log n) via Case 2."
+  },
+  {
+    "id": "t6-pyq-15",
+    "marks": 1,
+    "section": "ISRO Scientist CS 2017",
+    "prompt": "[ISRO Scientist CS 2017] The recurrence relation that arises in relation with the time complexity of Binary Search is:",
+    "options": [
+      "T(n) = 2T(n/2) + k, where k is constant",
+      "T(n) = T(n/2) + k, where k is constant",
+      "T(n) = T(n/2) + log n",
+      "T(n) = T(n/2) + n"
+    ],
+    "correctIndex": 1,
+    "explanation": "Binary Search compares the middle element in O(1) time (k) and recurses on ONLY ONE half of size n/2 ⇒ T(n) = T(n/2) + k = Θ(log n)."
+  },
+  {
+    "id": "t6-pyq-16",
+    "marks": 1,
+    "section": "CUET PG CS March 2025",
+    "prompt": "[CUET PG CS March 2025] Match List-I (Algorithm) with List-II (Recurrence Relation):\n(A) Binary Search   — (I) T(n) = T(n/2) + c\n(B) Merge Sort   — (II) T(n) = 2T(n/2) + Θ(n)\n(C) Quick Sort (worst case)   — (III) T(n) = T(n − 1) + Θ(n)\n(D) Linear Search   — (IV) T(n) = T(n − 1) + c",
+    "options": [
+      "(A)-(I), (B)-(II), (C)-(III), (D)-(IV)",
+      "(A)-(I), (B)-(III), (C)-(II), (D)-(IV)",
+      "(A)-(I), (B)-(II), (C)-(IV), (D)-(III)",
+      "(A)-(III), (B)-(IV), (C)-(I), (D)-(II)"
+    ],
+    "correctIndex": 0,
+    "explanation": "Binary Search: T(n/2)+c; Merge Sort: 2T(n/2)+Θ(n); QuickSort worst case: T(n−1)+Θ(n); Linear Search: T(n−1)+c."
+  },
+  {
+    "id": "t6-pyq-17",
+    "marks": 1,
+    "section": "DSSSB TGT 2018",
+    "prompt": "[DSSSB TGT 2018] The recurrence T(n) = 2T(n − 1) + n, for n ≥ 2 and T(1) = 1 evaluates to:",
+    "options": [
+      "2^n − n",
+      "2^(n+1) − n − 2",
+      "2^n + n",
+      "2^(n+1) − 2n − 2"
+    ],
+    "correctIndex": 1,
+    "explanation": "Check small values: T(1)=1, T(2)=2(1)+2=4, T(3)=2(4)+3=11, T(4)=2(11)+4=26. Formula 2^(n+1) − n − 2 gives: n=1 → 4−1−2=1; n=2 → 8−2−2=4; n=3 → 16−3−2=11; n=4 → 32−4−2=26."
+  },
+  {
+    "id": "t6-pyq-18",
+    "marks": 1,
+    "section": "GATE CS 2015 (Shift 1)",
+    "prompt": "[GATE CS 2015 Shift 1] Which one of the following is the recurrence equation for the worst-case time complexity of the Quicksort algorithm for sorting n (n ≥ 2) numbers? (c is a constant)",
+    "options": [
+      "T(n) = 2T(n/2) + cn",
+      "T(n) = T(n − 1) + T(1) + cn",
+      "T(n) = 2T(n − 1) + cn",
+      "T(n) = T(n/2) + cn"
+    ],
+    "correctIndex": 1,
+    "explanation": "Worst-case QuickSort splits n elements into partitions of size (n−1) and 0 (or 1) after Θ(n) partitioning work ⇒ T(n) = T(n−1) + T(1) + cn = Θ(n²)."
+  },
+  {
+    "id": "t6-pyq-19",
+    "marks": 1,
+    "section": "GATE CS 2016 (Shift 2)",
+    "prompt": "[GATE CS 2016 Shift 2] Assume that the algorithms considered here sort the input sequences in ascending order. If the input is already in ascending order, which of the following are TRUE?\nI. Quicksort runs in Θ(n²) time.\nII. Bubblesort runs in Θ(n²) time.\nIII. Mergesort runs in Θ(n) time.\nIV. Insertion sort runs in Θ(n) time.",
+    "options": [
+      "I and II only",
+      "I and III only",
+      "II and IV only",
+      "I and IV only"
+    ],
+    "correctIndex": 3,
+    "explanation": "On an already sorted array: deterministic QuickSort (first/last pivot) hits worst-case Θ(n²) [I True]; optimized Bubble Sort exits after 1 pass in Θ(n) [II False]; Merge Sort always takes Θ(n log n) [III False]; Insertion Sort makes n−1 comparisons and 0 shifts = Θ(n) [IV True]."
+  },
+  {
+    "id": "t6-pyq-20",
+    "marks": 1,
+    "section": "ISRO Scientist CS 2017",
+    "prompt": "[ISRO Scientist CS 2017] Quick sort is run on 2 inputs shown below to sort in ascending order:\nA: 1, 2, 3, ..., n\nB: n, n−1, n−2, ..., 1\nLet C1 and C2 be the number of comparisons made for A and B respectively (with first/last element as pivot). Then:",
+    "options": [
+      "C1 > C2",
+      "C1 = C2",
+      "C1 < C2",
+      "Cannot say anything for arbitrary n"
+    ],
+    "correctIndex": 1,
+    "explanation": "Both strictly ascending and strictly descending inputs cause maximally unbalanced partitions (n−1 and 0) at every step, yielding exactly n(n−1)/2 comparisons in both cases: C1 = C2."
+  },
+  {
+    "id": "t6-pyq-21",
+    "marks": 2,
+    "section": "GATE CS 2015 (Shift 3)",
+    "prompt": "[GATE CS 2015 Shift 3] Assume that a mergesort algorithm in the worst case takes 30 seconds for an input of size 64. Which of the following most closely approximates the maximum input size of a problem that can be solved in 6 minutes?",
+    "options": [
+      "256",
+      "512",
+      "1024",
+      "2048"
+    ],
+    "correctIndex": 1,
+    "explanation": "T(n) = c·n log2 n. For n=64: 30 = c · 64 · 6 ⇒ c = 30/384 = 5/64. For 6 minutes = 360 s: 360 = (5/64)·n·log2 n ⇒ n·log2 n = 4608. Check n=512: 512 × 9 = 4608 exact!"
+  },
+  {
+    "id": "t6-pyq-22",
+    "marks": 1,
+    "section": "GATE CS 2015 (Shift 2)",
+    "prompt": "[GATE CS 2015 Shift 2] Consider a complete binary tree where the left and the right subtrees of the root are max-heaps. The lower bound for the number of operations to convert the tree to a heap is:",
+    "options": [
+      "Ω(log n)",
+      "Ω(n)",
+      "Ω(n log n)",
+      "Ω(n²)"
+    ],
+    "correctIndex": 0,
+    "explanation": "Since both subtrees are already max-heaps, only the root may violate the heap property. Running MAX-HEAPIFY(root) sifts the root down at most the height h = ⌊log2 n⌋ ⇒ worst-case lower bound Ω(log n)."
+  },
+  {
+    "id": "t6-pyq-23",
+    "marks": 1,
+    "section": "CIL MT Systems 2020",
+    "prompt": "[CIL MT Systems 2020] Consider the following statements:\n1. Insertion Sort and Merge Sort are stable.\n2. Heap Sort is inherently unstable.\n3. Selection Sort is not inherently stable, but may be coded in such a way that it is stable.\nWhich of the above statements are TRUE?",
+    "options": [
+      "1 and 2 only",
+      "2 and 3 only",
+      "1 and 3 only",
+      "1, 2 and 3"
+    ],
+    "correctIndex": 3,
+    "explanation": "All three are true: Insertion Sort & Merge Sort preserve equal-key order (stable); Heap Sort swaps distant elements (unstable); standard Selection Sort swaps non-adjacent elements (unstable) but becomes stable if implemented via shifting instead of swapping."
+  },
+  {
+    "id": "t6-pyq-24",
+    "marks": 1,
+    "section": "NIELIT Scientific Assistant 2021",
+    "prompt": "[NIELIT Scientific Assistant 2021] The tightest lower bound on the number of comparisons in the worst case for any comparison-based sorting algorithm is of the order of:",
+    "options": [
+      "n",
+      "n²",
+      "n log n",
+      "n log² n"
+    ],
+    "correctIndex": 2,
+    "explanation": "A binary decision tree for n distinct elements must have at least n! leaves, so its height is at least ⌈log2(n!)⌉ = Ω(n log n) by Stirling's approximation."
+  },
+  {
+    "id": "t6-pyq-25",
+    "marks": 1,
+    "section": "DSSSB TGT CS Aug 2021",
+    "prompt": "[DSSSB TGT CS Aug 2021] Sort the following list using the Radix sort algorithm (LSD): 329, 457, 839, 436, 720, 355, 657. What is the output of the algorithm after the SECOND pass?",
+    "options": [
+      "329, 355, 436, 457, 657, 720, 839",
+      "355, 329, 457, 436, 720, 657, 839",
+      "720, 329, 436, 839, 355, 457, 657",
+      "720, 355, 436, 457, 657, 329, 839"
+    ],
+    "correctIndex": 2,
+    "explanation": "Pass 1 (units digit, stable): 720, 355, 436, 457, 657, 329, 839. Pass 2 (tens digit, stable): tens=2 (720, 329), tens=3 (436, 839), tens=5 (355, 457, 657) ⇒ 720, 329, 436, 839, 355, 457, 657."
+  },
+  {
+    "id": "t6-pyq-26",
+    "marks": 1,
+    "section": "ISRO Scientist CS 2023",
+    "prompt": "[ISRO Scientist CS 2023] What is the maximum number of comparisons needed to sort 6 items using radix sort, if each number is a 3-digit decimal number?",
+    "options": [
+      "120",
+      "180",
+      "210",
+      "360"
+    ],
+    "correctIndex": 1,
+    "explanation": "With d = 3 digits, n = 6 items, and base r = 10 buckets per digit, ISRO's standard formula d × n × r = 3 × 6 × 10 = 180 bucket comparisons."
+  },
+  {
+    "id": "t6-pyq-27",
+    "marks": 1,
+    "section": "NIELIT Scientific Assistant 2020",
+    "prompt": "[NIELIT Scientific Assistant 2020] What is the product of the following 2×2 matrices using Strassen's matrix multiplication algorithm?\nA = [[1, 3], [5, 7]],   B = [[8, 4], [6, 2]]",
+    "options": [
+      "C11 = 80; C12 = 07; C21 = 15; C22 = 34",
+      "C11 = 82; C12 = 26; C21 = 10; C22 = 34",
+      "C11 = 15; C12 = 07; C21 = 80; C22 = 34",
+      "C11 = 26; C12 = 10; C21 = 82; C22 = 34"
+    ],
+    "correctIndex": 3,
+    "explanation": "Strassen's produces the exact same product as standard multiplication (using 7 multiplications instead of 8, giving O(n^2.81)): C11 = 1·8 + 3·6 = 26; C12 = 1·4 + 3·2 = 10; C21 = 5·8 + 7·6 = 82; C22 = 5·4 + 7·2 = 34."
+  },
+  {
+    "id": "t6-pyq-28",
+    "marks": 1,
+    "section": "ISRO Scientist CS 2017",
+    "prompt": "[ISRO Scientist CS 2017] Match the following algorithms with their design paradigms:\n(A) Strassen's matrix multiplication — (I) Divide and Conquer\n(B) Insertion Sort — (II) Decrease and Conquer\n(C) Gaussian Elimination — (III) Transform and Conquer\n(D) Floyd-Warshall — (IV) Dynamic Programming",
+    "options": [
+      "(A)-(I), (B)-(II), (C)-(III), (D)-(IV)",
+      "(A)-(II), (B)-(I), (C)-(IV), (D)-(III)",
+      "(A)-(I), (B)-(III), (C)-(II), (D)-(IV)",
+      "(A)-(IV), (B)-(II), (C)-(III), (D)-(I)"
+    ],
+    "correctIndex": 0,
+    "explanation": "Standard Levitin taxonomy: Strassen's = Divide & Conquer; Insertion Sort = Decrease & Conquer (by 1); Gaussian Elimination = Transform & Conquer (upper triangular); Floyd-Warshall = Dynamic Programming."
+  },
+  {
+    "id": "t6-pyq-29",
+    "marks": 1,
+    "section": "UGC NET June 2025 (Shift 1)",
+    "prompt": "[UGC NET June 2025 Shift 1] Which of the following algorithms use Greedy strategy?\nA. Dijkstra's algorithm\nB. Kruskal's algorithm\nC. Huffman coding\nD. Bellman-Ford algorithm",
+    "options": [
+      "A, B and D Only",
+      "A, B and C Only",
+      "B, C and D Only",
+      "A, C and D Only"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dijkstra's, Kruskal's, and Huffman coding are classic Greedy algorithms. Bellman-Ford uses Dynamic Programming (relaxing all edges V−1 times)."
+  },
+  {
+    "id": "t6-pyq-30",
+    "marks": 1,
+    "section": "LMRC AM IT 2018",
+    "prompt": "[LMRC AM IT 2018] Which of the following problems CANNOT be solved optimally using the greedy approach?",
+    "options": [
+      "Minimum spanning tree problem",
+      "Single source shortest path problem (non-negative weights)",
+      "Huffman code problem",
+      "0-1 knapsack problem"
+    ],
+    "correctIndex": 3,
+    "explanation": "Fractional Knapsack is optimally solved by Greedy (sort by value/weight ratio), but 0/1 Knapsack does NOT satisfy the greedy-choice property and requires Dynamic Programming."
+  },
+  {
+    "id": "t6-pyq-31",
+    "marks": 2,
+    "section": "GATE CS 2021 (Shift 2)",
+    "prompt": "[GATE CS 2021 Shift 2] Consider the string \"abbccddeee\". Each letter must be assigned a binary code such that:\n1. No code is a prefix of another code.\n2. For letters of the same frequency, the lexicographically earlier letter gets code length ≤ the later letter.\nWhat is the minimum length of the encoded string?",
+    "options": [
+      "23",
+      "21",
+      "25",
+      "30"
+    ],
+    "correctIndex": 0,
+    "explanation": "Frequencies: a:1, b:2, c:2, d:2, e:3. Huffman merges (a:1, d:2)=3, (b:2, c:2)=4, (e:3, ad:3)=6, (bc:4, ead:6)=10. Code lengths: a=3, d=3, b=2, c=2, e=2 (note b,c ≤ d satisfies condition 2). Total bits = 1(3)+2(2)+2(2)+2(3)+3(2) = 3+4+4+6+6 = 23."
+  },
+  {
+    "id": "t6-pyq-32",
+    "marks": 1,
+    "section": "ISRO ICRB Oct 2025",
+    "prompt": "[ISRO ICRB Scientist CS Oct 2025] Huffman coding algorithm works on the principle of:",
+    "options": [
+      "Randomization of symbols",
+      "Key-based partitioning of symbols",
+      "Hashing of symbols",
+      "Frequencies of input symbols"
+    ],
+    "correctIndex": 3,
+    "explanation": "Huffman coding assigns shorter variable-length prefix-free binary codes to symbols with higher frequencies/probabilities and longer codes to rare symbols."
+  },
+  {
+    "id": "t6-pyq-33",
+    "marks": 1,
+    "section": "ISRO Scientist CS 2015",
+    "prompt": "[ISRO Scientist CS 2015] Six files F1, F2, F3, F4, F5 and F6 have 100, 200, 50, 80, 120, 150 records respectively. In what order should they be stored (Optimal Merge / Tape Storage) to optimize access time, assuming equal access frequency?",
+    "options": [
+      "F3, F4, F1, F5, F6, F2",
+      "F2, F6, F5, F1, F4, F3",
+      "F1, F2, F3, F4, F5, F6",
+      "Ordering is immaterial as all files are accessed with the same frequency"
+    ],
+    "correctIndex": 0,
+    "explanation": "Greedy Optimal Storage on Tapes / Optimal Merge orders files in non-decreasing order of lengths: F3(50), F4(80), F1(100), F5(120), F6(150), F2(200)."
+  },
+  {
+    "id": "t6-pyq-34",
+    "marks": 1,
+    "section": "UGC NET Jan 2026 (Shift 1)",
+    "prompt": "[UGC NET Jan 2026 Shift 1] Given below are two statements:\nAssertion (A): Kruskal's algorithm and Prim's algorithm always produce a minimum spanning tree (MST).\nReason (R): Every connected graph has a unique MST.",
+    "options": [
+      "Both A and R are correct and R is the correct explanation of A",
+      "Both A and R are correct but R is NOT the correct explanation of A",
+      "A is correct but R is not correct",
+      "A is not correct but R is correct"
+    ],
+    "correctIndex": 2,
+    "explanation": "Both Kruskal's and Prim's always produce a valid MST for any connected weighted undirected graph (A is True). However, if edge weights repeat, a graph can have multiple distinct MSTs (R is False)."
+  },
+  {
+    "id": "t6-pyq-35",
+    "marks": 1,
+    "section": "GATE CS 2019",
+    "prompt": "[GATE CS 2019] Let G be any connected, weighted, undirected graph.\nI. G has a unique minimum spanning tree, if no two edges of G have the same weight.\nII. G has a unique minimum spanning tree, if, for every cut of G, there is a unique minimum-weight edge crossing the cut.\nWhich of the above two statements is/are TRUE?",
+    "options": [
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II"
+    ],
+    "correctIndex": 2,
+    "explanation": "Statement I is the Distinct Edge Weights Theorem (sufficient for unique MST). Statement II is the Cut Property uniqueness condition (every cut's unique light edge MUST be in every MST) ⇒ Both I and II are TRUE."
+  },
+  {
+    "id": "t6-pyq-36",
+    "marks": 2,
+    "section": "GATE CS 2020",
+    "prompt": "[GATE CS 2020] Let G = (V, E) be a weighted undirected graph and let T be a Minimum Spanning Tree (MST) of G maintained using adjacency lists. Suppose a new weighted edge (u, v) ∈ V × V is added to G. The worst-case time complexity of determining if T is still an MST of the resultant graph is:",
+    "options": [
+      "Θ(|E| + |V|)",
+      "Θ(|E| log |V|)",
+      "Θ(|E|)",
+      "Θ(|V|)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Adding edge (u, v) to tree T creates a unique cycle using the u-to-v path in T. Since T has only |V|−1 edges, a single BFS/DFS on T finds the unique u-to-v path and its max-weight edge in Θ(|V|) time. T remains an MST iff w(u, v) ≥ max edge weight on that path."
+  },
+  {
+    "id": "t6-pyq-37",
+    "marks": 1,
+    "section": "UP Police Programmer 2013",
+    "prompt": "[UP Police Programmer 2013] Which of the following algorithms requires all edges to be ordered (sorted by weight) before constructing the minimum spanning tree?",
+    "options": [
+      "Dijkstra's algorithm",
+      "Kruskal's algorithm",
+      "Prim's algorithm",
+      "Floyd-Warshall algorithm"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kruskal's algorithm sorts all E edges in non-decreasing order of weight upfront in O(E log E) time, then greedily adds edges that do not form a cycle using Union-Find."
+  },
+  {
+    "id": "t6-pyq-38",
+    "marks": 1,
+    "section": "UGC NET CS Dec 2019",
+    "prompt": "[UGC NET CS Dec 2019] When using Dijkstra's algorithm to find the shortest path in a graph, which of the following statements is NOT true?",
+    "options": [
+      "It can find shortest paths within the same graph data structure",
+      "Every time a new node is visited, we choose the unvisited node with smallest known distance",
+      "Shortest path always passes through the least number of vertices",
+      "The graph needs to have a non-negative weight on every edge"
+    ],
+    "correctIndex": 2,
+    "explanation": "In a weighted graph, a path with MORE vertices/edges can have a SMALLER total weight than a direct edge (e.g., 1+1+1 = 3 < 10). Thus shortest weighted path does NOT necessarily use the fewest vertices."
+  },
+  {
+    "id": "t6-pyq-39",
+    "marks": 1,
+    "section": "UGC NET CS March 2023",
+    "prompt": "[UGC NET CS March 2023] Match List-I with List-II:\nA. Dijkstra's Algorithm   — (I) Calculates path matrix\nB. Prim's Algorithm   — (II) Stores minimum cost edge\nC. Warshall's Algorithm   — (III) Stores total cost from source node to current node\nD. Kruskal's Algorithm   — (IV) Finds Minimum Spanning Tree",
+    "options": [
+      "A-I, B-II, C-III, D-IV",
+      "A-III, B-II, C-I, D-IV",
+      "A-II, B-I, C-IV, D-III",
+      "A-III, B-IV, C-II, D-I"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dijkstra tracks cumulative source-to-node distance (III); Prim tracks min-cost edge connecting to the growing tree (II); Warshall computes transitive closure / path matrix (I); Kruskal builds MST (IV)."
+  },
+  {
+    "id": "t6-pyq-40",
+    "marks": 2,
+    "section": "GATE CS 2016 (Shift 2)",
+    "prompt": "[GATE CS 2016 Shift 2] Let A1, A2, A3, and A4 be four matrices of dimensions 10×5, 5×20, 20×10, and 10×5, respectively. The minimum number of scalar multiplications required to find the product A1·A2·A3·A4 using the basic matrix multiplication method is:",
+    "options": [
+      "1500",
+      "2000",
+      "1750",
+      "2500"
+    ],
+    "correctIndex": 0,
+    "explanation": "Optimal parenthesization is A1·((A2·A3)·A4): A2·A3 (5×20×10) = 1000 (result 5×10); (A2A3)·A4 (5×10×5) = 250 (result 5×5); A1·((A2A3)A4) (10×5×5) = 250. Total = 1000 + 250 + 250 = 1500."
+  },
+  {
+    "id": "t6-pyq-41",
+    "marks": 2,
+    "section": "GATE CS 2014 (Shift 2)",
+    "prompt": "[GATE CS 2014 Shift 2] Consider two strings A = \"qpqrr\" and B = \"pqprqrp\". Let x be the length of the longest common subsequence (not necessarily contiguous) between A and B and let y be the number of such distinct longest common subsequences. Then x + 10y =",
+    "options": [
+      "24",
+      "34",
+      "44",
+      "33"
+    ],
+    "correctIndex": 1,
+    "explanation": "DP table gives LCS length x = 4. The distinct LCS strings of length 4 are \"qpqr\", \"qprr\", and \"pqrr\" (y = 3). Therefore x + 10y = 4 + 30 = 34."
+  },
+  {
+    "id": "t6-pyq-42",
+    "marks": 1,
+    "section": "UGC NET June 2025 (Shift 1)",
+    "prompt": "[UGC NET June 2025 Shift 1] The longest common subsequence (LCS) of {1, 2, 3, 2, 4, 1, 2} and {2, 4, 3, 1, 2, 1} is:",
+    "options": [
+      "2, 1, 2, 3",
+      "1, 3, 2, 1",
+      "2, 3, 2, 1",
+      "2, 3, 1, 2, 1"
+    ],
+    "correctIndex": 2,
+    "explanation": "The DP table gives max LCS length = 4. Checking candidates: {2, 3, 2, 1} appears in order in both {1,[2],[3],[2],4,[1],2} and {[2],4,[3],1,[2],[1]}. None of the other options are valid subsequences of length ≥ 4."
+  },
+  {
+    "id": "t6-pyq-43",
+    "marks": 1,
+    "section": "NIELIT Scientific Assistant 2020",
+    "prompt": "[NIELIT Scientific Assistant 2020] Which of the following is the correct time complexity to solve the 0/1 Knapsack problem using Dynamic Programming, where n is the number of items and W is the knapsack capacity?",
+    "options": [
+      "Θ(n log W)",
+      "Θ(n + W)",
+      "Θ(nW)",
+      "Θ(2^n)"
+    ],
+    "correctIndex": 2,
+    "explanation": "The DP table has (n+1) × (W+1) states, each computed in O(1) time ⇒ Θ(nW) time (pseudo-polynomial, since W is exponential in its bit-length log W)."
+  },
+  {
+    "id": "t6-pyq-44",
+    "marks": 1,
+    "section": "GATE CS 2011",
+    "prompt": "[GATE CS 2011] An algorithm computes Li = 1 + L(i+1) if A[i] < A[i+1], else 1 (with L(n−1) = 1), and returns max(L0, ..., L(n−1)) for the longest monotonically increasing contiguous sequence. Which statement is TRUE?",
+    "options": [
+      "The algorithm uses dynamic programming paradigm",
+      "The algorithm has linear complexity and uses branch and bound paradigm",
+      "The algorithm has non-linear polynomial complexity and uses branch and bound paradigm",
+      "The algorithm uses divide and conquer paradigm"
+    ],
+    "correctIndex": 0,
+    "explanation": "It stores subproblem solutions L[i] in a bottom-up table using optimal substructure and overlapping subproblems — classic O(n) Dynamic Programming."
+  },
+  {
+    "id": "t6-pyq-45",
+    "marks": 1,
+    "section": "Bihar STET CS Nov 2025",
+    "prompt": "[Bihar STET CS Nov 2025] The Floyd-Warshall algorithm is a popular method for solving the All-Pairs Shortest Paths problem. What is the time complexity of the Floyd-Warshall algorithm for a graph with n vertices?",
+    "options": [
+      "O(n)",
+      "O(n log n)",
+      "O(n²)",
+      "O(n³)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Floyd-Warshall runs three nested loops (k, i, j each from 1 to n) computing d[i][j] = min(d[i][j], d[i][k] + d[k][j]) in O(1) ⇒ Θ(n³) time and Θ(n²) space."
+  },
+  {
+    "id": "t6-pyq-46",
+    "marks": 1,
+    "section": "UGC NET CS 2020",
+    "prompt": "[UGC NET CS 2020] Match List-I with List-II:\n(A) Topological sort of DAG — (I) Θ(V + E)\n(B) Kruskal's MST algorithm — (II) O(E log V)\n(C) Bellman-Ford single-source shortest path — (III) O(VE)\n(D) Floyd-Warshall all-pair shortest path — (IV) Θ(V³)",
+    "options": [
+      "(A)-(I), (B)-(II), (C)-(III), (D)-(IV)",
+      "(A)-(II), (B)-(I), (C)-(III), (D)-(IV)",
+      "(A)-(I), (B)-(III), (C)-(II), (D)-(IV)",
+      "(A)-(IV), (B)-(II), (C)-(III), (D)-(I)"
+    ],
+    "correctIndex": 0,
+    "explanation": "Topological sort = Θ(V+E); Kruskal's = O(E log E) = O(E log V); Bellman-Ford = O(VE); Floyd-Warshall = Θ(V³)."
+  },
+  {
+    "id": "t6-pyq-47",
+    "marks": 1,
+    "section": "GATE CS 2015 (Shift 1)",
+    "prompt": "[GATE CS 2015 Shift 1] Match the following:\nP) Prim's algorithm for MST — (i) Backtracking\nQ) Floyd-Warshall all-pairs shortest paths — (ii) Greedy method\nR) Mergesort — (iii) Dynamic programming\nS) Hamiltonian circuit — (iv) Divide and conquer",
+    "options": [
+      "P-iii, Q-ii, R-iv, S-i",
+      "P-i, Q-ii, R-iv, S-iii",
+      "P-ii, Q-iii, R-iv, S-i",
+      "P-ii, Q-i, R-iii, S-iv"
+    ],
+    "correctIndex": 2,
+    "explanation": "Prim's = Greedy (ii); Floyd-Warshall = DP (iii); Mergesort = Divide & Conquer (iv); Hamiltonian circuit = Backtracking (i)."
+  },
+  {
+    "id": "t6-pyq-48",
+    "marks": 1,
+    "section": "UGC NET Jan 2026 (Shift 1)",
+    "prompt": "[UGC NET Jan 2026 Shift 1] Given below are two statements:\nAssertion (A): Depth-First Search (DFS) can be used to perform a topological sort of a directed acyclic graph (DAG).\nReason (R): A topological sort of a DAG G(V, E) is a linear ordering of its vertices such that if G contains an edge (u, v), then u appears before v in the ordering.",
+    "options": [
+      "Both A and R are correct and R is the correct explanation of A",
+      "Both A and R are correct but R is NOT the correct explanation of A",
+      "A is correct but R is not correct",
+      "A is not correct but R is correct"
+    ],
+    "correctIndex": 0,
+    "explanation": "In a DAG, DFS guarantees that for every directed edge (u, v), finish[u] > finish[v]. Ordering vertices in decreasing order of DFS finish time yields a valid topological order."
+  },
+  {
+    "id": "t6-pyq-49",
+    "marks": 1,
+    "section": "UGC NET Jan 2026 (Shift 1)",
+    "prompt": "[UGC NET Jan 2026 Shift 1] Which of the following statements about Depth-First Search (DFS) are CORRECT?\nA. Can be used to detect cycles in a graph.\nB. Helps in finding connected components in an undirected graph.\nC. Works for both directed and undirected graphs.\nD. Guarantees shortest path in unweighted graphs.",
+    "options": [
+      "A, B, C Only",
+      "A, B, D Only",
+      "B, C, D Only",
+      "A, B, C, D"
+    ],
+    "correctIndex": 0,
+    "explanation": "DFS detects cycles (via back edges), finds connected components, and works on directed/undirected graphs (A, B, C True). Only BFS — NOT DFS — guarantees shortest paths in unweighted graphs (D False)."
+  },
+  {
+    "id": "t6-pyq-50",
+    "marks": 2,
+    "section": "GATE CS 2021 (Shift 1)",
+    "prompt": "[GATE CS 2021 Shift 1] Let T be a DFS tree obtained by doing DFS in a connected undirected graph G. Which of the following options is CORRECT regarding articulation points?",
+    "options": [
+      "Root of T is an articulation point in G if and only if it has 2 or more children in T",
+      "Root of T can never be an articulation point in G",
+      "A leaf of T can be an articulation point in G",
+      "Root of T is an articulation point iff its degree in G is ≥ 2"
+    ],
+    "correctIndex": 0,
+    "explanation": "In an undirected DFS tree, there are NO cross edges — only tree and back edges. Thus removing the root disconnects its DFS subtrees iff the root has ≥ 2 children in T. Leaves of a DFS tree are NEVER articulation points."
+  },
+  {
+    "id": "t6-pyq-51",
+    "marks": 1,
+    "section": "UGC NET Jan 2026 (Shift 1)",
+    "prompt": "[UGC NET Jan 2026 Shift 1] Match List-I with List-II:\nA. Dijkstra's Algorithm — (I) GPS route finding\nB. Huffman Coding — (II) Data compression\nC. KMP String Matching — (III) Text editor search function\nD. Ford-Fulkerson — (IV) Network bandwidth optimization",
+    "options": [
+      "A-II, B-IV, C-I, D-III",
+      "A-I, B-II, C-III, D-IV",
+      "A-I, B-III, C-II, D-IV",
+      "A-IV, B-II, C-III, D-I"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dijkstra → GPS shortest route (I); Huffman → lossless compression (II); KMP → O(n+m) text search (III); Ford-Fulkerson → maximum network flow / bandwidth (IV)."
+  },
+  {
+    "id": "t6-pyq-52",
+    "marks": 1,
+    "section": "UGC NET Jan 2026 (Shift 1)",
+    "prompt": "[UGC NET Jan 2026 Shift 1] Arrange the following graph algorithms from MOST efficient (lowest asymptotic complexity) to LEAST efficient:\n(A) Bellman-Ford: O(VE)\n(B) BFS/DFS (Adj List): O(V + E)\n(C) Edmonds-Karp Max Flow: O(VE²)\n(D) Dijkstra (Fibonacci Heap): O(E + V log V)\n(E) Kruskal's MST: O(E log V)",
+    "options": [
+      "B, D, E, A, C",
+      "B, E, D, A, C",
+      "D, B, E, C, A",
+      "B, D, A, E, C"
+    ],
+    "correctIndex": 0,
+    "explanation": "Strict asymptotic ordering: O(V + E) [B] < O(E + V log V) [D] < O(E log V) [E] < O(VE) [A] < O(VE²) [C]."
+  },
+  {
+    "id": "t6-pyq-53",
+    "marks": 1,
+    "section": "UGC NET Jan 2026 (Shift 1)",
+    "prompt": "[UGC NET Jan 2026 Shift 1] Match List-I with List-II:\nA. Dynamic programming — (I) Floyd-Warshall shortest path\nB. Greedy — (II) Huffman coding\nC. Backtracking — (III) Hamiltonian cycle problem\nD. Branch and bound — (IV) Travelling salesman (TSP) using lower bound",
+    "options": [
+      "A-II, B-III, C-IV, D-I",
+      "A-IV, B-III, C-II, D-I",
+      "A-I, B-II, C-III, D-IV",
+      "A-III, B-IV, C-I, D-II"
+    ],
+    "correctIndex": 2,
+    "explanation": "Floyd-Warshall = DP (I); Huffman = Greedy (II); Hamiltonian Cycle = Backtracking (III); TSP with cost lower-bound pruning = Branch & Bound (IV)."
+  },
+  {
+    "id": "t6-pyq-54",
+    "marks": 1,
+    "section": "UGC NET CS Oct 2022",
+    "prompt": "[UGC NET CS Oct 2022] Match the following algorithms with their worst-case running times:\n(A) Breadth First Search — (I) Θ(V + E)\n(B) Rabin-Karp Algorithm — (II) O(V + E)\n(C) Depth-First Search — (III) Θ((n − m + 1)m)\n(D) Heap Sort (worst case) — (IV) O(n²)\n(E) Quick Sort (worst case) — (V) O(n lg n)",
+    "options": [
+      "(A)-(III), (B)-(II), (C)-(I), (D)-(IV), (E)-(V)",
+      "(A)-(II), (B)-(III), (C)-(I), (D)-(IV), (E)-(V)",
+      "(A)-(II), (B)-(III), (C)-(I), (D)-(V), (E)-(IV)",
+      "(A)-(III), (B)-(I), (C)-(II), (D)-(IV), (E)-(V)"
+    ],
+    "correctIndex": 2,
+    "explanation": "BFS = O(V+E) [II]; Rabin-Karp worst-case (all spurious hash hits) = Θ((n−m+1)m) [III]; DFS = Θ(V+E) [I]; Heap Sort worst-case = O(n lg n) [V]; Quick Sort worst-case = O(n²) [IV]."
+  },
+  {
+    "id": "t6-pyq-55",
+    "marks": 1,
+    "section": "UGC NET CS July 2018",
+    "prompt": "[UGC NET CS July 2018] Match the following with respect to algorithm paradigms:\n(a) The 8-Queen's problem — (i) Dynamic programming\n(b) Single-Source shortest paths — (ii) Divide and conquer\n(c) Strassen's Matrix multiplication — (iii) Greedy approach\n(d) Optimal binary search trees — (iv) Backtracking",
+    "options": [
+      "(a)-(iv), (b)-(i), (c)-(iii), (d)-(ii)",
+      "(a)-(iv), (b)-(iii), (c)-(ii), (d)-(i)",
+      "(a)-(iii), (b)-(iv), (c)-(ii), (d)-(i)",
+      "(a)-(iv), (b)-(ii), (c)-(iii), (d)-(i)"
+    ],
+    "correctIndex": 1,
+    "explanation": "8-Queens = Backtracking (iv); Single-Source Shortest Path (Dijkstra) = Greedy (iii); Strassen's = Divide & Conquer (ii); OBST = Dynamic Programming (i)."
+  },
+  {
+    "id": "t6-pyq-56",
+    "marks": 1,
+    "section": "GATE CS 2015 (Shift 2)",
+    "prompt": "[GATE CS 2015 Shift 2] Consider two decision problems Q1, Q2 such that Q1 reduces in polynomial time to 3-SAT and 3-SAT reduces in polynomial time to Q2. Then which one of the following is consistent with the above statement?",
+    "options": [
+      "Both Q1 and Q2 are NP-hard",
+      "Both Q1 and Q2 are in NP",
+      "Q2 is in NP, Q1 is NP-hard",
+      "Q1 is in NP, Q2 is NP-hard"
+    ],
+    "correctIndex": 3,
+    "explanation": "Q1 ≤p 3-SAT and 3-SAT ∈ NP ⇒ Q1 ∈ NP (closed downward under poly reductions). 3-SAT ≤p Q2 and 3-SAT is NP-Complete ⇒ Q2 is NP-Hard (may or may not be in NP)."
+  },
+  {
+    "id": "t6-pyq-57",
+    "marks": 1,
+    "section": "GATE CS 2013",
+    "prompt": "[GATE CS 2013] Which of the following statements are TRUE?\n1. The problem of determining whether there exists a cycle in an undirected graph is in P.\n2. The problem of determining whether there exists a cycle in an undirected graph is in NP.\n3. If a problem A is NP-Complete, there exists a non-deterministic polynomial-time algorithm to solve A.",
+    "options": [
+      "1, 2 and 3",
+      "1 and 2 only",
+      "2 and 3 only",
+      "1 and 3 only"
+    ],
+    "correctIndex": 0,
+    "explanation": "Undirected cycle detection takes O(V+E) via DFS/BFS ⇒ in P (1 True). Since P ⊆ NP, it is also in NP (2 True). Since NP-Complete ⊆ NP, every NPC problem is solvable by a non-deterministic TM in polynomial time (3 True)."
+  },
+  {
+    "id": "t6-pyq-58",
+    "marks": 1,
+    "section": "UGC NET Jan 2025 (Shift 1)",
+    "prompt": "[UGC NET Jan 2025 Shift 1] Choose the CORRECT statement(s):\nA. An NP-Complete problem can be solved in polynomial time iff all other NP-Complete problems can also be solved in polynomial time.\nB. All NP-Complete problems are NP-Hard problems.\nC. If an NP-Hard problem can be solved in polynomial time, then all NP-Complete problems can be solved in polynomial time.\nD. Not all NP-Hard problems are NP-Complete.",
+    "options": [
+      "A and B only",
+      "A, B and C only",
+      "B, C and D only",
+      "A, B, C and D"
+    ],
+    "correctIndex": 3,
+    "explanation": "All four statements are fundamental theorems of NP-completeness: NPC = NP ∩ NP-Hard, every NPC reduces to every other NPC and to every NP-Hard problem, and undecidable problems like Halting are NP-Hard but not in NP."
+  },
+  {
+    "id": "t6-pyq-59",
+    "marks": 1,
+    "section": "NIELIT Scientific Assistant 2020",
+    "prompt": "[NIELIT Scientific Assistant 2020] Which of the following problems is NOT NP-Complete, but is undecidable (and NP-Hard)?",
+    "options": [
+      "Partition Problem",
+      "Halting Problem",
+      "Hamiltonian Circuit",
+      "Bin Packing"
+    ],
+    "correctIndex": 1,
+    "explanation": "The Halting Problem is undecidable (cannot even be verified in finite time in general, so it is NOT in NP), yet every NP problem reduces to it — making it NP-Hard but NOT NP-Complete. The other three are classic NP-Complete problems."
+  },
+  {
+    "id": "t6-pyq-60",
+    "marks": 1,
+    "section": "UGC NET CS Oct 2022",
+    "prompt": "[UGC NET CS Oct 2022] Consider the following statements about approximation algorithms:\nStatement I: Vertex-Cover has a polynomial-time 2-approximation algorithm.\nStatement II: Metric TSP (with triangle inequality) has a polynomial-time 3-approximation algorithm as its standard MST-doubling bound.",
+    "options": [
+      "Both Statement I and Statement II are true",
+      "Statement I is true but Statement II is false",
+      "Statement I is false but Statement II is true",
+      "Both Statement I and Statement II are false"
+    ],
+    "correctIndex": 1,
+    "explanation": "Greedy maximal-matching Vertex Cover is a classic 2-approximation (Statement I True). For Metric TSP (triangle inequality), MST-preorder doubling gives a 2-approximation (and Christofides gives 1.5-approximation), NOT 3-approximation (Statement II False)."
+  }
+]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

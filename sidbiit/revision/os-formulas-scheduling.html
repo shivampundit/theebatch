@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OS & Computer Architecture Formula Sheet — SIDBI Grade A/B IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .trap-box { background:#fffbeb; border:1px solid #fcd34d; border-left:5px solid #d97706; border-radius:8px; padding:0.85rem 1.05rem; margin:0.9rem 0; color:#1e293b; }
+    .trap-box strong { color:#92400e; }
+    .formula-box { background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #2563eb; border-radius:8px; padding:0.85rem 1.05rem; margin:0.85rem 0; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.89rem; color:#0f172a; overflow-x:auto; }
+    [data-theme="dark"] .formula-box { background:#0f172a; border-color:#334155; color:#e2e8f0; }
+    [data-theme="dark"] .trap-box { background:#451a03; border-color:#b45309; color:#fef3c7; }
+    [data-theme="dark"] .trap-box strong { color:#fcd34d; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html"><span class="brand-badge">IT</span><span>SIDBI Grade A/B IT 2026</span></a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#notes-hub">Study Notes</a></li>
+          <li><a href="../mocks/index.html">Mock Exam Center</a></li>
+          <li><a href="master-revision-hub.html" class="active">Revision Hub</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+  <div class="container" style="max-width:1040px;padding-top:1.25rem;padding-bottom:2.5rem;">
+    <section class="card" style="margin-bottom:1.1rem;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.65rem;margin-bottom:0.5rem;">
+        <div><span class="badge badge-live">Rapid Revision Sheet</span> <span class="badge badge-info">CPU Scheduling, Deadlocks, Virtual Memory, Cache AMAT & RAID</span></div>
+        <div style="display:flex;gap:0.5rem;">
+          <a class="btn btn-secondary btn-sm" href="master-revision-hub.html">&larr; 25-Subject Tabbed Hub</a>
+          <a class="btn btn-primary btn-sm" href="../mocks/index.html">Practice Mocks &rarr;</a>
+        </div>
+      </div>
+      <h1 style="margin:0.2rem 0 0.4rem;font-size:1.7rem;">OS & Computer Architecture Formula Sheet</h1>
+      <p style="margin:0;color:var(--text-muted);font-size:0.94rem;">Every high-frequency numerical formula for Operating Systems and Computer Organization & Architecture.</p>
+    </section>
+    
+    <section class="card" style="margin-bottom:1rem;">
+      <h2>1. Core OS &amp; COA Numerical Formulas</h2>
+      <div class="formula-box">
+        &bull; <strong>Turnaround Time (TAT)</strong> = Completion Time &minus; Arrival Time &nbsp;|&nbsp; <strong>Waiting Time</strong> = TAT &minus; Burst Time<br>
+        &bull; <strong>Deadlock-Free Min Resources:</strong> k processes each needing max m units &rArr; <strong>Min Units = k(m &minus; 1) + 1</strong><br>
+        &bull; <strong>Virtual Address Split:</strong> Total Bits = VPN Bits + Offset Bits (<code>log<sub>2</sub>(Page Size)</code>)<br>
+        &bull; <strong>Effective Access Time (Paging):</strong> <code>EAT = (1 &minus; p)&middot;ma + p&middot;page_fault_time</code><br>
+        &bull; <strong>Cache AMAT:</strong> <code>AMAT = Hit_Time + (Miss_Rate &times; Miss_Penalty)</code><br>
+        &bull; <strong>Pipeline Speedup:</strong> Ideal = <code>k</code> stages; Actual with stalls = <code>k / (1 + stalls/instruction)</code>
+      </div>
+    </section>
+    <section class="card" style="margin-bottom:1rem;">
+      <h2>2. Scheduling, Page Replacement &amp; RAID Comparison</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Topic</th><th>Comparison &amp; Key Exam Rules</th></tr></thead>
+        <tbody>
+          <tr><td><strong>CPU Scheduling</strong></td><td>FCFS (Convoy Effect) | SJF/SRTF (Min Avg Wait, Starvation) | RR (Fair, quantum q) | Priority (fix starvation via Aging)</td></tr>
+          <tr><td><strong>Page Replacement</strong></td><td>FIFO (<strong>Belady's Anomaly!</strong>) | LRU (Stack alg, no Belady) | Optimal (Benchmark) | Clock/Second-Chance (OS practical)</td></tr>
+          <tr><td><strong>RAID Minimum Drives</strong></td><td>RAID 0 (2, striping) | RAID 1 (2, mirror) | RAID 5 (3, parity) | RAID 6 (4, dual parity) | <strong>RAID 10 (min 4 drives!)</strong></td></tr>
+          <tr><td><strong>Cache Write &amp; Mapping</strong></td><td>Write-Through vs Write-Back (Dirty bit); Direct vs Set-Associative vs Fully Associative</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    
+  </div>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

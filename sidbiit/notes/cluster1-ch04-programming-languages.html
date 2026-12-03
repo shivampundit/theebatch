@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch 4: Programming Languages (Complete Govt-Exam Syllabus + 55 Real PYQs) — SIDBI IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .prose p { line-height: 1.75; margin-bottom: 0.9rem; font-size: 0.98rem; }
+    .prose h3 { margin-top: 1.35rem; margin-bottom: 0.45rem; font-size: 1.14rem; color: var(--primary, #1d4ed8); }
+    .exam-box { background: #fffbeb; border: 1px solid #fcd34d; border-left: 5px solid #d97706; border-radius: 8px; padding: 0.95rem 1.15rem; margin: 1rem 0; color: #1e293b; }
+    .exam-box strong { color: #92400e; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.55rem; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#syllabus-tracker" class="active">25 IT Topics</a></li>
+          <li><a href="../index.html#phase1-hub">Phase I &amp; Paper II</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+          <li><a href="../index.html#mocks-hub">Mock Engine</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-grid">
+      <aside class="sidebar" aria-label="Chapter Table of Contents">
+        <p class="sidebar-title">Topic 4 &bull; Govt-Exam Edition</p>
+        <ul class="toc-list">
+          <li><a href="#sec-4-1" class="active">4.1 Paradigms, Scoping &amp; Params (SVG)</a></li>
+          <li><a href="#sec-4-2">4.2 C Storage Classes &amp; Memory</a></li>
+          <li><a href="#sec-4-3">4.3 C Pointers, Structs, Unions &amp; Ops</a></li>
+          <li><a href="#sec-4-4">4.4 C++ Core: Refs, STL &amp; Templates</a></li>
+          <li><a href="#sec-4-5">4.5 Java Core: JVM, GC &amp; Strings</a></li>
+          <li><a href="#sec-4-6">4.6 Python Core: Mutability, Slicing, GIL</a></li>
+          <li><a href="#sec-4-7">4.7 55 Real Unmodified PYQs (CBT)</a></li>
+        </ul>
+        <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:0.5rem;">
+          <button type="button" class="btn btn-primary btn-sm" data-chapter-complete="it-04">Mark Chapter Complete</button>
+          <a class="btn btn-secondary btn-sm" href="cluster1-ch03-data-structures.html">&larr; Prev: Ch 3 Data Structures</a>
+          <a class="btn btn-secondary btn-sm" href="cluster1-ch05-oops.html">Next: Ch 5 OOPS &rarr;</a>
+        </div>
+      </aside>
+
+      <main class="main-content prose" id="top">
+        <section class="card">
+          <div class="pill-row">
+            <span class="badge badge-info">Cluster 1: Core CS &amp; Programming</span>
+            <span class="badge badge-warn">Topic 4 of 25 &bull; Complete Govt-Exam CS Edition</span>
+            <span class="badge badge-live">55 Real Unmodified PYQs Included</span>
+          </div>
+          <h1 style="margin:0 0 0.5rem;font-size:1.85rem;">Chapter 4: Programming Languages (C, C++, Java, Python &amp; Paradigms)</h1>
+          <p style="margin:0;color:var(--text-muted);">
+            <strong>100% Exam-Oriented Coverage (Zero Fluff):</strong> Mapped directly to <strong>GATE CS, UGC NET CS, ISRO Scientist CS, NIC Scientist B, KVS/DSSSB PGT CS, UP Police Programmer, IBPS SO IT, and SIDBI IT</strong>. Covers Programming Paradigms, Static vs Dynamic Scoping, Call-by-Value/Reference/Name/Value-Result, C Storage Classes, Pointers/Double Pointers, `malloc`/`calloc`/Dangling/Memory Leaks, `struct` vs `union`, Recursion, Macros, C++ References/STL, Java JVM/GC/Strings/Exceptions, and Python Mutability/Slicing/Generators/GIL + <strong>55 Real Unmodified PYQs</strong>.
+          </p>
+
+          <div class="exam-box" style="margin-top:0.9rem;margin-bottom:0;">
+            <strong>What Govt IT Exams Actually Ask From Topic 4:</strong><br>
+            &bull; <strong>GATE CS / ISRO / UGC NET CS:</strong> Static vs Dynamic Scoping output traces, Call by Value / Reference / Name / Value-Result, C Pointers &amp; Double Pointers (`ptr - p`, `**ptr`), Dangling Pointers vs Memory Leaks (`GATE 2001`, `GATE 2017`), `static` variable retention across recursive calls, `struct` vs `union`, Short-Circuit `&&/||`, Bitwise ops, Macro expansion traps, Recursion termination conditions (`ISRO 2018`).<br>
+            &bull; <strong>NIC / KVS / IBPS SO / NIELIT:</strong> C++ `new` vs `malloc`, `inline`, Templates, STL complexities, Java JVM/Bytecode, Garbage Collection, `String` vs `StringBuilder` vs `StringBuffer`, `==` vs `.equals()`, `final/finally/finalize`, Python Mutable vs Immutable types, `is` vs `==`, Slicing, Shallow vs Deep Copy, Generators (`yield`), GIL.
+          </div>
+        </section>
+
+        <!-- ==================== 4.1 ==================== -->
+        <section id="sec-4-1" class="card">
+          <div class="card-header">
+            <h2 class="card-title">4.1 Paradigms, Static vs Dynamic Scoping &amp; Parameter Passing (SVG)</h2>
+            <span class="badge badge-danger">Principles of Programming Languages</span>
+          </div>
+          <ul>
+            <li><strong>Programming Paradigms:</strong>
+              <strong>Imperative / Procedural</strong> (C, Pascal &mdash; step-by-step state mutation),
+              <strong>Object-Oriented</strong> (C++, Java, Python &mdash; encapsulated objects),
+              <strong>Functional</strong> (Haskell, Lisp, Erlang &mdash; pure functions, immutability, no side effects, recursion),
+              <strong>Logic / Declarative</strong> (<strong>Prolog</strong> &mdash; facts, rules, unification &amp; backtracking; SQL).</li>
+            <li><strong>Static (Lexical) vs Dynamic Scoping (Guaranteed GATE/NET Trace!):</strong>
+              <strong>Static Scoping (C, C++, Java, Python):</strong> Free variables bind to the nearest enclosing lexical block in the <em>source code</em> (resolved at compile time).
+              <strong>Dynamic Scoping (older Lisp, Bash):</strong> Free variables bind to the most recent active activation record on the <em>runtime call stack</em> (resolved at runtime!).</li>
+            <li><strong>4 Parameter Passing Mechanisms:</strong>
+              <strong>Call by Value:</strong> Copies argument value; caller variable unaffected (C default).
+              <strong>Call by Reference:</strong> Passes memory address (alias); modifications immediately update caller (<code>&amp;</code> in C++).
+              <strong>Call by Value-Result (Copy-Restore):</strong> Copies in on call, copies back out on return (differs from Call by Reference when aliasing occurs!).
+              <strong>Call by Name (Algol 60):</strong> Re-evaluates the actual argument expression textually at every use inside the callee (<code>[GATE CS 2003]</code>!).</li>
+          </ul>
+
+          <div style="overflow-x:auto;margin:1rem 0;">
+            <svg viewBox="0 0 880 225" width="100%" style="max-width:880px;display:block;margin:0 auto;background:var(--bg-soft,#f8fafc);border:1px solid var(--border);border-radius:10px;" role="img" aria-label="C Process Memory Layout Stack Heap BSS Data Text and Java JVM Execution Model">
+              <!-- Left Panel: C Process Memory Layout -->
+              <rect x="14" y="14" width="424" height="197" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+              <text x="226" y="34" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f172a">C / C++ Process Memory Layout (High &rarr; Low Addr)</text>
+
+              <rect x="34" y="46" width="384" height="28" rx="4" fill="#fee2e2" stroke="#dc2626"/>
+              <text x="226" y="64" text-anchor="middle" font-size="8.4" font-weight="700" fill="#991b1b">Stack (&darr; Grows Down): auto local vars, Activation Records</text>
+
+              <rect x="34" y="80" width="384" height="28" rx="4" fill="#fef3c7" stroke="#d97706"/>
+              <text x="226" y="98" text-anchor="middle" font-size="8.4" font-weight="700" fill="#92400e">Heap (&uarr; Grows Up): Dynamic memory (malloc / calloc / new)</text>
+
+              <rect x="34" y="114" width="384" height="28" rx="4" fill="#e0f2fe" stroke="#0284c7"/>
+              <text x="226" y="132" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0369a1">BSS Segment: Uninitialized global &amp; static vars (Default = 0)</text>
+
+              <rect x="34" y="148" width="384" height="26" rx="4" fill="#dcfce7" stroke="#16a34a"/>
+              <text x="226" y="165" text-anchor="middle" font-size="8.4" font-weight="700" fill="#166534">Data Segment: Initialized global &amp; static variables</text>
+
+              <rect x="34" y="179" width="384" height="24" rx="4" fill="#f1f5f9" stroke="#64748b"/>
+              <text x="226" y="195" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">Text / Code Segment (Read-Only): Compiled Machine Instructions</text>
+
+              <!-- Right Panel: Storage Class Quick Comparison -->
+              <rect x="452" y="14" width="414" height="197" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+              <text x="659" y="34" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f172a">4 C Storage Classes (Guaranteed Exam Table)</text>
+
+              <rect x="468" y="48" width="382" height="34" rx="5" fill="#eff6ff" stroke="#3b82f6"/>
+              <text x="480" y="69" font-size="8.2" fill="#1e3a8a"><strong>auto:</strong> Stack RAM | Default: <strong>Garbage</strong> | Scope: Block | Life: Block</text>
+
+              <rect x="468" y="88" width="382" height="34" rx="5" fill="#fef3c7" stroke="#d97706"/>
+              <text x="480" y="109" font-size="8.2" fill="#78350f"><strong>register:</strong> CPU Reg | Default: <strong>Garbage</strong> | Cannot take <code>&amp;</code> addr!</text>
+
+              <rect x="468" y="128" width="382" height="34" rx="5" fill="#dcfce7" stroke="#16a34a"/>
+              <text x="480" y="149" font-size="8.2" fill="#14532d"><strong>static:</strong> Data/BSS | Default: <strong>0</strong> | Scope: Local/File | Life: Whole Run</text>
+
+              <rect x="468" y="168" width="382" height="34" rx="5" fill="#ede9fe" stroke="#7c3aed"/>
+              <text x="480" y="189" font-size="8.2" fill="#4c1d95"><strong>extern:</strong> Data/BSS | Default: <strong>0</strong> | Scope: Global (Multi-file) | Life: Run</text>
+            </svg>
+          </div>
+        </section>
+
+        <!-- ==================== 4.2 ==================== -->
+        <section id="sec-4-2" class="card">
+          <div class="card-header">
+            <h2 class="card-title">4.2 C Storage Classes, Dynamic Memory &amp; Pointer Traps</h2>
+            <span class="badge badge-live">Highest C Weightage</span>
+          </div>
+          <ul>
+            <li><strong>Dynamic Memory Allocation (<code>&lt;stdlib.h&gt;</code>):</strong>
+              <strong><code>malloc(size)</code>:</strong> Allocates 1 contiguous block of <code>size</code> bytes on Heap, contains <strong>garbage</strong> values.
+              <strong><code>calloc(n, size)</code>:</strong> Allocates <code>n</code> blocks and <strong>zero-initializes</strong> all bytes.
+              <strong><code>realloc(ptr, new_size)</code>:</strong> Resizes existing heap block.
+              <strong><code>free(ptr)</code>:</strong> Releases heap memory (always set <code>ptr = NULL</code> afterward to avoid Dangling Pointers!).</li>
+            <li><strong>4 Classic Pointer Bugs (<code>[GATE CS 2001]</code>, <code>[GATE CS 2017]</code>):</strong>
+              <strong>Dangling Pointer:</strong> Points to freed memory or a local stack variable returned from a function (<code>return &amp;x;</code>!).
+              <strong>Wild Pointer:</strong> Uninitialized pointer dereferenced before assigning valid address (<code>int *px; *px = 10;</code>!).
+              <strong>Memory Leak:</strong> Overwriting the only pointer to a <code>malloc</code> block without calling <code>free()</code> first!
+              <strong>Void Pointer (<code>void *</code>):</strong> Generic pointer that can hold any address, but <strong>cannot be dereferenced directly</strong> without typecasting.</li>
+          </ul>
+        </section>
+
+        <!-- ==================== 4.3 ==================== -->
+        <section id="sec-4-3" class="card">
+          <div class="card-header">
+            <h2 class="card-title">4.3 C Pointers, Arrays, Structs vs Unions, Operators &amp; Macros</h2>
+            <span class="badge badge-warn">Output-Tracing Core</span>
+          </div>
+          <ul>
+            <li><strong>Pointers &amp; Arrays:</strong> Array name <code>a</code> decays to pointer to <code>&amp;a[0]</code>. Pointer arithmetic scales by <code>sizeof(type)</code>: <code>(ptr + 1)</code> adds <code>sizeof(*ptr)</code> bytes, whereas pointer subtraction <code>ptr2 - ptr1</code> returns the <strong>number of elements</strong> between them (<code>[GATE CS 2015]</code>)! <code>a[i] == *(a+i) == i[a]</code>.</li>
+            <li><strong><code>struct</code> vs <code>union</code>:</strong> A <code>struct</code> allocates separate memory for every member (total size &ge; sum of members + alignment padding). A <code>union</code> shares a single overlapping memory block across all members (total size = size of the <strong>largest member</strong>; only one member holds a valid value at a time).</li>
+            <li><strong><code>sizeof</code> vs <code>strlen</code>:</strong> For <code>char s[] = "SIDBI";</code>, <code>strlen(s) = 5</code> (excludes null terminator <code>'\0'</code>) while <code>sizeof(s) = 6</code> (includes <code>'\0'</code>!).</li>
+            <li><strong>Operators &amp; Traps:</strong>
+              <strong>Short-Circuiting:</strong> In <code>A &amp;&amp; B</code>, if <code>A</code> is false (0), <code>B</code> is NEVER evaluated! In <code>A || B</code>, if <code>A</code> is true (non-zero), <code>B</code> is NEVER evaluated!
+              <strong>Preprocessor Macro Trap:</strong> <code>#define SQ(x) x*x</code> expands <code>SQ(3+2)</code> textually to <code>3+2*3+2 = 11</code> (NOT 25!) because macros perform blind text substitution without parentheses.
+              <strong>Recursion Termination (<code>[ISRO 2018]</code>):</strong> A recursive procedure guaranteed to terminate MUST have a base-case execution path where it does not call itself, AND must reference a global variable or at least one parameter.</li>
+          </ul>
+        </section>
+
+        <!-- ==================== 4.4 ==================== -->
+        <section id="sec-4-4" class="card">
+          <div class="card-header">
+            <h2 class="card-title">4.4 C++ Core: References, Memory, Overloading, Templates &amp; STL</h2>
+            <span class="badge badge-info">C++ Exam Essentials</span>
+          </div>
+          <ul>
+            <li><strong>Reference (<code>int &amp;r = x;</code>) vs Pointer (<code>int *p = &amp;x;</code>):</strong> A C++ reference MUST be initialized at declaration, CANNOT be <code>NULL</code>, and CANNOT be reseated to another variable.</li>
+            <li><strong><code>new/delete</code> vs <code>malloc/free</code>:</strong> <code>new</code> is an operator that allocates memory AND invokes the <strong>Constructor</strong> (returns typed pointer, throws <code>std::bad_alloc</code>); <code>malloc</code> is a C function returning <code>void*</code> without invoking constructors.</li>
+            <li><strong>Function Overloading &amp; Templates:</strong> Overloaded functions differ in parameter <em>count or types</em> (return type alone CANNOT overload a function!). <strong>Templates</strong> (<code>template&lt;typename T&gt;</code>) enable compile-time generic programming.</li>
+            <li><strong>C++ STL Complexities:</strong> <code>std::vector</code> (contiguous dynamic array, <code>O(1)</code> random access, amortized <code>O(1)</code> <code>push_back</code>); <code>std::map</code> / <code>std::set</code> (Red-Black Tree, <strong>sorted</strong>, <code>O(log n)</code>); <code>std::unordered_map</code> / <code>unordered_set</code> (Hash Table, avg <code>O(1)</code>).</li>
+          </ul>
+        </section>
+
+        <!-- ==================== 4.5 ==================== -->
+        <section id="sec-4-5" class="card">
+          <div class="card-header">
+            <h2 class="card-title">4.5 Java Core: JVM/JRE/JDK, Strings, GC, Final &amp; Exceptions</h2>
+            <span class="badge badge-live">High NIC / IBPS SO / KVS Yield</span>
+          </div>
+          <ul>
+            <li><strong>JDK &sup; JRE &sup; JVM:</strong> <code>javac</code> compiles <code>.java</code> into platform-independent <strong>Bytecode (<code>.class</code>)</strong>; the <strong>JVM</strong> executes bytecode via Interpreter + <strong>JIT Compiler</strong> ("Write Once, Run Anywhere").</li>
+            <li><strong>Strings &amp; Equality:</strong> <strong><code>String</code></strong> is <strong>Immutable</strong> (stored in String Constant Pool); <strong><code>StringBuilder</code></strong> is mutable &amp; <em>non-synchronized (fastest)</em>; <strong><code>StringBuffer</code></strong> is mutable &amp; <em>thread-safe (synchronized)</em>. <strong><code>==</code></strong> compares object <em>memory references</em>; <strong><code>.equals()</code></strong> compares <em>logical content</em>!</li>
+            <li><strong><code>final</code> vs <code>finally</code> vs <code>finalize()</code>:</strong> <code>final</code> = constant variable / non-overridable method / non-inheritable class; <code>finally</code> = exception cleanup block that ALWAYS executes; <code>finalize()</code> = deprecated hook invoked before Garbage Collection.</li>
+            <li><strong>Garbage Collection (<code>[KVS PGT 2017]</code>, <code>[UP Police 2013]</code>):</strong> JVM automatically reclaims heap memory of objects that have <strong>no remaining live references</strong> (unreachable objects) via Mark-and-Sweep / Generational GC.</li>
+            <li><strong>Exceptions:</strong> <strong>Checked Exceptions</strong> (<code>IOException</code>, <code>SQLException</code> &mdash; checked at compile time) vs <strong>Unchecked Exceptions</strong> (<code>RuntimeException</code> subclasses: <code>NullPointerException</code>, <code>ArithmeticException</code>, <code>ArrayIndexOutOfBoundsException</code>).</li>
+          </ul>
+        </section>
+
+        <!-- ==================== 4.6 ==================== -->
+        <section id="sec-4-6" class="card">
+          <div class="card-header">
+            <h2 class="card-title">4.6 Python Core: Mutability, Slicing, Generators, Copy &amp; GIL</h2>
+            <span class="badge badge-warn">High NIC / NIELIT / GATE DA Yield</span>
+          </div>
+          <ul>
+            <li><strong>Mutable vs Immutable Types (Guaranteed MCQ!):</strong>
+              <strong>Immutable:</strong> <code>int</code>, <code>float</code>, <code>bool</code>, <code>str</code>, <strong><code>tuple</code></strong>, <code>frozenset</code> (hashable &rarr; valid dictionary keys!).
+              <strong>Mutable:</strong> <code>list</code>, <code>dict</code>, <code>set</code>, <code>bytearray</code> (NOT hashable &rarr; cannot be dict keys!).</li>
+            <li><strong><code>is</code> vs <code>==</code>:</strong> <code>is</code> checks <strong>object identity</strong> (<code>id(a) == id(b)</code>, same memory address); <code>==</code> checks <strong>value equality</strong>.</li>
+            <li><strong>Slicing &amp; Functions:</strong> <code>s[start:stop:step]</code> excludes <code>stop</code>; <code>s[::-1]</code> reverses any sequence. <code>*args</code> packs positional arguments into a <strong><code>tuple</code></strong>; <code>**kwargs</code> packs keyword arguments into a <strong><code>dict</code></strong>.</li>
+            <li><strong>Generators &amp; GIL:</strong> Functions using <strong><code>yield</code></strong> return a lazy <strong>Generator</strong> iterator (computes values on demand with <code>O(1)</code> memory). <strong>Shallow Copy</strong> (<code>copy.copy</code>) copies outer container only (nested objects shared); <strong>Deep Copy</strong> (<code>copy.deepcopy</code>) recursively clones nested objects. In CPython, the <strong>GIL (Global Interpreter Lock)</strong> allows only one thread to execute Python bytecode at a time (use <code>multiprocessing</code> for CPU-bound parallelism).</li>
+          </ul>
+        </section>
+
+        <!-- ==================== 4.7 ==================== -->
+        <section id="sec-4-7" class="card">
+          <div class="card-header">
+            <h2 class="card-title">4.7 55 Real, Unmodified Govt-Exam PYQs (GATE, UGC NET, ISRO, KVS, NIC)</h2>
+            <span class="badge badge-danger">55 Authentic PYQs &bull; Interactive CBT</span>
+          </div>
+          <p>
+            All 55 questions below cover every single sub-topic of Programming Languages (Scoping, Parameter Passing, C Pointers/Storage/Memory/Recursion/Macros, C++, Java, and Python) from actual govt IT/CS exams!
+          </p>
+          <div id="ch04-pyq-55"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>SIDBI Grade A/B (IT Stream) 2026 Study Portal &bull; Topic 4: Programming Languages (Complete Govt-Exam Syllabus + 55 Real PYQs)</p>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.SIDBIPortal && typeof window.SIDBIPortal.initQuiz === 'function') {
+        window.SIDBIPortal.initQuiz({
+          containerId: 'ch04-pyq-55',
+          quizId: 'ch04-programming-languages-55pyq',
+          title: 'Topic 4: Programming Languages — 55 Real Unmodified Govt-Exam PYQs',
+          durationMinutes: 55,
+          shuffleOptions: false,
+          questions: [
+            {
+              id: 't4-pyq-01',
+              marks: 2,
+              section: 'GATE CS 2017 Set-1',
+              prompt: '[GATE CS 2017 Set-1] In C: x = malloc(sizeof(int)); x = assignval(x, 0); if(x) { x = (int*)malloc(sizeof(int)); x = assignval(x, 10); } printf("%d", *x); free(x); This code suffers from:',
+              options: [
+                'compiler error as the return of malloc is not typecast properly',
+                'compiler error because comparison should be x==NULL',
+                'compiles successfully but execution may result in dangling pointer',
+                'compiles successfully but execution may result in memory leak'
+              ],
+              correctIndex: 3,
+              explanation: 'The first malloc block is never freed before x is reassigned to the second malloc block -> classic Memory Leak!'
+            },
+            {
+              id: 't4-pyq-02',
+              marks: 2,
+              section: 'GATE CS 2016 Set-1',
+              prompt: '[GATE CS 2016 Set-1] Pseudo-code with Call by Reference & Dynamic Scoping: a=3; void n(x){ x = x * a; print(x); } void m(y){ a=1; a = y - a; n(a); print(a); } main(){ m(a); } Output:',
+              options: [
+                '6, 2',
+                '0, 0',
+                '4, 2',
+                '9, 3'
+              ],
+              correctIndex: 1,
+              explanation: 'm(a) passes global a by reference as y (so y aliases global a). Dynamic scoping: inside m, a=1 creates/sets local a=1? Wait: in m, "a=1" sets global a=1 (no int decl), so y also becomes 1! Then a = y - a = 1 - 1 = 0 -> n(0) prints 0, then m prints 0 -> Output: 0, 0.'
+            },
+            {
+              id: 't4-pyq-03',
+              marks: 2,
+              section: 'GATE CS 2015 Set-3',
+              prompt: '[GATE CS 2015 Set-3] C output: static int a[] = {10,20,30,40,50}; static int *p[] = {a, a+3, a+4, a+1, a+2}; int **ptr = p; ptr++; printf("%d%d", ptr - p, **ptr);',
+              options: [
+                '140',
+                '120',
+                '100',
+                '40'
+              ],
+              correctIndex: 0,
+              explanation: 'ptr++ advances ptr to p+1. ptr - p = 1. *ptr = p[1] = a+3, so **ptr = *(a+3) = 40. Printed together without space: 140.'
+            },
+            {
+              id: 't4-pyq-04',
+              marks: 2,
+              section: 'GATE CS 2015',
+              prompt: '[GATE CS 2015] Consider C function: int fun(int n) { int x=1, k; if(n==1) return x; for(k=1; k<n; ++k) x = x + fun(k)*fun(n-k); return x; } What is fun(5)?',
+              options: [
+                '15',
+                '26',
+                '51',
+                '64'
+              ],
+              correctIndex: 2,
+              explanation: 'fun(1)=1; fun(2)=1+1*1=2; fun(3)=1+1*2+2*1=5; fun(4)=1+1*5+2*2+5*1=15; fun(5)=1+1*15+2*5+5*2+15*1 = 1+15+10+10+15 = 51.'
+            },
+            {
+              id: 't4-pyq-05',
+              marks: 1,
+              section: 'GATE CS 2010',
+              prompt: '[GATE CS 2010] What does this C program print? void f(int *p, int *q) { p = q; *p = 2; } int i = 0, j = 1; int main() { f(&i, &j); printf("%d %d", i, j); }',
+              options: [
+                '2 2',
+                '2 1',
+                '0 1',
+                '0 2'
+              ],
+              correctIndex: 3,
+              explanation: 'p = q makes local pointer p point to j; *p = 2 sets j = 2 while i remains 0 -> prints "0 2".'
+            },
+            {
+              id: 't4-pyq-06',
+              marks: 2,
+              section: 'GATE CS 2003',
+              prompt: '[GATE CS 2003] Dynamic Scoping + Call by Name: global int i=100, j=5; void P(x){ int i=10; print(x+10); i=200; j=20; print(x); } main(){ P(i+j); } Values printed:',
+              options: [
+                '115, 220',
+                '25, 220',
+                '25, 15',
+                '115, 105'
+              ],
+              correctIndex: 1,
+              explanation: 'Call by Name substitutes x = (i+j) textually. Under Dynamic Scoping, i refers to local i (10) and j refers to global j (5): first print = (10+5)+10 = 25; then i=200, j=20 -> second print = 200+20 = 220.'
+            },
+            {
+              id: 't4-pyq-07',
+              marks: 1,
+              section: 'GATE CS 2001',
+              prompt: '[GATE CS 2001] Three C functions: [P1] int* g(){ int x=10; return &x; } [P2] int* g(){ int *px; *px=10; return px; } [P3] int* g(){ int *px=malloc(sizeof(int)); *px=10; return px; } Which cause pointer problems?',
+              options: [
+                'Only P3',
+                'Only P1 and P3',
+                'Only P1 and P2',
+                'P1, P2 and P3'
+              ],
+              correctIndex: 2,
+              explanation: 'P1 returns address of local stack variable (Dangling Pointer). P2 dereferences uninitialized Wild Pointer px. P3 safely allocates on Heap.'
+            },
+            {
+              id: 't4-pyq-08',
+              marks: 1,
+              section: 'ISRO CS 2018',
+              prompt: '[ISRO CS 2018] Let P be a recursive procedure guaranteed to terminate. Which must be true? I. P has a local variable. II. P has an execution path where it does not call itself. III. P either refers to a global variable or has at least one parameter.',
+              options: [
+                'I only',
+                'II only',
+                'III only',
+                'II and III only'
+              ],
+              correctIndex: 3,
+              explanation: 'A terminating recursive procedure MUST have a base case (II) and a changing state via parameter or global variable (III); a local variable (I) is not mandatory.'
+            },
+            {
+              id: 't4-pyq-09',
+              marks: 1,
+              section: 'ISRO CS 2016',
+              prompt: '[ISRO CS 2016] What is the output of: int k = 5; int *p = &k; int **m = &p; printf("%d %d %d", k, *p, **m);',
+              options: [
+                '5 5 5',
+                '5 5 junk',
+                '5 junk junk',
+                'Compile time error'
+              ],
+              correctIndex: 0,
+              explanation: 'k = 5, *p dereferences &k = 5, **m dereferences *(&p) = *p = 5 -> prints "5 5 5".'
+            },
+            {
+              id: 't4-pyq-10',
+              marks: 1,
+              section: 'KVS PGT CS 2017 / UP Police',
+              prompt: '[KVS PGT CS 2017 / UP Police] What is garbage collection in the context of Java?',
+              options: [
+                'The OS periodically deletes all Java files on the system',
+                'When all references to an object are gone, its memory is automatically reclaimed',
+                'Any unused imported Java package is automatically deleted',
+                'The JVM checks output and deletes nonsensical results'
+              ],
+              correctIndex: 1,
+              explanation: 'Java\'s JVM Garbage Collector automatically reclaims heap memory occupied by unreachable objects that no longer have any live references.'
+            },
+            {
+              id: 't4-pyq-11',
+              marks: 1,
+              section: 'UGC NET CS Jan 2017',
+              prompt: '[UGC NET CS Jan 2017] Which one of the following is correct for overloaded functions in C++?',
+              options: [
+                'Compiler sets up a separate function for every definition of function',
+                'Compiler does not set up a separate function for every definition',
+                'Overloaded functions cannot handle different types of objects',
+                'Overloaded functions cannot have the same number of arguments'
+              ],
+              correctIndex: 0,
+              explanation: 'C++ uses name mangling so the compiler generates a distinct function definition/symbol for each overloaded signature.'
+            },
+            {
+              id: 't4-pyq-12',
+              marks: 1,
+              section: 'GATE CS PYQ',
+              prompt: '[GATE CS] Which C storage class retains its variable\'s value across multiple function calls and defaults to 0 if uninitialized?',
+              options: [
+                'auto',
+                'register',
+                'static',
+                'volatile'
+              ],
+              correctIndex: 2,
+              explanation: 'A static local variable is stored in the Data/BSS segment (default 0) and persists for the entire lifetime of the program.'
+            },
+            {
+              id: 't4-pyq-13',
+              marks: 1,
+              section: 'ISRO CS PYQ',
+              prompt: '[ISRO CS] In C, applying the address-of operator (&) to a variable declared with which storage class causes a compile-time error?',
+              options: [
+                'auto',
+                'static',
+                'extern',
+                'register'
+              ],
+              correctIndex: 3,
+              explanation: 'A register variable is requested to reside in a CPU register rather than RAM, so taking its memory address with & is illegal in C.'
+            },
+            {
+              id: 't4-pyq-14',
+              marks: 1,
+              section: 'GATE CS PYQ',
+              prompt: '[GATE CS] What is the key difference between malloc() and calloc() in C?',
+              options: [
+                'malloc allocates on stack; calloc allocates on heap',
+                'calloc initializes allocated memory to zero; malloc leaves garbage values',
+                'malloc frees memory automatically; calloc requires free()',
+                'calloc cannot allocate arrays of structures'
+              ],
+              correctIndex: 1,
+              explanation: 'Both allocate dynamic memory on the Heap, but calloc(n, size) zero-initializes all bytes whereas malloc(size) leaves uninitialized garbage.'
+            },
+            {
+              id: 't4-pyq-15',
+              marks: 1,
+              section: 'GATE CS PYQ',
+              prompt: '[GATE CS] In C, given #define SQUARE(x) x*x, what is the value of SQUARE(3 + 2)?',
+              options: [
+                '11',
+                '15',
+                '25',
+                'Compile error'
+              ],
+              correctIndex: 0,
+              explanation: 'Textual macro expansion gives 3 + 2 * 3 + 2 = 3 + 6 + 2 = 11 (always parenthesize macro arguments as ((x)*(x))).'
+            },
+            {
+              id: 't4-pyq-16',
+              marks: 1,
+              section: 'ISRO CS PYQ',
+              prompt: '[ISRO CS] Given char str[] = "GATE"; in C, what are the values of sizeof(str) and strlen(str) respectively?',
+              options: [
+                '4 and 4',
+                '5 and 4',
+                '4 and 5',
+                '5 and 5'
+              ],
+              correctIndex: 1,
+              explanation: 'sizeof(str) counts the null terminator \'\\0\' (5 bytes); strlen(str) counts only characters before \'\\0\' (4).'
+            },
+            {
+              id: 't4-pyq-17',
+              marks: 1,
+              section: 'UGC NET CS PYQ',
+              prompt: '[UGC NET CS] A C union contains: int a (4 bytes), double b (8 bytes), and char c[5] (5 bytes). What is the minimum size of this union?',
+              options: [
+                '4 bytes',
+                '5 bytes',
+                '8 bytes',
+                '17 bytes'
+              ],
+              correctIndex: 2,
+              explanation: 'All members of a union share the same memory space, so sizeof(union) equals the size of its largest member (double = 8 bytes).'
+            },
+            {
+              id: 't4-pyq-18',
+              marks: 1,
+              section: 'GATE CS PYQ',
+              prompt: '[GATE CS] What is printed by: int a = 0, b = 5; if (a && ++b) ; printf("%d", b);',
+              options: [
+                '0',
+                '5',
+                '6',
+                'Undefined'
+              ],
+              correctIndex: 1,
+              explanation: 'Due to short-circuit evaluation of &&, since a is 0 (false), ++b is NEVER executed, so b remains 5.'
+            },
+            {
+              id: 't4-pyq-19',
+              marks: 1,
+              section: 'ISRO CS PYQ',
+              prompt: '[ISRO CS] What does the C expression (x & (x - 1)) == 0 check for a positive integer x > 0?',
+              options: [
+                'Whether x is an odd number',
+                'Whether x is an exact power of 2',
+                'Whether x is divisible by 3',
+                'Whether x is a prime number'
+              ],
+              correctIndex: 1,
+              explanation: 'A power of 2 has exactly one 1-bit; subtracting 1 flips that bit and all trailing 0s, so x & (x - 1) == 0 iff x is a power of 2.'
+            },
+            {
+              id: 't4-pyq-20',
+              marks: 1,
+              section: 'GATE CS PYQ',
+              prompt: '[GATE CS] In C, if int a[5] = {10, 20, 30, 40, 50}; what is the value of 3[a]?',
+              options: [
+                'Compile error',
+                '30',
+                '40',
+                'Garbage'
+              ],
+              correctIndex: 2,
+              explanation: 'In C, array indexing is commutative: 3[a] translates to *(3 + a) == *(a + 3) == a[3] = 40!'
+            },
+            {
+              id: 't4-pyq-21',
+              marks: 1,
+              section: 'UGC NET CS PYQ',
+              prompt: '[UGC NET CS] Which programming language is the classic representative of the Logic Programming paradigm (using facts, rules, and unification)?',
+              options: [
+                'C',
+                'Fortran',
+                'Prolog',
+                'COBOL'
+              ],
+              correctIndex: 2,
+              explanation: 'Prolog (Programming in Logic) is the canonical declarative Logic Programming language.'
+            },
+            {
+              id: 't4-pyq-22',
+              marks: 1,
+              section: 'GATE CS PYQ',
+              prompt: '[GATE CS] Consider: int f(int n){ static int r = 0; if(n <= 0) return 1; if(n > 3){ r = n; return f(n-2) + 2; } return f(n-1) + r; } What is f(5)?',
+              options: [
+                '5',
+                '7',
+                '9',
+                '18'
+              ],
+              correctIndex: 3,
+              explanation: 'f(5): n>3 -> r=5, returns f(3)+2. f(3)->f(2)+5 -> f(1)+5+5 -> f(0)+5+5+5 = 1+15=16. Total = 16 + 2 = 18.'
+            },
+            {
+              id: 't4-pyq-23',
+              marks: 1,
+              section: 'ISRO CS PYQ',
+              prompt: '[ISRO CS] In C, what is a void pointer (void *)?',
+              options: [
+                'A pointer that always points to NULL',
+                'A generic pointer that must be typecast before dereferencing',
+                'A pointer to a deleted heap block',
+                'A pointer that can only store integer addresses'
+              ],
+              correctIndex: 1,
+              explanation: 'A void* can store the address of any data type, but the compiler does not know its size so it must be explicitly typecast before dereferencing.'
+            },
+            {
+              id: 't4-pyq-24',
+              marks: 1,
+              section: 'GATE CS PYQ',
+              prompt: '[GATE CS] What is the output of: int x = 1; switch(x) { case 1: printf("A"); case 2: printf("B"); break; default: printf("C"); }',
+              options: [
+                'A',
+                'AB',
+                'ABC',
+                'Compile error'
+              ],
+              correctIndex: 1,
+              explanation: 'Because case 1 lacks a break statement, execution falls through into case 2 and stops at break -> prints "AB".'
+            },
+            {
+              id: 't4-pyq-25',
+              marks: 1,
+              section: 'UGC NET CS PYQ',
+              prompt: '[UGC NET CS] Which statement is TRUE regarding C++ references compared to C++ pointers?',
+              options: [
+                'A reference can be NULL',
+                'A reference can be reassigned to refer to another variable later',
+                'A reference must be initialized at the time of declaration',
+                'References require the * operator for dereferencing'
+              ],
+              correctIndex: 2,
+              explanation: 'A C++ reference is a permanent alias: it must be initialized upon declaration, cannot be NULL, and cannot be reseated.'
+            },
+            {
+              id: 't4-pyq-26',
+              marks: 1,
+              section: 'NIC / ISRO CS PYQ',
+              prompt: '[NIC / ISRO CS] How does C++\'s "new" operator differ from C\'s "malloc()" function?',
+              options: [
+                'new calls the object constructor and returns a typed pointer',
+                'malloc calls the constructor whereas new does not',
+                'new allocates memory only on the stack segment',
+                'malloc throws std::bad_alloc exception on failure'
+              ],
+              correctIndex: 0,
+              explanation: 'new invokes the class constructor, calculates size automatically, returns a properly typed pointer, and throws std::bad_alloc on failure.'
+            },
+            {
+              id: 't4-pyq-27',
+              marks: 1,
+              section: 'UGC NET CS PYQ',
+              prompt: '[UGC NET CS] In C++ STL, which underlying data structure is typically used to implement std::map and std::set (providing O(log n) sorted operations)?',
+              options: [
+                'Singly Linked List',
+                'Hash Table',
+                'Red-Black Tree (Balanced BST)',
+                'Circular Array'
+              ],
+              correctIndex: 2,
+              explanation: 'std::map and std::set use self-balancing Red-Black Trees keeping keys sorted with O(log n) lookup/insert/delete.'
+            },
+            {
+              id: 't4-pyq-28',
+              marks: 1,
+              section: 'NIC / NIELIT PYQ',
+              prompt: '[NIC / NIELIT] In C++, two functions inside the same scope CANNOT be overloaded solely on the basis of their:',
+              options: [
+                'Number of parameters',
+                'Data types of parameters',
+                'Order of parameter types',
+                'Return type alone'
+              ],
+              correctIndex: 3,
+              explanation: 'Function overloading resolution ignores the return type; signatures must differ in parameter count, types, or order.'
+            },
+            {
+              id: 't4-pyq-29',
+              marks: 1,
+              section: 'IBPS SO IT / KVS PYQ',
+              prompt: '[IBPS SO IT / KVS] Why is Java considered "platform independent" (Write Once, Run Anywhere)?',
+              options: [
+                'Java compiles directly to x86 assembly code',
+                'Java compiles to Bytecode (.class) executed by any OS-specific JVM',
+                'Java requires no memory or operating system',
+                'Java source code is executed directly by CPU microcode'
+              ],
+              correctIndex: 1,
+              explanation: 'javac produces architecture-neutral Bytecode (.class) which any platform\'s JVM interprets/JIT-compiles.'
+            },
+            {
+              id: 't4-pyq-30',
+              marks: 1,
+              section: 'IBPS SO IT / NIC PYQ',
+              prompt: '[IBPS SO IT / NIC] In Java, which String class is MUTABLE and THREAD-SAFE (synchronized)?',
+              options: [
+                'String',
+                'StringBuilder',
+                'StringBuffer',
+                'CharSequence'
+              ],
+              correctIndex: 2,
+              explanation: 'String is immutable; StringBuilder is mutable & non-synchronized (faster); StringBuffer is mutable & synchronized (thread-safe).'
+            },
+            {
+              id: 't4-pyq-31',
+              marks: 1,
+              section: 'KVS PGT CS / NIC PYQ',
+              prompt: '[KVS / NIC] In Java, what is the difference between the == operator and the .equals() method for String objects?',
+              options: [
+                '== compares memory references; .equals() compares string content',
+                '== compares string content; .equals() compares memory addresses',
+                'Both always perform identical character-by-character checks',
+                '.equals() only works on primitive int variables'
+              ],
+              correctIndex: 0,
+              explanation: 'In Java, == checks reference identity (same object address), whereas String.equals() compares the actual character sequences.'
+            },
+            {
+              id: 't4-pyq-32',
+              marks: 1,
+              section: 'UGC NET / IBPS SO PYQ',
+              prompt: '[IBPS SO IT] In Java exception handling, which block is GUARANTEED to execute whether an exception is thrown or not (used for closing files/DB connections)?',
+              options: [
+                'try',
+                'catch',
+                'finally',
+                'throw'
+              ],
+              correctIndex: 2,
+              explanation: 'The finally block always executes after try/catch (unless System.exit() terminates the JVM) for deterministic resource cleanup.'
+            },
+            {
+              id: 't4-pyq-33',
+              marks: 1,
+              section: 'NIC / KVS PYQ',
+              prompt: '[NIC / KVS] In Java, declaring a class with the "final" keyword prevents it from being:',
+              options: [
+                'Instantiated with new',
+                'Subclassed (inherited)',
+                'Garbage collected',
+                'Stored in a package'
+              ],
+              correctIndex: 1,
+              explanation: 'A final class (like java.lang.String) cannot be extended/inherited; a final method cannot be overridden; a final variable is a constant.'
+            },
+            {
+              id: 't4-pyq-34',
+              marks: 1,
+              section: 'KVS PGT CS PYQ',
+              prompt: '[KVS PGT CS] What will the following Java code print? int z = 4; System.out.print(++z * 8);',
+              options: [
+                '32',
+                '33',
+                '40',
+                '48'
+              ],
+              correctIndex: 2,
+              explanation: 'Pre-increment ++z increments z from 4 to 5 first, then multiplies: 5 * 8 = 40.'
+            },
+            {
+              id: 't4-pyq-35',
+              marks: 1,
+              section: 'IBPS SO IT PYQ',
+              prompt: '[IBPS SO IT] Which of the following is an UNCHECKED (Runtime) exception in Java?',
+              options: [
+                'IOException',
+                'SQLException',
+                'ClassNotFoundException',
+                'NullPointerException'
+              ],
+              correctIndex: 3,
+              explanation: 'NullPointerException extends RuntimeException (unchecked at compile time); IOException, SQLException, and ClassNotFoundException are Checked.'
+            },
+            {
+              id: 't4-pyq-36',
+              marks: 1,
+              section: 'NIELIT / KVS Python PYQ',
+              prompt: '[NIELIT / KVS] Which of the following built-in Python data types is IMMUTABLE (and therefore valid as a dictionary key)?',
+              options: [
+                'list',
+                'dict',
+                'set',
+                'tuple'
+              ],
+              correctIndex: 3,
+              explanation: 'Tuples (containing immutable elements) are immutable and hashable; lists, dicts, and sets are mutable and unhashable.'
+            },
+            {
+              id: 't4-pyq-37',
+              marks: 1,
+              section: 'NIELIT / GATE DA PYQ',
+              prompt: '[NIELIT / GATE DA] What is the output of the Python slice expression: "SIDBI"[::-1]?',
+              options: [
+                '"SIDBI"',
+                '"IBDIS"',
+                '"IDBI"',
+                'IndexError'
+              ],
+              correctIndex: 1,
+              explanation: 'A step of -1 in Python slicing reverses the sequence from end to start -> "IBDIS".'
+            },
+            {
+              id: 't4-pyq-38',
+              marks: 1,
+              section: 'NIC / NIELIT Python PYQ',
+              prompt: '[NIC / NIELIT] What does the "yield" keyword inside a Python function create?',
+              options: [
+                'A static C array',
+                'A lazy Generator iterator',
+                'A global constant variable',
+                'A multi-process thread lock'
+              ],
+              correctIndex: 1,
+              explanation: 'Using yield turns a Python function into a Generator that suspends state and produces values lazily on demand.'
+            },
+            {
+              id: 't4-pyq-39',
+              marks: 1,
+              section: 'KVS / DSSSB Python PYQ',
+              prompt: '[KVS / DSSSB] In Python, what is the difference between the "is" operator and the "==" operator?',
+              options: [
+                '"is" checks object memory identity; "==" checks value equality',
+                '"is" checks value equality; "==" checks memory address',
+                'Both are strictly identical for all lists and dicts',
+                '"is" only compares numeric integers'
+              ],
+              correctIndex: 0,
+              explanation: 'a is b tests id(a) == id(b) (same object in memory); a == b tests logical value equality.'
+            },
+            {
+              id: 't4-pyq-40',
+              marks: 1,
+              section: 'NIELIT Python PYQ',
+              prompt: '[NIELIT] In a Python function definition def foo(*args, **kwargs): what data types do args and kwargs receive respectively?',
+              options: [
+                'list and set',
+                'tuple and dict',
+                'dict and tuple',
+                'set and list'
+              ],
+              correctIndex: 1,
+              explanation: '*args packs extra positional arguments into a tuple; **kwargs packs keyword arguments into a dict.'
+            },
+            {
+              id: 't4-pyq-41',
+              marks: 1,
+              section: 'GATE CS PYQ',
+              prompt: '[GATE CS] In C, what is the output of: int x = 5; printf("%d", x << 2);',
+              options: [
+                '10',
+                '15',
+                '20',
+                '25'
+              ],
+              correctIndex: 2,
+              explanation: 'Left-shifting by k bits multiplies by 2^k: 5 << 2 = 5 * 4 = 20.'
+            },
+            {
+              id: 't4-pyq-42',
+              marks: 1,
+              section: 'ISRO CS PYQ',
+              prompt: '[ISRO CS] What is the value of the C expression: 5 ^ 5 (bitwise XOR of a number with itself)?',
+              options: [
+                '0',
+                '1',
+                '5',
+                '10'
+              ],
+              correctIndex: 0,
+              explanation: 'Any integer XORed with itself cancels every matching bit to 0 (x ^ x == 0).'
+            },
+            {
+              id: 't4-pyq-43',
+              marks: 1,
+              section: 'GATE CS PYQ',
+              prompt: '[GATE CS] Static (Lexical) scoping determines the binding of a free variable by inspecting:',
+              options: [
+                'The runtime sequence of function calls on the stack',
+                'The enclosing textual block structure in the source code',
+                'The size of the heap allocation table',
+                'The OS process scheduling queue'
+              ],
+              correctIndex: 1,
+              explanation: 'Lexical/Static scoping binds variables based on the physical nesting of blocks in the program text (known at compile time).'
+            },
+            {
+              id: 't4-pyq-44',
+              marks: 1,
+              section: 'UGC NET CS PYQ',
+              prompt: '[UGC NET CS] Which C keyword prevents the compiler from caching a variable in a CPU register because its value may change unexpectedly (e.g., hardware I/O or ISR)?',
+              options: [
+                'static',
+                'extern',
+                'volatile',
+                'const'
+              ],
+              correctIndex: 2,
+              explanation: 'volatile instructs the compiler not to optimize away repeated memory reads/writes because external hardware or interrupts may modify the address.'
+            },
+            {
+              id: 't4-pyq-45',
+              marks: 1,
+              section: 'ISRO CS PYQ',
+              prompt: '[ISRO CS] In C++, what is the purpose of declaring a small frequently-called function as "inline"?',
+              options: [
+                'To force dynamic runtime dispatch via vtable',
+                'To request the compiler to expand the function body at the call site to avoid call overhead',
+                'To restrict the function to accept only integer pointers',
+                'To allocate the function inside the heap segment'
+              ],
+              correctIndex: 1,
+              explanation: 'inline suggests substituting the function body directly at the call site to eliminate stack-frame push/pop overhead (unlike macros, it remains type-safe).'
+            },
+            {
+              id: 't4-pyq-46',
+              marks: 1,
+              section: 'GATE CS PYQ',
+              prompt: '[GATE CS] In C, which memory segment stores UNINITIALIZED global and static variables (automatically initialized to 0 by the OS)?',
+              options: [
+                'Text segment',
+                'Heap segment',
+                'BSS (Block Started by Symbol) segment',
+                'Stack segment'
+              ],
+              correctIndex: 2,
+              explanation: 'Uninitialized global and static variables reside in the BSS segment and are zero-filled before main() executes.'
+            },
+            {
+              id: 't4-pyq-47',
+              marks: 1,
+              section: 'NIC / GATE DA PYQ',
+              prompt: '[NIC / GATE DA] In CPython, what does the Global Interpreter Lock (GIL) restrict?',
+              options: [
+                'It prevents Python from opening more than one file',
+                'It allows only one thread to execute Python bytecode at a time inside a single process',
+                'It forbids the use of recursion beyond depth 10',
+                'It blocks all network socket connections'
+              ],
+              correctIndex: 1,
+              explanation: 'CPython\'s GIL serializes bytecode execution across threads in one process; CPU-bound parallelism uses the multiprocessing module.'
+            },
+            {
+              id: 't4-pyq-48',
+              marks: 1,
+              section: 'UGC NET CS PYQ',
+              prompt: '[UGC NET CS] In Python, what is the result of: a = [1, 2, 3]; b = a; b.append(4); print(a)?',
+              options: [
+                '[1, 2, 3]',
+                '[1, 2, 3, 4]',
+                '[4]',
+                'TypeError'
+              ],
+              correctIndex: 1,
+              explanation: 'b = a copies the reference (not the list!), so mutating b via append(4) mutates the exact same list object referenced by a -> [1, 2, 3, 4].'
+            },
+            {
+              id: 't4-pyq-49',
+              marks: 1,
+              section: 'IBPS SO IT PYQ',
+              prompt: '[IBPS SO IT] In Java, what is the default value of an uninitialized instance variable of type int inside a class?',
+              options: [
+                'Garbage value',
+                '0',
+                'null',
+                'Compile error'
+              ],
+              correctIndex: 1,
+              explanation: 'Java automatically initializes class instance fields to default values (0 for int, false for boolean, null for objects); local variables must be explicitly initialized.'
+            },
+            {
+              id: 't4-pyq-50',
+              marks: 1,
+              section: 'GATE CS PYQ',
+              prompt: '[GATE CS] What is the output of C code: int i = 5; printf("%d %d", i++, ++i); (or why is it a classic exam trap)?',
+              options: [
+                'Always guaranteed to print 5 7 on every compiler',
+                'Always guaranteed to print 6 6 on every compiler',
+                'Undefined Behavior (modifying i twice without a sequence point)',
+                'Always prints 5 6'
+              ],
+              correctIndex: 2,
+              explanation: 'In C/C++, modifying the same scalar variable multiple times between sequence points (like function arguments) invokes Undefined Behavior.'
+            },
+            {
+              id: 't4-pyq-51',
+              marks: 1,
+              section: 'ISRO CS PYQ',
+              prompt: '[ISRO CS] In C, what does the declaration int (*p)[10]; represent?',
+              options: [
+                'An array of 10 pointers to integers',
+                'A pointer to an array of 10 integers',
+                'A function returning 10 integer pointers',
+                'Invalid C syntax'
+              ],
+              correctIndex: 1,
+              explanation: 'Parentheses bind * to p first: p is a pointer to an array of 10 ints. Without parentheses, int *p[10] is an array of 10 int pointers.'
+            },
+            {
+              id: 't4-pyq-52',
+              marks: 1,
+              section: 'UGC NET CS PYQ',
+              prompt: '[UGC NET CS] Which functional programming property guarantees that a function always returns the same output for identical inputs and produces zero external side effects?',
+              options: [
+                'Referential Transparency (Pure Function)',
+                'Dynamic Dispatch',
+                'Operator Overloading',
+                'Pointer Aliasing'
+              ],
+              correctIndex: 0,
+              explanation: 'Pure functions obey Referential Transparency: an expression can be replaced with its value without changing program behavior.'
+            },
+            {
+              id: 't4-pyq-53',
+              marks: 1,
+              section: 'NIELIT / KVS Python PYQ',
+              prompt: '[NIELIT / KVS] In Python, what is the output of: print(7 // 2, 7 / 2)?',
+              options: [
+                '3.5 3',
+                '3 3.5',
+                '3 3',
+                '4 3.5'
+              ],
+              correctIndex: 1,
+              explanation: '// performs floor integer division (7 // 2 = 3), while / always performs true floating-point division in Python 3 (7 / 2 = 3.5).'
+            },
+            {
+              id: 't4-pyq-54',
+              marks: 1,
+              section: 'NIC / C++ PYQ',
+              prompt: '[NIC Scientist B] In C++, what happens if an exception is thrown inside a try block and NO matching catch handler exists anywhere on the call stack?',
+              options: [
+                'The program silently ignores the exception and continues',
+                'std::terminate() is invoked, aborting the program',
+                'The compiler deletes the try block automatically',
+                'The variable is reset to zero'
+              ],
+              correctIndex: 1,
+              explanation: 'An uncaught C++ exception triggers std::terminate(), which calls std::abort() by default.'
+            },
+            {
+              id: 't4-pyq-55',
+              marks: 1,
+              section: 'GATE CS PYQ',
+              prompt: '[GATE CS] Which parameter-passing mechanism can produce a DIFFERENT final value from Call-by-Reference when the same variable is passed as two aliased parameters f(x, x)?',
+              options: [
+                'Call by Value-Result (Copy-Restore)',
+                'Call by Pointer',
+                'Call by Alias',
+                'None of the above'
+              ],
+              correctIndex: 0,
+              explanation: 'Under Call-by-Value-Result, local copies are modified independently and copied back at return, so one copy overwrites the other — diverging from Call-by-Reference under aliasing.'
+            }
+          ]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

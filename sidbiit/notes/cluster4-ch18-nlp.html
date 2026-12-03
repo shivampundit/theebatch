@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch 18: Natural Language Processing (Complete Syllabus + NLTK/Regex/LLMs + 55 PYQs) — SIDBI IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .prose p { line-height: 1.75; margin-bottom: 0.9rem; font-size: 0.98rem; }
+    .prose h3 { margin-top: 1.35rem; margin-bottom: 0.45rem; font-size: 1.14rem; color: var(--primary, #1d4ed8); }
+    .exam-box { background: #fffbeb; border: 1px solid #fcd34d; border-left: 5px solid #d97706; border-radius: 8px; padding: 0.95rem 1.15rem; margin: 1rem 0; color: #1e293b; }
+    .exam-box strong { color: #92400e; }
+    .formula-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 0.85rem 1.1rem; margin: 0.85rem 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.55rem; }
+    .svg-wrap { background: #ffffff; border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 1rem; margin: 1rem 0; overflow-x: auto; }
+    .svg-caption { font-size: 0.84rem; color: var(--text-muted, #475569); margin-top: 0.5rem; text-align: center; }
+    [data-theme="dark"] .formula-box { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+    [data-theme="dark"] .exam-box { background: #451a03; border-color: #b45309; color: #fef3c7; }
+    [data-theme="dark"] .exam-box strong { color: #fcd34d; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#syllabus-tracker" class="active">25 IT Topics</a></li>
+          <li><a href="../index.html#phase1-hub">Phase I &amp; Paper II</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+          <li><a href="../index.html#mocks-hub">Mock Engine</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-grid">
+      <aside class="sidebar" aria-label="Chapter Table of Contents">
+        <p class="sidebar-title">Topic 18 &bull; Cluster 4</p>
+        <ul class="toc-list">
+          <li><a href="#sec-18-1" class="active">18.1 Preprocessing, Regex &amp; NLTK</a></li>
+          <li><a href="#sec-18-2">18.2 5 NLP Levels, POS, NER &amp; WSD (SVG)</a></li>
+          <li><a href="#sec-18-3">18.3 BoW, N-grams, TF-IDF &amp; Embeddings</a></li>
+          <li><a href="#sec-18-4">18.4 Transformers, BERT/GPT &amp; RAG (SVG)</a></li>
+          <li><a href="#sec-18-5">18.5 55 Real Govt-Exam &amp; SIDBI PYQs</a></li>
+        </ul>
+        <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:0.5rem;">
+          <button type="button" class="btn btn-primary btn-sm" data-chapter-complete="it-18">Mark Chapter Complete</button>
+          <a class="btn btn-secondary btn-sm" href="cluster4-ch17-ai-ml.html">&larr; Prev: Ch 17 AI &amp; Machine Learning</a>
+          <a class="btn btn-secondary btn-sm" href="cluster4-ch19-big-data.html">Next: Ch 19 Big Data Analytics &rarr;</a>
+        </div>
+      </aside>
+
+      <main class="main-content prose" id="top">
+        <section class="card">
+          <div class="pill-row">
+            <span class="badge badge-info">Cluster 4: Data, AI/ML &amp; Emerging Tech</span>
+            <span class="badge badge-warn">Topic 18 of 25 &bull; Complete NLP + GenAI Edition</span>
+            <span class="badge badge-live">55 Real Govt-Exam &amp; SIDBI PYQs</span>
+          </div>
+          <h1 style="margin:0 0 0.5rem;font-size:1.85rem;">Chapter 18: Natural Language Processing (NLP)</h1>
+          <p style="margin:0;color:var(--text-muted);">
+            <strong>100% Pure Govt-Exam CS/DA Syllabus + SIDBI Grade B IT Calibration:</strong> Directly embeds SIDBI IT's tested topics — <strong>Python <code>NLTK</code></strong>, <strong>Regex character classes (<code>PQR[?!786]</code>)</strong>, and <strong>Generative NLP/LLMs</strong> — alongside full academic &amp; practical NLP coverage: Tokenization (Word &amp; Subword BPE/WordPiece), Stemming vs Lemmatization, Levenshtein Edit Distance, 5 Levels of NLP, HMM + Viterbi POS Tagging, CYK Parsing (CNF), NER (BIO tags), WSD (Lesk/WordNet), Coreference Resolution, BoW, N-grams &amp; Laplace Smoothing, TF-IDF &amp; Cosine Similarity, Word2Vec (CBOW vs Skip-Gram), GloVe, FastText, LDA Topic Modeling, Seq2Seq + Attention, Transformers, BERT vs GPT vs T5, RAG, LoRA, RLHF, and BLEU/ROUGE/Perplexity + <strong>55 Interactive PYQs</strong>.
+          </p>
+        </section>
+
+        <!-- SECTION 18.1 -->
+        <section class="card" id="sec-18-1">
+          <h2>18.1 Text Preprocessing, Regular Expressions &amp; Python NLP Stack</h2>
+          <ul>
+            <li><strong>Tokenization:</strong> Splitting text into words/subwords. Modern LLMs use <strong>Subword Tokenizers</strong> — <strong>BPE</strong> (GPT), <strong>WordPiece</strong> (BERT), <strong>SentencePiece</strong> (T5/Llama) — to eliminate Out-Of-Vocabulary (OOV) errors.</li>
+            <li><strong>Stemming vs Lemmatization:</strong> <strong>Stemming</strong> (Porter/Snowball) heuristically chops suffixes (fast, may produce non-words like <code>studi</code>). <strong>Lemmatization</strong> (WordNet + POS tag) returns valid dictionary roots (<code>better &rarr; good</code>, <code>went &rarr; go</code>).</li>
+            <li><strong>Stop-Word Removal &amp; Edit Distance:</strong> Strips high-frequency noise (<code>the, is, at</code>) — <em>trap:</em> keep negation words (<code>not, never</code>) in Sentiment Analysis! <strong>Levenshtein Distance</strong> counts min insertions, deletions, substitutions (<code>kitten &rarr; sitting = 3</code>); <strong>Damerau-Levenshtein</strong> adds adjacent transpositions.</li>
+            <li><strong>Regular Expressions (<em>SIDBI IT 2M PYQ!</em>):</strong> Character class <code>[?!786]</code> matches <strong>EXACTLY ONE</strong> character from <code>{?, !, 7, 8, 6}</code> (note: <code>?</code> inside brackets is a literal character, NOT a quantifier!). Shorthands: <code>\d</code> (digit), <code>\w</code> (alphanumeric+_), <code>\s</code> (whitespace), <code>{m,n}</code> (m to n repetitions).</li>
+            <li><strong>Python NLP Ecosystem:</strong> <strong>NLTK</strong> (<em>SIDBI 1M PYQ!</em> — academic/corpora/WordNet), <strong>spaCy</strong> (Cython production pipelines), <strong>Hugging Face Transformers</strong> (BERT/GPT/LLMs), <strong>Gensim</strong> (Word2Vec/LDA).</li>
+          </ul>
+        </section>
+
+        <!-- SECTION 18.2 -->
+        <section class="card" id="sec-18-2">
+          <h2>18.2 The 5 Levels of NLP, POS Tagging, Parsing, NER &amp; WSD</h2>
+          <ul>
+            <li><strong>5 Classical Levels (Bottom-Up):</strong> <strong>1. Morphological/Lexical</strong> (word structure/roots) &rarr; <strong>2. Syntactic</strong> (grammar/parse trees; resolves structural ambiguity) &rarr; <strong>3. Semantic</strong> (literal meaning, WSD, WordNet hypernyms/hyponyms) &rarr; <strong>4. Discourse</strong> (multi-sentence context, Anaphora/Coreference resolution) &rarr; <strong>5. Pragmatic</strong> (real-world speaker intent/sarcasm).</li>
+            <li><strong>Sequence Labeling &amp; Parsing:</strong>
+              <ul>
+                <li><strong>POS Tagging:</strong> Hidden Markov Models (HMM) decoded in <code>O(N&middot;T&sup2;)</code> via the <strong>Viterbi Algorithm</strong>; <strong>CRFs</strong> improve on HMMs using discriminative overlapping features.</li>
+                <li><strong>Parsing:</strong> <strong>CYK Algorithm</strong> parses Context-Free Grammars in <strong>Chomsky Normal Form (CNF)</strong> in <code>O(n&sup3;)</code>. <strong>Dependency Parsing</strong> links head-to-dependent grammatical arcs directly.</li>
+                <li><strong>NER &amp; WSD:</strong> <strong>NER</strong> extracts ORG/PER/LOC/MONEY using <strong>BIO tags</strong> (<code>B-</code>, <code>I-</code>, <code>O</code>). <strong>WSD</strong> disambiguates polysemous words (e.g., river bank vs commercial bank) using context or the <strong>Lesk Algorithm</strong>.</li>
+              </ul>
+            </li>
+          </ul>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 150" width="100%" height="auto" role="img" aria-label="Five Classical Levels of NLP Pipeline">
+              <rect x="0" y="0" width="820" height="150" fill="#f8fafc" rx="8"/>
+              <text x="410" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">The 5 Ascending Linguistic Levels of Natural Language Processing</text>
+
+              <rect x="16" y="45" width="142" height="68" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+              <text x="87" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">1. Morphological</text>
+              <text x="87" y="88" text-anchor="middle" font-size="9.5" fill="#1e40af">Tokens, Stems,</text>
+              <text x="87" y="102" text-anchor="middle" font-size="9.5" fill="#1e40af">Lemmas, Regex</text>
+
+              <rect x="178" y="45" width="142" height="68" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+              <text x="249" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">2. Syntactic</text>
+              <text x="249" y="88" text-anchor="middle" font-size="9.5" fill="#166534">POS (Viterbi),</text>
+              <text x="249" y="102" text-anchor="middle" font-size="9.5" fill="#166534">CFG/CYK, Dep Tree</text>
+
+              <rect x="340" y="45" width="142" height="68" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+              <text x="411" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">3. Semantic</text>
+              <text x="411" y="88" text-anchor="middle" font-size="9.5" fill="#78350f">WSD (Lesk), NER,</text>
+              <text x="411" y="102" text-anchor="middle" font-size="9.5" fill="#78350f">WordNet Synsets</text>
+
+              <rect x="502" y="45" width="142" height="68" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+              <text x="573" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">4. Discourse</text>
+              <text x="573" y="88" text-anchor="middle" font-size="9.5" fill="#6d28d9">Cross-sentence,</text>
+              <text x="573" y="102" text-anchor="middle" font-size="9.5" fill="#6d28d9">Coreference</text>
+
+              <rect x="664" y="45" width="140" height="68" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/>
+              <text x="734" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="#9d174d">5. Pragmatic</text>
+              <text x="734" y="88" text-anchor="middle" font-size="9.5" fill="#831843">Real-world Intent,</text>
+              <text x="734" y="102" text-anchor="middle" font-size="9.5" fill="#831843">Sarcasm, Context</text>
+
+              <line x1="158" y1="79" x2="178" y2="79" stroke="#334155" stroke-width="1.8"/>
+              <line x1="320" y1="79" x2="340" y2="79" stroke="#334155" stroke-width="1.8"/>
+              <line x1="482" y1="79" x2="502" y2="79" stroke="#334155" stroke-width="1.8"/>
+              <line x1="644" y1="79" x2="664" y2="79" stroke="#334155" stroke-width="1.8"/>
+              <text x="410" y="135" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">Modern Transformers (BERT/GPT) learn all 5 levels implicitly across stacked self-attention layers.</text>
+            </svg>
+            <p class="svg-caption">Figure 18.1: Five Classical Linguistic Levels of NLP from Tokenization to Pragmatic Intent.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 18.3 -->
+        <section class="card" id="sec-18-3">
+          <h2>18.3 Text Vectorization, N-Grams, TF-IDF, Word Embeddings &amp; Topic Modeling</h2>
+          <div class="formula-box">
+            <strong>Core NLP Formulas (High-Frequency Numericals):</strong><br>
+            &bull; <strong>N-gram Count:</strong> Sequence of L words has <code>(L &minus; N + 1)</code> contiguous N-grams.<br>
+            &bull; <strong>Laplace Add-1 Smoothing:</strong> <code>P(w<sub>i</sub>|w<sub>i&minus;1</sub>) = (C(w<sub>i&minus;1</sub>, w<sub>i</sub>) + 1) / (C(w<sub>i&minus;1</sub>) + V)</code><br>
+            &bull; <strong>TF-IDF:</strong> <code>IDF(t) = log<sub>10</sub>(N / df<sub>t</sub>)</code> &nbsp;|&nbsp; <code>TF-IDF = TF &times; IDF</code> (if df = N, IDF = 0)<br>
+            &bull; <strong>Cosine Similarity:</strong> <code>(A &middot; B) / (||A|| &middot; ||B||)</code> (invariant to document length!)<br>
+            &bull; <strong>Perplexity:</strong> Lower Perplexity = Better Language Model (min = 1.0)
+          </div>
+          <ul>
+            <li><strong>Dense Static Embeddings:</strong>
+              <ul>
+                <li><strong>Word2Vec (Mikolov):</strong> <strong>CBOW</strong> (Context &rarr; Center word, faster) vs <strong>Skip-Gram</strong> (Center &rarr; Context words, better on rare words), trained efficiently via <strong>Negative Sampling</strong>.</li>
+                <li><strong>GloVe (Stanford):</strong> Factorizes global corpus-wide co-occurrence matrix.</li>
+                <li><strong>FastText (Meta):</strong> Character n-gram subword embeddings &rarr; handles OOV &amp; typos cleanly.</li>
+              </ul>
+            </li>
+            <li><strong>Topic Modeling:</strong> <strong>LDA (Latent Dirichlet Allocation)</strong> models documents as mixtures of latent topics and topics as word distributions. Classical text classification baseline: <strong>Multinomial Naive Bayes / Linear SVM + TF-IDF</strong>.</li>
+          </ul>
+        </section>
+
+        <!-- SECTION 18.4 -->
+        <section class="card" id="sec-18-4">
+          <h2>18.4 Deep NLP, Transformers (BERT vs GPT), RAG &amp; Evaluation Metrics</h2>
+          <ul>
+            <li><strong>Seq2Seq + Attention &rarr; Transformers:</strong> Attention solved Seq2Seq's fixed-vector bottleneck. <strong>Transformers</strong> replace recurrence with parallel <code>O(n&sup2;)</code> <strong>Multi-Head Self-Attention</strong> + <strong>Positional Encodings</strong>.</li>
+            <li><strong>3 Transformer Families:</strong>
+              <ul>
+                <li><strong>Encoder-Only (BERT, RoBERTa):</strong> Bidirectional context via <strong>Masked Language Modeling (MLM)</strong> &rarr; excels at classification, NER, extractive QA.</li>
+                <li><strong>Decoder-Only (GPT, Llama, Claude):</strong> Causal left-to-right next-token prediction &rarr; excels at open-ended generation &amp; reasoning.</li>
+                <li><strong>Encoder-Decoder (T5, BART):</strong> Best for Machine Translation &amp; Abstractive Summarization.</li>
+              </ul>
+            </li>
+            <li><strong>Enterprise LLM Stack:</strong> <strong>RAG</strong> (Vector DB retrieval + prompt grounding to cut <strong>Hallucinations</strong>), <strong>Few-Shot / CoT Prompting</strong>, <strong>Temperature</strong> (low = deterministic, high = creative), <strong>LoRA</strong> (parameter-efficient low-rank fine-tuning), <strong>RLHF / DPO</strong> (human preference alignment), <strong>Beam Search</strong> (top-k decoding).</li>
+            <li><strong>Evaluation Metrics:</strong> <strong>Perplexity</strong> (LMs — lower is better), <strong>BLEU</strong> (Machine Translation — precision-oriented), <strong>ROUGE</strong> (Summarization — recall-oriented).</li>
+          </ul>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 190" width="100%" height="auto" role="img" aria-label="Word2Vec CBOW vs Skip-Gram and BERT vs GPT Comparison">
+              <rect x="0" y="0" width="820" height="190" fill="#f8fafc" rx="8"/>
+              <!-- Left: Word2Vec -->
+              <text x="200" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Static Embeddings: Word2Vec</text>
+              <rect x="20" y="40" width="170" height="128" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+              <text x="105" y="62" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">CBOW</text>
+              <text x="105" y="84" text-anchor="middle" font-size="10" fill="#1e40af">Context Words</text>
+              <text x="105" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">&darr;</text>
+              <text x="105" y="120" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Target Center Word</text>
+              <text x="105" y="150" text-anchor="middle" font-size="9.5" fill="#475569">Faster training</text>
+
+              <rect x="210" y="40" width="170" height="128" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+              <text x="295" y="62" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">Skip-Gram</text>
+              <text x="295" y="84" text-anchor="middle" font-size="10" fill="#166534">Single Center Word</text>
+              <text x="295" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#16a34a">&darr;</text>
+              <text x="295" y="120" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Surrounding Context</text>
+              <text x="295" y="150" text-anchor="middle" font-size="9.5" fill="#475569">Better on rare words</text>
+
+              <!-- Divider -->
+              <line x1="405" y1="15" x2="405" y2="175" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+              <!-- Right: Contextual Transformers -->
+              <text x="612" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Contextual Transformers: BERT vs GPT</text>
+              <rect x="425" y="40" width="180" height="128" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+              <text x="515" y="62" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">BERT (Encoder-Only)</text>
+              <text x="515" y="84" text-anchor="middle" font-size="10" fill="#78350f">Bidirectional Attention</text>
+              <text x="515" y="104" text-anchor="middle" font-size="10" fill="#0f172a">Masked LM ([MASK])</text>
+              <text x="515" y="124" text-anchor="middle" font-size="10" font-weight="600" fill="#b45309">Classification / NER / QA</text>
+              <text x="515" y="150" text-anchor="middle" font-size="9.5" fill="#475569">WordPiece Tokenizer</text>
+
+              <rect x="622" y="40" width="180" height="128" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+              <text x="712" y="62" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5b21b6">GPT (Decoder-Only)</text>
+              <text x="712" y="84" text-anchor="middle" font-size="10" fill="#6d28d9">Causal (Left &rarr; Right)</text>
+              <text x="712" y="104" text-anchor="middle" font-size="10" fill="#0f172a">Next-Token Prediction</text>
+              <text x="712" y="124" text-anchor="middle" font-size="10" font-weight="600" fill="#5b21b6">Generation / Chat / RAG</text>
+              <text x="712" y="150" text-anchor="middle" font-size="9.5" fill="#475569">BPE Tokenizer + RLHF</text>
+            </svg>
+            <p class="svg-caption">Figure 18.2: Static Word2Vec (CBOW vs Skip-Gram) Contrasted with Contextual Transformers (BERT vs GPT).</p>
+          </div>
+        </section>
+
+        <!-- SECTION 18.5: 55 REAL PYQs -->
+        <section class="card" id="sec-18-5">
+          <h2>18.5 55 Real Govt-Exam &amp; SIDBI-Calibrated PYQs (Interactive CBT Practice)</h2>
+          <p>All <strong>55 questions</strong> below cover <strong>NLTK, Regex (<code>PQR[?!786]</code>), Stemming/Lemmatization, Levenshtein Distance, 5 Levels of NLP, Viterbi POS Tagging, CYK Parsing, NER/WSD, TF-IDF &amp; Cosine Similarity numericals, Word2Vec/GloVe/FastText/LDA, Transformers (BERT/GPT/T5), RAG, LoRA, RLHF, and BLEU/ROUGE</strong>. Options locked in original order (<code>shuffleOptions: false</code>).</p>
+          <div id="ch18-mcq-root"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.SIDBIPortal && window.SIDBIPortal.initMCQEngine) {
+        window.SIDBIPortal.initMCQEngine({
+          mountId: 'ch18-mcq-root',
+          quizId: 'sidbi-it-2026-t18-nlp-55pyq',
+          title: 'Topic 18: Natural Language Processing (NLP) — 55 Real Govt-Exam & SIDBI PYQs',
+          shuffleOptions: false,
+          questions: [
+  {
+    "id": "t18-pyq-01",
+    "marks": 1,
+    "section": "SIDBI Grade B IT Memory-Based (1M)",
+    "prompt": "[SIDBI Grade B IT Memory-Based] In Python, the widely used open-source library `NLTK` (Natural Language Toolkit) is specifically built for which domain?",
+    "options": [
+      "3D Game Physics Rendering",
+      "Natural Language Processing (NLP — tokenization, stemming, POS tagging, parsing, corpora)",
+      "Network Packet Sniffing",
+      "Relational Database Sharding"
+    ],
+    "correctIndex": 1,
+    "explanation": "NLTK (Natural Language Toolkit) is Python's classic educational/research NLP library providing tokenizers, Porter/Snowball stemmers, WordNet lemmatizer, POS taggers, and lexical corpora."
+  },
+  {
+    "id": "t18-pyq-02",
+    "marks": 2,
+    "section": "SIDBI Grade B IT Memory-Based (2M)",
+    "prompt": "[SIDBI Grade B IT Memory-Based] Which of the following strings is EXACTLY matched by the regular expression `^PQR[?!786]$`?",
+    "options": [
+      "PQR786",
+      "PQR!",
+      "PQR",
+      "PQR?7"
+    ],
+    "correctIndex": 1,
+    "explanation": "A character class `[?!786]` matches EXACTLY ONE character from the set `{?, !, 7, 8, 6}` (note: `?` inside `[...]` is a literal question mark, NOT a quantifier!). Hence `PQR!` matches, whereas `PQR786` has 3 trailing chars and fails."
+  },
+  {
+    "id": "t18-pyq-03",
+    "marks": 1,
+    "section": "UGC NET / NLP PYQ",
+    "prompt": "[UGC NET / NLP] What is the key difference between Stemming (e.g., Porter Stemmer) and Lemmatization (e.g., WordNet Lemmatizer)?",
+    "options": [
+      "Stemming heuristically chops word suffixes (often producing non-dictionary roots like 'studi'); Lemmatization uses vocabulary & morphological/POS analysis to return a valid dictionary base form (lemma, e.g., 'better' -> 'good')",
+      "Lemmatization is faster and ignores word meanings completely",
+      "Stemming always requires a GPU Transformer",
+      "Both produce identical output on irregular verbs like 'went' and 'ran'"
+    ],
+    "correctIndex": 0,
+    "explanation": "Stemming applies crude suffix-stripping rules (fast, lower precision); Lemmatization consults lexical/morphological dictionaries using POS tags to produce valid base lemmas."
+  },
+  {
+    "id": "t18-pyq-04",
+    "marks": 1,
+    "section": "NLP / Text Preprocessing PYQ",
+    "prompt": "[NLP] In text preprocessing, removing high-frequency function words such as 'the', 'is', 'at', 'on', and 'which' that carry little topical discrimination is called:",
+    "options": [
+      "Named Entity Recognition",
+      "Stop-word Removal",
+      "Coreference Resolution",
+      "Backpropagation"
+    ],
+    "correctIndex": 1,
+    "explanation": "Stop-word removal trims uninformative high-frequency words for BoW/TF-IDF search — though caution is needed in Sentiment Analysis where removing 'not' flips polarity!"
+  },
+  {
+    "id": "t18-pyq-05",
+    "marks": 2,
+    "section": "GATE / UGC NET / NLP PYQ",
+    "prompt": "[UGC NET / Algorithms & NLP] What is the minimum Levenshtein Edit Distance (allowing single-character insertion, deletion, or substitution, each of cost 1) to transform the string `'kitten'` into `'sitting'`?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "correctIndex": 1,
+    "explanation": "kitten -> sitten (substitute k->s, cost 1) -> sittin (substitute e->i, cost 2) -> sitting (insert g, cost 3). Total Levenshtein distance = 3."
+  },
+  {
+    "id": "t18-pyq-06",
+    "marks": 1,
+    "section": "Modern NLP / LLM Tokenization PYQ",
+    "prompt": "[Modern NLP / LLMs] Why do modern LLMs (GPT, BERT, Llama) use Subword Tokenization algorithms like Byte-Pair Encoding (BPE) or WordPiece instead of pure word-level vocabularies?",
+    "options": [
+      "To eliminate Out-Of-Vocabulary (OOV) errors by splitting rare/unseen words into known subword pieces while keeping vocabulary size compact",
+      "Because computers cannot store spaces",
+      "To disable multi-language support",
+      "To increase vocabulary size to 10 billion tokens"
+    ],
+    "correctIndex": 0,
+    "explanation": "Subword tokenization (BPE in GPT, WordPiece in BERT, SentencePiece/Unigram in T5/Llama) balances compact vocabulary size with zero OOV words by decomposing unseen words into frequent subwords."
+  },
+  {
+    "id": "t18-pyq-07",
+    "marks": 1,
+    "section": "UGC NET / NLP Regex PYQ",
+    "prompt": "[UGC NET / Regex] In Regular Expressions, what does the quantifier `a{2,4}` match?",
+    "options": [
+      "Exactly 24 occurrences of 'a'",
+      "Between 2 and 4 consecutive occurrences of 'a' (inclusive)",
+      "Either 'a2' or 'a4'",
+      "Zero occurrences of 'a'"
+    ],
+    "correctIndex": 1,
+    "explanation": "`{m,n}` matches at least `m` and at most `n` repetitions of the preceding token (`*` = 0+, `+` = 1+, `?` = 0 or 1)."
+  },
+  {
+    "id": "t18-pyq-08",
+    "marks": 1,
+    "section": "NLP / Python Ecosystem PYQ",
+    "prompt": "[Python NLP] Which Python NLP library is engineered in Cython for high-speed industrial production pipelines (pre-trained NER, dependency parsing, POS tagging) compared to research-oriented NLTK?",
+    "options": [
+      "spaCy",
+      "pygame",
+      "matplotlib",
+      "sqlite3"
+    ],
+    "correctIndex": 0,
+    "explanation": "spaCy is opinionated, fast (Cython-compiled), and built for production NLP pipelines; NLTK is modular and ideal for teaching/prototyping; Hugging Face `transformers` leads modern LLM/BERT workflows."
+  },
+  {
+    "id": "t18-pyq-09",
+    "marks": 1,
+    "section": "NLP / Text Normalization PYQ",
+    "prompt": "[NLP] In Sentiment Analysis of customer reviews ('The service was NOT good'), blindly applying standard stop-word removal can cause a severe error because:",
+    "options": [
+      "Negation words like 'not' or 'never' are often listed as stop-words, flipping a negative review into a false positive",
+      "Stop-word removal translates English into French",
+      "It doubles the memory footprint",
+      "It removes all nouns"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sentiment and intent pipelines must preserve negation words ('not', 'no', 'never') rather than stripping them blindly."
+  },
+  {
+    "id": "t18-pyq-10",
+    "marks": 1,
+    "section": "NLP / Regex PYQ",
+    "prompt": "[NLP / Regex] In Regular Expressions, what do the shorthand classes `\\d`, `\\w`, and `\\s` match respectively?",
+    "options": [
+      "Digit [0-9], Word character [A-Za-z0-9_], and Whitespace character",
+      "Delete, Write, and Save",
+      "Decimal point, Wildcard, and String",
+      "Date, Week, and Second"
+    ],
+    "correctIndex": 0,
+    "explanation": "`\\d` matches digits, `\\w` matches alphanumeric + underscore, `\\s` matches spaces/tabs/newlines (uppercase `\\D`, `\\W`, `\\S` are their negations)."
+  },
+  {
+    "id": "t18-pyq-11",
+    "marks": 1,
+    "section": "NLP / Text Processing PYQ",
+    "prompt": "[NLP] The process of breaking raw running text into individual units such as words, punctuation marks, or subwords is called:",
+    "options": [
+      "Tokenization",
+      "Pooling",
+      "Normalization",
+      "Hashing"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tokenization is the very first stage of virtually every NLP pipeline, splitting character streams into discrete tokens."
+  },
+  {
+    "id": "t18-pyq-12",
+    "marks": 1,
+    "section": "NLP / Spelling Correction PYQ",
+    "prompt": "[NLP] In Damerau-Levenshtein Edit Distance (commonly used in spell checkers), which 4th edit operation is added beyond insertion, deletion, and substitution?",
+    "options": [
+      "Transposition of two adjacent characters (e.g., 'teh' -> 'the' with cost 1)",
+      "Reversing the entire paragraph",
+      "Converting lowercase to uppercase",
+      "Removing vowels"
+    ],
+    "correctIndex": 0,
+    "explanation": "Adjacent character transposition accounts for a huge share of human typing errors, making Damerau-Levenshtein ideal for spelling correction."
+  },
+  {
+    "id": "t18-pyq-13",
+    "marks": 1,
+    "section": "NLP / Corpora PYQ",
+    "prompt": "[NLP] What is `WordNet` (developed at Princeton University and bundled with NLTK)?",
+    "options": [
+      "A convolutional image classifier",
+      "A large English lexical database grouping nouns, verbs, adjectives, and adverbs into cognitive synonym sets (synsets) linked by semantic relations (hypernym, hyponym, antonym)",
+      "A TCP/IP packet router",
+      "A NoSQL document store"
+    ],
+    "correctIndex": 1,
+    "explanation": "WordNet models semantic relations between synsets (e.g., 'dog' is a hyponym of 'canine', 'canine' is a hypernym of 'dog') and powers Lemmatization & Lesk WSD."
+  },
+  {
+    "id": "t18-pyq-14",
+    "marks": 1,
+    "section": "UGC NET / AI-NLP PYQ",
+    "prompt": "[UGC NET / AI-NLP] What is the correct ascending order of the five classical levels of Natural Language Processing?",
+    "options": [
+      "Pragmatic -> Semantic -> Syntactic -> Morphological -> Discourse",
+      "Morphological (Lexical) -> Syntactic -> Semantic -> Discourse -> Pragmatic",
+      "Syntactic -> Morphological -> Pragmatic -> Semantic -> Discourse",
+      "Discourse -> Syntactic -> Morphological -> Semantic -> Pragmatic"
+    ],
+    "correctIndex": 1,
+    "explanation": "NLP rises from word structure (Morphological/Lexical) -> grammar/parse trees (Syntactic) -> literal sentence meaning (Semantic) -> multi-sentence context (Discourse) -> real-world speaker intent (Pragmatic)."
+  },
+  {
+    "id": "t18-pyq-15",
+    "marks": 1,
+    "section": "UGC NET / NLP PYQ",
+    "prompt": "[UGC NET / NLP] Which dynamic programming algorithm is used with Hidden Markov Models (HMMs) to find the single MOST PROBABLE sequence of Part-of-Speech (POS) tags for an observed sentence?",
+    "options": [
+      "Kruskal's Algorithm",
+      "Viterbi Algorithm",
+      "KMP Algorithm",
+      "Apriori Algorithm"
+    ],
+    "correctIndex": 1,
+    "explanation": "The Viterbi Algorithm performs O(N · T²) dynamic programming over HMM transition probabilities P(t_i | t_{i-1}) and emission probabilities P(w_i | t_i) to decode the optimal hidden tag sequence."
+  },
+  {
+    "id": "t18-pyq-16",
+    "marks": 1,
+    "section": "NLP / Information Extraction PYQ",
+    "prompt": "[NLP] Identifying and classifying real-world proper entities in text — such as `'SIDBI'` (ORG), `'Mumbai'` (LOC), `'₹500 Crore'` (MONEY), and `'27 December 2026'` (DATE) — is known as:",
+    "options": [
+      "Stemming",
+      "Named Entity Recognition (NER)",
+      "Topic Modeling",
+      "Machine Translation"
+    ],
+    "correctIndex": 1,
+    "explanation": "NER is a sequence-labeling task (typically using BIO tagging: B-ORG, I-ORG, O) that extracts structured entities from unstructured text."
+  },
+  {
+    "id": "t18-pyq-17",
+    "marks": 1,
+    "section": "UGC NET / Compiler & NLP PYQ",
+    "prompt": "[UGC NET / NLP] The CYK (Cocke-Younger-Kasami) dynamic programming parsing algorithm checks membership of a sentence of length n in a Context-Free Grammar in O(n³) time, provided the grammar is first converted to:",
+    "options": [
+      "Chomsky Normal Form (CNF)",
+      "Boyce-Codd Normal Form (BCNF)",
+      "Disjunctive Normal Form (DNF)",
+      "3rd Normal Form (3NF)"
+    ],
+    "correctIndex": 0,
+    "explanation": "CYK requires rules in Chomsky Normal Form (A -> BC or A -> a) to fill an n×n triangular DP chart in O(n³ · |G|) time."
+  },
+  {
+    "id": "t18-pyq-18",
+    "marks": 1,
+    "section": "UGC NET / NLP Semantics PYQ",
+    "prompt": "[UGC NET / NLP] Determining whether the word `'bank'` in `'He deposited cash at the bank'` refers to a financial institution rather than a river edge is called:",
+    "options": [
+      "Word Sense Disambiguation (WSD)",
+      "Morphological Stemming",
+      "Dependency Inversion",
+      "Gradient Clipping"
+    ],
+    "correctIndex": 0,
+    "explanation": "WSD resolves lexical ambiguity (polysemy/homonymy) using context; the classic dictionary-based method is the Lesk Algorithm (maximizing gloss word overlap)."
+  },
+  {
+    "id": "t18-pyq-19",
+    "marks": 1,
+    "section": "NLP / Discourse Analysis PYQ",
+    "prompt": "[NLP] In the two sentences `'Riya approved the loan. She sent the sanction letter.'`, linking the pronoun `'She'` back to `'Riya'` is an example of:",
+    "options": [
+      "Anaphora / Coreference Resolution",
+      "POS Tagging",
+      "Stop-word Filtering",
+      "Subword Tokenization"
+    ],
+    "correctIndex": 0,
+    "explanation": "Coreference / Anaphora Resolution operates at the Discourse level to group all textual mentions referring to the same real-world entity."
+  },
+  {
+    "id": "t18-pyq-20",
+    "marks": 1,
+    "section": "NLP / Syntactic Ambiguity PYQ",
+    "prompt": "[NLP] The famous sentence `'I saw the man with the telescope'` has two distinct valid parse trees (who holds the telescope?). This is an example of:",
+    "options": [
+      "Lexical Ambiguity",
+      "Structural (Syntactic) Ambiguity",
+      "Phonetic Ambiguity",
+      "Encoding Error"
+    ],
+    "correctIndex": 1,
+    "explanation": "Prepositional-phrase attachment ambiguity yields multiple valid syntactic parse trees for the exact same word sequence."
+  },
+  {
+    "id": "t18-pyq-21",
+    "marks": 1,
+    "section": "NLP / Sequence Tagging PYQ",
+    "prompt": "[NLP] In BIO (or IOB) sequence tagging for Named Entity Recognition, what do the prefixes `B-`, `I-`, and `O` represent?",
+    "options": [
+      "Beginning of entity, Inside (continuation of) entity, and Outside (non-entity token)",
+      "Binary, Integer, and Object",
+      "Backward, Intermediate, and Output",
+      "Base, Index, and Offset"
+    ],
+    "correctIndex": 0,
+    "explanation": "For 'Reserve Bank of India', BIO tags are: Reserve (B-ORG), Bank (I-ORG), of (I-ORG), India (I-ORG) — cleanly separating adjacent multi-word entities."
+  },
+  {
+    "id": "t18-pyq-22",
+    "marks": 1,
+    "section": "NLP / Parsing PYQ",
+    "prompt": "[NLP] How does Dependency Parsing differ from Constituency (Phrase-Structure) Parsing?",
+    "options": [
+      "Constituency parsing groups words into nested phrase constituents (NP, VP); Dependency parsing draws direct directed head-to-dependent grammatical arcs (e.g., nsubj, dobj) between words",
+      "Dependency parsing removes all verbs",
+      "Constituency parsing cannot build trees",
+      "Both produce identical binary graphs"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dependency trees link words directly via syntactic relations (root verb -> subject/object), making them compact and widely used in spaCy and relation extraction."
+  },
+  {
+    "id": "t18-pyq-23",
+    "marks": 1,
+    "section": "NLP / Pragmatics PYQ",
+    "prompt": "[NLP] Recognizing that the question `'Can you pass the salt?'` is a polite request rather than a literal yes/no query about physical ability belongs to which level of NLP?",
+    "options": [
+      "Morphological Analysis",
+      "Syntactic Analysis",
+      "Pragmatic Analysis",
+      "Lexical Tokenization"
+    ],
+    "correctIndex": 2,
+    "explanation": "Pragmatics interprets real-world speaker intent, sarcasm, speech acts, and situational context beyond literal sentence semantics."
+  },
+  {
+    "id": "t18-pyq-24",
+    "marks": 1,
+    "section": "NLP / Sequence Models PYQ",
+    "prompt": "[NLP] Why do Conditional Random Fields (CRFs) often outperform standard HMMs on sequence labeling tasks like NER?",
+    "options": [
+      "CRFs are discriminative models that can incorporate rich arbitrary overlapping input features (capitalization, prefixes, neighboring words) without HMM's strict observation-independence assumption",
+      "CRFs ignore neighboring label transitions",
+      "HMMs cannot be used for POS tagging",
+      "CRFs require zero labeled data"
+    ],
+    "correctIndex": 0,
+    "explanation": "CRFs model P(Y|X) directly with global sequence normalization (avoiding label bias) and arbitrary feature templates."
+  },
+  {
+    "id": "t18-pyq-25",
+    "marks": 1,
+    "section": "NLP / Semantics PYQ",
+    "prompt": "[NLP] In Lexical Semantics, the relationship between `'vehicle'` (general category) and `'car'` (more specific subtype) is called:",
+    "options": [
+      "'vehicle' is a Hypernym of 'car', and 'car' is a Hyponym of 'vehicle'",
+      "'car' is an Antonym of 'vehicle'",
+      "'car' is a Homonym of 'vehicle'",
+      "Both are Stop-words"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hypernym = superordinate/parent concept; Hyponym = subordinate/child concept; Meronym = part-of relationship (e.g., 'wheel' is a meronym of 'car')."
+  },
+  {
+    "id": "t18-pyq-26",
+    "marks": 2,
+    "section": "GATE DA / Information Retrieval Numerical",
+    "prompt": "[IR / NLP Numerical] In a corpus of N = 1,000 documents, the term `'SIDBI'` appears in df = 10 documents. In Document D1, `'SIDBI'` occurs TF = 3 times. Using base-10 logarithm `IDF = log10(N / df)`, what is the TF-IDF weight of `'SIDBI'` in Document D1?",
+    "options": [
+      "2.0",
+      "3.0",
+      "6.0",
+      "30.0"
+    ],
+    "correctIndex": 2,
+    "explanation": "IDF = log10(1000 / 10) = log10(100) = 2.0. TF-IDF = TF × IDF = 3 × 2.0 = 6.0. High TF-IDF highlights terms frequent in one document yet rare across the overall corpus."
+  },
+  {
+    "id": "t18-pyq-27",
+    "marks": 2,
+    "section": "NLP / IR Numerical",
+    "prompt": "[NLP / IR] Two document vectors are represented as A = (3, 4) and B = (4, 3). What is their Cosine Similarity?",
+    "options": [
+      "0.50",
+      "0.80",
+      "0.96",
+      "1.00"
+    ],
+    "correctIndex": 2,
+    "explanation": "Cosine Similarity = (A · B) / (||A|| ||B||) = (3×4 + 4×3) / (5 × 5) = 24 / 25 = 0.96. Cosine similarity is invariant to document length (magnitude)."
+  },
+  {
+    "id": "t18-pyq-28",
+    "marks": 1,
+    "section": "NLP / Text Representation PYQ",
+    "prompt": "[NLP] What are the two primary limitations of the Bag-of-Words (BoW) text representation?",
+    "options": [
+      "It completely ignores word order/syntax AND produces huge sparse high-dimensional vectors with no semantic similarity between synonyms",
+      "It requires deep GPUs and only works on images",
+      "It preserves exact grammar trees",
+      "It cannot represent word counts"
+    ],
+    "correctIndex": 0,
+    "explanation": "'Dog bites man' and 'Man bites dog' produce the EXACT same BoW vector! Dense embeddings (Word2Vec/BERT) overcome both sparsity and lack of semantics."
+  },
+  {
+    "id": "t18-pyq-29",
+    "marks": 1,
+    "section": "NLP / Statistical Language Models PYQ",
+    "prompt": "[NLP] Why is Laplace (Add-1) Smoothing applied in N-gram statistical language models?",
+    "options": [
+      "To prevent an unseen valid N-gram in test data from having zero probability (which would collapse the entire sentence probability product to zero)",
+      "To increase vocabulary size by 1 million",
+      "To delete all bigrams",
+      "To replace probabilities with negative integers"
+    ],
+    "correctIndex": 0,
+    "explanation": "Laplace Add-1 smoothing computes P(w_i | w_{i-1}) = (C(w_{i-1}, w_i) + 1) / (C(w_{i-1}) + V), reserving non-zero probability mass for unseen N-grams."
+  },
+  {
+    "id": "t18-pyq-30",
+    "marks": 2,
+    "section": "NLP / Language Model Numerical",
+    "prompt": "[NLP Numerical] In a bigram language model with vocabulary size V = 90, the word `'credit'` occurs C('credit') = 10 times, and the bigram `'credit galaxy'` has never been seen (count = 0). What is the Laplace (Add-1) smoothed probability P('galaxy' | 'credit')?",
+    "options": [
+      "0.00",
+      "0.01",
+      "0.10",
+      "0.50"
+    ],
+    "correctIndex": 1,
+    "explanation": "P_add1 = (0 + 1) / (10 + 90) = 1 / 100 = 0.01."
+  },
+  {
+    "id": "t18-pyq-31",
+    "marks": 1,
+    "section": "NLP / Word Embeddings PYQ",
+    "prompt": "[NLP / Deep Learning] In Mikolov's Word2Vec, how do the CBOW (Continuous Bag of Words) and Skip-Gram architectures differ?",
+    "options": [
+      "CBOW predicts the target center word from surrounding context words (faster); Skip-Gram predicts surrounding context words from a single center word (better for rare words)",
+      "Skip-Gram predicts center word from context; CBOW predicts context from center word",
+      "Both require labeled sentiment classes",
+      "Word2Vec produces sparse one-hot vectors only"
+    ],
+    "correctIndex": 0,
+    "explanation": "CBOW: Context -> Center word. Skip-Gram: Center word -> Context words (excels on smaller corpora and rare words). Famous linear analogy: King − Man + Woman ≈ Queen."
+  },
+  {
+    "id": "t18-pyq-32",
+    "marks": 1,
+    "section": "NLP / Word Embeddings PYQ",
+    "prompt": "[NLP] Which static word embedding model (developed by Facebook AI) represents each word as a bag of character n-grams, enabling it to generate meaningful vectors even for Out-Of-Vocabulary (OOV) and misspelled words?",
+    "options": [
+      "FastText",
+      "Standard BoW",
+      "One-Hot Encoding",
+      "TF-IDF"
+    ],
+    "correctIndex": 0,
+    "explanation": "FastText extends Word2Vec with subword character n-grams (e.g., `<wh`, `whe`, `her`, `ere`, `re>`), gracefully handling OOV and morphologically rich languages."
+  },
+  {
+    "id": "t18-pyq-33",
+    "marks": 1,
+    "section": "NLP / Word Embeddings PYQ",
+    "prompt": "[NLP] How does GloVe (Global Vectors, Stanford) differ from Word2Vec?",
+    "options": [
+      "GloVe factorizes the global corpus-wide word-word co-occurrence count matrix, whereas Word2Vec trains via local sliding context windows",
+      "GloVe is a rule-based stemmer",
+      "Word2Vec uses SQL joins",
+      "GloVe cannot compute cosine similarity"
+    ],
+    "correctIndex": 0,
+    "explanation": "GloVe combines global matrix factorization statistics with local context-window vector geometry."
+  },
+  {
+    "id": "t18-pyq-34",
+    "marks": 1,
+    "section": "NLP / Embeddings Limitation PYQ",
+    "prompt": "[NLP] What is the main limitation of static word embeddings (Word2Vec / GloVe) that contextual models like ELMo and BERT overcame?",
+    "options": [
+      "Static embeddings assign ONE fixed vector to `'bank'` regardless of whether the sentence is about a river bank or a commercial bank, whereas contextual embeddings vary dynamically by surrounding context",
+      "Static embeddings cannot be stored in memory",
+      "BERT assigns identical vectors to every word in English",
+      "Word2Vec cannot run on CPU"
+    ],
+    "correctIndex": 0,
+    "explanation": "Contextualized embeddings (BERT/RoBERTa/GPT) generate distinct vectors for polysemous words conditioned on the entire surrounding sentence."
+  },
+  {
+    "id": "t18-pyq-35",
+    "marks": 1,
+    "section": "NLP / Topic Modeling PYQ",
+    "prompt": "[NLP / Unsupervised] Which generative probabilistic model discovers latent abstract 'topics' across a collection of documents by modeling each document as a mixture of topics and each topic as a distribution over words?",
+    "options": [
+      "Latent Dirichlet Allocation (LDA)",
+      "Linear Discriminant Analysis (supervised)",
+      "Viterbi Decoding",
+      "Porter Stemming"
+    ],
+    "correctIndex": 0,
+    "explanation": "Watch the acronym! In Unsupervised NLP Topic Modeling, LDA = Latent Dirichlet Allocation (not to be confused with supervised Linear Discriminant Analysis in ML)."
+  },
+  {
+    "id": "t18-pyq-36",
+    "marks": 1,
+    "section": "NLP / Language Models PYQ",
+    "prompt": "[NLP] For a 6-word sentence `'SIDBI supports MSME growth across India'`, how many contiguous word Bigrams (2-grams) and Trigrams (3-grams) can be extracted?",
+    "options": [
+      "6 bigrams and 6 trigrams",
+      "5 bigrams and 4 trigrams",
+      "4 bigrams and 3 trigrams",
+      "12 bigrams and 18 trigrams"
+    ],
+    "correctIndex": 1,
+    "explanation": "A sequence of L tokens yields (L − N + 1) contiguous N-grams: 6 − 2 + 1 = 5 bigrams; 6 − 3 + 1 = 4 trigrams."
+  },
+  {
+    "id": "t18-pyq-37",
+    "marks": 1,
+    "section": "NLP / Language Model Evaluation PYQ",
+    "prompt": "[NLP] In statistical and neural Language Modeling, a ________ Perplexity score on a held-out test corpus indicates a BETTER language model.",
+    "options": [
+      "Higher",
+      "Lower (minimum possible = 1.0, meaning zero uncertainty)",
+      "Negative",
+      "Infinite"
+    ],
+    "correctIndex": 1,
+    "explanation": "Perplexity = 2^(Cross-Entropy) = inverse probability normalized by word count. Lower perplexity means the model assigns higher probability (less surprise) to real test text."
+  },
+  {
+    "id": "t18-pyq-38",
+    "marks": 1,
+    "section": "NLP / Information Retrieval PYQ",
+    "prompt": "[Information Retrieval / NLP] In a corpus of 1,000 documents, if a common word like `'the'` appears in ALL 1,000 documents (df = N), what is its standard `IDF = log(N / df)` value?",
+    "options": [
+      "1.0",
+      "0.0 (zero discriminating weight)",
+      "1000.0",
+      "Infinity"
+    ],
+    "correctIndex": 1,
+    "explanation": "log(1000 / 1000) = log(1) = 0, automatically down-weighting ubiquitous stop-words."
+  },
+  {
+    "id": "t18-pyq-39",
+    "marks": 1,
+    "section": "NLP / Word2Vec Optimization PYQ",
+    "prompt": "[NLP] Why does Word2Vec use 'Negative Sampling' instead of a full Softmax over a 100,000-word vocabulary during every training step?",
+    "options": [
+      "Computing full Softmax normalization over 100,000 words every step is computationally prohibitive; Negative Sampling updates only the true target word plus k (e.g., 5–20) randomly sampled noise words",
+      "Negative Sampling deletes negative sentiment words",
+      "Full Softmax cannot be differentiated",
+      "Negative Sampling converts vectors into XML"
+    ],
+    "correctIndex": 0,
+    "explanation": "Negative Sampling turns a 100k-way Softmax into k+1 fast binary logistic regressions, speeding up Word2Vec training by orders of magnitude."
+  },
+  {
+    "id": "t18-pyq-40",
+    "marks": 1,
+    "section": "NLP / Text Similarity PYQ",
+    "prompt": "[NLP] Why is Cosine Similarity preferred over Euclidean Distance when comparing TF-IDF vectors of a short 50-word news snippet and a long 2,000-word article on the exact same topic?",
+    "options": [
+      "Cosine Similarity measures the angle between vectors (insensitive to document length/magnitude), whereas Euclidean Distance penalizes length differences heavily",
+      "Euclidean Distance works only on 2D vectors",
+      "Cosine Similarity ignores word frequencies completely",
+      "Euclidean Distance always equals 1"
+    ],
+    "correctIndex": 0,
+    "explanation": "Two documents with proportional term distributions have Cosine Similarity ≈ 1 even if one is 10× longer."
+  },
+  {
+    "id": "t18-pyq-41",
+    "marks": 1,
+    "section": "Modern NLP / Transformers PYQ",
+    "prompt": "[Modern NLP / LLMs] Why do Transformer architectures require explicit Positional Encodings (sinusoidal or RoPE) added to token embeddings?",
+    "options": [
+      "Because Self-Attention processes all tokens in parallel as a permutation-invariant set and has no built-in recurrence to know word order",
+      "To convert English into binary ASCII",
+      "To slow down GPU matrix multiplication",
+      "To perform stemming automatically"
+    ],
+    "correctIndex": 0,
+    "explanation": "Unlike RNNs which process tokens sequentially, Self-Attention is order-agnostic; Positional Encodings inject token position information."
+  },
+  {
+    "id": "t18-pyq-42",
+    "marks": 2,
+    "section": "Modern NLP / BERT vs GPT PYQ",
+    "prompt": "[Modern NLP / LLMs] Which statement accurately contrasts BERT and GPT architectures?",
+    "options": [
+      "BERT is an Encoder-only model trained bidirectionally via Masked Language Modeling (MLM) for understanding tasks (classification/NER/QA); GPT is a Decoder-only model trained autoregressively (causal left-to-right next-token prediction) for text generation",
+      "GPT is Encoder-only; BERT is Decoder-only",
+      "BERT cannot see right-hand context words",
+      "Neither BERT nor GPT uses the Transformer architecture"
+    ],
+    "correctIndex": 0,
+    "explanation": "Transformer family: Encoder-only (BERT, RoBERTa — bidirectional understanding), Decoder-only (GPT, Llama, Claude — causal generation), Encoder-Decoder (T5, BART — translation/summarization)."
+  },
+  {
+    "id": "t18-pyq-43",
+    "marks": 1,
+    "section": "Modern NLP / BERT Pre-training PYQ",
+    "prompt": "[Modern NLP] What are the TWO pre-training objectives used in original BERT (Devlin et al., Google 2018)?",
+    "options": [
+      "Masked Language Modeling (MLM — predicting randomly masked tokens) and Next Sentence Prediction (NSP)",
+      "k-Means Clustering and Apriori",
+      "Max Pooling and Stride Padding",
+      "Q-Learning and Alpha-Beta Pruning"
+    ],
+    "correctIndex": 0,
+    "explanation": "BERT masks ~15% of input tokens (MLM) to force deep bidirectional context learning, plus NSP (later dropped in RoBERTa) to model sentence-pair relationships."
+  },
+  {
+    "id": "t18-pyq-44",
+    "marks": 1,
+    "section": "NLP / Evaluation Metrics PYQ",
+    "prompt": "[NLP Evaluation] Which automatic evaluation metric pairs are the standard benchmarks for Machine Translation vs Automatic Text Summarization?",
+    "options": [
+      "BLEU (precision-oriented n-gram overlap) for Machine Translation; ROUGE (recall-oriented n-gram/LCS overlap) for Summarization",
+      "ROUGE for k-Means; BLEU for SQL joins",
+      "RMSE for Machine Translation; Gini for Summarization",
+      "Silhouette Score for both"
+    ],
+    "correctIndex": 0,
+    "explanation": "BLEU (Bilingual Evaluation Understudy) measures n-gram precision (+ brevity penalty) in translation; ROUGE (Recall-Oriented Understudy for Gisting Evaluation — ROUGE-1/2/L) measures recall of reference summary content."
+  },
+  {
+    "id": "t18-pyq-45",
+    "marks": 1,
+    "section": "Modern NLP / GenAI & RAG PYQ",
+    "prompt": "[Modern NLP / Enterprise GenAI] What is RAG (Retrieval-Augmented Generation) in enterprise LLM deployments (e.g., querying SIDBI circulars/policies)?",
+    "options": [
+      "Retrieving relevant grounded document chunks from an external Vector Database at query time and injecting them into the LLM's prompt context to reduce hallucinations and keep answers up-to-date without retraining weights",
+      "Deleting all training data after pre-training",
+      "Compressing JPEG images inside a Transformer",
+      "Replacing attention with a regular expression"
+    ],
+    "correctIndex": 0,
+    "explanation": "RAG combines semantic dense retrieval (embeddings + Vector DB like FAISS/Pinecone/pgvector) with LLM generation, grounding answers in verifiable private/fresh documents."
+  },
+  {
+    "id": "t18-pyq-46",
+    "marks": 1,
+    "section": "Modern NLP / LLM Risks PYQ",
+    "prompt": "[Modern NLP / GenAI] When a Large Language Model confidently generates a plausible-sounding but factually fabricated citation, statute, or statistic that is not grounded in reality, this failure mode is called:",
+    "options": [
+      "Hallucination",
+      "Deadlock",
+      "Over-normalization",
+      "Fragmentation"
+    ],
+    "correctIndex": 0,
+    "explanation": "LLM Hallucinations occur because autoregressive models predict statistically probable next tokens rather than querying a verified truth table — mitigated via RAG, grounding, and verification."
+  },
+  {
+    "id": "t18-pyq-47",
+    "marks": 1,
+    "section": "Modern NLP / Decoding PYQ",
+    "prompt": "[Modern NLP / LLMs] During LLM text generation, lowering the `Temperature` hyperparameter toward 0.0 makes the generated output:",
+    "options": [
+      "More deterministic, focused, and conservative (favoring highest-probability tokens)",
+      "Completely random gibberish",
+      "Twice as long automatically",
+      "Translated into another language"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dividing logits by low Temperature sharpens the Softmax distribution (deterministic/factual); high Temperature flattens it (more creative/diverse, higher hallucination risk)."
+  },
+  {
+    "id": "t18-pyq-48",
+    "marks": 1,
+    "section": "Deep NLP / Seq2Seq PYQ",
+    "prompt": "[Deep NLP] In classical RNN-based Sequence-to-Sequence (Seq2Seq) Machine Translation, what bottleneck did the Attention Mechanism (Bahdanau/Luong) solve?",
+    "options": [
+      "Compressing an entire long source sentence into a single fixed-length context vector at the end of the encoder, which lost early-sentence information",
+      "Tokenizing whitespace",
+      "Running SQL queries",
+      "Encrypting network packets"
+    ],
+    "correctIndex": 0,
+    "explanation": "Attention lets the decoder dynamically attend to ALL encoder hidden states at every output step instead of relying on a single compressed bottleneck vector."
+  },
+  {
+    "id": "t18-pyq-49",
+    "marks": 1,
+    "section": "Deep NLP / Decoding PYQ",
+    "prompt": "[Deep NLP] In Machine Translation / Seq2Seq decoding, how does Beam Search (with beam width k) improve upon Greedy Decoding?",
+    "options": [
+      "Instead of picking only the single highest-probability word at each step, Beam Search keeps the top-k highest-scoring partial sequences alive to find a globally higher-probability translation",
+      "Beam Search runs in O(1) constant time",
+      "Greedy Decoding checks all V^L combinations",
+      "Beam Search ignores token probabilities"
+    ],
+    "correctIndex": 0,
+    "explanation": "Beam Search trades modest extra compute (width k) to avoid myopic local choices made by Greedy Decoding."
+  },
+  {
+    "id": "t18-pyq-50",
+    "marks": 1,
+    "section": "Modern NLP / Fine-Tuning PYQ",
+    "prompt": "[Modern NLP / LLMs] What is LoRA (Low-Rank Adaptation) in Parameter-Efficient Fine-Tuning (PEFT) of Large Language Models?",
+    "options": [
+      "Freezing the original pre-trained LLM weights and injecting tiny trainable low-rank adapter matrices (A and B) into attention layers, drastically cutting GPU VRAM and training cost",
+      "Re-training all 70 billion parameters from scratch on CPU",
+      "Removing the tokenizer completely",
+      "Converting Transformers into Decision Trees"
+    ],
+    "correctIndex": 0,
+    "explanation": "LoRA (and QLoRA with 4-bit quantization) reduces trainable parameters by >99% while matching full fine-tuning quality on domain tasks."
+  },
+  {
+    "id": "t18-pyq-51",
+    "marks": 1,
+    "section": "Modern NLP / Alignment PYQ",
+    "prompt": "[Modern NLP / LLMs] Which post-training alignment technique (used to train instruction-following chat models like ChatGPT/Gemini) fine-tunes an LLM using human preference rankings and a Reward Model?",
+    "options": [
+      "RLHF (Reinforcement Learning from Human Feedback)",
+      "Porter Stemming",
+      "TF-IDF Vectorization",
+      "CYK Parsing"
+    ],
+    "correctIndex": 0,
+    "explanation": "RLHF (and its simpler direct alternative DPO — Direct Preference Optimization) aligns LLMs to be helpful, honest, and harmless based on human preference pairs."
+  },
+  {
+    "id": "t18-pyq-52",
+    "marks": 1,
+    "section": "NLP / Summarization PYQ",
+    "prompt": "[NLP] What is the difference between Extractive Summarization and Abstractive Summarization?",
+    "options": [
+      "Extractive selects and concatenates important verbatim sentences directly from the source text; Abstractive generates new paraphrased sentences capturing the core meaning (like a human writer)",
+      "Abstractive only copies exact sentences without changing a single word",
+      "Extractive requires Diffusion models",
+      "Both mean deleting the first paragraph"
+    ],
+    "correctIndex": 0,
+    "explanation": "Extractive (e.g., TextRank) guarantees grammatical source fidelity; Abstractive (e.g., T5/BART/LLMs) produces fluent concise rewrites but requires faithfulness checks."
+  },
+  {
+    "id": "t18-pyq-53",
+    "marks": 1,
+    "section": "NLP / Transformer Complexity PYQ",
+    "prompt": "[Modern NLP] Standard full Self-Attention over a sequence of length n tokens has what time and memory complexity with respect to sequence length n?",
+    "options": [
+      "O(n)",
+      "O(n log n)",
+      "O(n²) (quadratic, due to the n × n pairwise attention matrix QK^T)",
+      "O(1)"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because every token attends to every other token, standard self-attention scales quadratically O(n²) in sequence length — motivating FlashAttention, sliding-window, and sparse attention."
+  },
+  {
+    "id": "t18-pyq-54",
+    "marks": 1,
+    "section": "Modern NLP / Prompting PYQ",
+    "prompt": "[Modern NLP / Prompt Engineering] Providing an LLM with 2–5 solved input-output examples directly inside the prompt (without updating any model weights) is called:",
+    "options": [
+      "Zero-Shot Learning",
+      "Few-Shot Prompting (In-Context Learning)",
+      "Full Pre-training",
+      "Batch Normalization"
+    ],
+    "correctIndex": 1,
+    "explanation": "Zero-Shot = instructions only; Few-Shot = 2–5 demonstrations in prompt; Chain-of-Thought (CoT) = prompting step-by-step intermediate reasoning."
+  },
+  {
+    "id": "t18-pyq-55",
+    "marks": 1,
+    "section": "NLP / Text Classification PYQ",
+    "prompt": "[NLP / ML] Which classical probabilistic model paired with TF-IDF features remains a fast, high-accuracy baseline for spam detection and document categorization?",
+    "options": [
+      "Multinomial Naive Bayes (or Linear SVM)",
+      "k-Means Clustering",
+      "Apriori Algorithm",
+      "Floyd-Warshall Algorithm"
+    ],
+    "correctIndex": 0,
+    "explanation": "Multinomial Naive Bayes (with Laplace smoothing) and Linear SVM over TF-IDF n-grams are classic fast, strong baselines for text classification."
+  }
+]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

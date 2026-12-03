@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paper III — Cluster 2 Sectional CBT Mock (Infrastructure & Security) — SIDBI Grade A/B IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .mock-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: #ffffff; border-radius: 14px; padding: 1.35rem 1.6rem; margin-bottom: 1.15rem;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+    }
+    .mock-banner .pill-badge {
+      display: inline-block; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+      color: #e0f2fe; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em;
+      text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 999px; margin-bottom: 0.55rem;
+    }
+    .mock-banner h1 { margin: 0 0 0.35rem; font-size: 1.55rem; color: #fff; line-height: 1.25; }
+    .mock-banner p { margin: 0; color: #dbeafe; font-size: 0.93rem; }
+    .mock-meta-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.65rem; margin-top: 0.95rem;
+    }
+    .mock-stat {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 9px; padding: 0.6rem 0.85rem;
+    }
+    .mock-stat strong { display: block; font-size: 1.02rem; color: #fff; }
+    .mock-stat span { font-size: 0.78rem; color: #cbd5e1; }
+    .mock-breadcrumb {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+      margin-bottom: 0.85rem; font-size: 0.86rem;
+    }
+    .mock-breadcrumb a { color: var(--primary, #1d4ed8); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#notes-hub">Study Notes</a></li>
+          <li><a href="./index.html" class="active">Mock Exam Center</a></li>
+          <li><a href="../revision/master-revision-hub.html">Revision Hub</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle Dark Mode">🌓</button>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="max-width: 1320px; padding-top: 1.1rem; padding-bottom: 2.5rem;">
+    <div class="mock-breadcrumb">
+      <div><a href="../index.html">← Dashboard</a> &nbsp;/&nbsp; <a href="./index.html">Mock Exam Center</a> &nbsp;/&nbsp; <span>Cluster 2 Sectional • Ch 08–11</span></div>
+      <div><a href="../revision/master-revision-hub.html">⚡ Rapid Revision Hub</a></div>
+    </div>
+
+    <section class="mock-banner">
+      <span class="pill-badge">Cluster 2 Sectional • Ch 08–11</span>
+      <h1>Paper III — Cluster 2 Sectional CBT Mock (Infrastructure & Security)</h1>
+      <p>30 Calibrated 5-Option MCQs covering Ch 08–11: DBMS/RDBMS & SQL, Networking & Subnetting, Computer Architecture & Cyber Security (CERT-In/DPDP/Zero Trust).</p>
+      <div class="mock-meta-grid">
+          <div class="mock-stat"><strong>30 MCQs (4 Sections)</strong><span>Questions</span></div>
+          <div class="mock-stat"><strong>30 Marks (+1 / −0.25)</strong><span>Max Marks</span></div>
+          <div class="mock-stat"><strong>30 Minutes Live Timer</strong><span>Duration</span></div>
+          <div class="mock-stat"><strong>Ch 08 – Ch 11</strong><span>Coverage</span></div>
+      </div>
+    </section>
+
+    <div id="mcq-engine-root"></div>
+  </main>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.SIDBIPortal && typeof window.SIDBIPortal.initMCQEngine === 'function') {
+        window.SIDBIPortal.initMCQEngine({
+  "mountId": "mcq-engine-root",
+  "title": "Paper III — Cluster 2 Sectional CBT Mock (Infrastructure & Security)",
+  "durationMinutes": 30,
+  "negativeMark": 0.25,
+  "questions": [
+    {
+      "id": "c2-01",
+      "marks": 1,
+      "section": "DBMS & RDBMS • Normalization",
+      "prompt": "A relation in 2NF is in Third Normal Form (3NF) if and only if it contains no:",
+      "options": [
+        "Transitive dependency of a non-prime attribute on a candidate key",
+        "Partial dependency on a composite key",
+        "Multi-valued attribute",
+        "Foreign key constraint",
+        "Composite primary key"
+      ],
+      "correctIndex": 0,
+      "explanation": "1NF removes multivalued attributes, 2NF removes partial dependencies, 3NF removes transitive dependencies of non-prime attributes."
+    },
+    {
+      "id": "c2-02",
+      "marks": 1,
+      "section": "DBMS & RDBMS • Normalization",
+      "prompt": "Every functional dependency X → Y in a BCNF relation must satisfy which condition (for non-trivial FDs)?",
+      "options": [
+        "X must be a Superkey of the relation",
+        "Y must be a prime attribute",
+        "X must be a single attribute",
+        "Y must be a foreign key",
+        "X must be non-prime"
+      ],
+      "correctIndex": 0,
+      "explanation": "BCNF strengthens 3NF by requiring the determinant X of every non-trivial FD X → Y to be a superkey."
+    },
+    {
+      "id": "c2-03",
+      "marks": 1,
+      "section": "DBMS & RDBMS • SQL",
+      "prompt": "In SQL, which clause is evaluated AFTER `GROUP BY` to filter aggregated groups?",
+      "options": [
+        "HAVING",
+        "WHERE",
+        "ORDER BY",
+        "DISTINCT",
+        "FROM"
+      ],
+      "correctIndex": 0,
+      "explanation": "Execution order: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY."
+    },
+    {
+      "id": "c2-04",
+      "marks": 1,
+      "section": "DBMS & RDBMS • SQL",
+      "prompt": "What is the key difference between `TRUNCATE TABLE` and `DELETE FROM` in standard RDBMS engines?",
+      "options": [
+        "TRUNCATE is a DDL operation that deallocates data pages quickly without row-by-row logging or WHERE filtering; DELETE is DML supporting WHERE",
+        "DELETE cannot be rolled back whereas TRUNCATE always supports WHERE",
+        "TRUNCATE fires row-level ON DELETE triggers",
+        "DELETE drops the table schema completely",
+        "TRUNCATE only removes NULL rows"
+      ],
+      "correctIndex": 0,
+      "explanation": "TRUNCATE is fast DDL (resets identity/pages, no WHERE); DELETE is row-by-row logged DML with WHERE and triggers."
+    },
+    {
+      "id": "c2-05",
+      "marks": 1,
+      "section": "DBMS & RDBMS • Transactions",
+      "prompt": "Which ACID property guarantees that once a transaction commits, its updates survive subsequent power failures or system crashes (via WAL/Redo logs)?",
+      "options": [
+        "Durability",
+        "Atomicity",
+        "Consistency",
+        "Isolation",
+        "Serializability"
+      ],
+      "correctIndex": 0,
+      "explanation": "Durability ensures committed changes persist permanently even after crashes."
+    },
+    {
+      "id": "c2-06",
+      "marks": 1,
+      "section": "DBMS & RDBMS • Isolation",
+      "prompt": "Which SQL transaction isolation level prevents Dirty Reads and Non-Repeatable Reads, while still theoretically allowing Phantom Reads?",
+      "options": [
+        "REPEATABLE READ",
+        "READ UNCOMMITTED",
+        "READ COMMITTED",
+        "SERIALIZABLE",
+        "SNAPSHOT UNCOMMITTED"
+      ],
+      "correctIndex": 0,
+      "explanation": "SQL-92: Read Committed prevents Dirty Reads; Repeatable Read also prevents Non-Repeatable Reads; Serializable prevents Phantoms too."
+    },
+    {
+      "id": "c2-07",
+      "marks": 1,
+      "section": "DBMS & RDBMS • Indexing",
+      "prompt": "Why do relational databases overwhelmingly prefer B+ Trees over standard B-Trees for disk-based indexes?",
+      "options": [
+        "Internal nodes store only keys (higher fan-out, shallower height) and linked leaf nodes make range queries fast",
+        "B+ Trees eliminate the need for disk blocks",
+        "B+ Trees allow O(1) hash lookups",
+        "B+ Trees require zero rebalancing on inserts",
+        "B+ Trees store full rows in the root node"
+      ],
+      "correctIndex": 0,
+      "explanation": "Keeping data pointers only at linked leaves maximizes internal branching factor and accelerates sequential range scans."
+    },
+    {
+      "id": "c2-08",
+      "marks": 1,
+      "section": "DBMS & RDBMS • Concurrency",
+      "prompt": "Two-Phase Locking (2PL) guarantees conflict serializability, while Strict 2PL additionally holds all exclusive (X) locks until commit/abort to guarantee:",
+      "options": [
+        "Cascadeless and Recoverable schedules",
+        "Zero deadlocks",
+        "Zero starvation",
+        "O(1) query latency",
+        "Lock-free reads"
+      ],
+      "correctIndex": 0,
+      "explanation": "Strict 2PL prevents dirty reads and cascading rollbacks (though deadlocks can still occur)."
+    },
+    {
+      "id": "c2-09",
+      "marks": 1,
+      "section": "Networking • OSI & TCP/IP",
+      "prompt": "Which OSI layer is responsible for logical addressing (IP), packet forwarding, and routing across heterogeneous networks?",
+      "options": [
+        "Layer 3 — Network Layer",
+        "Layer 2 — Data Link Layer",
+        "Layer 4 — Transport Layer",
+        "Layer 5 — Session Layer",
+        "Layer 1 — Physical Layer"
+      ],
+      "correctIndex": 0,
+      "explanation": "Layer 3 (Network) handles IP addressing and routing; Layer 2 handles MAC frames; Layer 4 handles TCP/UDP ports."
+    },
+    {
+      "id": "c2-10",
+      "marks": 1,
+      "section": "Networking • Subnetting",
+      "prompt": "How many USABLE host IP addresses are available in a `/26` IPv4 subnet (subnet mask `255.255.255.192`)?",
+      "options": [
+        "62",
+        "64",
+        "30",
+        "126",
+        "254"
+      ],
+      "correctIndex": 0,
+      "explanation": "Host bits = 32 − 26 = 6 → 2⁶ − 2 = 64 − 2 = 62 usable host addresses."
+    },
+    {
+      "id": "c2-11",
+      "marks": 1,
+      "section": "Networking • Ports",
+      "prompt": "Match the standard well-known TCP port numbers for SSH, HTTPS, and DNS (zone transfer/TCP) respectively:",
+      "options": [
+        "22, 443, 53",
+        "23, 80, 53",
+        "22, 8443, 25",
+        "21, 443, 110",
+        "22, 443, 161"
+      ],
+      "correctIndex": 0,
+      "explanation": "SSH = 22, HTTPS = 443, DNS = 53 (UDP/TCP). Telnet=23, HTTP=80, SMTP=25, SNMP=161."
+    },
+    {
+      "id": "c2-12",
+      "marks": 1,
+      "section": "Networking • TCP",
+      "prompt": "During a TCP 3-way handshake, what is the exact sequence of control flags exchanged between Client and Server?",
+      "options": [
+        "SYN → SYN-ACK → ACK",
+        "ACK → SYN → FIN",
+        "SYN → ACK → FIN",
+        "RST → SYN → ACK",
+        "SYN → SYN → ACK"
+      ],
+      "correctIndex": 0,
+      "explanation": "Client sends SYN, Server replies SYN-ACK, Client completes with ACK."
+    },
+    {
+      "id": "c2-13",
+      "marks": 1,
+      "section": "Networking • Routing",
+      "prompt": "Which interior gateway routing protocol uses Dijkstra's Shortest Path First (SPF) link-state algorithm?",
+      "options": [
+        "OSPF (Open Shortest Path First)",
+        "RIP (Routing Information Protocol)",
+        "BGP (Border Gateway Protocol)",
+        "ARP",
+        "ICMP"
+      ],
+      "correctIndex": 0,
+      "explanation": "OSPF is a link-state IGP using Dijkstra's SPF; RIP is distance-vector (Bellman-Ford); BGP is path-vector EGP."
+    },
+    {
+      "id": "c2-14",
+      "marks": 1,
+      "section": "Networking • Protocols",
+      "prompt": "Which protocol translates a known IPv4 address into its corresponding Layer-2 MAC address on a local Ethernet segment?",
+      "options": [
+        "ARP (Address Resolution Protocol)",
+        "DNS",
+        "DHCP",
+        "NAT",
+        "ICMP"
+      ],
+      "correctIndex": 0,
+      "explanation": "ARP broadcasts 'Who has IP X?' to resolve IP → MAC on a LAN."
+    },
+    {
+      "id": "c2-15",
+      "marks": 1,
+      "section": "Networking • Flow Control",
+      "prompt": "In TCP congestion control, during the 'Slow Start' phase, the congestion window (`cwnd`) grows:",
+      "options": [
+        "Exponentially (doubles every RTT until ssthresh)",
+        "Linearly (+1 MSS per RTT)",
+        "Logarithmically",
+        "Constantly at 1 MSS",
+        "Randomly via backoff"
+      ],
+      "correctIndex": 0,
+      "explanation": "Slow Start increases cwnd exponentially (+1 MSS per ACK ≈ doubling per RTT) until reaching ssthresh, then Congestion Avoidance grows linearly."
+    },
+    {
+      "id": "c2-16",
+      "marks": 1,
+      "section": "Computer Architecture • Pipelining",
+      "prompt": "In a 5-stage RISC instruction pipeline, a 'Data Hazard' (such as Read-After-Write / RAW) is most effectively minimized in hardware using:",
+      "options": [
+        "Operand Forwarding (Bypassing)",
+        "Increasing RAM capacity",
+        "Disabling L1 cache",
+        "Removing the ALU",
+        "Using Little-Endian byte order"
+      ],
+      "correctIndex": 0,
+      "explanation": "Operand forwarding routes the EX/MEM ALU output directly back to the next instruction's ALU input, avoiding unnecessary stalls."
+    },
+    {
+      "id": "c2-17",
+      "marks": 1,
+      "section": "Computer Architecture • Cache",
+      "prompt": "Which cache mapping technique allows a main memory block to be placed in ANY line within a specific cache set of `k` lines, balancing hit rate and hardware comparator cost?",
+      "options": [
+        "k-Way Set-Associative Mapping",
+        "Direct Mapping",
+        "Pure Virtual Mapping",
+        "DMA Mapping",
+        "Segmented Mapping"
+      ],
+      "correctIndex": 0,
+      "explanation": "Set-associative mapping reduces conflict misses compared to direct mapping without requiring comparators for every single cache line."
+    },
+    {
+      "id": "c2-18",
+      "marks": 1,
+      "section": "Computer Architecture • Addressing",
+      "prompt": "In which addressing mode is the operand value embedded directly inside the instruction bits itself (requiring zero extra memory fetch)?",
+      "options": [
+        "Immediate Addressing",
+        "Indirect Addressing",
+        "Indexed Addressing",
+        "PC-Relative Addressing",
+        "Register Indirect"
+      ],
+      "correctIndex": 0,
+      "explanation": "Immediate addressing (e.g., `ADD R1, #5`) carries the constant operand inside the instruction."
+    },
+    {
+      "id": "c2-19",
+      "marks": 1,
+      "section": "Computer Architecture • I/O",
+      "prompt": "Which I/O transfer mechanism allows a high-speed peripheral (like an NVMe SSD or NIC) to transfer blocks directly to main memory without involving the CPU for each byte?",
+      "options": [
+        "DMA (Direct Memory Access)",
+        "Programmed I/O (Polling)",
+        "Interrupt-Driven Byte I/O",
+        "Busy Waiting",
+        "Branch Prediction"
+      ],
+      "correctIndex": 0,
+      "explanation": "DMA controller takes control of the system bus (cycle stealing / burst) and interrupts the CPU only once the entire block transfer completes."
+    },
+    {
+      "id": "c2-20",
+      "marks": 1,
+      "section": "Computer Architecture • RISC vs CISC",
+      "prompt": "Which architectural characteristic is a hallmark of RISC (Reduced Instruction Set Computer) processors like ARM and RISC-V?",
+      "options": [
+        "Load-Store architecture with fixed-length instructions and large general-purpose register files",
+        "Variable-length complex memory-to-memory instructions",
+        "Microprogrammed control units with tiny register sets",
+        "No instruction pipelining",
+        "Mandatory segmented memory"
+      ],
+      "correctIndex": 0,
+      "explanation": "RISC uses fixed-width instructions, hardwired control, and Load/Store access to memory."
+    },
+    {
+      "id": "c2-21",
+      "marks": 1,
+      "section": "Computer Architecture • RAID",
+      "prompt": "Which RAID level provides block-level striping with distributed parity, surviving any single disk failure with usable capacity of (N − 1) disks?",
+      "options": [
+        "RAID 5",
+        "RAID 0",
+        "RAID 1",
+        "RAID 6",
+        "RAID 10"
+      ],
+      "correctIndex": 0,
+      "explanation": "RAID 5 uses distributed parity (min 3 disks, survives 1 failure, capacity N−1). RAID 6 uses dual parity (survives 2 failures)."
+    },
+    {
+      "id": "c2-22",
+      "marks": 1,
+      "section": "Cyber Security • Cryptography",
+      "prompt": "In Public Key Infrastructure (PKI), how is a Digital Signature created by Alice to ensure Integrity, Authentication, and Non-Repudiation?",
+      "options": [
+        "Alice hashes the message and encrypts the hash digest with ALICE'S PRIVATE KEY",
+        "Alice encrypts the message with Bob's public key",
+        "Alice hashes the message with a shared AES key",
+        "Bob encrypts the message with Alice's public key",
+        "Alice transmits the plaintext over HTTP"
+      ],
+      "correctIndex": 0,
+      "explanation": "Signing = Encrypt(Hash(M), Sender_Private_Key). Anyone verifies using Sender_Public_Key."
+    },
+    {
+      "id": "c2-23",
+      "marks": 1,
+      "section": "Cyber Security • Web Attacks",
+      "prompt": "What is the most effective primary defense against SQL Injection (OWASP Top 10) in enterprise banking applications?",
+      "options": [
+        "Parameterized Queries / Prepared Statements (strict separation of code and data)",
+        "Client-side JavaScript regex validation only",
+        "Hiding SQL error messages in CSS",
+        "Using Base64 encoding on inputs",
+        "Changing the database port from 5432"
+      ],
+      "correctIndex": 0,
+      "explanation": "Parameterized queries bind user input strictly as data values, never executable SQL syntax."
+    },
+    {
+      "id": "c2-24",
+      "marks": 1,
+      "section": "Cyber Security • Web Attacks",
+      "prompt": "Which attack tricks an authenticated user's browser into sending an unauthorized state-changing HTTP request (e.g., funds transfer) using stored session cookies, mitigated by SameSite cookies and Anti-CSRF tokens?",
+      "options": [
+        "CSRF (Cross-Site Request Forgery)",
+        "SQL Injection",
+        "DNS Spoofing",
+        "SYN Flood",
+        "Buffer Overflow"
+      ],
+      "correctIndex": 0,
+      "explanation": "CSRF exploits ambient browser credentials (cookies); mitigated by synchronizer tokens and SameSite=Strict/Lax."
+    },
+    {
+      "id": "c2-25",
+      "marks": 1,
+      "section": "Cyber Security • Encryption",
+      "prompt": "Which of the following is an ASYMMETRIC (Public-Key) cryptographic algorithm?",
+      "options": [
+        "RSA / ECC (Elliptic Curve Cryptography)",
+        "AES-256",
+        "ChaCha20",
+        "3DES",
+        "SHA-256"
+      ],
+      "correctIndex": 0,
+      "explanation": "RSA and ECC use public/private key pairs. AES, ChaCha20, 3DES are symmetric; SHA-256 is a cryptographic hash."
+    },
+    {
+      "id": "c2-26",
+      "marks": 1,
+      "section": "Cyber Security • SOC & SIEM",
+      "prompt": "In a Security Operations Center (SOC), what is the primary role of a SIEM (Security Information and Event Management) platform?",
+      "options": [
+        "Centralized log aggregation, real-time correlation rules, and security alert generation across IT assets",
+        "Replacing endpoint antivirus software",
+        "Compiling application source code",
+        "Routing BGP packets across ISPs",
+        "Hosting relational ERP tables"
+      ],
+      "correctIndex": 0,
+      "explanation": "SIEM ingests logs from firewalls, servers, IAM, and endpoints to correlate anomalies and alert SOC analysts."
+    },
+    {
+      "id": "c2-27",
+      "marks": 1,
+      "section": "Cyber Security • Compliance",
+      "prompt": "Under CERT-In Directions (2022), what is the mandatory incident reporting window for specified cybersecurity incidents in India?",
+      "options": [
+        "6 hours",
+        "24 hours",
+        "48 hours",
+        "72 hours",
+        "7 days"
+      ],
+      "correctIndex": 0,
+      "explanation": "CERT-In requires reporting within 6 hours of noticing or being brought to notice."
+    },
+    {
+      "id": "c2-28",
+      "marks": 1,
+      "section": "Cyber Security • DPDP Act",
+      "prompt": "Under India's Digital Personal Data Protection (DPDP) Act, 2023, the individual to whom the personal data relates is legally termed the:",
+      "options": [
+        "Data Principal",
+        "Data Fiduciary",
+        "Data Processor",
+        "Consent Manager",
+        "Data Custodian"
+      ],
+      "correctIndex": 0,
+      "explanation": "Data Principal = the individual; Data Fiduciary = entity determining purpose/means of processing; Data Processor = processes on behalf of Fiduciary."
+    },
+    {
+      "id": "c2-29",
+      "marks": 1,
+      "section": "Cyber Security • Zero Trust",
+      "prompt": "Which core principle of Zero-Trust Architecture (NIST SP 800-207) directly limits blast radius if an attacker compromises a single service account?",
+      "options": [
+        "Least-Privilege Access & Micro-Segmentation",
+        "Perimeter Castle-and-Moat Trust",
+        "Security through Obscurity",
+        "Shared Admin Credentials",
+        "Disabling TLS internally"
+      ],
+      "correctIndex": 0,
+      "explanation": "Zero Trust enforces explicit verification, least-privilege access, and micro-segmentation."
+    },
+    {
+      "id": "c2-30",
+      "marks": 1,
+      "section": "Cyber Security • TLS",
+      "prompt": "In TLS 1.3, why is Ephemeral Diffie-Hellman (ECDHE) mandatory for key exchange?",
+      "options": [
+        "It guarantees Perfect Forward Secrecy (PFS) so past traffic cannot be decrypted even if the server's private key leaks later",
+        "It eliminates the need for digital certificates",
+        "It removes encryption for faster latency",
+        "It replaces TCP with UDP",
+        "It allows static RSA decryption by middleboxes"
+      ],
+      "correctIndex": 0,
+      "explanation": "ECDHE generates fresh ephemeral session keys per connection, ensuring Perfect Forward Secrecy."
+    }
+  ]
+});
+      }
+    });
+  </script>
+</body>
+</html>

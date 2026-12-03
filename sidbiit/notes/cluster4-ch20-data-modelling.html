@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch 20: Data Modelling &amp; Analytics (ER/EER, Star/Snowflake, SCDs, CRISP-DM + 55 PYQs) — SIDBI IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .prose p { line-height: 1.75; margin-bottom: 0.9rem; font-size: 0.98rem; }
+    .prose h3 { margin-top: 1.35rem; margin-bottom: 0.45rem; font-size: 1.14rem; color: var(--primary, #1d4ed8); }
+    .exam-box { background: #fffbeb; border: 1px solid #fcd34d; border-left: 5px solid #d97706; border-radius: 8px; padding: 0.95rem 1.15rem; margin: 1rem 0; color: #1e293b; }
+    .exam-box strong { color: #92400e; }
+    .formula-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 0.85rem 1.1rem; margin: 0.85rem 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.55rem; }
+    .svg-wrap { background: #ffffff; border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 1rem; margin: 1rem 0; overflow-x: auto; }
+    .svg-caption { font-size: 0.84rem; color: var(--text-muted, #475569); margin-top: 0.5rem; text-align: center; }
+    [data-theme="dark"] .formula-box { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+    [data-theme="dark"] .exam-box { background: #451a03; border-color: #b45309; color: #fef3c7; }
+    [data-theme="dark"] .exam-box strong { color: #fcd34d; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#syllabus-tracker" class="active">25 IT Topics</a></li>
+          <li><a href="../index.html#phase1-hub">Phase I &amp; Paper II</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+          <li><a href="../index.html#mocks-hub">Mock Engine</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-grid">
+      <aside class="sidebar" aria-label="Chapter Table of Contents">
+        <p class="sidebar-title">Topic 20 &bull; Cluster 4</p>
+        <ul class="toc-list">
+          <li><a href="#sec-20-1" class="active">20.1 3-Level Modelling &amp; Hierarchy</a></li>
+          <li><a href="#sec-20-2">20.2 ER/EER &amp; Relational Mapping</a></li>
+          <li><a href="#sec-20-3">20.3 Dimensional Model, Star &amp; SCDs (SVG)</a></li>
+          <li><a href="#sec-20-4">20.4 Analytics Lifecycle &amp; CRISP-DM (SVG)</a></li>
+          <li><a href="#sec-20-5">20.5 55 Real Govt-Exam &amp; SIDBI PYQs</a></li>
+        </ul>
+        <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:0.5rem;">
+          <button type="button" class="btn btn-primary btn-sm" data-chapter-complete="it-20">Mark Chapter Complete</button>
+          <a class="btn btn-secondary btn-sm" href="cluster4-ch19-big-data.html">&larr; Prev: Ch 19 Big Data Analytics</a>
+          <a class="btn btn-secondary btn-sm" href="cluster4-ch21-data-visualisation.html">Next: Ch 21 Data Visualisation &rarr;</a>
+        </div>
+      </aside>
+
+      <main class="main-content prose" id="top">
+        <section class="card">
+          <div class="pill-row">
+            <span class="badge badge-info">Cluster 4: Data, AI/ML &amp; Emerging Tech</span>
+            <span class="badge badge-warn">Topic 20 of 25 &bull; Complete Govt-Exam + Kimball Edition</span>
+            <span class="badge badge-live">55 Real GATE DA / UGC NET / SIDBI PYQs</span>
+          </div>
+          <h1 style="margin:0 0 0.5rem;font-size:1.85rem;">Chapter 20: Data Modelling &amp; Analytics</h1>
+          <p style="margin:0;color:var(--text-muted);">
+            <strong>100% Pure Govt-Exam Syllabus + SIDBI Grade B IT Calibration:</strong> Embeds SIDBI IT's tested items — <strong>Data Hierarchy (Character &rarr; Field &rarr; Record &rarr; Table &rarr; Database)</strong>, <strong>Transitive Dependency &amp; BCNF (3.5NF)</strong>, <strong>OLAP Dimensional Model</strong>, and <strong>Pivot / Roll-up</strong> — alongside complete Conceptual/Logical/Physical Data Modelling, ER &amp; EER (Weak Entities, Mapping Rules, Specialization/Generalization/Aggregation), Dimensional Modelling (Star vs Snowflake vs Galaxy, Additive/Semi-Additive/Non-Additive Facts, Conformed/Degenerate/Role-Playing/Junk Dimensions, SCD Types 0&ndash;6, Data Vault 2.0), and Analytics Lifecycle (4 Analytics Tiers, CRISP-DM, Tukey IQR Outliers, MCAR/MAR/MNAR, RFM/Cohort/Funnel, VIF, Simpson's Paradox) + <strong>55 Interactive PYQs</strong>.
+          </p>
+        </section>
+
+        <!-- SECTION 20.1 -->
+        <section class="card" id="sec-20-1">
+          <h2>20.1 Data Hierarchy, 3-Level Data Modelling &amp; Normalization Recap</h2>
+          <ul>
+            <li><strong>Data Hierarchy (<em>SIDBI 1M PYQ!</em>):</strong> <code>Bit &rarr; Byte/Character &rarr; Field (Column) &rarr; Record (Row) &rarr; Table (File) &rarr; Database</code>.</li>
+            <li><strong>3 Levels of Data Modelling:</strong> <strong>Conceptual</strong> (business entities &amp; relationships) &rarr; <strong>Logical</strong> (attributes, PK/FK, normalized — DBMS-independent) &rarr; <strong>Physical</strong> (vendor types, B+ Tree indexes, partitions, tablespaces).</li>
+            <li><strong>ANSI-SPARC &amp; Integrity:</strong> <strong>Logical Data Independence</strong> insulates External Views from Conceptual schema changes; <strong>Physical Data Independence</strong> insulates Conceptual from Internal storage changes. <strong>Surrogate Keys</strong> (immutable auto-integers/UUIDs) beat Natural Keys in Data Warehouses.</li>
+            <li><strong>Normalization vs Denormalization (<em>SIDBI PYQs!</em>):</strong> 3NF removes <strong>Transitive Dependencies</strong> (<code>PK &rarr; B &rarr; C</code>); <strong>BCNF (3.5NF)</strong> requires every determinant <code>X</code> in non-trivial <code>X &rarr; Y</code> to be a Superkey. Analytical Star Schemas intentionally <strong>denormalize</strong> Dimensions for fast read joins.</li>
+          </ul>
+        </section>
+
+        <!-- SECTION 20.2 -->
+        <section class="card" id="sec-20-2">
+          <h2>20.2 ER &amp; Extended ER (EER) Modelling &amp; Relational Mapping Rules</h2>
+          <ul>
+            <li><strong>ER Building Blocks:</strong> <strong>Weak Entity</strong> (double rectangle, partial key, total participation double-line, PK = Owner PK + Partial Key); <strong>Multi-Valued Attribute</strong> (double oval &rarr; maps to its own separate table!); <strong>Derived Attribute</strong> (dashed oval &rarr; computed, not stored); <strong>Composite Attribute</strong> (flattened into atomic columns); <strong>Recursive (Unary) Relationship</strong> (self-referencing FK).</li>
+            <li><strong>Minimum-Table Mapping Rules (GATE Classic!):</strong>
+              <ul>
+                <li><strong>1:1</strong> (with 1 Total side): <strong>2 tables</strong> — put FK on the Total participation side (zero NULLs).</li>
+                <li><strong>1:N:</strong> <strong>2 tables</strong> — merge relationship &amp; FK into the <strong>N (Many) side</strong>.</li>
+                <li><strong>M:N:</strong> <strong>ALWAYS 3 tables</strong> — separate associative/junction table with composite PK <code>(PK1, PK2)</code>.</li>
+              </ul>
+            </li>
+            <li><strong>EER Concepts:</strong> <strong>Specialization</strong> (Top-Down) vs <strong>Generalization</strong> (Bottom-Up); <strong>Disjoint (<code>d</code>) + Total</strong> = belongs to <em>exact one</em> subclass; <strong>Aggregation</strong> treats a relationship as a higher-level entity to participate in another relationship.</li>
+          </ul>
+        </section>
+
+        <!-- SECTION 20.3 -->
+        <section class="card" id="sec-20-3">
+          <h2>20.3 Dimensional Modelling: Star vs Snowflake, Fact Types &amp; SCDs</h2>
+          <ul>
+            <li><strong>OLAP Dimensional Model (<em>SIDBI 1M PYQ!</em>):</strong> <strong>Star Schema</strong> (1 Fact + flat denormalized Dimensions &rarr; fewest joins, fastest BI); <strong>Snowflake Schema</strong> (normalized Dimension hierarchies &rarr; saves space, extra joins); <strong>Fact Constellation / Galaxy</strong> (multiple Fact tables sharing <strong>Conformed Dimensions</strong>).</li>
+            <li><strong>Fact Grain &amp; Additivity:</strong> Declare atomic <strong>Grain</strong> first. <strong>Additive</strong> (<code>Disbursed_Amount</code> — sum everywhere), <strong>Semi-Additive</strong> (<code>Account_Balance</code> — sum across branches, NOT across Time!), <strong>Non-Additive</strong> (<code>Interest_Rate_%</code> — cannot sum). 3 Fact Table styles: Transaction, Periodic Snapshot, Accumulating Snapshot (milestones) + <em>Factless Fact Table</em> (event counts).</li>
+            <li><strong>Special Dimensions:</strong> <strong>Conformed</strong> (shared across marts), <strong>Degenerate</strong> (key like <code>Invoice_No</code> right in Fact table), <strong>Role-Playing</strong> (<code>Dim_Date</code> joined 3&times; as Apply/Sanction/Disburse date), <strong>Junk</strong> (grouped boolean flags).</li>
+            <li><strong>Slowly Changing Dimensions (SCDs):</strong> <strong>Type 0</strong> (fixed), <strong>Type 1</strong> (overwrite — no history), <strong>Type 2</strong> (insert new row with surrogate key + effective dates — <strong>full history</strong>), <strong>Type 3</strong> (add <code>prev_value</code> column — 1 step back), <strong>Type 6</strong> (hybrid 1+2+3). <strong>Data Vault 2.0:</strong> Hubs (keys) + Links (M:N) + Satellites (history).</li>
+          </ul>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 215" width="100%" height="auto" role="img" aria-label="Star Schema vs Snowflake Schema Comparison">
+              <rect x="0" y="0" width="820" height="215" fill="#f8fafc" rx="8"/>
+              <!-- Left: Star Schema -->
+              <text x="200" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Star Schema (Denormalized — Fast BI)</text>
+              <rect x="145" y="92" width="110" height="50" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+              <text x="200" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">FACT_LOANS</text>
+              <text x="200" y="130" text-anchor="middle" font-size="9" fill="#78350f">FKs + Measures</text>
+
+              <rect x="150" y="34" width="100" height="32" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+              <text x="200" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">DIM_DATE</text>
+              <rect x="18" y="100" width="96" height="34" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+              <text x="66" y="121" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">DIM_CUST</text>
+              <rect x="286" y="100" width="96" height="34" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+              <text x="334" y="121" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">DIM_BRANCH</text>
+              <rect x="145" y="166" width="110" height="32" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+              <text x="200" y="186" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">DIM_PRODUCT</text>
+
+              <line x1="200" y1="66" x2="200" y2="92" stroke="#334155" stroke-width="1.6"/>
+              <line x1="114" y1="117" x2="145" y2="117" stroke="#334155" stroke-width="1.6"/>
+              <line x1="255" y1="117" x2="286" y2="117" stroke="#334155" stroke-width="1.6"/>
+              <line x1="200" y1="142" x2="200" y2="166" stroke="#334155" stroke-width="1.6"/>
+
+              <!-- Divider -->
+              <line x1="408" y1="15" x2="408" y2="202" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+              <!-- Right: Snowflake Schema -->
+              <text x="615" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Snowflake Schema (Normalized Dims)</text>
+              <rect x="440" y="92" width="102" height="50" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+              <text x="491" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">FACT_LOANS</text>
+              <text x="491" y="130" text-anchor="middle" font-size="9" fill="#78350f">FKs + Measures</text>
+
+              <rect x="572" y="54" width="94" height="32" rx="5" fill="#dcfce7" stroke="#16a34a"/>
+              <text x="619" y="74" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14532d">DIM_BRANCH</text>
+              <rect x="698" y="38" width="96" height="30" rx="5" fill="#ede9fe" stroke="#7c3aed"/>
+              <text x="746" y="57" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b21b6">DIM_CITY</text>
+              <rect x="698" y="76" width="96" height="30" rx="5" fill="#ede9fe" stroke="#7c3aed"/>
+              <text x="746" y="95" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b21b6">DIM_REGION</text>
+
+              <rect x="572" y="142" width="94" height="32" rx="5" fill="#dcfce7" stroke="#16a34a"/>
+              <text x="619" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14532d">DIM_PRODUCT</text>
+              <rect x="698" y="142" width="96" height="32" rx="5" fill="#ede9fe" stroke="#7c3aed"/>
+              <text x="746" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b21b6">DIM_CATEGORY</text>
+
+              <line x1="542" y1="104" x2="572" y2="74" stroke="#334155" stroke-width="1.6"/>
+              <line x1="666" y1="64" x2="698" y2="53" stroke="#7c3aed" stroke-width="1.5"/>
+              <line x1="666" y1="76" x2="698" y2="91" stroke="#7c3aed" stroke-width="1.5"/>
+              <line x1="542" y1="130" x2="572" y2="156" stroke="#334155" stroke-width="1.6"/>
+              <line x1="666" y1="158" x2="698" y2="158" stroke="#7c3aed" stroke-width="1.5"/>
+              <text x="615" y="199" text-anchor="middle" font-size="9.5" font-weight="600" fill="#475569">Sub-dimensions reduce redundancy but require multi-hop SQL joins.</text>
+            </svg>
+            <p class="svg-caption">Figure 20.1: Star Schema (Single-Hop Denormalized) vs Snowflake Schema (Normalized Dimension Hierarchies).</p>
+          </div>
+        </section>
+
+        <!-- SECTION 20.4 -->
+        <section class="card" id="sec-20-4">
+          <h2>20.4 Data Analytics Maturity, CRISP-DM &amp; EDA Diagnostics</h2>
+          <ul>
+            <li><strong>4 Analytics Tiers:</strong> <strong>Descriptive</strong> (What happened?) &rarr; <strong>Diagnostic</strong> (Why?) &rarr; <strong>Predictive</strong> (What will happen?) &rarr; <strong>Prescriptive</strong> (What action to take?).</li>
+            <li><strong>CRISP-DM 6 Phases:</strong> <code>Business Understanding &rarr; Data Understanding &rarr; Data Preparation &rarr; Modeling &rarr; Evaluation &rarr; Deployment</code>. Modern cloud stacks use <strong>ELT + dbt + Semantic Layer</strong>.</li>
+            <li><strong>EDA &amp; Statistical Traps:</strong>
+              <ul>
+                <li><strong>Tukey IQR Outliers:</strong> <code>Lower = Q1 &minus; 1.5&times;IQR</code>, <code>Upper = Q3 + 1.5&times;IQR</code>. <strong>Winsorization</strong> caps extremes at 1st/99th percentiles.</li>
+                <li><strong>Missing Data:</strong> <strong>MCAR</strong> (random), <strong>MAR</strong> (depends on observed cols), <strong>MNAR</strong> (depends on missing value itself).</li>
+                <li><strong>Measurement Scales (Stevens):</strong> Nominal &lt; Ordinal &lt; Interval (no true zero) &lt; <strong>Ratio (true zero)</strong>.</li>
+                <li><strong>Key Pitfalls:</strong> Correlation &ne; Causation (confounders), <strong>Simpson's Paradox</strong> (aggregate reversal), Multicollinearity (<strong>VIF &gt; 5&ndash;10</strong>), Dummy Variable Trap (<code>drop_first=True</code> in One-Hot).</li>
+                <li><strong>Business Frameworks:</strong> <strong>RFM</strong> (Recency, Frequency, Monetary), <strong>Cohort</strong> (signup-month retention), <strong>Funnel</strong> (conversion drop-offs), <strong>Time-Series Decomposition</strong> (Trend + Seasonality + Cyclical + Irregular).</li>
+              </ul>
+            </li>
+          </ul>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 135" width="100%" height="auto" role="img" aria-label="CRISP-DM 6-Phase Analytics Lifecycle">
+              <rect x="0" y="0" width="820" height="135" fill="#f8fafc" rx="8"/>
+              <text x="410" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">CRISP-DM 6-Phase Iterative Data Analytics Lifecycle</text>
+
+              <rect x="14" y="45" width="118" height="54" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+              <text x="73" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">1. Business</text>
+              <text x="73" y="83" text-anchor="middle" font-size="9.5" fill="#1e40af">Understanding</text>
+
+              <rect x="148" y="45" width="118" height="54" rx="6" fill="#e0e7ff" stroke="#4f46e5"/>
+              <text x="207" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#3730a3">2. Data</text>
+              <text x="207" y="83" text-anchor="middle" font-size="9.5" fill="#3730a3">Understanding</text>
+
+              <rect x="282" y="45" width="118" height="54" rx="6" fill="#fef3c7" stroke="#d97706"/>
+              <text x="341" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">3. Data Prep</text>
+              <text x="341" y="83" text-anchor="middle" font-size="9" fill="#78350f">(60&ndash;80% effort)</text>
+
+              <rect x="416" y="45" width="118" height="54" rx="6" fill="#fce7f3" stroke="#db2777"/>
+              <text x="475" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#9d174d">4. Modeling</text>
+              <text x="475" y="83" text-anchor="middle" font-size="9.5" fill="#831843">ML / Stats</text>
+
+              <rect x="550" y="45" width="118" height="54" rx="6" fill="#ede9fe" stroke="#7c3aed"/>
+              <text x="609" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#5b21b6">5. Evaluation</text>
+              <text x="609" y="83" text-anchor="middle" font-size="9.5" fill="#6d28d9">Business KPIs</text>
+
+              <rect x="684" y="45" width="120" height="54" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+              <text x="744" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#14532d">6. Deployment</text>
+              <text x="744" y="83" text-anchor="middle" font-size="9.5" fill="#166534">Monitor &amp; Loop</text>
+
+              <line x1="132" y1="72" x2="148" y2="72" stroke="#334155" stroke-width="1.6"/>
+              <line x1="266" y1="72" x2="282" y2="72" stroke="#334155" stroke-width="1.6"/>
+              <line x1="400" y1="72" x2="416" y2="72" stroke="#334155" stroke-width="1.6"/>
+              <line x1="534" y1="72" x2="550" y2="72" stroke="#334155" stroke-width="1.6"/>
+              <line x1="668" y1="72" x2="684" y2="72" stroke="#334155" stroke-width="1.6"/>
+              <text x="410" y="120" text-anchor="middle" font-size="9.5" font-weight="600" fill="#475569">Iterative feedback loops connect Data Prep &harr; Modeling and Evaluation &rarr; Business Understanding.</text>
+            </svg>
+            <p class="svg-caption">Figure 20.2: Industry-Standard CRISP-DM Six-Phase Analytics Process.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 20.5: 55 REAL PYQs -->
+        <section class="card" id="sec-20-5">
+          <h2>20.5 55 Real Govt-Exam &amp; SIDBI-Calibrated PYQs (Interactive CBT Practice)</h2>
+          <p>All <strong>55 questions</strong> below cover <strong>Data Hierarchy, 3-Level Modelling, ANSI-SPARC, Transitive Dependency/BCNF, ER/EER Mapping Rules, Dimensional Modelling (Star/Snowflake/Galaxy, Additive/Semi-Additive/Non-Additive Facts, SCD Types 0&ndash;6, Data Vault 2.0, Kimball vs Inmon, Pivot/Roll-up), and Data Analytics (CRISP-DM, IQR Outlier math, MCAR/MAR/MNAR, RFM, Simpson's Paradox, VIF)</strong>. Options locked in original order (<code>shuffleOptions: false</code>).</p>
+          <div id="ch20-mcq-root"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.SIDBIPortal && window.SIDBIPortal.initMCQEngine) {
+        window.SIDBIPortal.initMCQEngine({
+          mountId: 'ch20-mcq-root',
+          quizId: 'sidbi-it-2026-t20-datamodelling-55pyq',
+          title: 'Topic 20: Data Modelling & Analytics — 55 Real Govt-Exam & SIDBI PYQs',
+          shuffleOptions: false,
+          questions: [
+  {
+    "id": "t20-pyq-01",
+    "marks": 1,
+    "section": "SIDBI Grade B IT Memory-Based (1M)",
+    "prompt": "[SIDBI Grade B IT Memory-Based] Arrange the classical database data hierarchy in strictly ASCENDING order from smallest logical unit to largest:",
+    "options": [
+      "Field -> Character -> Record -> Table -> Database",
+      "Character -> Field -> Record -> Table -> Database",
+      "Record -> Field -> Character -> Table -> Database",
+      "Character -> Record -> Field -> Database -> Table"
+    ],
+    "correctIndex": 1,
+    "explanation": "Data Hierarchy: Bit -> Byte/Character -> Field (Attribute/Column) -> Record (Tuple/Row) -> Table (File/Relation) -> Database."
+  },
+  {
+    "id": "t20-pyq-02",
+    "marks": 1,
+    "section": "UGC NET / Data Modelling PYQ",
+    "prompt": "[UGC NET / Data Modelling] What is the correct progression of the three abstraction levels in enterprise Data Modelling?",
+    "options": [
+      "Physical -> Logical -> Conceptual",
+      "Conceptual (high-level business entities & relationships) -> Logical (attributes, PK/FK, normalization — DBMS-independent) -> Physical (DBMS-specific data types, indexes, partitions, tablespaces)",
+      "Logical -> Physical -> Conceptual",
+      "Conceptual -> Physical -> External"
+    ],
+    "correctIndex": 1,
+    "explanation": "Conceptual aligns business stakeholders; Logical defines normalized entities/keys independent of vendor; Physical tunes storage, indexes, and partitions for Oracle/PostgreSQL/Snowflake."
+  },
+  {
+    "id": "t20-pyq-03",
+    "marks": 1,
+    "section": "GATE CS / UGC NET PYQ",
+    "prompt": "[GATE CS / UGC NET] In the ANSI-SPARC Three-Schema Architecture, the ability to modify the Conceptual Schema (e.g., adding a new column or splitting a table) WITHOUT rewriting External User Views or application programs is called:",
+    "options": [
+      "Physical Data Independence",
+      "Logical Data Independence",
+      "Referential Integrity",
+      "Transitive Dependency"
+    ],
+    "correctIndex": 1,
+    "explanation": "Logical Data Independence insulates External Views from Conceptual changes (harder to achieve). Physical Data Independence insulates the Conceptual schema from Internal storage/index changes."
+  },
+  {
+    "id": "t20-pyq-04",
+    "marks": 1,
+    "section": "Data Modelling PYQ",
+    "prompt": "[Data Modelling] Which of the following artifacts is ONLY specified at the PHYSICAL Data Model stage (never in Conceptual or Logical models)?",
+    "options": [
+      "Business Entity names like Customer and Loan",
+      "B+ Tree Indexes, table partitioning keys, `VARCHAR2(100)` vendor types, and storage tablespaces",
+      "Cardinality between Customer and Account",
+      "Primary Key business rules"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vendor-specific SQL types, B+ Tree/Bitmap indexes, sharding/partitioning, and storage parameters belong strictly to the Physical Data Model."
+  },
+  {
+    "id": "t20-pyq-05",
+    "marks": 1,
+    "section": "UGC NET / DBMS PYQ",
+    "prompt": "[UGC NET / DBMS] Data about data — such as table schemas, column data types, constraints, ownership, and lineage stored in a Data Catalog — is formally called:",
+    "options": [
+      "Fact Data",
+      "Metadata",
+      "Raw Telemetry",
+      "Surrogate Payload"
+    ],
+    "correctIndex": 1,
+    "explanation": "Metadata describes structure (Technical Metadata), meaning/KPIs (Business Metadata), and ETL run logs/lineage (Operational Metadata)."
+  },
+  {
+    "id": "t20-pyq-06",
+    "marks": 1,
+    "section": "Data Modelling / Keys PYQ",
+    "prompt": "[Data Modelling] Why are Surrogate Keys (system-generated auto-increment integers or UUIDs) strongly preferred over Natural Business Keys (like PAN/Email/SSN) as Primary Keys in Data Warehouses?",
+    "options": [
+      "Surrogate keys are immutable, compact integers that never change when source business keys change, decouple from source-system reuse, and cleanly support SCD Type 2 historical versions",
+      "Surrogate keys cannot be indexed",
+      "Natural keys are illegal in SQL",
+      "Surrogate keys eliminate Foreign Keys"
+    ],
+    "correctIndex": 0,
+    "explanation": "Natural keys can change (e.g., email/branch code), be reused across merged systems, or be wide strings; Surrogate keys keep Fact-to-Dimension joins fast and enable multi-version SCD Type 2 rows."
+  },
+  {
+    "id": "t20-pyq-07",
+    "marks": 1,
+    "section": "SIDBI IT / Normalization PYQ",
+    "prompt": "[SIDBI Grade B IT Memory-Based] A Transitive Dependency in a relational database occurs when:",
+    "options": [
+      "A non-key attribute depends functionally on another non-key attribute, which in turn depends on the Primary Key (PK -> B -> C)",
+      "A primary key depends on itself",
+      "Two tables have zero foreign keys",
+      "A column stores NULL values"
+    ],
+    "correctIndex": 0,
+    "explanation": "3NF specifically eliminates transitive dependencies of non-prime attributes on candidate keys (PK -> B -> C), preventing update, insertion, and deletion anomalies."
+  },
+  {
+    "id": "t20-pyq-08",
+    "marks": 1,
+    "section": "SIDBI IT / GATE CS PYQ",
+    "prompt": "[SIDBI Grade B IT Memory-Based] Boyce-Codd Normal Form (BCNF), often referred to as 3.5 NF, requires that for EVERY non-trivial functional dependency `X -> Y` in a relation:",
+    "options": [
+      "Y must be a prime attribute",
+      "X must be a Superkey of the relation",
+      "X must be a non-key attribute",
+      "The table must have at most 3 columns"
+    ],
+    "correctIndex": 1,
+    "explanation": "BCNF tightens 3NF by requiring every determinant X of a non-trivial FD `X -> Y` to be a Superkey (always lossless-join decomposable, though not always dependency-preserving)."
+  },
+  {
+    "id": "t20-pyq-09",
+    "marks": 1,
+    "section": "Data Modelling / Tradeoffs PYQ",
+    "prompt": "[Data Modelling] When is controlled 'Denormalization' intentionally applied to a logical data model?",
+    "options": [
+      "In analytical/read-heavy schemas (like Star Schema Dimension tables) to reduce expensive multi-table joins and boost query read speed, trading extra disk space and controlled ETL write effort",
+      "In high-concurrency banking OLTP ledgers to allow inconsistent balances",
+      "To delete all primary keys",
+      "Denormalization is never allowed in data engineering"
+    ],
+    "correctIndex": 0,
+    "explanation": "OLTP normalizes (3NF/BCNF) for write integrity; OLAP/Dimensional models intentionally denormalize Dimension tables (Star Schema) for blazing-fast analytical reads."
+  },
+  {
+    "id": "t20-pyq-10",
+    "marks": 1,
+    "section": "Data Modelling / Constraints PYQ",
+    "prompt": "[GATE CS / UGC NET] Referential Integrity in a relational data model ensures that:",
+    "options": [
+      "Every non-null Foreign Key value in a child table MUST match an existing Primary/Unique Key value in the referenced parent table",
+      "Every column is encrypted with AES-256",
+      "Every table has at least 100 rows",
+      "No table can contain dates"
+    ],
+    "correctIndex": 0,
+    "explanation": "Referential Integrity prevents orphan child records; Entity Integrity ensures no Primary Key attribute can ever be NULL."
+  },
+  {
+    "id": "t20-pyq-11",
+    "marks": 1,
+    "section": "GATE CS / GATE DA PYQ",
+    "prompt": "[GATE CS / GATE DA] In an Entity-Relationship (ER) Diagram, a Weak Entity Set (represented by a double rectangle) is characterized by:",
+    "options": [
+      "Having NO primary key of its own — it relies on a Partial Key (Discriminator) combined with the Primary Key of its Identifying Strong Owner Entity, and has Total Participation in the identifying relationship",
+      "Having zero attributes",
+      "Participating only in Many-to-Many relationships",
+      "Being stored only in NoSQL"
+    ],
+    "correctIndex": 0,
+    "explanation": "Classic example: `Dependent` (Partial Key: `dep_name`) owned by `Employee` (`emp_id`). Its full PK is `(emp_id, dep_name)`, and it cannot exist without an owner (Total Participation = double line)."
+  },
+  {
+    "id": "t20-pyq-12",
+    "marks": 2,
+    "section": "GATE CS / GATE DA Exact Rule",
+    "prompt": "[GATE CS / GATE DA] An ER diagram has two strong entity sets E1 and E2 connected by a 1:N relationship R (from E1 on the '1' side to E2 on the 'N' side) with partial participation on both sides. What is the MINIMUM number of relational tables required to map this ER diagram without redundancy?",
+    "options": [
+      "1 table",
+      "2 tables (merge R's attributes and E1's PK as FK into E2's table on the 'N' side)",
+      "3 tables",
+      "4 tables"
+    ],
+    "correctIndex": 1,
+    "explanation": "ER-to-Relational Mapping Rule: For 1:N, always merge the relationship into the 'N' (Many) side table! Thus only 2 tables (E1 and E2+R) are needed. For M:N, a separate 3rd junction table is ALWAYS mandatory."
+  },
+  {
+    "id": "t20-pyq-13",
+    "marks": 2,
+    "section": "GATE CS / UGC NET PYQ",
+    "prompt": "[GATE CS / UGC NET] How must a Many-to-Many (M:N) relationship R between two strong entities `Student` and `Course` be mapped into relational tables?",
+    "options": [
+      "Merged into a single combined table",
+      "Mapped into 3 tables: `Student`, `Course`, and a dedicated Junction/Associative table `R` whose composite Primary Key combines the PKs of both `Student` and `Course` (plus any relationship attributes)",
+      "Mapped into 2 tables by putting a comma-separated list in `Student`",
+      "M:N relationships cannot be stored in RDBMS"
+    ],
+    "correctIndex": 1,
+    "explanation": "Putting comma-separated lists violates 1NF; M:N ALWAYS requires a 3rd bridge/associative table with composite PK `(student_id, course_id)`."
+  },
+  {
+    "id": "t20-pyq-14",
+    "marks": 1,
+    "section": "UGC NET / GATE DA PYQ",
+    "prompt": "[UGC NET / GATE DA] In an ER Diagram, how are a Multi-Valued attribute (e.g., `Phone_Numbers`) and a Derived attribute (e.g., `Age` computed from `DOB`) visually represented?",
+    "options": [
+      "Double oval for Multi-Valued; Dashed oval for Derived",
+      "Dashed oval for Multi-Valued; Double rectangle for Derived",
+      "Diamond for Multi-Valued; Triangle for Derived",
+      "Solid rectangle for both"
+    ],
+    "correctIndex": 0,
+    "explanation": "ER notation: Single oval = simple attribute, Double oval = multi-valued (maps to its own separate table!), Dashed oval = derived (not stored physically; computed at query time)."
+  },
+  {
+    "id": "t20-pyq-15",
+    "marks": 1,
+    "section": "GATE CS / UGC NET EER PYQ",
+    "prompt": "[GATE CS / UGC NET] In Extended ER (EER) modelling, the top-down process of dividing a superclass `Account` into specialized subclasses `Savings_Account` and `Current_Account` is called ________, whereas the bottom-up abstraction combining `Car` and `Truck` into `Vehicle` is called ________.",
+    "options": [
+      "Generalization; Specialization",
+      "Specialization; Generalization",
+      "Aggregation; Normalization",
+      "Partitioning; Sharding"
+    ],
+    "correctIndex": 1,
+    "explanation": "Specialization = Top-Down (Superclass -> Subclasses); Generalization = Bottom-Up (Subclasses -> Superclass)."
+  },
+  {
+    "id": "t20-pyq-16",
+    "marks": 1,
+    "section": "UGC NET / EER PYQ",
+    "prompt": "[UGC NET / EER] In EER modelling, what does 'Aggregation' allow a designer to represent that basic ER diagrams cannot?",
+    "options": [
+      "Treating a relationship set (together with its participating entities) as a higher-level abstract entity so it can participate in ANOTHER relationship",
+      "Computing `SUM()` and `AVG()` in SQL",
+      "Deleting weak entities",
+      "Replacing all keys with NULL"
+    ],
+    "correctIndex": 0,
+    "explanation": "Aggregation wraps a relationship (e.g., `Employee works_on Project`) in a box so another entity (`Manager`) can relate to that whole assignment (`monitors`), avoiding redundant ternary relationships."
+  },
+  {
+    "id": "t20-pyq-17",
+    "marks": 1,
+    "section": "GATE CS / EER PYQ",
+    "prompt": "[GATE CS / EER] In an EER specialization with a Disjoint (`d`) and Total (double line) constraint on superclass `Person` -> `{Student, Staff}`, which statement MUST hold?",
+    "options": [
+      "Every `Person` must belong to AT LEAST ONE subclass, and CANNOT belong to BOTH `Student` and `Staff` simultaneously (i.e., belongs to EXACTLY ONE subclass)",
+      "A `Person` can belong to both subclasses simultaneously",
+      "A `Person` may belong to neither subclass",
+      "Subclasses inherit zero attributes from `Person`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Total = every superclass instance must be in >=1 subclass; Disjoint (`d`) = at most 1 subclass; together Total + Disjoint means EXACTLY ONE subclass. Overlapping (`o`) allows belonging to multiple subclasses."
+  },
+  {
+    "id": "t20-pyq-18",
+    "marks": 1,
+    "section": "UGC NET / ER Mapping PYQ",
+    "prompt": "[UGC NET / DBMS] When mapping a Multi-Valued attribute `Skills` of entity `Employee(emp_id, name)` into a relational schema, how is it represented to satisfy 1NF?",
+    "options": [
+      "As a separate table `Employee_Skills(emp_id, skill)` with composite Primary Key `(emp_id, skill)` and FK referencing `Employee(emp_id)`",
+      "As a single string `'Java, Python, SQL'` inside `Employee`",
+      "By dropping the attribute completely",
+      "As a derived column"
+    ],
+    "correctIndex": 0,
+    "explanation": "Every multi-valued attribute maps to its own relation containing the owner's PK + the attribute value as a composite PK."
+  },
+  {
+    "id": "t20-pyq-19",
+    "marks": 1,
+    "section": "Data Modelling / ER PYQ",
+    "prompt": "[Data Modelling] A relationship where an entity set relates to ITSELF (e.g., `Employee` supervises `Employee`, with role labels `Manager` and `Subordinate`) is called a:",
+    "options": [
+      "Recursive (Unary) Relationship",
+      "Ternary Relationship",
+      "Weak Relationship",
+      "Cartesian Relationship"
+    ],
+    "correctIndex": 0,
+    "explanation": "Degree of a relationship = number of participating entity sets: Unary/Recursive (1), Binary (2), Ternary (3). Recursive 1:N maps cleanly via a self-referencing FK `manager_id`."
+  },
+  {
+    "id": "t20-pyq-20",
+    "marks": 1,
+    "section": "GATE CS / ER Mapping PYQ",
+    "prompt": "[GATE CS] In a 1:1 relationship R between strong entities E1 (Partial participation) and E2 (Total participation), which side should absorb the relationship's Foreign Key to avoid NULL values and minimize tables to 2?",
+    "options": [
+      "Merge the FK into E2 (the Total participation side), because every row in E2 participates so the FK will never be NULL",
+      "Merge into E1 (the Partial side) causing many NULLs",
+      "Always create 4 tables",
+      "Drop E2 completely"
+    ],
+    "correctIndex": 0,
+    "explanation": "Placing the FK on the Total participation side guarantees zero NULL FK entries and lets you enforce `NOT NULL UNIQUE`."
+  },
+  {
+    "id": "t20-pyq-21",
+    "marks": 1,
+    "section": "Data Modelling / Crow's Foot PYQ",
+    "prompt": "[Data Modelling] In Crow's Foot ER notation (widely used in industry CASE tools), what does the symbol `|<` (a vertical bar combined with a three-pronged crow's foot) at the end of a relationship line signify?",
+    "options": [
+      "Zero or One (0..1)",
+      "One and Only One (1..1)",
+      "One or Many (1..N — mandatory many)",
+      "Zero or Many (0..N)"
+    ],
+    "correctIndex": 2,
+    "explanation": "Crow's Foot symbols: `||` = exactly one, `0|` = zero or one, `|<` = one or many (mandatory), `0<` = zero or many (optional)."
+  },
+  {
+    "id": "t20-pyq-22",
+    "marks": 1,
+    "section": "Data Modelling / Composite Attributes PYQ",
+    "prompt": "[UGC NET / DBMS] When converting a Composite Attribute (such as `Address` composed of `Street`, `City`, `State`, `Pincode`) into a relational table, what is the standard mapping rule?",
+    "options": [
+      "Create separate simple atomic columns (`street`, `city`, `state`, `pincode`) in the table and omit the parent composite name",
+      "Create 5 separate tables",
+      "Store `Address` as an unstructured BLOB",
+      "Omit all sub-attributes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Flattening composite attributes into their atomic leaf sub-attributes preserves 1NF atomicity and makes SQL filtering (`WHERE city = 'Mumbai'`) trivial."
+  },
+  {
+    "id": "t20-pyq-23",
+    "marks": 1,
+    "section": "SIDBI Grade B IT Memory-Based (1M)",
+    "prompt": "[SIDBI Grade B IT Memory-Based] Online Analytical Processing (OLAP) systems operate primarily on which data modelling paradigm?",
+    "options": [
+      "Hierarchical Model",
+      "Dimensional Model (Fact & Dimension tables / Multidimensional Cubes)",
+      "Network CODASYL Model",
+      "Flat Text File Model"
+    ],
+    "correctIndex": 1,
+    "explanation": "OLAP uses Dimensional Modelling (Ralph Kimball) — organizing business measurements into Fact tables surrounded by descriptive Dimension tables (Star/Snowflake schemas)."
+  },
+  {
+    "id": "t20-pyq-24",
+    "marks": 1,
+    "section": "GATE DA / Data Modelling PYQ",
+    "prompt": "[GATE DA / Dimensional Modelling] What is the core structural difference between a Star Schema and a Snowflake Schema?",
+    "options": [
+      "In a Star Schema, Dimension tables are denormalized (flat, single join to Fact table -> faster queries); in a Snowflake Schema, Dimension tables are normalized into sub-dimension hierarchies (saves space, requires more joins)",
+      "Snowflake Schema has NO Fact table",
+      "Star Schema uses 5NF on all dimensions",
+      "Star Schema cannot store dates"
+    ],
+    "correctIndex": 0,
+    "explanation": "Star Schema = 1 Fact + denormalized Dimensions (simple SQL, fast BI queries). Snowflake = normalized Dimensions (less redundancy, slower multi-hop joins). Fact Constellation (Galaxy) = multiple Fact tables sharing Conformed Dimensions."
+  },
+  {
+    "id": "t20-pyq-25",
+    "marks": 1,
+    "section": "Dimensional Modelling / Kimball PYQ",
+    "prompt": "[Dimensional Modelling] In Kimball's 4-Step Dimensional Design Process, declaring the 'Grain' of a Fact Table means explicitly defining:",
+    "options": [
+      "The exact real-world atomic event or level of detail represented by a SINGLE row in the Fact Table (e.g., one line item on one POS receipt)",
+      "The total disk size in gigabytes",
+      "The number of BI dashboards",
+      "The color palette of charts"
+    ],
+    "correctIndex": 0,
+    "explanation": "Mixing grains in the same Fact table causes double-counting bugs; always declare the lowest atomic grain first before choosing Dimensions and Facts."
+  },
+  {
+    "id": "t20-pyq-26",
+    "marks": 2,
+    "section": "Dimensional Modelling / Fact Types PYQ",
+    "prompt": "[Dimensional Modelling] In a banking Fact Table, classify `Loan_Disbursed_Amount`, `Account_Closing_Balance`, and `Interest_Rate_%` respectively as Additive, Semi-Additive, or Non-Additive facts:",
+    "options": [
+      "All three are fully Additive across all dimensions",
+      "`Loan_Disbursed_Amount` = Additive (can SUM across all dimensions); `Account_Closing_Balance` = Semi-Additive (can SUM across branches/customers, NOT across Time); `Interest_Rate_%` = Non-Additive (ratios/percentages cannot be summed)",
+      "`Account_Closing_Balance` = Additive; `Loan_Disbursed_Amount` = Non-Additive",
+      "All three are Non-Additive"
+    ],
+    "correctIndex": 1,
+    "explanation": "Classic banking BI trap! Summing your bank balance across Jan 1 + Jan 2 + Jan 3 is meaningless (Semi-Additive -> average over time, sum over accounts); ratios/percentages are Non-Additive."
+  },
+  {
+    "id": "t20-pyq-27",
+    "marks": 2,
+    "section": "Dimensional Modelling / SCDs PYQ",
+    "prompt": "[Dimensional Modelling] A customer changes their residential city from `'Pune'` to `'Mumbai'`. Which Slowly Changing Dimension (SCD) strategy preserves COMPLETE historical accuracy by expiring the old row (`effective_end_date`, `is_current = N`) and inserting a brand-new row with a new Surrogate Key?",
+    "options": [
+      "SCD Type 0 (Retain Original)",
+      "SCD Type 1 (Overwrite in place — loses history)",
+      "SCD Type 2 (Add New Row — full history preserved)",
+      "SCD Type 3 (Add Previous-Value Column — limited to 1 prior value)"
+    ],
+    "correctIndex": 2,
+    "explanation": "SCD Cheat-Sheet: Type 0 = fixed/never changes; Type 1 = overwrite (no history); Type 2 = new versioned row with surrogate key & effective dates (full history — gold standard!); Type 3 = extra `prev_city` column (only 1 step back)."
+  },
+  {
+    "id": "t20-pyq-28",
+    "marks": 1,
+    "section": "Dimensional Modelling PYQ",
+    "prompt": "[Dimensional Modelling] A Dimension table (such as `Dim_Date` or `Dim_Customer`) that is standardized and shared identically across multiple Fact tables / Data Marts in an enterprise Data Warehouse is called a:",
+    "options": [
+      "Conformed Dimension",
+      "Junk Dimension",
+      "Degenerate Dimension",
+      "Orphan Dimension"
+    ],
+    "correctIndex": 0,
+    "explanation": "Conformed Dimensions ensure consistent 'single version of truth' drill-across queries across Sales, Risk, and Finance Fact tables (forming a Galaxy / Fact Constellation schema)."
+  },
+  {
+    "id": "t20-pyq-29",
+    "marks": 1,
+    "section": "Dimensional Modelling PYQ",
+    "prompt": "[Dimensional Modelling] An operational transaction identifier like `Invoice_Number` or `Order_Number` stored directly inside the Fact Table WITHOUT having its own separate Dimension table is called a:",
+    "options": [
+      "Degenerate Dimension",
+      "Snowflake Dimension",
+      "Conformed Dimension",
+      "Outrigger Dimension"
+    ],
+    "correctIndex": 0,
+    "explanation": "Degenerate Dimensions (like `Invoice_No`) have no other descriptive attributes left once all other fields move to Customer/Product/Date dimensions, so the key lives right in the Fact table."
+  },
+  {
+    "id": "t20-pyq-30",
+    "marks": 1,
+    "section": "Dimensional Modelling PYQ",
+    "prompt": "[Dimensional Modelling] When a single `Dim_Date` table is joined multiple times to the SAME `Fact_Loan` table using different Foreign Keys (`Application_Date_Key`, `Sanction_Date_Key`, `Disbursement_Date_Key`), `Dim_Date` is acting as a:",
+    "options": [
+      "Role-Playing Dimension",
+      "Junk Dimension",
+      "Factless Fact Table",
+      "Bridge Table"
+    ],
+    "correctIndex": 0,
+    "explanation": "One physical `Dim_Date` table plays multiple logical roles via aliased SQL joins or views."
+  },
+  {
+    "id": "t20-pyq-31",
+    "marks": 1,
+    "section": "Dimensional Modelling PYQ",
+    "prompt": "[Dimensional Modelling] Combining several low-cardinality miscellaneous boolean flags (e.g., `is_online`, `is_priority`, `paperless_stmt`) into ONE small dimension table to avoid cluttering the Fact table with dozens of tiny foreign keys creates a:",
+    "options": [
+      "Junk Dimension",
+      "Role-Playing Dimension",
+      "Conformed Dimension",
+      "Slowly Changing Fact"
+    ],
+    "correctIndex": 0,
+    "explanation": "A Junk Dimension consolidates unrelated indicator flags into one tidy dimension table with a single surrogate FK in the Fact table."
+  },
+  {
+    "id": "t20-pyq-32",
+    "marks": 1,
+    "section": "Dimensional Modelling PYQ",
+    "prompt": "[Dimensional Modelling] A Fact Table that records only an event occurrence (e.g., `Student_Attendance` containing only `Date_Key, Student_Key, Course_Key` with NO numeric metric column) is known as a:",
+    "options": [
+      "Factless Fact Table",
+      "Snowflake Fact Table",
+      "Summary Cube",
+      "Normalized Dimension"
+    ],
+    "correctIndex": 0,
+    "explanation": "Factless Fact Tables track events (attendance, coverage, eligibility) where the count of rows itself (`COUNT(*)`) is the analytical measure."
+  },
+  {
+    "id": "t20-pyq-33",
+    "marks": 1,
+    "section": "Modern Data Modelling / Data Vault PYQ",
+    "prompt": "[Modern Data Modelling] In Dan Linstedt's Data Vault 2.0 modelling methodology (used in auditable enterprise Data Warehouses), the three core table types are:",
+    "options": [
+      "Hubs (unique business keys), Links (many-to-many relationships between Hubs), and Satellites (descriptive context & full historical changes)",
+      "Stars, Snowflakes, and Galaxies",
+      "Nodes, Edges, and Queues",
+      "Maps, Reduces, and Shuffles"
+    ],
+    "correctIndex": 0,
+    "explanation": "Data Vault 2.0 separates immutable business keys (Hubs), associations (Links), and time-tracked descriptive attributes (Satellites) for agile, auditable parallel loading."
+  },
+  {
+    "id": "t20-pyq-34",
+    "marks": 1,
+    "section": "Dimensional Modelling / Fact Types PYQ",
+    "prompt": "[Dimensional Modelling] Which of the three Fact Table types is specifically designed for multi-step workflows with well-defined milestones (such as Loan Application -> Underwriting -> Sanction -> Disbursement), updating a single row as each milestone date arrives?",
+    "options": [
+      "Transaction Fact Table",
+      "Periodic Snapshot Fact Table",
+      "Accumulating Snapshot Fact Table",
+      "Factless Fact Table"
+    ],
+    "correctIndex": 2,
+    "explanation": "Transaction = 1 row per atomic event; Periodic Snapshot = 1 row per account per month-end; Accumulating Snapshot = 1 row per workflow lifecycle updated across milestone dates."
+  },
+  {
+    "id": "t20-pyq-35",
+    "marks": 1,
+    "section": "Dimensional Modelling / SCD Type 6 PYQ",
+    "prompt": "[Dimensional Modelling] Why is 'SCD Type 6' named '6'?",
+    "options": [
+      "Because it is a hybrid combining SCD Type 1 + Type 2 + Type 3 (1 + 2 + 3 = 6) to track full history while also providing fast current-value and historical-value columns",
+      "Because it requires exactly 6 tables",
+      "Because it deletes records after 6 months",
+      "Because it was invented in 2006"
+    ],
+    "correctIndex": 0,
+    "explanation": "SCD Type 6 (1+2+3) maintains Type 2 versioned rows plus a Type 1 overwritten `current_value` column and a Type 3 `historical_value` column."
+  },
+  {
+    "id": "t20-pyq-36",
+    "marks": 1,
+    "section": "Dimensional Modelling / Kimball vs Inmon PYQ",
+    "prompt": "[Data Warehousing / Modelling] How do Ralph Kimball's and Bill Inmon's Data Warehouse modelling philosophies fundamentally differ?",
+    "options": [
+      "Inmon is Top-Down (build a centralized 3NF Enterprise Data Warehouse first, then derive departmental Data Marts); Kimball is Bottom-Up (build dimensional Star-Schema Data Marts linked via Conformed Dimensions / Enterprise Bus)",
+      "Kimball forbids Star Schemas; Inmon forbids 3NF",
+      "Inmon uses only NoSQL; Kimball uses only CSV",
+      "Both are completely identical"
+    ],
+    "correctIndex": 0,
+    "explanation": "Inmon = Corporate Information Factory (Top-Down, 3NF EDW -> Marts); Kimball = Dimensional Bus Architecture (Bottom-Up, Star Schema Marts with Conformed Dimensions)."
+  },
+  {
+    "id": "t20-pyq-37",
+    "marks": 1,
+    "section": "SIDBI IT Memory-Based Calibration",
+    "prompt": "[SIDBI Grade B IT Memory-Based] In OLAP / Analytical modelling, rotating row values into column headers (or vice versa) to view cross-tabulated summaries is called ________, whereas aggregating data upward along a hierarchy (e.g., City -> State -> Country) is called ________.",
+    "options": [
+      "Pivot (Rotate); Roll-up",
+      "Drill-down; Slice",
+      "Dice; Slicing",
+      "Roll-up; Pivot"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pivot rotates axes (rows <-> columns); Roll-up climbs a concept hierarchy / reduces dimensions; Drill-down navigates to finer granularity; Slice fixes 1 dimension; Dice selects a sub-cube on >=2 dimensions."
+  },
+  {
+    "id": "t20-pyq-38",
+    "marks": 1,
+    "section": "Dimensional Modelling / Bridge Tables PYQ",
+    "prompt": "[Dimensional Modelling] In a Star Schema, how do you cleanly model a Many-to-Many relationship between a Fact table and a Dimension (e.g., a joint bank account held by multiple customers)?",
+    "options": [
+      "Insert a Bridge (Associative) Table with a Weighting Factor between the Fact/Group key and the Dimension table",
+      "Duplicate the entire Fact table 10 times without weights",
+      "Drop all joint accounts",
+      "Use a Single-Line CSV string"
+    ],
+    "correctIndex": 0,
+    "explanation": "A Bridge Table resolves M:N in dimensional schemas, using weighting factors (summing to 1.0) when allocating dollar amounts without double-counting."
+  },
+  {
+    "id": "t20-pyq-39",
+    "marks": 1,
+    "section": "Data Modelling / Semantic Layer PYQ",
+    "prompt": "[Analytics Engineering] In modern analytics stacks (e.g., dbt + BI Semantic Layer), what is the primary purpose of a Semantic Layer?",
+    "options": [
+      "To centrally define governed business metrics/KPIs (like 'Active MSME Borrower' or 'Net NPA %') once so every dashboard and SQL query computes the exact same number",
+      "To replace TCP/IP routing",
+      "To compress JPEG files",
+      "To disable SQL JOINs"
+    ],
+    "correctIndex": 0,
+    "explanation": "A Semantic Layer eliminates metric drift ('two dashboards showing two different revenue numbers') by single-sourcing metric definitions."
+  },
+  {
+    "id": "t20-pyq-40",
+    "marks": 1,
+    "section": "Analytics Fundamentals PYQ",
+    "prompt": "[Data Analytics] Arrange the four ascending maturity tiers of Data Analytics from hindsight to foresight/optimization:",
+    "options": [
+      "Prescriptive -> Predictive -> Diagnostic -> Descriptive",
+      "Descriptive ('What happened?') -> Diagnostic ('Why did it happen?') -> Predictive ('What will happen?') -> Prescriptive ('What action should we take?')",
+      "Diagnostic -> Descriptive -> Prescriptive -> Predictive",
+      "Predictive -> Descriptive -> Diagnostic -> Prescriptive"
+    ],
+    "correctIndex": 1,
+    "explanation": "Analytics Maturity Ladder: Descriptive (BI reports) -> Diagnostic (root-cause drill-down) -> Predictive (ML forecasting) -> Prescriptive (optimization/recommendations)."
+  },
+  {
+    "id": "t20-pyq-41",
+    "marks": 1,
+    "section": "Data Science / CRISP-DM PYQ",
+    "prompt": "[Data Analytics] What is the exact 6-phase sequence of the industry-standard CRISP-DM (Cross-Industry Standard Process for Data Mining) lifecycle?",
+    "options": [
+      "Business Understanding -> Data Understanding -> Data Preparation -> Modeling -> Evaluation -> Deployment",
+      "Modeling -> Deployment -> Business Understanding -> Data Preparation -> Evaluation -> Data Understanding",
+      "Coding -> Testing -> Compiling -> Linking -> Loading -> Archiving",
+      "Extract -> Transform -> Load -> Visualize -> Delete -> Backup"
+    ],
+    "correctIndex": 0,
+    "explanation": "CRISP-DM is iterative (especially between Data Preparation and Modeling), and Data Preparation typically consumes ~60-80% of real-world project effort."
+  },
+  {
+    "id": "t20-pyq-42",
+    "marks": 2,
+    "section": "GATE DA / EDA Outlier Numerical",
+    "prompt": "[EDA / Statistics Numerical] In Exploratory Data Analysis (Tukey's Boxplot rule), a dataset has First Quartile Q1 = 20 and Third Quartile Q3 = 40. What are the Lower and Upper Outlier Fences (`Q1 − 1.5×IQR` and `Q3 + 1.5×IQR`)?",
+    "options": [
+      "Lower = 0, Upper = 60",
+      "Lower = −10, Upper = 70",
+      "Lower = 10, Upper = 50",
+      "Lower = −20, Upper = 80"
+    ],
+    "correctIndex": 1,
+    "explanation": "IQR = Q3 − Q1 = 40 − 20 = 20. Lower Fence = 20 − 1.5(20) = −10; Upper Fence = 40 + 1.5(20) = 70. Any point outside [−10, 70] is flagged as a mild outlier."
+  },
+  {
+    "id": "t20-pyq-43",
+    "marks": 1,
+    "section": "EDA / Missing Data Mechanisms PYQ",
+    "prompt": "[Data Analytics] When high-income borrowers systematically refuse to report their salary on a loan form (so the probability of missingness depends on the unobserved missing value itself), this missing-data mechanism is called:",
+    "options": [
+      "MCAR (Missing Completely At Random)",
+      "MAR (Missing At Random)",
+      "MNAR (Missing Not At Random)",
+      "Normal Distribution"
+    ],
+    "correctIndex": 2,
+    "explanation": "MCAR = purely random; MAR = missingness explained by other observed columns (e.g., age/region); MNAR = missingness depends on the missing value itself (hardest — naive mean imputation introduces bias!)."
+  },
+  {
+    "id": "t20-pyq-44",
+    "marks": 1,
+    "section": "Feature Engineering / Encoding PYQ",
+    "prompt": "[Data Analytics / ML] Why should One-Hot Encoding (rather than arbitrary integer Label Encoding `Mumbai=1, Delhi=2, Chennai=3`) be used for nominal unordered categorical features in Linear/Logistic Regression?",
+    "options": [
+      "Label Encoding imposes a fake numerical ordering (`Chennai > Delhi > Mumbai`) that misleads linear models, whereas One-Hot creates independent binary indicator columns (dropping 1 column to avoid the Dummy Variable Trap / multicollinearity)",
+      "One-Hot Encoding deletes all categorical data",
+      "Linear Regression cannot multiply integers",
+      "Label Encoding works only on images"
+    ],
+    "correctIndex": 0,
+    "explanation": "Use One-Hot (with `drop_first=True` for linear models to avoid perfect multicollinearity) for nominal categories; Ordinal Encoding is only for genuinely ordered categories (Low < Med < High)."
+  },
+  {
+    "id": "t20-pyq-45",
+    "marks": 1,
+    "section": "Time-Series Analytics PYQ",
+    "prompt": "[Time-Series Analytics] Classical Time-Series Decomposition breaks a temporal series (such as monthly retail loan demand) into which FOUR components?",
+    "options": [
+      "Trend (T), Seasonality (S), Cyclical (C), and Irregular/Residual Noise (I)",
+      "Mean, Median, Mode, and Range",
+      "Precision, Recall, F1, and AUC",
+      "Hub, Link, Satellite, and Fact"
+    ],
+    "correctIndex": 0,
+    "explanation": "Additive model: Y = T + S + C + I (constant seasonal amplitude); Multiplicative model: Y = T × S × C × I (seasonal amplitude grows with trend)."
+  },
+  {
+    "id": "t20-pyq-46",
+    "marks": 1,
+    "section": "Business Analytics / RFM PYQ",
+    "prompt": "[Business Analytics] In Customer Segmentation for Banking & E-Commerce, what does the acronym RFM stand for?",
+    "options": [
+      "Recency (how recently they transacted), Frequency (how often), and Monetary value (how much they spent/borrowed)",
+      "Random Forest Model",
+      "Relational Fact Matrix",
+      "Risk, Finance, and Marketing"
+    ],
+    "correctIndex": 0,
+    "explanation": "RFM scoring segments customers into Champions, Loyal, At-Risk, and Hibernating cohorts for targeted retention campaigns."
+  },
+  {
+    "id": "t20-pyq-47",
+    "marks": 1,
+    "section": "Data Quality Dimensions PYQ",
+    "prompt": "[Data Analytics / Governance] Ensuring that a customer's mobile number matches across Core Banking, CRM, and Mobile App tables tests which Data Quality dimension?",
+    "options": [
+      "Consistency",
+      "Latency",
+      "Throughput",
+      "Virtualization"
+    ],
+    "correctIndex": 0,
+    "explanation": "The 6 core Data Quality dimensions: Accuracy, Completeness, Consistency, Timeliness, Validity (format/domain), and Uniqueness (no duplicates)."
+  },
+  {
+    "id": "t20-pyq-48",
+    "marks": 1,
+    "section": "Analytics / Causality Trap PYQ",
+    "prompt": "[Data Analytics] Ice-cream sales and drowning incidents both spike sharply in June. Concluding that eating ice cream causes drowning is an example of confusing ________ with ________ due to a hidden Confounding Variable (summer heat).",
+    "options": [
+      "Correlation; Causation",
+      "Normalization; Sharding",
+      "Precision; Recall",
+      "Variance; Bias"
+    ],
+    "correctIndex": 0,
+    "explanation": "Correlation does NOT imply Causation! Randomized Controlled Trials (A/B Testing) control for confounding variables to establish true causal impact."
+  },
+  {
+    "id": "t20-pyq-49",
+    "marks": 1,
+    "section": "Analytics / Simpson's Paradox PYQ",
+    "prompt": "[Statistics & Analytics] A trend that appears inside every individual subgroup (e.g., Loan Approval Rate higher for Group A in EVERY branch) but REVERSES when the subgroups are combined into one aggregate table is known as:",
+    "options": [
+      "Simpson's Paradox",
+      "Brooks' Law",
+      "Moore's Law",
+      "Amdahl's Law"
+    ],
+    "correctIndex": 0,
+    "explanation": "Simpson's Paradox arises from unequal subgroup sizes combined with a lurking/confounding variable — a major reason analysts always segment/stratify aggregate KPIs."
+  },
+  {
+    "id": "t20-pyq-50",
+    "marks": 1,
+    "section": "Data Analytics / Cohort & Funnel PYQ",
+    "prompt": "[Product & Banking Analytics] Grouping new digital-banking customers by their exact signup month (e.g., Jan-2026 cohort vs Feb-2026 cohort) to track month-over-month retention curves is called:",
+    "options": [
+      "Cohort Analysis",
+      "Snowflake Normalization",
+      "Lexical Parsing",
+      "Packet Sniffing"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cohort Analysis tracks shared-start-date groups over time; Funnel Analysis measures step-by-step conversion drop-offs (e.g., App Visit -> KYC -> Application -> Disbursal)."
+  },
+  {
+    "id": "t20-pyq-51",
+    "marks": 1,
+    "section": "Data Wrangling / Scaling PYQ",
+    "prompt": "[Data Analytics] Which feature-scaling method transforms values to `(x − μ) / σ` (mean 0, standard deviation 1), versus mapping strictly to `[0, 1]` via `(x − min) / (max − min)`?",
+    "options": [
+      "Z-Score Standardization (`StandardScaler`) vs Min-Max Normalization (`MinMaxScaler`)",
+      "Min-Max Normalization vs One-Hot Encoding",
+      "Log Transform vs PCA",
+      "Imputation vs Dropping"
+    ],
+    "correctIndex": 0,
+    "explanation": "Z-Score Standardization is less distorted by outliers than Min-Max; `RobustScaler` (using Median & IQR) is even more robust to extreme skew."
+  },
+  {
+    "id": "t20-pyq-52",
+    "marks": 1,
+    "section": "Analytics / Data Types PYQ",
+    "prompt": "[Statistics & Analytics] In Stevens' 4 Levels of Measurement, classifying data into `{Nominal, Ordinal, Interval, Ratio}`, which level has a TRUE meaningful zero allowing statements like 'Loan B is twice as large as Loan A'?",
+    "options": [
+      "Nominal (e.g., City Name)",
+      "Ordinal (e.g., Credit Rating AAA/AA/A)",
+      "Interval (e.g., Temperature in °C — arbitrary zero)",
+      "Ratio (e.g., Income in ₹, Age, Loan Amount — true zero)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ratio scale has equal intervals AND a true absolute zero (0 ₹ means zero money), making ratios valid (unlike 20°C vs 10°C in Interval scale!)."
+  },
+  {
+    "id": "t20-pyq-53",
+    "marks": 1,
+    "section": "Analytics / Multicollinearity PYQ",
+    "prompt": "[Data Analytics / Econometrics] Which diagnostic metric detects severe Multicollinearity (highly correlated independent predictors) in a Multiple Regression model (values > 5 or > 10 signaling trouble)?",
+    "options": [
+      "VIF (Variance Inflation Factor = 1 / (1 − R_j²))",
+      "F1-Score",
+      "BLEU Score",
+      "RTO"
+    ],
+    "correctIndex": 0,
+    "explanation": "High VIF inflates coefficient standard errors and flips signs unpredictably; resolved by dropping redundant features, PCA, or Ridge (L2) regularization."
+  },
+  {
+    "id": "t20-pyq-54",
+    "marks": 1,
+    "section": "Data Analytics / ELT vs ETL PYQ",
+    "prompt": "[Modern Data Analytics] How does modern cloud ELT (Extract-Load-Transform) differ from legacy on-prem ETL?",
+    "options": [
+      "ELT loads raw data directly into a scalable cloud Data Warehouse/Lakehouse first and runs SQL/dbt transformations inside the warehouse using elastic compute, whereas ETL transforms on a separate staging server before loading",
+      "ELT skips data extraction completely",
+      "ETL cannot run on SQL databases",
+      "ELT forbids using Parquet"
+    ],
+    "correctIndex": 0,
+    "explanation": "Elastic cloud warehouses (Snowflake, BigQuery, Azure Synapse, Databricks) made ELT + dbt the modern analytics engineering standard."
+  },
+  {
+    "id": "t20-pyq-55",
+    "marks": 1,
+    "section": "Data Analytics / Winsorization PYQ",
+    "prompt": "[Data Wrangling] Instead of deleting extreme outlier rows (which reduces sample size), capping extreme values at the 1st and 99th percentiles is a statistical technique called:",
+    "options": [
+      "Winsorization (Clipping / Capping)",
+      "Tokenization",
+      "Snowflaking",
+      "Sharding"
+    ],
+    "correctIndex": 0,
+    "explanation": "Winsorization retains all observations while curbing the undue leverage of extreme values on means and linear regressions."
+  }
+]
+        });
+      }
+    });
+  </script>
+</body>
+</html>
