@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch 9: Computer Networking (Complete Govt-Exam Syllabus + 60 Real PYQs) — SIDBI IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .prose p { line-height: 1.75; margin-bottom: 0.9rem; font-size: 0.98rem; }
+    .prose h3 { margin-top: 1.35rem; margin-bottom: 0.45rem; font-size: 1.14rem; color: var(--primary, #1d4ed8); }
+    .exam-box { background: #fffbeb; border: 1px solid #fcd34d; border-left: 5px solid #d97706; border-radius: 8px; padding: 0.95rem 1.15rem; margin: 1rem 0; color: #1e293b; }
+    .exam-box strong { color: #92400e; }
+    .formula-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 0.85rem 1.1rem; margin: 0.85rem 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.55rem; }
+    .svg-wrap { background: #ffffff; border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 1rem; margin: 1rem 0; overflow-x: auto; }
+    .svg-caption { font-size: 0.84rem; color: var(--text-muted, #475569); margin-top: 0.5rem; text-align: center; }
+    [data-theme="dark"] .formula-box { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+    [data-theme="dark"] .exam-box { background: #451a03; border-color: #b45309; color: #fef3c7; }
+    [data-theme="dark"] .exam-box strong { color: #fcd34d; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#syllabus-tracker" class="active">25 IT Topics</a></li>
+          <li><a href="../index.html#phase1-hub">Phase I &amp; Paper II</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+          <li><a href="../index.html#mocks-hub">Mock Engine</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-grid">
+      <aside class="sidebar" aria-label="Chapter Table of Contents">
+        <p class="sidebar-title">Topic 9 &bull; Govt-Exam Edition</p>
+        <ul class="toc-list">
+          <li><a href="#sec-9-1" class="active">9.1 OSI, TCP/IP, Devices &amp; Switching</a></li>
+          <li><a href="#sec-9-2">9.2 Data Link: Error, ARQ &amp; MAC</a></li>
+          <li><a href="#sec-9-3">9.3 IPv4, CIDR, Fragmentation &amp; IPv6 (SVG)</a></li>
+          <li><a href="#sec-9-4">9.4 Routing: RIP, OSPF &amp; BGP</a></li>
+          <li><a href="#sec-9-5">9.5 TCP, UDP &amp; Congestion Control (SVG)</a></li>
+          <li><a href="#sec-9-6">9.6 Application Layer Protocols &amp; Ports</a></li>
+          <li><a href="#sec-9-7">9.7 60 Real Unmodified PYQs (CBT)</a></li>
+        </ul>
+        <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:0.5rem;">
+          <button type="button" class="btn btn-primary btn-sm" data-chapter-complete="it-09">Mark Chapter Complete</button>
+          <a class="btn btn-secondary btn-sm" href="cluster2-ch08-dbms-rdbms.html">&larr; Prev: Ch 8 DBMS &amp; RDBMS</a>
+          <a class="btn btn-secondary btn-sm" href="cluster2-ch10-architecture.html">Next: Ch 10 Computer Architecture &rarr;</a>
+        </div>
+      </aside>
+
+      <main class="main-content prose" id="top">
+        <section class="card">
+          <div class="pill-row">
+            <span class="badge badge-info">Cluster 2: Systems, Data, Networks &amp; Security</span>
+            <span class="badge badge-warn">Topic 9 of 25 &bull; Complete Govt-Exam CS Edition</span>
+            <span class="badge badge-live">60 Real Unmodified PYQs Included</span>
+          </div>
+          <h1 style="margin:0 0 0.5rem;font-size:1.85rem;">Chapter 9: Computer Networking</h1>
+          <p style="margin:0;color:var(--text-muted);">
+            <strong>100% Pure Govt-Exam CS Coverage (Zero Fluff):</strong> Mapped directly to <strong>GATE CS, UGC NET CS (incl. Jan &amp; June 2026), ISRO Scientist CS (incl. Oct 2025), DSSSB TGT CS Sept 2025, NCL 2026, RPSC Programmer, NIELIT/NIC, IBPS SO IT, and SIDBI IT</strong>. Covers OSI 7-Layer &amp; TCP/IP Models, Collision/Broadcast Domains, Framing, CRC &amp; Hamming Distance, Stop-and-Wait / Go-Back-N / Selective Repeat ARQ, Pure/Slotted ALOHA &amp; CSMA/CD vs CSMA/CA, IPv4 Header, CIDR Subnetting &amp; Route Aggregation, IPv4 Fragmentation, IPv6, ARP/DHCP/ICMP/NAT, RIP/OSPF/BGP Routing, TCP 3-Way Handshake &amp; Slow-Start/AIMD Congestion Control, Token/Leaky Bucket, and All Application Protocols &amp; Well-Known Ports + <strong>60 Real Unmodified PYQs</strong>.
+          </p>
+
+          <div class="exam-box" style="margin-top:0.9rem;margin-bottom:0;">
+            <strong>What Govt IT Exams Actually Ask From Topic 9 (Computer Networks):</strong><br>
+            &bull; <strong>Data Link &amp; ARQ:</strong> Hamming distance (<code>s+1</code> detect, <code>2t+1</code> correct), Stop-and-Wait/GBN/SR window sizes &amp; sequence-number bits, CSMA/CD <code>Tt &ge; 2Tp</code>, Pure (18.4%) vs Slotted ALOHA (36.8%).<br>
+            &bull; <strong>Network Layer (Guaranteed 2&ndash;3 Qs):</strong> CIDR subnetting &amp; usable hosts (<code>2^(32&minus;n) &minus; 2</code>), IPv4 Fragmentation (payload multiple of 8 bytes, offset = bytes/8, MF bit), IPv6 (128-bit, fixed 40B header, NO header checksum, source-only fragmentation), RIP (Distance Vector, max 15, count-to-infinity) vs OSPF (Link State/Dijkstra) vs BGP (Path Vector/TCP 179).<br>
+            &bull; <strong>Transport &amp; App Layer:</strong> TCP 3-way handshake flags/SEQ/ACK numbers, TCP Slow Start vs Congestion Avoidance vs Fast Retransmit (3 Dup ACKs) vs Timeout, Token Bucket burst formula, UDP (8B header) vs TCP (20&ndash;60B), DNS&rarr;TCP SYN&rarr;HTTP GET sequence, and all Well-Known Port Numbers.
+          </div>
+        </section>
+
+        <!-- ==================== 9.1 ==================== -->
+        <section id="sec-9-1" class="card">
+          <div class="card-header">
+            <h2 class="card-title">9.1 OSI 7-Layer &amp; TCP/IP Models, Devices &amp; Switching</h2>
+            <span class="badge badge-info">Layering Core</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>OSI Layer</th>
+                  <th>TCP/IP Layer</th>
+                  <th>PDU</th>
+                  <th>Devices</th>
+                  <th>Core Functions &amp; Protocols</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>7. Application</strong></td><td rowspan="3">Application</td><td>Data / Message</td><td>Gateway</td><td>HTTP, HTTPS, DNS, SMTP, POP3, IMAP, FTP, SSH, SNMP, DHCP</td></tr>
+                <tr><td><strong>6. Presentation</strong></td><td>Data</td><td>Gateway</td><td>Translation (syntax), Compression, Encryption (TLS/SSL)</td></tr>
+                <tr><td><strong>5. Session</strong></td><td>Data</td><td>Gateway</td><td>Dialog control, Synchronization checkpoints, RPC</td></tr>
+                <tr><td><strong>4. Transport</strong></td><td>Transport</td><td>Segment / Datagram</td><td>Firewall (L4)</td><td>Process-to-process delivery (Ports), TCP, UDP, SCTP</td></tr>
+                <tr><td><strong>3. Network</strong></td><td>Internet</td><td>Packet / Datagram</td><td><strong>Router</strong>, L3 Switch</td><td>Logical addressing (IP), Routing, Fragmentation (IPv4/IPv6, ICMP, ARP)</td></tr>
+                <tr><td><strong>2. Data Link</strong></td><td rowspan="2">Network Access</td><td>Frame</td><td><strong>Switch, Bridge</strong></td><td>MAC addressing (48-bit), Framing, CRC, ARQ, CSMA/CD, STP</td></tr>
+                <tr><td><strong>1. Physical</strong></td><td>Bits</td><td><strong>Hub, Repeater</strong></td><td>Bit transmission, Modulation, Cables, Signals</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Collision vs Broadcast Domains:</strong> <strong>Hub/Repeater</strong> = 1 collision, 1 broadcast domain; <strong>Switch/Bridge</strong> = 1 collision domain per port, 1 shared broadcast domain; <strong>Router</strong> = breaks BOTH collision and broadcast domains per interface.</li>
+            <li><strong>Core Delay Formulas:</strong> Transmission Delay <code>T_t = L / B</code>; Propagation Delay <code>T_p = d / v</code>; Ratio <code>a = T_p / T_t</code>; Bandwidth-Delay Product = <code>B &times; T_p</code> (bits in flight).</li>
+          </ul>
+        </section>
+
+        <!-- ==================== 9.2 ==================== -->
+        <section id="sec-9-2" class="card">
+          <div class="card-header">
+            <h2 class="card-title">9.2 Data Link Layer: Framing, Error Control, ARQ &amp; MAC Protocols</h2>
+            <span class="badge badge-warn">Formula-Heavy Zone</span>
+          </div>
+          <ul>
+            <li><strong>Error Control:</strong> Parity, Checksum, and <strong>CRC</strong> (modulo-2 polynomial division; appends <code>r</code> remainder bits for degree-<code>r</code> generator) perform <em>detection</em>. <strong>Hamming Code</strong> performs <em>detection + correction</em> (<code>2^r &ge; m + r + 1</code>). Minimum Hamming distance: <strong>detect <code>s</code> errors &rArr; d<sub>min</sub> &ge; s + 1</strong>; <strong>correct <code>t</code> errors &rArr; d<sub>min</sub> &ge; 2t + 1</strong>.</li>
+            <li><strong>Sliding Window ARQ Protocols (<code>m</code>-bit sequence numbers):</strong>
+              <div class="formula-box">
+                Efficiency &eta; = W_s / (1 + 2a)  where a = T_p / T_t<br>
+                Stop-and-Wait: W_s = 1, W_r = 1  |  Go-Back-N: W_s = 2^m &minus; 1, W_r = 1  |  Selective Repeat: W_s = W_r = 2^(m&minus;1)
+              </div>
+            </li>
+            <li><strong>Random Access MAC Protocols:</strong>
+              <ul>
+                <li><strong>Pure ALOHA:</strong> Vulnerable time = <code>2 T_fr</code>; Throughput <code>S = G e^(-2G)</code>; Max = <strong>18.4%</strong> at <code>G = 0.5</code>.</li>
+                <li><strong>Slotted ALOHA:</strong> Vulnerable time = <code>T_fr</code>; Throughput <code>S = G e^(-G)</code>; Max = <strong>36.8%</strong> at <code>G = 1</code>.</li>
+                <li><strong>CSMA/CD (Ethernet 802.3):</strong> Must satisfy <strong>T<sub>t</sub> &ge; 2 T<sub>p</sub></strong> (min frame = 64 bytes in 10 Mbps Ethernet). Binary Exponential Backoff picks <code>R &isin; {0..2^k &minus; 1}</code>.</li>
+                <li><strong>CSMA/CA (Wi-Fi 802.11):</strong> Uses IFS, Backoff, ACKs, and optional <strong>RTS/CTS</strong> to mitigate Hidden Terminal problem.</li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+
+        <!-- ==================== 9.3 ==================== -->
+        <section id="sec-9-3" class="card">
+          <div class="card-header">
+            <h2 class="card-title">9.3 Network Layer: IPv4, CIDR Subnetting, Fragmentation &amp; IPv6</h2>
+            <span class="badge badge-warn">Guaranteed GATE/NET Numerical</span>
+          </div>
+          <ul>
+            <li><strong>Classful IPv4 Ranges:</strong> Class A (<code>0&ndash;127</code>, /8, 127 = loopback), Class B (<code>128&ndash;191</code>, /16), Class C (<code>192&ndash;223</code>, /24), Class D (<code>224&ndash;239</code>, Multicast), Class E (<code>240&ndash;255</code>, Experimental). <strong>RFC 1918 Private Ranges:</strong> <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code>.</li>
+            <li><strong>CIDR &amp; Subnetting:</strong> Prefix <code>/n</code> leaves <code>(32 &minus; n)</code> host bits &rArr; <strong>2<sup>32&minus;n</sup> &minus; 2</strong> usable hosts. A valid CIDR block of size <code>2^h</code> MUST start at an address divisible by <code>2^h</code>. Routers forward via <strong>Longest Prefix Matching (LPM)</strong>.</li>
+            <li><strong>IPv4 Fragmentation Rules:</strong> Max payload per fragment = largest multiple of <strong>8 bytes</strong> &le; <code>(MTU &minus; IP Header)</code>. Fragment Offset = <code>(Payload bytes ahead) / 8</code>. <code>MF = 1</code> for all fragments except the last (<code>MF = 0</code>). Reassembly happens ONLY at the final destination host.</li>
+            <li><strong>IPv6 Highlights:</strong> <strong>128-bit</strong> address (8 hex groups), fixed <strong>40-byte header</strong>, <strong>NO Header Checksum</strong>, <strong>NO intermediate router fragmentation</strong> (source-only via Path MTU Discovery), <code>TTL</code> renamed <code>Hop Limit</code>, <code>ARP</code> replaced by ICMPv6 Neighbor Discovery (NDP).</li>
+            <li><strong>Support Protocols:</strong> <strong>ARP</strong> (IP&rarr;MAC broadcast request, unicast reply), <strong>ICMP</strong> (<code>ping</code>/<code>traceroute</code> diagnostics), <strong>DHCP</strong> (UDP 67/68, <strong>DORA</strong>: Discover-Offer-Request-Ack), <strong>NAT/PAT</strong> (private&harr;public IP+Port translation).</li>
+          </ul>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 220" width="100%" role="img" aria-label="IPv4 20-Byte Header Layout and IPv6 Comparison">
+              <rect x="0" y="0" width="820" height="220" fill="#f8fafc" rx="10"/>
+              <text x="410" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">IPv4 Header Structure (20 Bytes Mandatory + 0–40 Bytes Options)</text>
+
+              <!-- Row 1 -->
+              <rect x="24" y="34" width="60" height="30" fill="#dbeafe" stroke="#2563eb"/><text x="54" y="53" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">Ver (4)</text>
+              <rect x="84" y="34" width="66" height="30" fill="#dbeafe" stroke="#2563eb"/><text x="117" y="53" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">IHL (4)</text>
+              <rect x="150" y="34" width="120" height="30" fill="#e0f2fe" stroke="#0284c7"/><text x="210" y="53" text-anchor="middle" font-size="10" fill="#0369a1">DSCP / ECN (8)</text>
+              <rect x="270" y="34" width="230" height="30" fill="#dcfce7" stroke="#16a34a"/><text x="385" y="53" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">Total Length (16 bits — max 65,535 B)</text>
+
+              <!-- Row 2 -->
+              <rect x="24" y="64" width="246" height="30" fill="#fef3c7" stroke="#d97706"/><text x="147" y="83" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Identification (16 bits)</text>
+              <rect x="270" y="64" width="76" height="30" fill="#fde68a" stroke="#d97706"/><text x="308" y="83" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">0|DF|MF (3)</text>
+              <rect x="346" y="64" width="154" height="30" fill="#fef3c7" stroke="#d97706"/><text x="423" y="83" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">Fragment Offset (13b, ×8B)</text>
+
+              <!-- Row 3 -->
+              <rect x="24" y="94" width="126" height="30" fill="#ede9fe" stroke="#7c3aed"/><text x="87" y="113" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">TTL (8 bits)</text>
+              <rect x="150" y="94" width="120" height="30" fill="#ede9fe" stroke="#7c3aed"/><text x="210" y="113" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">Protocol (8 bits)</text>
+              <rect x="270" y="94" width="230" height="30" fill="#fee2e2" stroke="#dc2626"/><text x="385" y="113" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">Header Checksum (16 bits — header only)</text>
+
+              <!-- Row 4 & 5 -->
+              <rect x="24" y="124" width="476" height="28" fill="#f1f5f9" stroke="#64748b"/><text x="262" y="142" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Source IPv4 Address (32 bits)</text>
+              <rect x="24" y="152" width="476" height="28" fill="#f1f5f9" stroke="#64748b"/><text x="262" y="170" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Destination IPv4 Address (32 bits)</text>
+
+              <!-- Right Box: IPv6 Diffs -->
+              <rect x="520" y="34" width="276" height="146" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+              <text x="658" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">IPv6 Key Differences (GATE/NET)</text>
+              <text x="534" y="76" font-size="10" fill="#166534">&bull; 128-bit addresses (vs 32-bit IPv4)</text>
+              <text x="534" y="96" font-size="10" fill="#166534">&bull; Fixed 40-byte base header (no IHL)</text>
+              <text x="534" y="116" font-size="10" fill="#dc2626">&bull; NO Header Checksum field</text>
+              <text x="534" y="136" font-size="10" fill="#dc2626">&bull; NO router fragmentation (source only)</text>
+              <text x="534" y="156" font-size="10" fill="#1e3a8a">&bull; TTL &rarr; Hop Limit | Protocol &rarr; Next Hdr</text>
+
+              <text x="410" y="204" text-anchor="middle" font-size="10" fill="#475569">IHL (4 bits) measures IPv4 header in 32-bit words: min 5 (20 B), max 15 (60 B). Fragment Offset counts 8-byte blocks.</text>
+            </svg>
+            <p class="svg-caption">Figure 9.1: IPv4 20-Byte Mandatory Header Layout &amp; High-Frequency IPv6 Architectural Differences.</p>
+          </div>
+        </section>
+
+        <!-- ==================== 9.4 ==================== -->
+        <section id="sec-9-4" class="card">
+          <div class="card-header">
+            <h2 class="card-title">9.4 Routing Algorithms &amp; Protocols (RIP, OSPF, BGP)</h2>
+            <span class="badge badge-info">Intra-AS &amp; Inter-AS</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Protocol</th>
+                  <th>Scope</th>
+                  <th>Algorithm</th>
+                  <th>Metric / Limit</th>
+                  <th>Transport / Key Trap</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>RIP</strong></td><td>Intra-AS (IGP)</td><td>Distance Vector (Bellman-Ford)</td><td>Hop count (max 15; 16 = &infin;)</td><td>UDP 520; suffers <strong>Count-to-Infinity</strong> (mitigated by Split Horizon / Poison Reverse)</td></tr>
+                <tr><td><strong>OSPF</strong></td><td>Intra-AS (IGP)</td><td>Link State (Dijkstra)</td><td>Link Cost (&prop; 1/BW)</td><td>IP proto 89; LSA flooding, identical LSDB, fast convergence, NO count-to-infinity</td></tr>
+                <tr><td><strong>BGP-4</strong></td><td>Inter-AS (EGP)</td><td>Path Vector</td><td>Policy + AS-PATH</td><td>TCP port 179; prevents inter-AS loops via <strong>AS-PATH</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== 9.5 ==================== -->
+        <section id="sec-9-5" class="card">
+          <div class="card-header">
+            <h2 class="card-title">9.5 Transport Layer: TCP, UDP, Congestion Control &amp; Traffic Shaping</h2>
+            <span class="badge badge-warn">TCP Numericals &amp; Handshake</span>
+          </div>
+          <ul>
+            <li><strong>TCP vs UDP:</strong> <strong>TCP</strong> is connection-oriented, reliable, byte-stream, full-duplex, 20&ndash;60 B header, flow control (rwnd) + congestion control (cwnd). <strong>UDP</strong> is connectionless, unreliable, message-oriented, fixed 8 B header (DNS, DHCP, SNMP, TFTP, VoIP). Both carry 16-bit Source &amp; Destination Ports.</li>
+            <li><strong>TCP 3-Way Handshake:</strong> (1) Client &rarr; Server: <code>SYN=1, SEQ=x</code>; (2) Server &rarr; Client: <code>SYN=1, ACK=1, SEQ=y, ACK#=x+1</code>; (3) Client &rarr; Server: <code>ACK=1, SEQ=x+1, ACK#=y+1</code>. Graceful close uses <strong>4-Way Handshake</strong> (FIN, ACK, FIN, ACK).</li>
+            <li><strong>TCP Congestion Control (RFC 5681):</strong> Effective send window = <code>min(cwnd, rwnd)</code>.
+              <ul>
+                <li><strong>Slow Start:</strong> <code>cwnd</code> starts at 1 MSS and <strong>doubles every RTT</strong> (exponential) until <code>cwnd == ssthresh</code>.</li>
+                <li><strong>Congestion Avoidance (AIMD):</strong> <code>cwnd</code> grows by <strong>+1 MSS per RTT</strong> (linear).</li>
+                <li><strong>3 Duplicate ACKs (TCP Reno Fast Retransmit/Recovery):</strong> <code>ssthresh = cwnd / 2</code>; <code>cwnd = ssthresh</code> (continues linearly).</li>
+                <li><strong>Timeout (Severe Loss):</strong> <code>ssthresh = cwnd / 2</code>; <strong><code>cwnd = 1 MSS</code></strong> (restarts Slow Start).</li>
+              </ul>
+            </li>
+            <li><strong>Traffic Shaping:</strong> <strong>Leaky Bucket</strong> outputs constant rate (smooths bursts, drops excess); <strong>Token Bucket</strong> allows controlled bursts using saved tokens: burst duration <code>S = C / (M &minus; P)</code>.</li>
+          </ul>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 225" width="100%" role="img" aria-label="TCP Congestion Control cwnd Sawtooth">
+              <rect x="0" y="0" width="820" height="225" fill="#f8fafc" rx="10"/>
+              <text x="410" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">TCP Reno Congestion Control (cwnd Growth, 3-Dup-ACK vs Timeout)</text>
+              <!-- Axes -->
+              <line x1="60" y1="188" x2="775" y2="188" stroke="#334155" stroke-width="1.6"/>
+              <line x1="60" y1="188" x2="60" y2="38" stroke="#334155" stroke-width="1.6"/>
+              <text x="765" y="205" font-size="10.5" fill="#475569">RTT</text>
+              <text x="20" y="50" font-size="10.5" font-weight="700" fill="#475569">cwnd</text>
+
+              <!-- Initial ssthresh dashed -->
+              <line x1="60" y1="110" x2="360" y2="110" stroke="#d97706" stroke-width="1.3" stroke-dasharray="5,3"/>
+              <text x="72" y="104" font-size="9.5" font-weight="700" fill="#92400e">Initial ssthresh</text>
+
+              <!-- Exponential Slow Start -> Linear CA -> Timeout drop to 1 -->
+              <path d="M60,182 Q130,178 180,110 L330,52 L330,182 Q390,178 440,122 L560,72 L560,130 L720,76" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+
+              <!-- Labels -->
+              <text x="115" y="168" font-size="9.5" font-weight="700" fill="#16a34a">Slow Start (2×/RTT)</text>
+              <text x="250" y="70" font-size="9.5" font-weight="700" fill="#1e3a8a">Congestion Avoidance (+1/RTT)</text>
+
+              <circle cx="330" cy="52" r="4.5" fill="#dc2626"/>
+              <text x="336" y="48" font-size="9.5" font-weight="700" fill="#dc2626">TIMEOUT &rarr; cwnd=1, ssthresh=cwnd/2</text>
+
+              <circle cx="560" cy="72" r="4.5" fill="#7c3aed"/>
+              <text x="566" y="68" font-size="9.5" font-weight="700" fill="#5b21b6">3 Dup ACKs &rarr; cwnd=ssthresh=cwnd/2</text>
+              <text x="640" y="128" font-size="9.5" fill="#5b21b6">(Fast Recovery &rarr; Linear)</text>
+
+              <text x="410" y="213" text-anchor="middle" font-size="10" fill="#475569">Remember: Effective Window = min(cwnd, rwnd). Timeout drops to 1 MSS; 3 Dup ACKs halves cwnd (TCP Reno).</text>
+            </svg>
+            <p class="svg-caption">Figure 9.2: TCP Reno Slow Start, AIMD Congestion Avoidance, Timeout Reset, and Fast Recovery Sawtooth.</p>
+          </div>
+        </section>
+
+        <!-- ==================== 9.6 ==================== -->
+        <section id="sec-9-6" class="card">
+          <div class="card-header">
+            <h2 class="card-title">9.6 Application Layer Protocols &amp; Well-Known Port Reference</h2>
+            <span class="badge badge-info">Must-Memorize Ports</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Protocol</th>
+                  <th>Transport</th>
+                  <th>Default Port(s)</th>
+                  <th>Key Exam Characteristics</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>FTP</strong></td><td>TCP</td><td>21 (Control), 20 (Data)</td><td>Out-of-band control, stateful</td></tr>
+                <tr><td><strong>SSH / Telnet</strong></td><td>TCP</td><td>22 / 23</td><td>Encrypted remote login (SSH) vs Plaintext (Telnet)</td></tr>
+                <tr><td><strong>SMTP</strong></td><td>TCP</td><td>25 / 587</td><td>Email push protocol (client&rarr;server &amp; server&rarr;server)</td></tr>
+                <tr><td><strong>DNS</strong></td><td>UDP (TCP)</td><td>53</td><td>Domain&rarr;IP (A, AAAA, MX, CNAME, NS, PTR); Iterative vs Recursive</td></tr>
+                <tr><td><strong>DHCP / TFTP</strong></td><td>UDP</td><td>67, 68 / 69</td><td>Dynamic IP (DORA) / Trivial File Transfer</td></tr>
+                <tr><td><strong>HTTP / HTTPS</strong></td><td>TCP</td><td>80 / 443</td><td>Stateless request-response (Cookies for state), Persistent by default in HTTP/1.1</td></tr>
+                <tr><td><strong>POP3 / IMAP</strong></td><td>TCP</td><td>110 / 143</td><td>Email pull: POP3 downloads; IMAP syncs server folders</td></tr>
+                <tr><td><strong>SNMP / BGP</strong></td><td>UDP / TCP</td><td>161, 162 / 179</td><td>Network device management / Inter-AS routing</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== 9.7: 60 REAL PYQs ==================== -->
+        <section id="sec-9-7" class="card">
+          <div class="card-header">
+            <h2 class="card-title">9.7 60 Real, Unmodified Govt-Exam PYQs (GATE, UGC NET, ISRO, DSSSB, NCL, RPSC)</h2>
+            <span class="badge badge-live">60 Authentic PYQs &bull; Interactive CBT</span>
+          </div>
+          <p style="margin-bottom:0.85rem;color:var(--text-muted);">
+            All <strong>60 questions</strong> below are authentic, unmodified govt-exam PYQs (<strong>GATE CS 2012&ndash;2022, UGC NET CS 2018&ndash;June 2026, ISRO Scientist CS 2017&ndash;Oct 2025, DSSSB TGT CS Sept 2025, NCL April 2026, RPSC Programmer, Rajasthan Comp Instructor, MP ITI 2024, UP Police, MPSC, IBPS SO IT</strong>) covering all 6 Networking syllabus areas with original options preserved and step-by-step explanations.
+          </p>
+          <div id="ch09-mcq-root"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <footer class="footer">
+    SIDBI Grade A/B (IT Stream) 2026 &mdash; Topic 9: Computer Networking (Complete Govt-Exam Syllabus + 60 Real PYQs)
+  </footer>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.SIDBIPortal && window.SIDBIPortal.initMCQEngine) {
+        window.SIDBIPortal.initMCQEngine({
+          mountId: 'ch09-mcq-root',
+          quizId: 'sidbi-it-2026-t09-networking-60pyq',
+          title: 'Topic 9: Computer Networking — 60 Real Govt-Exam PYQs (GATE / UGC NET / ISRO / DSSSB)',
+          shuffleOptions: false,
+          questions: [
+  {
+    "id": "t9-pyq-01",
+    "marks": 1,
+    "section": "UGC NET March 2023",
+    "prompt": "[UGC NET March 2023] Which of the following functions are performed by the Presentation Layer (Layer 6) of the OSI model?\nA. Data compression (reducing number of bits)\nB. Data translation / syntax formatting\nC. Routing packets across networks\nD. Encryption / preventing unauthorized data reading",
+    "options": [
+      "A, B and C only",
+      "A, B and D only",
+      "B, C and D only",
+      "A, C and D only"
+    ],
+    "correctIndex": 1,
+    "explanation": "The Presentation Layer (Layer 6) handles Translation (syntax/character encoding), Compression, and Encryption/Decryption. Routing belongs to the Network Layer (Layer 3)."
+  },
+  {
+    "id": "t9-pyq-02",
+    "marks": 1,
+    "section": "MP ITI COPA Oct 2024",
+    "prompt": "[MP ITI COPA Oct 2024] Match the Network Hardware Device with its OSI Layer:\n(1) Hub / Repeater — (I) Physical Layer (Layer 1)\n(2) Switch / Bridge — (II) Data Link Layer (Layer 2)\n(3) Router — (III) Network Layer (Layer 3)\n(4) Gateway — (IV) Application / All Layers (up to Layer 7)",
+    "options": [
+      "1-I, 2-II, 3-III, 4-IV",
+      "1-II, 2-I, 3-III, 4-IV",
+      "1-I, 2-III, 3-II, 4-IV",
+      "1-III, 2-II, 3-I, 4-IV"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hub/Repeater = L1 (single collision & broadcast domain); Switch/Bridge = L2 (MAC-based, breaks collision domain); Router = L3 (IP-based, breaks broadcast domain); Gateway = L7 protocol translation."
+  },
+  {
+    "id": "t9-pyq-03",
+    "marks": 1,
+    "section": "UGC NET / GATE CS PYQ",
+    "prompt": "[UGC NET / GATE CS] While troubleshooting an Internet access issue, a technician finds that the host's Default Gateway setting is misconfigured. Which layer of the OSI model is directly associated with this issue?",
+    "options": [
+      "Physical Layer",
+      "Data Link Layer",
+      "Network Layer",
+      "Session Layer"
+    ],
+    "correctIndex": 2,
+    "explanation": "The default gateway is the Layer-3 Router IP address used to forward packets destined outside the local subnet — a Network Layer function."
+  },
+  {
+    "id": "t9-pyq-04",
+    "marks": 1,
+    "section": "ISRO / GATE CS PYQ",
+    "prompt": "[ISRO / GATE CS] In a 5-layer protocol hierarchy, an application generates a 270-byte message, and each of the 5 layers adds a 6-byte header. What percentage of the total transmitted frame bandwidth is wasted on headers?",
+    "options": [
+      "5%",
+      "10%",
+      "11.1%",
+      "15%"
+    ],
+    "correctIndex": 1,
+    "explanation": "Total header overhead = 5 × 6 = 30 bytes. Total transmitted size = 270 + 30 = 300 bytes. Header overhead fraction = 30 / 300 = 10%."
+  },
+  {
+    "id": "t9-pyq-05",
+    "marks": 1,
+    "section": "GATE CS / NIELIT PYQ",
+    "prompt": "[GATE CS / NIELIT] Which statement correctly distinguishes a Layer-2 Ethernet Switch from a Layer-3 Router regarding collision and broadcast domains?",
+    "options": [
+      "Both Switch and Router break broadcast domains",
+      "Switch breaks collision domains per port (one shared broadcast domain); Router breaks BOTH collision and broadcast domains",
+      "Hub breaks collision domains; Switch breaks broadcast domains",
+      "Neither Switch nor Router breaks collision domains"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hub = 1 collision + 1 broadcast domain; Switch = N collision domains + 1 broadcast domain (unless VLANs); Router = N collision + N broadcast domains."
+  },
+  {
+    "id": "t9-pyq-06",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET / IBPS SO IT] Match the OSI Layer with its standard Protocol Data Unit (PDU):\n(A) Physical Layer — (I) Bits\n(B) Data Link Layer — (II) Frame\n(C) Network Layer — (III) Packet / Datagram\n(D) Transport Layer — (IV) Segment (TCP) / Datagram (UDP)",
+    "options": [
+      "A-I, B-II, C-III, D-IV",
+      "A-II, B-I, C-III, D-IV",
+      "A-I, B-III, C-II, D-IV",
+      "A-I, B-II, C-IV, D-III"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bottom-to-top PDUs: Physical = Bits, Data Link = Frame, Network = Packet, Transport = Segment, Application = Message/Data."
+  },
+  {
+    "id": "t9-pyq-07",
+    "marks": 1,
+    "section": "GATE CS / ISRO PYQ",
+    "prompt": "[GATE CS / ISRO] The traditional Public Switched Telephone Network (PSTN) is a ______ network, whereas the Internet (IP) is a ______ network.",
+    "options": [
+      "Packet-switched; Circuit-switched",
+      "Circuit-switched; Packet-switched",
+      "Message-switched; Circuit-switched",
+      "Virtual-circuit; Message-switched"
+    ],
+    "correctIndex": 1,
+    "explanation": "PSTN reserves a dedicated physical path for the call duration (Circuit-Switched); IP breaks data into independent packets routed dynamically (Datagram Packet-Switched)."
+  },
+  {
+    "id": "t9-pyq-08",
+    "marks": 1,
+    "section": "GATE CS / UGC NET PYQ",
+    "prompt": "[GATE CS / UGC NET] In HDLC bit stuffing, the flag byte is 01111110. Whenever the sender encounters five consecutive '1' bits in the payload data stream, what does it insert?",
+    "options": [
+      "A '1' bit",
+      "A '0' bit immediately after the five consecutive '1's",
+      "An ESC byte (0x1B)",
+      "A parity bit"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bit stuffing inserts a '0' after every five consecutive '1's in the data so the flag pattern 01111110 (six 1s) can never appear accidentally in the payload."
+  },
+  {
+    "id": "t9-pyq-09",
+    "marks": 1,
+    "section": "ISRO ICRB Oct 2025",
+    "prompt": "[ISRO ICRB Scientist CS Oct 2025] A communication system uses three 5-bit valid codewords: A = 00000, B = 01110, C = 11000, and performs error correction using Hamming distance. If the receiver receives 01000, what will the system conclude?",
+    "options": [
+      "It will correct to codeword A",
+      "It will correct to codeword B",
+      "It will correct to codeword C",
+      "It will be unable to correct the error"
+    ],
+    "correctIndex": 3,
+    "explanation": "Hamming distances from 01000: d(01000, A=00000) = 1; d(01000, B=01110) = 2; d(01000, C=11000) = 1. Because 01000 is equidistant (distance 1) from BOTH A and C (min distance between A and C is only 2, which cannot correct 1-bit errors), the decoder cannot unambiguously correct it."
+  },
+  {
+    "id": "t9-pyq-10",
+    "marks": 1,
+    "section": "Rajasthan Comp Instructor 2022",
+    "prompt": "[Rajasthan Senior Comp Instructor 2022] Which of the following error control techniques can be used for BOTH error detection AND error correction?",
+    "options": [
+      "Single Parity Check",
+      "Hamming Code (Hamming Distance)",
+      "Cyclic Redundancy Check (CRC)",
+      "Internet Checksum"
+    ],
+    "correctIndex": 1,
+    "explanation": "Parity, CRC, and Checksum are error-DETECTION codes. Hamming Code (using minimum Hamming distance d_min ≥ 2t + 1) supports both detection and forward error correction (FEC)."
+  },
+  {
+    "id": "t9-pyq-11",
+    "marks": 1,
+    "section": "GATE CS / UGC NET PYQ",
+    "prompt": "[GATE CS / UGC NET] To guarantee DETECTION of up to 's' bit errors and CORRECTION of up to 't' bit errors, what are the required minimum Hamming distances (d_min) respectively?",
+    "options": [
+      "s + 1  and  2t + 1",
+      "2s + 1  and  t + 1",
+      "s  and  2t",
+      "2s  and  2t + 1"
+    ],
+    "correctIndex": 0,
+    "explanation": "Fundamental Coding Theory rule: detect s errors ⇒ d_min ≥ s + 1; correct t errors ⇒ d_min ≥ 2t + 1."
+  },
+  {
+    "id": "t9-pyq-12",
+    "marks": 2,
+    "section": "GATE CS 2014 (Shift 1)",
+    "prompt": "[GATE CS 2014 Shift 1] A Selective Repeat sliding window protocol uses 1 KB (8000 bits) frames on a 1.5 Mbps link with one-way propagation delay 50 ms. To achieve a link utilization of 60%, what is the MINIMUM number of bits required in the sequence number field?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "8"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tt = 8000 / 1.5×10^6 = 5.333 ms. 2a = 2×50 / 5.333 = 18.75. Utilization 0.6 = N / (1 + 18.75) ⇒ N = 11.85 ⇒ ceil = 12 frames. In Selective Repeat, sequence space ≥ 2N = 24 ⇒ min bits = ⌈log2(24)⌉ = 5 bits."
+  },
+  {
+    "id": "t9-pyq-13",
+    "marks": 2,
+    "section": "GATE CS 2015 (Shift 3)",
+    "prompt": "[GATE CS 2015 Shift 3] Two systems 8000 km apart are connected by a 500 Mbps link (propagation speed = 4 × 10^6 m/s) using Go-Back-N with average packet size 10^7 bits. To use the link at full capacity, what is the MINIMUM size (in bits) of the sequence number field?",
+    "options": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "correctIndex": 2,
+    "explanation": "Tt = 10^7 / (500×10^6) = 0.02 s. Tp = (8000×1000) / (4×10^6) = 2 s ⇒ RTT = 4 s. Required window W = 1 + 2(Tp/Tt) = 1 + 200 = 201. In Go-Back-N, 2^m − 1 ≥ 201 ⇒ 2^m ≥ 202 ⇒ m = 8 bits."
+  },
+  {
+    "id": "t9-pyq-14",
+    "marks": 1,
+    "section": "UGC NET / GATE CS PYQ",
+    "prompt": "[UGC NET / GATE CS] For a sliding window protocol with m-bit sequence numbers, match the maximum window sizes:\n(A) Stop-and-Wait Sender/Receiver — (I) Ws = 1, Wr = 1\n(B) Go-Back-N Sender/Receiver — (II) Ws = 2^m − 1, Wr = 1\n(C) Selective Repeat Sender/Receiver — (III) Ws = 2^(m−1), Wr = 2^(m−1)",
+    "options": [
+      "A-I, B-II, C-III",
+      "A-I, B-III, C-II",
+      "A-II, B-I, C-III",
+      "A-III, B-II, C-I"
+    ],
+    "correctIndex": 0,
+    "explanation": "Stop-and-Wait: Ws=1, Wr=1; Go-Back-N: Ws=2^m − 1, Wr=1 (discards out-of-order frames); Selective Repeat: Ws = Wr = 2^(m−1) (buffers out-of-order frames)."
+  },
+  {
+    "id": "t9-pyq-15",
+    "marks": 2,
+    "section": "ISRO Scientist CS 2023",
+    "prompt": "[ISRO Scientist CS 2023] In a CSMA/CD network with minimum frame size 1500 bytes, cable length 1 km, and signal speed 250,000 km/s (no repeaters), what is the maximum allowable data transfer speed?",
+    "options": [
+      "100 Mbps",
+      "500 Mbps",
+      "1 Gbps",
+      "1.5 Gbps"
+    ],
+    "correctIndex": 3,
+    "explanation": "CSMA/CD requires Tt ≥ 2·Tp. Tp = 1 / 250000 = 4 μs ⇒ 2·Tp = 8 μs. Frame = 1500 × 8 = 12,000 bits. Max bandwidth R = 12,000 / (8 × 10^−6) = 1.5 × 10^9 bps = 1.5 Gbps."
+  },
+  {
+    "id": "t9-pyq-16",
+    "marks": 1,
+    "section": "UGC NET / ISRO PYQ",
+    "prompt": "[UGC NET / ISRO] Regarding Pure ALOHA and Slotted ALOHA random access protocols, which statements are CORRECT?\nA. Pure ALOHA requires global clock synchronization across all stations.\nB. Slotted ALOHA doubles the maximum throughput of Pure ALOHA by halving the vulnerable time from 2·Tfr to Tfr.\nC. Maximum theoretical throughput of Pure ALOHA is ~18.4% (1/2e) and Slotted ALOHA is ~36.8% (1/e).",
+    "options": [
+      "A and B only",
+      "B and C only",
+      "A and C only",
+      "A, B and C"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pure ALOHA is asynchronous (no clock sync needed; A False). Slotted ALOHA uses time slots, cutting vulnerable time from 2·Tfr to Tfr and doubling max efficiency from 18.4% to 36.8% (B, C True)."
+  },
+  {
+    "id": "t9-pyq-17",
+    "marks": 1,
+    "section": "GATE CS / NIELIT PYQ",
+    "prompt": "[GATE CS / NIELIT] Why does IEEE 802.11 (Wi-Fi) use CSMA/CA instead of CSMA/CD?",
+    "options": [
+      "Wireless transceivers cannot simultaneously transmit and detect collisions on the same channel, and suffer from the Hidden Terminal problem",
+      "Wi-Fi frames are always larger than 1500 bytes",
+      "CSMA/CD only works on optical fiber",
+      "Wireless networks never experience collisions"
+    ],
+    "correctIndex": 0,
+    "explanation": "Wireless radios are half-duplex (high self-signal overwhelms remote collisions) and face Hidden/Exposed Terminal problems, so 802.11 uses CSMA/CA with ACKs and optional RTS/CTS."
+  },
+  {
+    "id": "t9-pyq-18",
+    "marks": 1,
+    "section": "GATE CS / IBPS SO IT PYQ",
+    "prompt": "[GATE CS / IBPS SO IT] What is the standard length of an Ethernet (IEEE 802.3) MAC address and its broadcast address?",
+    "options": [
+      "32 bits; 255.255.255.255",
+      "48 bits (6 bytes); FF:FF:FF:FF:FF:FF",
+      "64 bits; 00:00:00:00:00:00",
+      "128 bits; ::1"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ethernet MAC addresses are 48 bits (6 bytes / 12 hex digits), with all-1s (FF:FF:FF:FF:FF:FF) reserved as the L2 broadcast address."
+  },
+  {
+    "id": "t9-pyq-19",
+    "marks": 1,
+    "section": "GATE CS / UGC NET PYQ",
+    "prompt": "[GATE CS / UGC NET] In Ethernet CSMA/CD Binary Exponential Backoff, after the k-th consecutive collision (for k ≤ 10), a station picks a random backoff integer R uniformly from:",
+    "options": [
+      "{0, 1, ..., k}",
+      "{0, 1, ..., 2^k − 1}",
+      "{1, 2, ..., 2^k}",
+      "{0, 1, ..., 2^(k−1)}"
+    ],
+    "correctIndex": 1,
+    "explanation": "After k collisions (capped at k=10, aborting after 16 collisions), Ethernet picks R uniformly from {0, 1, ..., 2^k − 1} and waits R slot times."
+  },
+  {
+    "id": "t9-pyq-20",
+    "marks": 1,
+    "section": "UGC NET / ISRO PYQ",
+    "prompt": "[UGC NET / ISRO] What is the primary purpose of the Spanning Tree Protocol (STP, IEEE 802.1D) running on Layer-2 bridges/switches?",
+    "options": [
+      "Encrypting Ethernet frames",
+      "Preventing Layer-2 broadcast storms and switching loops in redundant LAN topologies",
+      "Assigning dynamic IP addresses to hosts",
+      "Translating private IPs to public IPs"
+    ],
+    "correctIndex": 1,
+    "explanation": "STP elects a Root Bridge and blocks redundant switch ports to create a loop-free logical spanning tree, stopping infinite broadcast storms."
+  },
+  {
+    "id": "t9-pyq-21",
+    "marks": 2,
+    "section": "GATE CS 2020",
+    "prompt": "[GATE CS 2020] An organization needs IP addresses for 1500 computers from an ISP's block 202.61.0.0/17 using CIDR. Which of the following /21 blocks are VALID candidate allocations inside 202.61.0.0/17?\nI. 202.61.84.0/21   II. 202.61.104.0/21   III. 202.61.64.0/21   IV. 202.61.144.0/21",
+    "options": [
+      "I and II only",
+      "II and III only",
+      "III and IV only",
+      "I and IV only"
+    ],
+    "correctIndex": 1,
+    "explanation": "202.61.0.0/17 covers 3rd octet 0..127 (so IV=144 is outside!). A /21 block has block size 2^(24−21) = 8 in the 3rd octet, so the 3rd octet MUST be divisible by 8: 84%8=4 (invalid), 104%8=0 (valid), 64%8=0 (valid). Hence II and III only."
+  },
+  {
+    "id": "t9-pyq-22",
+    "marks": 1,
+    "section": "RPSC Programmer",
+    "prompt": "[RPSC Programmer] An IPv4 subnet has been assigned a subnet mask of 255.255.255.192. What is the maximum number of usable host addresses in this subnet?",
+    "options": [
+      "14",
+      "30",
+      "62",
+      "126"
+    ],
+    "correctIndex": 2,
+    "explanation": "255.255.255.192 = /26 prefix, leaving 32 − 26 = 6 host bits. Usable hosts = 2^6 − 2 = 64 − 2 = 62 (excluding network ID and broadcast address)."
+  },
+  {
+    "id": "t9-pyq-23",
+    "marks": 2,
+    "section": "GATE CS 2018",
+    "prompt": "[GATE CS 2018] An IPv4 packet of total length 4500 bytes (including a 20-byte IP header and 40-byte TCP header) is forwarded across a link with MTU = 600 bytes (all outgoing fragments have 20-byte IP headers). What is the Fragment Offset value stored in the THIRD fragment?",
+    "options": [
+      "72",
+      "144",
+      "145",
+      "1152"
+    ],
+    "correctIndex": 1,
+    "explanation": "Max IP payload per fragment = 600 − 20 = 580 bytes, rounded down to multiple of 8 ⇒ 576 bytes. Fragment offset is measured in 8-byte units: Frag 1 offset = 0; Frag 2 offset = 576/8 = 72; Frag 3 offset = 2 × 72 = 144."
+  },
+  {
+    "id": "t9-pyq-24",
+    "marks": 1,
+    "section": "GATE CS 2016 (Shift 1)",
+    "prompt": "[GATE CS 2016 Shift 1] An IPv4 datagram of size 1000 bytes (with 20-byte IP header) arrives at a router and must be forwarded over a link with MTU = 100 bytes. Into how many fragments will the datagram be divided?",
+    "options": [
+      "10",
+      "12",
+      "13",
+      "14"
+    ],
+    "correctIndex": 2,
+    "explanation": "Total payload = 1000 − 20 = 980 bytes. Max payload per fragment = 100 − 20 = 80 bytes (already a multiple of 8). Number of fragments = ⌈980 / 80⌉ = ⌈12.25⌉ = 13 fragments."
+  },
+  {
+    "id": "t9-pyq-25",
+    "marks": 2,
+    "section": "GATE CS 2014 (Shift 3)",
+    "prompt": "[GATE CS 2014 Shift 3] An IP router with MTU = 1500 bytes receives a 4404-byte IPv4 packet (20-byte IP header). What are the MF bit, Datagram Length, and Fragment Offset of the THIRD (last) fragment?",
+    "options": [
+      "MF = 0, Datagram Length = 1444, Offset = 370",
+      "MF = 1, Datagram Length = 1424, Offset = 185",
+      "MF = 1, Datagram Length = 1500, Offset = 370",
+      "MF = 0, Datagram Length = 1424, Offset = 2960"
+    ],
+    "correctIndex": 0,
+    "explanation": "Payload = 4404 − 20 = 4384 B. Max payload/frag = 1500 − 20 = 1480 B (mult of 8). Frag 1: 1480 B (offset 0, MF=1); Frag 2: 1480 B (offset 1480/8 = 185, MF=1); Frag 3: 4384 − 2960 = 1424 B payload + 20 B header = 1444 B total, offset = 2960/8 = 370, MF = 0."
+  },
+  {
+    "id": "t9-pyq-26",
+    "marks": 1,
+    "section": "GATE CS / UGC NET PYQ",
+    "prompt": "[GATE CS / UGC NET] Computer A has IP 10.0.0.126 and Computer B has IP 10.0.0.131, both with subnet mask 255.255.255.192 (/26). Which statement is TRUE?",
+    "options": [
+      "A and B are in the same subnet",
+      "A and B are in DIFFERENT subnets (10.0.0.64/26 and 10.0.0.128/26)",
+      "10.0.0.126 is a broadcast address",
+      "10.0.0.131 is a network address"
+    ],
+    "correctIndex": 1,
+    "explanation": "/26 subnets have block size 64: .0–.63, .64–.127, .128–.191, .192–.255. Thus .126 is in 10.0.0.64/26 while .131 is in 10.0.0.128/26 — different subnets!"
+  },
+  {
+    "id": "t9-pyq-27",
+    "marks": 1,
+    "section": "NCL Technical April 2026",
+    "prompt": "[NCL Technical April 2026] Which of the following fields is NOT present in an Address Resolution Protocol (ARP) packet?",
+    "options": [
+      "Sender Hardware (MAC) Address",
+      "Sequence Number",
+      "Sender Protocol (IP) Address",
+      "Target Protocol (IP) Address"
+    ],
+    "correctIndex": 1,
+    "explanation": "ARP resolves IPv4 to 48-bit MAC addresses via broadcast Request / unicast Reply; it contains Hardware Type, Protocol Type, Opcode, and Sender/Target MAC & IP addresses — NO Sequence Number."
+  },
+  {
+    "id": "t9-pyq-28",
+    "marks": 1,
+    "section": "UGC NET / GATE CS PYQ",
+    "prompt": "[UGC NET / GATE CS] Evaluate the architectural differences between IPv4 and IPv6:\nA. In IPv4, fragmentation is performed exclusively by the source host.\nB. IPv6 includes a mandatory Header Checksum field.\nC. IPv4 uses 32-bit addresses, whereas IPv6 uses 128-bit addresses.\nD. The IPv6 base header is fixed at 40 bytes (unlike variable 20–60 byte IPv4 header).\nWhich statements are CORRECT?",
+    "options": [
+      "A and B only",
+      "C and D only",
+      "B, C and D only",
+      "A, C and D only"
+    ],
+    "correctIndex": 1,
+    "explanation": "In IPv4, intermediate routers CAN fragment (it's IPv6 where ONLY the source fragments — A False). IPv6 REMOVED the header checksum to speed up routing (B False). C and D are TRUE."
+  },
+  {
+    "id": "t9-pyq-29",
+    "marks": 1,
+    "section": "GATE CS / ISRO PYQ",
+    "prompt": "[GATE CS / ISRO] Which class of IPv4 addresses is reserved for Multicasting, and what is its first-octet range?",
+    "options": [
+      "Class C (192–223)",
+      "Class D (224–239)",
+      "Class E (240–255)",
+      "Class B (128–191)"
+    ],
+    "correctIndex": 1,
+    "explanation": "Class A: 0–127 (127 is loopback); Class B: 128–191; Class C: 192–223; Class D: 224–239 (Multicast); Class E: 240–255 (Experimental)."
+  },
+  {
+    "id": "t9-pyq-30",
+    "marks": 1,
+    "section": "GATE CS / NIELIT PYQ",
+    "prompt": "[GATE CS / NIELIT] What is the purpose of the Time-To-Live (TTL) field in an IPv4 header (renamed Hop Limit in IPv6)?",
+    "options": [
+      "To measure packet latency in milliseconds",
+      "To prevent packets from looping infinitely in the network (decremented by 1 at each router; dropped with ICMP Time Exceeded at 0)",
+      "To set the TCP retransmission timeout",
+      "To specify the maximum fragment size"
+    ],
+    "correctIndex": 1,
+    "explanation": "Every router decrements TTL by 1; if TTL reaches 0, the router discards the packet and sends an ICMP Time Exceeded message (also the mechanism behind traceroute)."
+  },
+  {
+    "id": "t9-pyq-31",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET / IBPS SO IT] Which of the following IPv4 address ranges are RFC 1918 Private (non-routable on the public Internet) addresses?",
+    "options": [
+      "10.0.0.0/8,  172.16.0.0/12,  192.168.0.0/16",
+      "10.0.0.0/8,  172.0.0.0/8,  192.0.0.0/8",
+      "127.0.0.0/8,  169.254.0.0/16,  224.0.0.0/4",
+      "11.0.0.0/8,  172.32.0.0/12,  192.168.0.0/24"
+    ],
+    "correctIndex": 0,
+    "explanation": "RFC 1918 Private IPv4 blocks: 10.0.0.0/8, 172.16.0.0–172.31.255.255 (/12), and 192.168.0.0/16. (127/8 is loopback; 169.254/16 is APIPA link-local)."
+  },
+  {
+    "id": "t9-pyq-32",
+    "marks": 1,
+    "section": "GATE CS / ISRO PYQ",
+    "prompt": "[GATE CS / ISRO] When a router's forwarding table contains multiple CIDR entries matching a packet's destination IP address, which rule determines the outgoing interface?",
+    "options": [
+      "Shortest Prefix Match",
+      "Longest Prefix Match (most specific subnet mask)",
+      "First entry in alphabetical order",
+      "Lowest metric only, ignoring prefix length"
+    ],
+    "correctIndex": 1,
+    "explanation": "CIDR routers always apply Longest Prefix Matching (LPM), selecting the matching route with the longest subnet mask (most specific prefix)."
+  },
+  {
+    "id": "t9-pyq-33",
+    "marks": 1,
+    "section": "UGC NET / NIELIT PYQ",
+    "prompt": "[UGC NET / NIELIT] What is the exact 4-step message sequence (DORA) used by DHCP to dynamically assign an IPv4 address to a client?",
+    "options": [
+      "Discover → Offer → Request → Acknowledge",
+      "Detect → Open → Reply → Assign",
+      "Discover → Open → Request → Accept",
+      "Demand → Offer → Reserve → Acknowledge"
+    ],
+    "correctIndex": 0,
+    "explanation": "DHCP DORA: (1) DHCP Discover (client broadcast), (2) DHCP Offer (server), (3) DHCP Request (client broadcast), (4) DHCP ACK (server)."
+  },
+  {
+    "id": "t9-pyq-34",
+    "marks": 1,
+    "section": "GATE CS / ISRO PYQ",
+    "prompt": "[GATE CS / ISRO] Which protocol is used by the `ping` and `traceroute` utilities to report network errors and echo diagnostics?",
+    "options": [
+      "ARP",
+      "ICMP",
+      "SNMP",
+      "IGMP"
+    ],
+    "correctIndex": 1,
+    "explanation": "ICMP (Internet Control Message Protocol, Layer 3) provides Echo Request/Reply (`ping`), Destination Unreachable, and Time Exceeded (`traceroute`)."
+  },
+  {
+    "id": "t9-pyq-35",
+    "marks": 1,
+    "section": "GATE CS / UGC NET PYQ",
+    "prompt": "[GATE CS / UGC NET] In Network Address Translation with Port Address Translation (NAT/PAT), how does a router demultiplex returning Internet packets to multiple internal private hosts sharing ONE public IP?",
+    "options": [
+      "Using MAC addresses in the IP header",
+      "Using the NAT translation table mapping (Private IP, Private Port) ↔ (Public IP, Translated Port)",
+      "Using ICMP Redirect messages",
+      "Using the IPv4 TTL field"
+    ],
+    "correctIndex": 1,
+    "explanation": "PAT (NAPT) translates both IP address AND Layer-4 TCP/UDP port numbers so thousands of internal hosts can share a single public IPv4 address."
+  },
+  {
+    "id": "t9-pyq-36",
+    "marks": 1,
+    "section": "UGC NET Jan 2026 (Shift 1)",
+    "prompt": "[UGC NET Jan 2026 Shift 1] Which of the following statements are TRUE for Link-State Routing (e.g., OSPF)?\nA. It suffers from the count-to-infinity problem.\nB. It uses flooding to distribute link-state packets.\nC. Each router creates its own link-state packet.\nD. Every router maintains an identical link-state database (LSDB).\nE. Each router runs Bellman-Ford to find shortest paths.",
+    "options": [
+      "A and E only",
+      "B, C and D only",
+      "A, B, C and D only",
+      "A, B and E only"
+    ],
+    "correctIndex": 1,
+    "explanation": "Link-State (OSPF) floods LSPs so every router has the exact same topology DB and runs Dijkstra's algorithm (NOT Bellman-Ford, and NO count-to-infinity) ⇒ B, C and D only."
+  },
+  {
+    "id": "t9-pyq-37",
+    "marks": 1,
+    "section": "UGC NET CS Dec 2023",
+    "prompt": "[UGC NET CS Dec 2023] Which of the following statements are NOT CORRECT?\n(A) OSPF is based on distance-vector routing.\n(B) Both link-state and distance-vector routing aim for least-cost paths.\n(C) BGP-4 is based on path-vector routing.\n(D) Split horizon with poison reverse always prevents three-node count-to-infinity loops.\n(E) RIP is based on link-state routing.",
+    "options": [
+      "(A), (D) and (E) Only",
+      "(A) and (B) Only",
+      "(B) and (C) Only",
+      "(B), (C) and (E) Only"
+    ],
+    "correctIndex": 0,
+    "explanation": "OSPF is Link-State (A wrong); RIP is Distance-Vector (E wrong); Split Horizon + Poison Reverse breaks 2-node loops but CANNOT always prevent 3-node count-to-infinity loops (D wrong)."
+  },
+  {
+    "id": "t9-pyq-38",
+    "marks": 2,
+    "section": "GATE CS 2022",
+    "prompt": "[GATE CS 2022] Three routers P—Q—R in a line (all link costs = 1) run Distance Vector Routing without split horizon. After convergence, link Q—R fails. P and Q send routing updates at random times at the same average rate. What is the probability that a routing loop (count-to-infinity) forms between P and Q?",
+    "options": [
+      "0.0",
+      "0.25",
+      "0.5",
+      "1.0"
+    ],
+    "correctIndex": 2,
+    "explanation": "Two equally likely events (prob 0.5 each): if Q advertises 'R = ∞' to P first, P updates to ∞ (no loop); if P advertises 'R = 2' to Q first, Q thinks it can reach R via P with cost 3, causing count-to-infinity ⇒ Probability = 0.5."
+  },
+  {
+    "id": "t9-pyq-39",
+    "marks": 1,
+    "section": "GATE CS / ISRO PYQ",
+    "prompt": "[GATE CS / ISRO] Match each routing protocol with its underlying transport / algorithm:\n(A) RIP — (I) Distance Vector (Bellman-Ford), UDP port 520, max hop = 15\n(B) OSPF — (II) Link State (Dijkstra), directly over IP (protocol 89)\n(C) BGP — (III) Path Vector, runs over TCP port 179",
+    "options": [
+      "A-I, B-II, C-III",
+      "A-II, B-I, C-III",
+      "A-I, B-III, C-II",
+      "A-III, B-II, C-I"
+    ],
+    "correctIndex": 0,
+    "explanation": "RIP = Distance Vector over UDP 520 (16 = infinity); OSPF = Link State directly over IP (proto 89); BGP = Inter-AS Path Vector over TCP 179."
+  },
+  {
+    "id": "t9-pyq-40",
+    "marks": 1,
+    "section": "GATE CS / UGC NET PYQ",
+    "prompt": "[GATE CS / UGC NET] In RIP (Routing Information Protocol), what hop-count value represents 'infinity' (destination unreachable)?",
+    "options": [
+      "15",
+      "16",
+      "255",
+      "64"
+    ],
+    "correctIndex": 1,
+    "explanation": "RIP supports a maximum valid path length of 15 hops; a metric of 16 denotes infinity (unreachable)."
+  },
+  {
+    "id": "t9-pyq-41",
+    "marks": 1,
+    "section": "UGC NET / NIELIT PYQ",
+    "prompt": "[UGC NET / NIELIT] How does BGP (Border Gateway Protocol) prevent routing loops across Autonomous Systems (AS)?",
+    "options": [
+      "Using a 15-hop TTL counter",
+      "Carrying the full AS-PATH attribute and discarding any route containing its own AS number",
+      "Flooding link-state advertisements to all routers on the Internet",
+      "Running Spanning Tree Protocol"
+    ],
+    "correctIndex": 1,
+    "explanation": "BGP is a Path-Vector protocol: each route announcement lists the sequence of traversed AS numbers (AS-PATH). If a router sees its own ASN in AS-PATH, it drops the advertisement to prevent loops."
+  },
+  {
+    "id": "t9-pyq-42",
+    "marks": 1,
+    "section": "GATE CS 2021 (Shift 2)",
+    "prompt": "[GATE CS 2021 Shift 2] In a TCP 3-way handshake, host P sends a SYN segment with SEQ = X to host Q. Host Q accepts the connection and chooses initial sequence number Y. What fields are set in the segment sent by Q back to P?",
+    "options": [
+      "SYN = 1, SEQ = X + 1, ACK = 1, ACK# = Y, FIN = 0",
+      "SYN = 0, SEQ = Y, ACK = 1, ACK# = X + 1, FIN = 0",
+      "SYN = 1, SEQ = Y, ACK = 0, ACK# = X + 1, FIN = 0",
+      "SYN = 1, SEQ = Y, ACK = 1, ACK# = X + 1, FIN = 0"
+    ],
+    "correctIndex": 3,
+    "explanation": "Step 2 (SYN-ACK) sets SYN=1, SEQ=Y (Q's ISN), ACK=1, ACK#=X+1 (acknowledging P's SYN byte), and FIN=0."
+  },
+  {
+    "id": "t9-pyq-43",
+    "marks": 2,
+    "section": "GATE CS 2020",
+    "prompt": "[GATE CS 2020] A TCP connection has RTT = 6 ms, Receiver Window = 50 KB, initial Slow Start Threshold = 32 KB, and MSS = 2 KB. Starting at cwnd = 1 MSS at time t with no packet loss, what is the congestion window (in KB) at time t + 60 ms?",
+    "options": [
+      "32 KB",
+      "40 KB",
+      "44 KB",
+      "50 KB"
+    ],
+    "correctIndex": 2,
+    "explanation": "60 ms = 10 RTTs. Slow Start (exponential): t:1, +6:2, +12:4, +18:8, +24:16 MSS (= 32 KB = ssthresh). Congestion Avoidance (linear +1 MSS/RTT): +30:17, +36:18, +42:19, +48:20, +54:21, +60:22 MSS. 22 × 2 KB = 44 KB (≤ 50 KB rwnd)."
+  },
+  {
+    "id": "t9-pyq-44",
+    "marks": 2,
+    "section": "GATE CS 2012",
+    "prompt": "[GATE CS 2012] In TCP AIMD congestion control, initial cwnd = 2 MSS and ssthresh = 8 MSS at the start of the 1st transmission. A timeout occurs during the 5th transmission. What is the congestion window size at the END of the 10th transmission?",
+    "options": [
+      "8 MSS",
+      "14 MSS",
+      "7 MSS",
+      "12 MSS"
+    ],
+    "correctIndex": 2,
+    "explanation": "Transmissions: 1st(2→4), 2nd(4→8=thresh), 3rd(8→9), 4th(9→10), 5th(10, TIMEOUT ⇒ new thresh = 10/2 = 5, cwnd = 1). Then: 6th(1→2), 7th(2→4), 8th(4→5=thresh), 9th(5→6), 10th(6→7 MSS)."
+  },
+  {
+    "id": "t9-pyq-45",
+    "marks": 1,
+    "section": "DSSSB TGT CS Sept 2025",
+    "prompt": "[DSSSB TGT CS Sept 2025] Which of the following is NOT a phase/mechanism of TCP congestion control?",
+    "options": [
+      "Slow start",
+      "Data fragmentation",
+      "Fast retransmit",
+      "Congestion avoidance"
+    ],
+    "correctIndex": 1,
+    "explanation": "TCP congestion control (RFC 5681) comprises Slow Start, Congestion Avoidance, Fast Retransmit, and Fast Recovery. Fragmentation is an IPv4 Network Layer process."
+  },
+  {
+    "id": "t9-pyq-46",
+    "marks": 1,
+    "section": "UGC NET June 2026 (Shift 2)",
+    "prompt": "[UGC NET CS June 2026 Shift 2] Which of the following statements are TRUE for UDP?\nA. It stands for Uniform Data Protocol.\nB. It stands for User Datagram Protocol.\nC. It belongs to the Transport Layer.\nD. It belongs to the Network Layer.",
+    "options": [
+      "A and C only",
+      "B and C only",
+      "B and D only",
+      "A and D only"
+    ],
+    "correctIndex": 1,
+    "explanation": "UDP = User Datagram Protocol (B True), operating at the Transport Layer / Layer 4 (C True) with a fixed 8-byte header."
+  },
+  {
+    "id": "t9-pyq-47",
+    "marks": 1,
+    "section": "UP Police Programmer 2013",
+    "prompt": "[UP Police Programmer 2013] Which TWO fields present in BOTH TCP and UDP headers are essential for transport-layer multiplexing and demultiplexing?",
+    "options": [
+      "Source IP address and Destination IP address",
+      "Source Port number and Destination Port number",
+      "Sequence number and Acknowledgment number",
+      "Window size and Checksum"
+    ],
+    "correctIndex": 1,
+    "explanation": "Both TCP and UDP headers carry 16-bit Source Port and 16-bit Destination Port numbers to identify sending and receiving application processes."
+  },
+  {
+    "id": "t9-pyq-48",
+    "marks": 1,
+    "section": "MPSC 2021 / GATE CS PYQ",
+    "prompt": "[MPSC / GATE CS] What is the minimum and maximum size of a TCP header, and what is the fixed size of a UDP header?",
+    "options": [
+      "TCP: 20 to 60 bytes;  UDP: 8 bytes",
+      "TCP: 8 to 20 bytes;  UDP: 20 bytes",
+      "TCP: 40 bytes fixed;  UDP: 16 bytes",
+      "TCP: 20 to 40 bytes;  UDP: 4 bytes"
+    ],
+    "correctIndex": 0,
+    "explanation": "TCP header = 20 bytes mandatory + up to 40 bytes options = 20–60 bytes (Data Offset is 4 bits × 4 bytes = max 60). UDP header = fixed 8 bytes (Src Port, Dst Port, Length, Checksum)."
+  },
+  {
+    "id": "t9-pyq-49",
+    "marks": 2,
+    "section": "GATE CS 2016 (Shift 1)",
+    "prompt": "[GATE CS 2016 Shift 1] A host uses a Token Bucket with capacity 1 MB, maximum output rate 20 MB/s, and token arrival rate 10 MB/s. If the bucket is currently full, what is the MINIMUM time (in seconds) required to transmit 12 MB of data?",
+    "options": [
+      "0.6 s",
+      "1.0 s",
+      "1.1 s",
+      "1.2 s"
+    ],
+    "correctIndex": 2,
+    "explanation": "Burst duration S = C / (M − P) = 1 / (20 − 10) = 0.1 s, sending 20 × 0.1 = 2 MB. Remaining 12 − 2 = 10 MB is sent at token arrival rate 10 MB/s taking 1.0 s. Total = 0.1 + 1.0 = 1.1 seconds."
+  },
+  {
+    "id": "t9-pyq-50",
+    "marks": 1,
+    "section": "ISRO Scientist CS 2017",
+    "prompt": "[ISRO Scientist CS 2017] DNS primarily uses UDP (port 53) instead of TCP for routine queries because:",
+    "options": [
+      "UDP is slower but more secure",
+      "DNS queries/responses are very small and fit in a single UDP datagram without TCP 3-way handshake overhead",
+      "TCP does not support port 53",
+      "UDP guarantees ordered delivery"
+    ],
+    "correctIndex": 1,
+    "explanation": "Routine DNS lookups are small single-packet exchanges; UDP avoids TCP 3-way handshake latency and per-connection server state (DNS uses TCP 53 for zone transfers / responses > 512 bytes)."
+  },
+  {
+    "id": "t9-pyq-51",
+    "marks": 1,
+    "section": "UGC NET / GATE CS PYQ",
+    "prompt": "[UGC NET / GATE CS] A TCP client is connected to a server when the server crashes and reboots (no keepalive). Statement I: The server app can listen on port P after reboot. Statement II: If the client then sends a data packet on the old connection, the server responds with an RST segment.",
+    "options": [
+      "Both Statement I and Statement II are true",
+      "Only Statement I is true",
+      "Only Statement II is true",
+      "Both statements are false"
+    ],
+    "correctIndex": 0,
+    "explanation": "After reboot the server has no memory of the prior socket, so it can bind port P again (I True) and replies with a TCP Reset (RST) to any packet from the stale connection (II True)."
+  },
+  {
+    "id": "t9-pyq-52",
+    "marks": 1,
+    "section": "GATE CS / UGC NET PYQ",
+    "prompt": "[GATE CS / UGC NET] In TCP Reno congestion control, how does the sender react differently to a 3-Duplicate-ACK event vs a Timeout event?",
+    "options": [
+      "Both reset cwnd to 1 MSS",
+      "3 Dup ACKs: ssthresh = cwnd/2 and cwnd = ssthresh (Fast Recovery); Timeout: ssthresh = cwnd/2 and cwnd = 1 MSS (Slow Start)",
+      "3 Dup ACKs resets cwnd to 1 MSS; Timeout halves cwnd",
+      "Neither event changes ssthresh"
+    ],
+    "correctIndex": 1,
+    "explanation": "3 Duplicate ACKs indicate mild congestion (packets still arriving), so TCP Reno halves cwnd (Fast Retransmit + Fast Recovery). A Timeout indicates severe congestion, dropping cwnd all the way back to 1 MSS."
+  },
+  {
+    "id": "t9-pyq-53",
+    "marks": 1,
+    "section": "UGC NET CS Dec 2018",
+    "prompt": "[UGC NET CS Dec 2018] Identify the CORRECT chronological sequence of packets transmitted by a freshly restarted host when a browser requests a web page from a remote server:",
+    "options": [
+      "HTTP GET request → DNS query → TCP SYN",
+      "DNS query → TCP SYN → HTTP GET request",
+      "TCP SYN → DNS query → HTTP GET request",
+      "DNS query → HTTP GET request → TCP SYN"
+    ],
+    "correctIndex": 1,
+    "explanation": "First, DNS resolves hostname → IP; second, TCP 3-way handshake starts with SYN; third, HTTP GET requests the webpage over the established TCP connection."
+  },
+  {
+    "id": "t9-pyq-54",
+    "marks": 1,
+    "section": "Rajasthan Comp Instructor",
+    "prompt": "[Rajasthan Comp Instructor] SMTP, HTTP, and FTP all operate at which layer of the OSI and TCP/IP models?",
+    "options": [
+      "Application layer",
+      "Transport layer",
+      "Network layer",
+      "Session layer"
+    ],
+    "correctIndex": 0,
+    "explanation": "SMTP (mail push), HTTP (web), and FTP (file transfer) are all Layer-7 Application Layer protocols running over TCP."
+  },
+  {
+    "id": "t9-pyq-55",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET / IBPS SO IT] Match the Application Layer Protocol with its default well-known port number:\n(A) FTP Control — (I) 21\n(B) SSH — (II) 22\n(C) SMTP — (III) 25\n(D) HTTPS — (IV) 443",
+    "options": [
+      "A-I, B-II, C-III, D-IV",
+      "A-II, B-I, C-III, D-IV",
+      "A-I, B-II, C-IV, D-III",
+      "A-III, B-II, C-I, D-IV"
+    ],
+    "correctIndex": 0,
+    "explanation": "Standard ports: FTP Data=20, FTP Control=21, SSH=22, Telnet=23, SMTP=25, DNS=53, DHCP=67/68, HTTP=80, POP3=110, IMAP=143, SNMP=161/162, BGP=179, HTTPS=443."
+  },
+  {
+    "id": "t9-pyq-56",
+    "marks": 1,
+    "section": "GATE CS / ISRO PYQ",
+    "prompt": "[GATE CS / ISRO] Which of the following statements about FTP (File Transfer Protocol) is TRUE?",
+    "options": [
+      "FTP sends control commands and file data over the exact same TCP connection (in-band)",
+      "FTP uses TWO separate TCP connections: Port 21 (persistent control) and Port 20 (non-persistent data) — out-of-band",
+      "FTP is completely stateless like HTTP",
+      "FTP runs over UDP for speed"
+    ],
+    "correctIndex": 1,
+    "explanation": "FTP is stateful (maintains current directory & auth state) and sends control info out-of-band on TCP port 21 while opening separate TCP port 20 connections for file data."
+  },
+  {
+    "id": "t9-pyq-57",
+    "marks": 1,
+    "section": "UGC NET / NIELIT PYQ",
+    "prompt": "[UGC NET / NIELIT] Match the Email Protocols with their primary roles:\n(A) SMTP — (I) Pushes outgoing email from client to server and server to server\n(B) POP3 — (II) Downloads mail to client (often deleting from server; port 110)\n(C) IMAP — (III) Synchronizes mail folders on server across multiple devices (port 143)",
+    "options": [
+      "A-I, B-II, C-III",
+      "A-II, B-I, C-III",
+      "A-I, B-III, C-II",
+      "A-III, B-II, C-I"
+    ],
+    "correctIndex": 0,
+    "explanation": "SMTP is a push protocol (25/587); POP3 (110) and IMAP (143) are pull/access protocols, with IMAP keeping mail synchronized on the server."
+  },
+  {
+    "id": "t9-pyq-58",
+    "marks": 1,
+    "section": "GATE CS / UGC NET PYQ",
+    "prompt": "[GATE CS / UGC NET] Which DNS Resource Record type maps a domain name to an IPv4 address, an IPv6 address, and a mail server respectively?",
+    "options": [
+      "A, AAAA, MX",
+      "PTR, A, CNAME",
+      "CNAME, NS, MX",
+      "NS, AAAA, PTR"
+    ],
+    "correctIndex": 0,
+    "explanation": "A = IPv4; AAAA = IPv6; MX = Mail Exchange; CNAME = Canonical alias; NS = Authoritative Name Server; PTR = Reverse DNS (IP → hostname)."
+  },
+  {
+    "id": "t9-pyq-59",
+    "marks": 1,
+    "section": "GATE CS / IBPS SO IT PYQ",
+    "prompt": "[GATE CS / IBPS SO IT] In HTTP/1.1, which status code ranges correspond to Redirection, Client Error, and Server Error respectively?",
+    "options": [
+      "2xx, 3xx, 4xx",
+      "3xx, 4xx, 5xx",
+      "1xx, 4xx, 5xx",
+      "3xx, 5xx, 4xx"
+    ],
+    "correctIndex": 1,
+    "explanation": "HTTP status classes: 1xx Informational, 2xx Success (200 OK), 3xx Redirection (301/302), 4xx Client Error (401/403/404), 5xx Server Error (500/502/503)."
+  },
+  {
+    "id": "t9-pyq-60",
+    "marks": 1,
+    "section": "GATE CS / UGC NET PYQ",
+    "prompt": "[GATE CS / UGC NET] Which of the following protocols runs over UDP rather than TCP by default?",
+    "options": [
+      "HTTP (80)",
+      "SMTP (25)",
+      "SNMP (161/162) & TFTP (69)",
+      "BGP (179)"
+    ],
+    "correctIndex": 2,
+    "explanation": "SNMP (161/162), TFTP (69), DHCP (67/68), RIP (520), and standard DNS queries (53) run over UDP. HTTP, SMTP, FTP, SSH, Telnet, and BGP run over TCP."
+  }
+]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

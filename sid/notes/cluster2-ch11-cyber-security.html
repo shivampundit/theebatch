@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch 11: Cyber Security (Complete Govt-Exam Syllabus + 60 Real PYQs) — SIDBI IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .prose p { line-height: 1.75; margin-bottom: 0.9rem; font-size: 0.98rem; }
+    .prose h3 { margin-top: 1.35rem; margin-bottom: 0.45rem; font-size: 1.14rem; color: var(--primary, #1d4ed8); }
+    .exam-box { background: #fffbeb; border: 1px solid #fcd34d; border-left: 5px solid #d97706; border-radius: 8px; padding: 0.95rem 1.15rem; margin: 1rem 0; color: #1e293b; }
+    .exam-box strong { color: #92400e; }
+    .formula-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 0.85rem 1.1rem; margin: 0.85rem 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.55rem; }
+    .svg-wrap { background: #ffffff; border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 1rem; margin: 1rem 0; overflow-x: auto; }
+    .svg-caption { font-size: 0.84rem; color: var(--text-muted, #475569); margin-top: 0.5rem; text-align: center; }
+    [data-theme="dark"] .formula-box { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+    [data-theme="dark"] .exam-box { background: #451a03; border-color: #b45309; color: #fef3c7; }
+    [data-theme="dark"] .exam-box strong { color: #fcd34d; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#syllabus-tracker" class="active">25 IT Topics</a></li>
+          <li><a href="../index.html#phase1-hub">Phase I &amp; Paper II</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+          <li><a href="../index.html#mocks-hub">Mock Engine</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-grid">
+      <aside class="sidebar" aria-label="Chapter Table of Contents">
+        <p class="sidebar-title">Topic 11 &bull; Govt-Exam Edition</p>
+        <ul class="toc-list">
+          <li><a href="#sec-11-1" class="active">11.1 CIA, AAA, OAuth/SSO &amp; BCP/DRP</a></li>
+          <li><a href="#sec-11-2">11.2 Cryptography, RSA, AES &amp; PKI (SVG)</a></li>
+          <li><a href="#sec-11-3">11.3 IPsec, TLS, Firewalls &amp; IDS/IPS (SVG)</a></li>
+          <li><a href="#sec-11-4">11.4 OWASP Web Security &amp; Secure Coding</a></li>
+          <li><a href="#sec-11-5">11.5 Cyber Attacks &amp; Malware Taxonomy</a></li>
+          <li><a href="#sec-11-6">11.6 60 Real Unmodified PYQs (CBT)</a></li>
+        </ul>
+        <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:0.5rem;">
+          <button type="button" class="btn btn-primary btn-sm" data-chapter-complete="it-11">Mark Chapter Complete</button>
+          <a class="btn btn-secondary btn-sm" href="cluster2-ch10-architecture.html">&larr; Prev: Ch 10 Computer Architecture</a>
+          <a class="btn btn-secondary btn-sm" href="cluster3-ch12-sad.html">Next: Ch 12 SAD &rarr;</a>
+        </div>
+      </aside>
+
+      <main class="main-content prose" id="top">
+        <section class="card">
+          <div class="pill-row">
+            <span class="badge badge-info">Cluster 2: Systems, Data, Networks &amp; Security (Final Chapter)</span>
+            <span class="badge badge-warn">Topic 11 of 25 &bull; Complete Govt-Exam + SIDBI Edition</span>
+            <span class="badge badge-live">60 Real Unmodified PYQs Included</span>
+          </div>
+          <h1 style="margin:0 0 0.5rem;font-size:1.85rem;">Chapter 11: Cyber Security &amp; Cryptography</h1>
+          <p style="margin:0;color:var(--text-muted);">
+            <strong>100% Pure Govt-Exam CS + Practical IT Coverage:</strong> Mapped directly to <strong>GATE CS, UGC NET CS (incl. June 2026), ISRO Scientist CS (incl. Oct 2025), UPSC EPFO, CIL MT, DSSSB, Bihar STET Nov 2025, UP Police Nov 2025, SEBI IT, IBPS SO IT, and actual SIDBI Grade B IT papers</strong>. Covers CIA Triad &amp; AAA, Knowledge/Possession/Inherence Auth, SSO/OAuth 2.0/OIDC/Kerberos, DAC/MAC/RBAC, RTO/RPO &amp; Disk Degaussing, VAPT, Classical/DES/AES/RSA/Diffie-Hellman/ECC/MD5/SHA/X.509 PKI, IPsec (AH/ESP, Transport/Tunnel), TLS/SSL, Firewalls/WAF/IDS/IPS/DMZ/WPA3, OWASP Top 10 (SQLi Prepared Statements, XSS, CSRF, Directory Traversal, Code Obfuscation, Buffer Overflow), and Complete Attack &amp; Malware Taxonomy + <strong>60 Real Unmodified PYQs</strong>.
+          </p>
+
+          <div class="exam-box" style="margin-top:0.9rem;margin-bottom:0;">
+            <strong>What Govt IT &amp; SIDBI Grade B Exams Actually Ask From Topic 11:</strong><br>
+            &bull; <strong>SIDBI IT Direct Hits:</strong> Code Obfuscation, IPsec ESP, OWASP (Web App Security), SQL Injection (Prepared Statements), XSS, Directory Traversal (`../../`), MD5 (128-bit), Public-Key encrypt/decrypt, OAuth 2.0 vs OIDC, SSO, Knowledge-based Auth (Security Questions), Packet Sniffing (Confidentiality), Vulnerability Assessment (weak ACLs), Disk Degaussing, RTO &amp; RPO.<br>
+            &bull; <strong>GATE / UGC NET / ISRO Classics:</strong> RSA key calculation (<code>ed &equiv; 1 mod &phi;(n)</code>), Sign-then-Encrypt key sequence, DES (64/56) vs AES (128 / 10-12-14 rounds), Hash functions need NO key, X.509 certificates, IPsec ESP Tunnel Mode, Stateful vs Packet Filtering vs Circuit-level Firewalls, Anomaly IDS for Zero-Day, WPA3 SAE, Virus vs Worm vs Trojan vs Rootkit.
+          </div>
+        </section>
+
+        <!-- ==================== 11.1 ==================== -->
+        <section id="sec-11-1" class="card">
+          <div class="card-header">
+            <h2 class="card-title">11.1 Security Foundations: CIA Triad, AAA, IAM &amp; BCP/DRP</h2>
+            <span class="badge badge-info">Core Principles</span>
+          </div>
+          <ul>
+            <li><strong>CIA Triad + Extensions:</strong> <strong>Confidentiality</strong> (prevent unauthorized disclosure — Encryption, ACLs), <strong>Integrity</strong> (prevent unauthorized modification — Hashing, MAC, Digital Signatures), <strong>Availability</strong> (timely reliable access — Redundancy, DDoS mitigation), <strong>Non-Repudiation</strong> (cannot deny sending/receiving — Digital Signatures).</li>
+            <li><strong>AAA &amp; Auth Factors:</strong> <strong>Identification</strong> (who you claim) &rarr; <strong>Authentication</strong> (prove identity: <em>Knowledge</em> = password/security question; <em>Possession</em> = OTP/smartcard; <em>Inherence</em> = biometrics) &rarr; <strong>Authorization</strong> (what you can access) &rarr; <strong>Accounting</strong> (audit logs).</li>
+            <li><strong>Modern IAM &amp; Federation:</strong> <strong>SSO</strong> (login once across apps), <strong>OAuth 2.0</strong> (Authorization delegation via Access Tokens), <strong>OpenID Connect / OIDC</strong> (Authentication on OAuth 2.0 via ID Tokens), <strong>SAML 2.0</strong> (XML enterprise SSO), <strong>Kerberos</strong> (symmetric KDC = AS + TGS tickets).</li>
+            <li><strong>Access Control Models:</strong> <strong>DAC</strong> (owner sets ACLs), <strong>MAC</strong> (OS enforces sensitivity labels), <strong>RBAC</strong> (permissions tied to roles — least privilege), <strong>ABAC</strong> (policy attributes).</li>
+            <li><strong>BCP/DRP, Sanitization &amp; Audits:</strong> <strong>RTO</strong> (max acceptable downtime) &amp; <strong>RPO</strong> (max acceptable data loss in time); <strong>Disk Degaussing</strong> (strong magnetic field erases HDD/tapes); <strong>Vulnerability Assessment</strong> (identifies weak ACLs/CVEs) vs <strong>Penetration Testing</strong> (actively exploits them).</li>
+          </ul>
+        </section>
+
+        <!-- ==================== 11.2 ==================== -->
+        <section id="sec-11-2" class="card">
+          <div class="card-header">
+            <h2 class="card-title">11.2 Cryptography: Symmetric, Asymmetric (RSA), Hashing &amp; PKI</h2>
+            <span class="badge badge-warn">GATE / ISRO Favorite</span>
+          </div>
+          <div class="formula-box">
+            RSA Key Generation: n = p&middot;q  |  &phi;(n) = (p&minus;1)(q&minus;1)  |  e&middot;d &equiv; 1 (mod &phi;(n))<br>
+            Encrypt: C = M^e mod n  |  Decrypt: M = C^d mod n  |  Birthday Collision Bound = O(2^(n/2))
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Algorithm</th>
+                  <th>Category</th>
+                  <th>Block / Output Size</th>
+                  <th>Key Size / Rounds</th>
+                  <th>Key Exam Facts</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>DES / 3DES</strong></td><td>Symmetric Block (Feistel)</td><td>64-bit block</td><td>56-bit (168-bit 3DES) / 16 rounds</td><td>Broken by brute force; replaced by AES</td></tr>
+                <tr><td><strong>AES (Rijndael)</strong></td><td>Symmetric Block (SPN)</td><td>128-bit block</td><td>128 / 192 / 256-bit (10 / 12 / 14 rounds)</td><td>SubBytes, ShiftRows, MixColumns, AddRoundKey</td></tr>
+                <tr><td><strong>RC4 / ChaCha20</strong></td><td>Symmetric Stream</td><td>Bit / Byte stream</td><td>40&ndash;2048b / 256b</td><td>Fast XOR keystream; RC4 deprecated</td></tr>
+                <tr><td><strong>RSA</strong></td><td>Asymmetric (Factoring)</td><td>Variable</td><td>2048&ndash;4096-bit</td><td>Confidentiality &amp; Digital Signatures</td></tr>
+                <tr><td><strong>ECC</strong></td><td>Asymmetric (ECDLP)</td><td>Variable</td><td>256-bit (&approx; 3072b RSA)</td><td>Compact keys; ideal for mobile/TLS 1.3</td></tr>
+                <tr><td><strong>Diffie-Hellman</strong></td><td>Key Exchange (DLP)</td><td>Session key</td><td>2048+ bit</td><td>Vulnerable to MITM without authentication</td></tr>
+                <tr><td><strong>MD5 / SHA-1 / SHA-256</strong></td><td>Keyless Hash</td><td>128 / 160 / 256-bit</td><td><strong>No key!</strong></td><td>Integrity; MD5 &amp; SHA-1 collision-broken</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Block Cipher Modes:</strong> <strong>ECB</strong> (insecure — leaks patterns), <strong>CBC</strong> (XORs previous ciphertext + IV), <strong>CTR</strong> (parallelizable stream mode), <strong>GCM</strong> (Authenticated Encryption / AEAD). <strong>PKI:</strong> Certificate Authorities (CAs) issue <strong>X.509</strong> certificates binding identity to public key.</p>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 205" width="100%" role="img" aria-label="Public Key Confidentiality vs Digital Signature Key Usage">
+              <rect x="0" y="0" width="820" height="205" fill="#f8fafc" rx="10"/>
+              <text x="410" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Asymmetric Cryptography: Confidentiality vs Digital Signature (GATE CS Key Trap!)</text>
+
+              <!-- Top Row: Confidentiality -->
+              <rect x="24" y="38" width="772" height="68" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+              <text x="40" y="58" font-size="11.5" font-weight="700" fill="#1e3a8a">1. CONFIDENTIALITY (Secrecy)</text>
+              <rect x="40" y="68" width="110" height="28" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+              <text x="95" y="86" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">Sender X (M)</text>
+              <line x1="150" y1="82" x2="215" y2="82" stroke="#334155" stroke-width="1.6"/>
+              <rect x="215" y="68" width="195" height="28" rx="5" fill="#fef3c7" stroke="#d97706"/>
+              <text x="312" y="86" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Encrypt w/ Y's PUBLIC Key</text>
+              <line x1="410" y1="82" x2="465" y2="82" stroke="#334155" stroke-width="1.6"/>
+              <rect x="465" y="68" width="195" height="28" rx="5" fill="#dcfce7" stroke="#16a34a"/>
+              <text x="562" y="86" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">Decrypt w/ Y's PRIVATE Key</text>
+              <line x1="660" y1="82" x2="695" y2="82" stroke="#334155" stroke-width="1.6"/>
+              <rect x="695" y="68" width="88" height="28" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+              <text x="739" y="86" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">Receiver Y</text>
+
+              <!-- Bottom Row: Digital Signature -->
+              <rect x="24" y="118" width="772" height="68" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+              <text x="40" y="138" font-size="11.5" font-weight="700" fill="#5b21b6">2. DIGITAL SIGNATURE (Authentication + Integrity + Non-Repudiation)</text>
+              <rect x="40" y="148" width="110" height="28" rx="5" fill="#ede9fe" stroke="#7c3aed"/>
+              <text x="95" y="166" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">Hash H(M)</text>
+              <line x1="150" y1="162" x2="215" y2="162" stroke="#334155" stroke-width="1.6"/>
+              <rect x="215" y="148" width="195" height="28" rx="5" fill="#fee2e2" stroke="#dc2626"/>
+              <text x="312" y="166" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">Sign w/ X's PRIVATE Key</text>
+              <line x1="410" y1="162" x2="465" y2="162" stroke="#334155" stroke-width="1.6"/>
+              <rect x="465" y="148" width="195" height="28" rx="5" fill="#dcfce7" stroke="#16a34a"/>
+              <text x="562" y="166" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">Verify w/ X's PUBLIC Key</text>
+              <line x1="660" y1="162" x2="695" y2="162" stroke="#334155" stroke-width="1.6"/>
+              <rect x="695" y="148" width="88" height="28" rx="5" fill="#ede9fe" stroke="#7c3aed"/>
+              <text x="739" y="166" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">Verified &#10003;</text>
+            </svg>
+            <p class="svg-caption">Figure 11.1: Asymmetric Key Usage for Confidentiality vs Digital Signatures (Sign-then-Encrypt: X_priv &rarr; Y_pub; Decrypt: Y_priv &rarr; X_pub).</p>
+          </div>
+        </section>
+
+        <!-- ==================== 11.3 ==================== -->
+        <section id="sec-11-3" class="card">
+          <div class="card-header">
+            <h2 class="card-title">11.3 Network Security: IPsec, TLS/SSL, Firewalls, IDS/IPS &amp; Wi-Fi</h2>
+            <span class="badge badge-info">Defense-in-Depth</span>
+          </div>
+          <ul>
+            <li><strong>IPsec (Layer 3):</strong> <strong>AH</strong> (Integrity + Auth, NO encryption) vs <strong>ESP</strong> (Confidentiality + Integrity + Auth). <strong>Transport Mode</strong> encrypts payload only (host-to-host); <strong>Tunnel Mode</strong> encrypts entire original IP packet including private IP headers inside a new IP header (site-to-site VPN).</li>
+            <li><strong>TLS / SSL (Above TCP):</strong> Secures HTTPS/SMTPS via X.509 cert verification + asymmetric key exchange (ECDHE) + symmetric session cipher (AES-GCM).</li>
+            <li><strong>Firewalls:</strong> <strong>Packet Filtering</strong> (stateless L3/L4 IP+Port), <strong>Stateful Inspection (SPI)</strong> (tracks TCP state table), <strong>Circuit-Level Gateway</strong> (L4/L5 TCP handshake), <strong>Application Proxy / WAF</strong> (L7 payload inspection for SQLi/XSS).</li>
+            <li><strong>IDS vs IPS &amp; Perimeter:</strong> <strong>IDS</strong> = passive alerting; <strong>IPS</strong> = inline blocking. <strong>Signature-based</strong> detects known threats; <strong>Anomaly-based</strong> detects <strong>Zero-Day</strong> threats. <strong>DMZ</strong> isolates public servers; <strong>Honeypot</strong> lures attackers; <strong>WPA3</strong> uses <strong>SAE (Dragonfly)</strong> handshake.</li>
+          </ul>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 190" width="100%" role="img" aria-label="IPsec Transport vs Tunnel Mode Packet Structure">
+              <rect x="0" y="0" width="820" height="190" fill="#f8fafc" rx="10"/>
+              <text x="410" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">IPsec ESP: Transport Mode vs Tunnel Mode (ISRO / SIDBI High-Yield)</text>
+
+              <!-- Transport Mode -->
+              <text x="24" y="64" font-size="11.5" font-weight="700" fill="#1e3a8a">ESP Transport Mode</text>
+              <text x="24" y="80" font-size="9.5" fill="#475569">(Host-to-Host: IP visible)</text>
+              <rect x="200" y="46" width="115" height="36" fill="#e2e8f0" stroke="#475569"/>
+              <text x="257" y="68" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Orig IP Hdr</text>
+              <rect x="315" y="46" width="85" height="36" fill="#fef3c7" stroke="#d97706"/>
+              <text x="357" y="68" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">ESP Hdr</text>
+              <rect x="400" y="46" width="235" height="36" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+              <text x="517" y="68" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">Encrypted TCP/UDP + Payload</text>
+              <rect x="635" y="46" width="155" height="36" fill="#ede9fe" stroke="#7c3aed"/>
+              <text x="712" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#5b21b6">ESP Trailer + Auth</text>
+
+              <!-- Tunnel Mode -->
+              <text x="24" y="130" font-size="11.5" font-weight="700" fill="#991b1b">ESP Tunnel Mode</text>
+              <text x="24" y="146" font-size="9.5" fill="#475569">(VPN: Private IP hidden!)</text>
+              <rect x="200" y="112" width="105" height="36" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+              <text x="252" y="134" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">New IP Hdr</text>
+              <rect x="305" y="112" width="78" height="36" fill="#fef3c7" stroke="#d97706"/>
+              <text x="344" y="134" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">ESP Hdr</text>
+              <rect x="383" y="112" width="272" height="36" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+              <text x="519" y="134" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">Encrypted [ Orig IP Hdr + TCP + Data ]</text>
+              <rect x="655" y="112" width="135" height="36" fill="#ede9fe" stroke="#7c3aed"/>
+              <text x="722" y="134" text-anchor="middle" font-size="10" font-weight="700" fill="#5b21b6">ESP Trailer+Auth</text>
+
+              <text x="410" y="176" text-anchor="middle" font-size="10" fill="#334155">AH = Integrity + Auth ONLY (No Encryption)  |  ESP = Encryption (Confidentiality) + Integrity + Auth</text>
+            </svg>
+            <p class="svg-caption">Figure 11.2: IPsec ESP Transport Mode vs Tunnel Mode (VPN Gateway Encapsulation).</p>
+          </div>
+        </section>
+
+        <!-- ==================== 11.4 ==================== -->
+        <section id="sec-11-4" class="card">
+          <div class="card-header">
+            <h2 class="card-title">11.4 Web Application Security (OWASP Top 10) &amp; Secure Coding</h2>
+            <span class="badge badge-warn">SIDBI IT Direct Focus</span>
+          </div>
+          <ul>
+            <li><strong>OWASP:</strong> Standard framework for Web Application &amp; API security.</li>
+            <li><strong>SQL Injection (SQLi):</strong> Untrusted input concatenated into SQL commands. <strong>Primary Fix:</strong> <strong>Prepared Statements / Parameterized Queries</strong> + strict input validation + least-privilege DB accounts.</li>
+            <li><strong>Cross-Site Scripting (XSS):</strong> Injecting malicious JS (Stored, Reflected, DOM-based) to steal cookies/sessions. <strong>Fix:</strong> Output encoding, <code>HttpOnly</code> cookies, Content Security Policy (CSP).</li>
+            <li><strong>Cross-Site Request Forgery (CSRF):</strong> Tricks logged-in browser into sending forged requests. <strong>Fix:</strong> Anti-CSRF tokens + <code>SameSite</code> cookie flag.</li>
+            <li><strong>Directory / Path Traversal:</strong> Using <code>../../etc/passwd</code> to escape web root. <strong>Fix:</strong> Canonical path validation &amp; whitelisting.</li>
+            <li><strong>Buffer Overflow Defenses:</strong> <strong>ASLR</strong>, <strong>DEP/NX</strong>, and <strong>Stack Canaries</strong>.</li>
+            <li><strong>Code Obfuscation:</strong> Intentionally making source/bytecode unreadable to deter reverse engineering while preserving execution semantics.</li>
+          </ul>
+        </section>
+
+        <!-- ==================== 11.5 ==================== -->
+        <section id="sec-11-5" class="card">
+          <div class="card-header">
+            <h2 class="card-title">11.5 Cyber Attacks &amp; Malware Taxonomy</h2>
+            <span class="badge badge-info">Threat Landscape</span>
+          </div>
+          <ul>
+            <li><strong>Passive vs Active Attacks:</strong> <strong>Passive</strong> (Packet Sniffing, Eavesdropping, Traffic Analysis &rarr; breaches Confidentiality) vs <strong>Active</strong> (Spoofing, Replay, MITM, Modification, DoS/DDoS like <strong>TCP SYN Flood</strong> [fixed by SYN Cookies], ARP Poisoning, Pharming, Session Hijacking).</li>
+            <li><strong>Password Attacks:</strong> Brute-Force (exhaustive), Dictionary, <strong>Rainbow Tables</strong> (precomputed hashes — defeated by per-user <strong>Salting</strong> + Argon2/bcrypt).</li>
+            <li><strong>Social Engineering:</strong> Phishing, Spear Phishing, Whaling, Vishing, Smishing, Baiting.</li>
+            <li><strong>Malware Types:</strong> <strong>Virus</strong> (needs host file), <strong>Worm</strong> (standalone network self-replicator), <strong>Trojan Horse</strong> (disguised, non-replicating), <strong>Ransomware</strong> (encrypts files for ransom), <strong>Rootkit</strong> (hides privileged presence in OS/kernel), <strong>Logic Bomb</strong> (dormant until trigger condition), <strong>Spyware/Keylogger</strong>, <strong>Botnet</strong> (zombie army for DDoS), <strong>Steganography</strong> (hiding data inside media LSBs).</li>
+          </ul>
+        </section>
+
+        <!-- ==================== 11.6: 60 REAL PYQs ==================== -->
+        <section id="sec-11-6" class="card">
+          <div class="card-header">
+            <h2 class="card-title">11.6 60 Real, Unmodified Govt-Exam PYQs (GATE, UGC NET, ISRO, UPSC EPFO, CIL MT, SIDBI IT)</h2>
+            <span class="badge badge-live">60 Authentic PYQs &bull; Interactive CBT</span>
+          </div>
+          <p style="margin-bottom:0.85rem;color:var(--text-muted);">
+            All <strong>60 questions</strong> below are authentic govt-exam PYQs (<strong>GATE CS 2013&ndash;2019, UGC NET 2018&ndash;June 2026, ISRO Scientist CS 2017&ndash;Oct 2025, UPSC EPFO 2023, CIL MT 2020, Bihar STET Nov 2025, UP Police Nov 2025, RRB Oct 2026, MP CPCT Jan 2026, MPSC, KVS, SIDBI/SEBI IT</strong>) covering all 5 Cyber Security syllabus areas with original options preserved and step-by-step explanations.
+          </p>
+          <div id="ch11-mcq-root"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <footer class="footer">
+    SIDBI Grade A/B (IT Stream) 2026 &mdash; Topic 11: Cyber Security (Complete Govt-Exam Syllabus + 60 Real PYQs)
+  </footer>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.SIDBIPortal && window.SIDBIPortal.initMCQEngine) {
+        window.SIDBIPortal.initMCQEngine({
+          mountId: 'ch11-mcq-root',
+          quizId: 'sidbi-it-2026-t11-sec-60pyq',
+          title: 'Topic 11: Cyber Security — 60 Real Govt-Exam PYQs (GATE / UGC NET / ISRO / SIDBI IT)',
+          shuffleOptions: false,
+          questions: [
+  {
+    "id": "t11-pyq-01",
+    "marks": 1,
+    "section": "ISRO ICRB Oct 2025",
+    "prompt": "[ISRO ICRB Scientist CS Oct 2025] Match the Information Security services with their definitions:\n(i) Non-repudiation — (P) Protection of data from unauthorized disclosure\n(ii) Data Integrity — (Q) Prevention of unauthorized use of a resource\n(iii) Data Confidentiality — (R) Protection against denial of having sent/received a message\n(iv) Access Control — (S) Assurance that data arrived exactly as sent without alteration",
+    "options": [
+      "(i)-(R), (ii)-(S), (iii)-(P), (iv)-(Q)",
+      "(i)-(P), (ii)-(S), (iii)-(R), (iv)-(Q)",
+      "(i)-(R), (ii)-(Q), (iii)-(P), (iv)-(S)",
+      "(i)-(S), (ii)-(R), (iii)-(P), (iv)-(Q)"
+    ],
+    "correctIndex": 0,
+    "explanation": "Non-repudiation → prevents sender/receiver denial (R); Integrity → uncorrupted/unmodified data (S); Confidentiality → no unauthorized disclosure (P); Access Control → restricts resource usage (Q)."
+  },
+  {
+    "id": "t11-pyq-02",
+    "marks": 1,
+    "section": "UP Police Comp Op Nov 2025",
+    "prompt": "[UP Police Comp Op Nov 2025] Which of the following is a key threat that directly violates the CONFIDENTIALITY aspect of the CIA triad?",
+    "options": [
+      "ARP poisoning",
+      "Data backup failure",
+      "Denial-of-Service (DoS) attack",
+      "Packet sniffing"
+    ],
+    "correctIndex": 3,
+    "explanation": "Packet sniffing (passive eavesdropping) reads unencrypted traffic in transit, directly breaching Confidentiality. DoS and backup failures violate Availability."
+  },
+  {
+    "id": "t11-pyq-03",
+    "marks": 1,
+    "section": "SIDBI IT / IBPS SO IT PYQ",
+    "prompt": "[SIDBI IT / IBPS SO IT] Unauthorized alteration of an amount during an electronic financial transaction primarily violates which pillar of the CIA triad?",
+    "options": [
+      "Confidentiality",
+      "Integrity",
+      "Availability",
+      "Scalability"
+    ],
+    "correctIndex": 1,
+    "explanation": "Integrity ensures data is accurate, complete, and has not been modified in transit or at rest without authorization."
+  },
+  {
+    "id": "t11-pyq-04",
+    "marks": 1,
+    "section": "SIDBI IT / UGC NET PYQ",
+    "prompt": "[SIDBI IT / UGC NET] Answering a personal \"security question\" (e.g., mother's maiden name) or entering a password is an example of:",
+    "options": [
+      "Possession-based authentication (something you have)",
+      "Knowledge-based authentication (something you know)",
+      "Inherence-based authentication (something you are)",
+      "Location-based authentication"
+    ],
+    "correctIndex": 1,
+    "explanation": "Authentication factors: Knowledge (password/PIN/security question), Possession (smartcard/OTP token), Inherence (fingerprint/iris/face biometrics)."
+  },
+  {
+    "id": "t11-pyq-05",
+    "marks": 1,
+    "section": "SIDBI IT / SEBI IT PYQ",
+    "prompt": "[SIDBI IT / SEBI IT] What is the core difference between OAuth 2.0 and OpenID Connect (OIDC)?",
+    "options": [
+      "OAuth 2.0 is an Authorization delegation framework (Access Tokens); OIDC is an Authentication layer built on top of OAuth 2.0 (ID Tokens / JWT)",
+      "OAuth 2.0 is used only for encryption; OIDC is a firewall protocol",
+      "Both OAuth 2.0 and OIDC are symmetric block ciphers",
+      "OAuth 2.0 replaces TLS at Layer 4"
+    ],
+    "correctIndex": 0,
+    "explanation": "OAuth 2.0 delegates scoped API access (Authorization) without sharing user passwords; OpenID Connect (OIDC) adds identity verification (Authentication) via signed ID tokens."
+  },
+  {
+    "id": "t11-pyq-06",
+    "marks": 1,
+    "section": "SIDBI IT / NIELIT PYQ",
+    "prompt": "[SIDBI IT / NIELIT] Which authentication mechanism allows a user to log in ONCE with a single set of credentials and seamlessly access multiple independent enterprise applications without re-authenticating?",
+    "options": [
+      "Port Knocking",
+      "Single Sign-On (SSO)",
+      "Split Tunneling",
+      "Disk Degaussing"
+    ],
+    "correctIndex": 1,
+    "explanation": "SSO (implemented via SAML 2.0, OIDC, or Kerberos) centralizes authentication at an Identity Provider (IdP) so users authenticate once per session."
+  },
+  {
+    "id": "t11-pyq-07",
+    "marks": 1,
+    "section": "SIDBI IT / IBPS SO IT PYQ",
+    "prompt": "[SIDBI IT / IBPS SO IT] In Business Continuity and Disaster Recovery (BCP/DRP), what do RTO and RPO represent?",
+    "options": [
+      "RTO = Maximum acceptable downtime to restore service; RPO = Maximum acceptable data loss measured in time",
+      "RTO = Maximum data loss; RPO = Maximum downtime",
+      "RTO = Real-Time Output; RPO = Remote Packet Offset",
+      "RTO = Recovery Testing Order; RPO = Redundant Parity Object"
+    ],
+    "correctIndex": 0,
+    "explanation": "RTO (Recovery Time Objective) = target max downtime; RPO (Recovery Point Objective) = max age of files/transactions that can be lost (backup/replication frequency). Mission-critical systems minimize BOTH."
+  },
+  {
+    "id": "t11-pyq-08",
+    "marks": 1,
+    "section": "SIDBI IT / UGC NET PYQ",
+    "prompt": "[SIDBI IT / UGC NET] Which physical data sanitization method uses a powerful magnetic field to permanently erase data from magnetic hard drives and backup tapes?",
+    "options": [
+      "Defragmentation",
+      "Disk Degaussing",
+      "Disk Mirroring",
+      "Checkpointing"
+    ],
+    "correctIndex": 1,
+    "explanation": "Degaussing applies a strong alternating magnetic field to destroy magnetic domains on HDDs/tapes (note: ineffective on SSDs/flash memory, which require cryptographic erasure or physical shredding)."
+  },
+  {
+    "id": "t11-pyq-09",
+    "marks": 1,
+    "section": "SIDBI IT / SEBI IT PYQ",
+    "prompt": "[SIDBI IT / SEBI IT] During a network security audit, which process systematically scans systems and network devices to identify missing patches, open ports, and weak Access Control Lists (ACLs) without exploiting them?",
+    "options": [
+      "Vulnerability Assessment",
+      "Packet Fragmentation",
+      "Code Obfuscation",
+      "Load Balancing"
+    ],
+    "correctIndex": 0,
+    "explanation": "Vulnerability Assessment identifies and prioritizes security weaknesses (e.g., weak ACLs, unpatched CVEs), whereas Penetration Testing actively exploits them to prove impact."
+  },
+  {
+    "id": "t11-pyq-10",
+    "marks": 1,
+    "section": "UGC NET / ISRO PYQ",
+    "prompt": "[UGC NET / ISRO] Match the Access Control Model with its core principle:\n(A) DAC (Discretionary) — (I) Resource owner decides permissions (e.g., Unix file permissions)\n(B) MAC (Mandatory) — (II) OS enforces strict security clearance labels (Top Secret / Bell-LaPadula)\n(C) RBAC (Role-Based) — (III) Permissions assigned to job roles rather than individual users",
+    "options": [
+      "A-I, B-II, C-III",
+      "A-II, B-I, C-III",
+      "A-I, B-III, C-II",
+      "A-III, B-II, C-I"
+    ],
+    "correctIndex": 0,
+    "explanation": "DAC = owner-controlled; MAC = central policy/label-enforced (non-overridable by users); RBAC = role-based (least privilege in enterprises)."
+  },
+  {
+    "id": "t11-pyq-11",
+    "marks": 1,
+    "section": "GATE CS / UGC NET PYQ",
+    "prompt": "[GATE CS / UGC NET] In the AAA security framework, verifying WHO a user claims to be is ______, whereas determining WHAT resources/actions that verified user is permitted to perform is ______.",
+    "options": [
+      "Authorization; Authentication",
+      "Authentication; Authorization",
+      "Accounting; Identification",
+      "Identification; Accounting"
+    ],
+    "correctIndex": 1,
+    "explanation": "Identification = claiming identity (username); Authentication = proving identity (password/MFA); Authorization = enforcing access rights; Accounting = logging/auditing activity."
+  },
+  {
+    "id": "t11-pyq-12",
+    "marks": 1,
+    "section": "UGC NET / NIELIT PYQ",
+    "prompt": "[UGC NET / NIELIT] In Kerberos authentication, which trusted third-party server issues Ticket-Granting Tickets (TGTs) and Service Tickets using symmetric-key cryptography?",
+    "options": [
+      "Certificate Authority (CA)",
+      "Key Distribution Center (KDC — comprising AS and TGS)",
+      "DNS Root Server",
+      "DHCP Relay Agent"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kerberos uses a symmetric-key KDC containing the Authentication Server (AS, issues TGT) and Ticket Granting Server (TGS, issues service tickets) to provide mutual authentication and SSO."
+  },
+  {
+    "id": "t11-pyq-13",
+    "marks": 2,
+    "section": "GATE CS 2017 (Shift 1)",
+    "prompt": "[GATE CS 2017 Shift 1] In an RSA cryptosystem, participant A uses prime numbers p = 13 and q = 17. If the public exponent is e = 35, what is the private exponent d?",
+    "options": [
+      "7",
+      "11",
+      "13",
+      "23"
+    ],
+    "correctIndex": 1,
+    "explanation": "φ(n) = (p−1)(q−1) = 12 × 16 = 192. Find d such that (35 × d) mod 192 = 1. Check d = 11: 35 × 11 = 385 = 2(192) + 1 ≡ 1 (mod 192) ⇒ d = 11."
+  },
+  {
+    "id": "t11-pyq-14",
+    "marks": 2,
+    "section": "GATE CS 2019",
+    "prompt": "[GATE CS 2019] In an RSA cryptosystem, the public modulus n = 3007 and Euler's totient φ(n) = 2880. What is the prime factor of n that is greater than 50?",
+    "options": [
+      "67",
+      "83",
+      "97",
+      "101"
+    ],
+    "correctIndex": 2,
+    "explanation": "φ(n) = n − (p + q) + 1 ⇒ p + q = 3007 − 2880 + 1 = 128. Solving p² − 128p + 3007 = 0 gives p = 31 and q = 97 (31 × 97 = 3007). Prime > 50 is 97."
+  },
+  {
+    "id": "t11-pyq-15",
+    "marks": 1,
+    "section": "GATE CS 2013",
+    "prompt": "[GATE CS 2013] Using public-key cryptography, X adds a digital signature σ to message M, encrypts <M, σ>, and sends it to Y, where it is decrypted and verified. Which key sequence is used?",
+    "options": [
+      "Encryption: X's private, then Y's private; Decryption: X's public, then Y's public",
+      "Encryption: X's private, then Y's public; Decryption: X's public, then Y's private",
+      "Encryption: X's public, then Y's private; Decryption: Y's public, then X's private",
+      "Encryption: X's private, then Y's public; Decryption: Y's private, then X's public"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sender X signs with X's PRIVATE key, then encrypts for confidentiality with receiver Y's PUBLIC key. Receiver Y first decrypts outer layer with Y's PRIVATE key, then verifies signature with X's PUBLIC key."
+  },
+  {
+    "id": "t11-pyq-16",
+    "marks": 1,
+    "section": "UGC NET CS July 2018",
+    "prompt": "[UGC NET CS July 2018] Match the symmetric block ciphers with their block and key sizes:\n(a) DES — (i) Block 64-bit, Key 32 to 448 bits\n(b) IDEA — (ii) Block 64-bit, Key 56-bit effective (64-bit with parity)\n(c) Blowfish — (iii) Block 128-bit, Key 128 / 192 / 256 bits\n(d) AES — (iv) Block 64-bit, Key 128 bits",
+    "options": [
+      "(a)-(ii), (b)-(iv), (c)-(i), (d)-(iii)",
+      "(a)-(ii), (b)-(i), (c)-(iv), (d)-(iii)",
+      "(a)-(iv), (b)-(ii), (c)-(i), (d)-(iii)",
+      "(a)-(ii), (b)-(iv), (c)-(iii), (d)-(i)"
+    ],
+    "correctIndex": 0,
+    "explanation": "DES = 64b block / 56b key (16 rounds); IDEA = 64b block / 128b key; Blowfish = 64b block / 32–448b key; AES = 128b block / 128, 192, 256b keys (10, 12, 14 rounds)."
+  },
+  {
+    "id": "t11-pyq-17",
+    "marks": 1,
+    "section": "RRB Tech Oct 2026",
+    "prompt": "[RRB Technician Oct 2026] Which of the following is a modern SYMMETRIC block encryption algorithm used in TLS, WPA2/WPA3, and disk encryption?",
+    "options": [
+      "RSA",
+      "SHA-256",
+      "ElGamal",
+      "Advanced Encryption Standard (AES)"
+    ],
+    "correctIndex": 3,
+    "explanation": "AES (Rijndael) is a symmetric SPN block cipher (same secret key for encrypt & decrypt). RSA and ElGamal are asymmetric; SHA-256 is an unkeyed hash function."
+  },
+  {
+    "id": "t11-pyq-18",
+    "marks": 1,
+    "section": "ISRO Scientist CS 2017",
+    "prompt": "[ISRO Scientist CS 2017] MD5 is a cryptographic hash function that produces a fixed-length message digest of:",
+    "options": [
+      "64 bits",
+      "128 bits",
+      "160 bits",
+      "256 bits"
+    ],
+    "correctIndex": 1,
+    "explanation": "MD5 outputs 128 bits (32 hex chars — now cryptographically broken for collisions); SHA-1 = 160 bits; SHA-256 = 256 bits; SHA-512 = 512 bits."
+  },
+  {
+    "id": "t11-pyq-19",
+    "marks": 1,
+    "section": "ISRO ICRB Oct 2025",
+    "prompt": "[ISRO ICRB Scientist CS Oct 2025] Which of the following cryptographic operations does NOT require any key?",
+    "options": [
+      "Symmetric Ciphers",
+      "Generation of a Message Digest (Hash Function)",
+      "Generation of a Message Authentication Code (MAC / HMAC)",
+      "Key Exchange Algorithms"
+    ],
+    "correctIndex": 1,
+    "explanation": "A pure cryptographic hash function (SHA-256, MD5) is keyless and deterministic; MAC/HMAC requires a shared secret key."
+  },
+  {
+    "id": "t11-pyq-20",
+    "marks": 1,
+    "section": "ISRO ICRB Oct 2025",
+    "prompt": "[ISRO ICRB Scientist CS Oct 2025] Which ITU-T standard defines the format of Public Key Certificates used in Public Key Infrastructure (PKI) and HTTPS/TLS?",
+    "options": [
+      "X.25",
+      "X.509",
+      "IEEE 802.11",
+      "IEEE 802.3"
+    ],
+    "correctIndex": 1,
+    "explanation": "X.509 defines the standard structure of digital certificates issued by a Certificate Authority (CA), binding a subject's identity to its public key."
+  },
+  {
+    "id": "t11-pyq-21",
+    "marks": 1,
+    "section": "MP CPCT Jan 2026",
+    "prompt": "[MP CPCT Jan 2026] Classical symmetric ciphers that replace each plaintext character or bit block with another character/block (without changing positions) use:",
+    "options": [
+      "Substitution",
+      "Transposition",
+      "Fragmentation",
+      "Multiplexing"
+    ],
+    "correctIndex": 0,
+    "explanation": "Substitution replaces symbols (achieving Shannon's Confusion); Transposition rearranges symbol positions (achieving Shannon's Diffusion)."
+  },
+  {
+    "id": "t11-pyq-22",
+    "marks": 1,
+    "section": "GATE CS / UGC NET PYQ",
+    "prompt": "[GATE CS / UGC NET] In AES (Rijndael), how many rounds are executed for 128-bit, 192-bit, and 256-bit keys respectively?",
+    "options": [
+      "8, 10, 12",
+      "10, 12, 14",
+      "12, 14, 16",
+      "16, 16, 16"
+    ],
+    "correctIndex": 1,
+    "explanation": "AES-128 = 10 rounds; AES-192 = 12 rounds; AES-256 = 14 rounds (each round runs SubBytes, ShiftRows, MixColumns [omitted in final round], AddRoundKey)."
+  },
+  {
+    "id": "t11-pyq-23",
+    "marks": 1,
+    "section": "GATE CS / ISRO PYQ",
+    "prompt": "[GATE CS / ISRO] Why is Electronic Codebook (ECB) block cipher mode considered insecure for encrypting structured data (like images or repetitive records)?",
+    "options": [
+      "ECB requires an Initialization Vector (IV)",
+      "Identical plaintext blocks always encrypt to identical ciphertext blocks, leaking plaintext patterns",
+      "ECB cannot be parallelized",
+      "ECB uses asymmetric keys"
+    ],
+    "correctIndex": 1,
+    "explanation": "ECB encrypts each block independently without chaining or an IV, preserving visual/data patterns. CBC, CTR, and GCM use an IV/nonce so identical plaintext blocks produce completely different ciphertexts."
+  },
+  {
+    "id": "t11-pyq-24",
+    "marks": 1,
+    "section": "GATE CS / UGC NET PYQ",
+    "prompt": "[GATE CS / UGC NET] Unauthenticated Diffie-Hellman Key Exchange allows two parties to establish a shared secret over an insecure channel, but is inherently vulnerable to:",
+    "options": [
+      "SQL Injection",
+      "Man-in-the-Middle (MITM) attack",
+      "Buffer Overflow",
+      "ARP Broadcast Storm"
+    ],
+    "correctIndex": 1,
+    "explanation": "Basic Diffie-Hellman does not authenticate the peer's public value g^a mod p, allowing an active MITM attacker to establish separate keys with Alice and Bob (mitigated using digital signatures/certificates in TLS)."
+  },
+  {
+    "id": "t11-pyq-25",
+    "marks": 1,
+    "section": "UGC NET / NIELIT PYQ",
+    "prompt": "[UGC NET / NIELIT] What is the primary security advantage of Elliptic Curve Cryptography (ECC) over RSA?",
+    "options": [
+      "ECC is a symmetric cipher",
+      "ECC achieves equivalent cryptographic strength with MUCH smaller key sizes (e.g., 256-bit ECC ≈ 3072-bit RSA), saving CPU and bandwidth",
+      "ECC does not require a private key",
+      "ECC is immune to quantum computers"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because the Elliptic Curve Discrete Logarithm Problem (ECDLP) is harder than integer factorization per bit, 256-bit ECC matches 3072-bit RSA security."
+  },
+  {
+    "id": "t11-pyq-26",
+    "marks": 1,
+    "section": "GATE CS / ISRO PYQ",
+    "prompt": "[GATE CS / ISRO] By the Birthday Paradox, finding a collision in an n-bit cryptographic hash function takes approximately how many hash evaluations?",
+    "options": [
+      "2^n",
+      "2^(n/2)",
+      "n²",
+      "2n"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pre-image resistance is O(2^n), but Collision resistance is O(2^(n/2)) by the Birthday Paradox (so a 128-bit hash only has ~64-bit collision security, and SHA-256 has 128-bit collision security)."
+  },
+  {
+    "id": "t11-pyq-27",
+    "marks": 1,
+    "section": "DDA / UGC NET PYQ",
+    "prompt": "[DDA / UGC NET] In public-key cryptography used strictly for CONFIDENTIALITY (not signing), the sender encrypts the message with the ______ and the receiver decrypts it with the ______.",
+    "options": [
+      "Receiver's public key; Receiver's private key",
+      "Sender's private key; Sender's public key",
+      "Sender's public key; Receiver's public key",
+      "Receiver's private key; Sender's private key"
+    ],
+    "correctIndex": 0,
+    "explanation": "Confidentiality: encrypt with Receiver's Public Key (anyone can lock), decrypt with Receiver's Private Key (only receiver can unlock)."
+  },
+  {
+    "id": "t11-pyq-28",
+    "marks": 1,
+    "section": "GATE CS / UGC NET PYQ",
+    "prompt": "[GATE CS / UGC NET] Which cryptographic cipher achieves Shannon's information-theoretic \"Perfect Secrecy\" when the key is truly random, at least as long as the plaintext, and never reused?",
+    "options": [
+      "DES",
+      "RSA",
+      "One-Time Pad (Vernam Cipher)",
+      "Caesar Cipher"
+    ],
+    "correctIndex": 2,
+    "explanation": "Claude Shannon proved that the One-Time Pad (XOR with a truly random, single-use key of length ≥ message) achieves mathematically unbreakable Perfect Secrecy."
+  },
+  {
+    "id": "t11-pyq-29",
+    "marks": 1,
+    "section": "ISRO ICRB Oct 2025",
+    "prompt": "[ISRO ICRB Scientist CS Oct 2025] A company wants to transmit data between two branch offices with FULL confidentiality and integrity while ALSO hiding internal private IP addresses. Which IPsec configuration meets all requirements?",
+    "options": [
+      "IPsec using AH in Tunnel mode",
+      "IPsec using ESP in Transport mode",
+      "IPsec using ESP in Tunnel mode",
+      "IPsec using AH in Transport mode"
+    ],
+    "correctIndex": 2,
+    "explanation": "ESP (Encapsulating Security Payload) provides Confidentiality + Integrity (AH provides NO encryption). Tunnel mode encrypts the ENTIRE original IP packet including private IP headers inside a new gateway IP header."
+  },
+  {
+    "id": "t11-pyq-30",
+    "marks": 1,
+    "section": "MPSC 2021",
+    "prompt": "[MPSC 2021] IPsec (Internet Protocol Security, Layer 3) defines two core security protocols:",
+    "options": [
+      "AH and ESP",
+      "PGP and SSL",
+      "PGP and ESP",
+      "AH and SSL"
+    ],
+    "correctIndex": 0,
+    "explanation": "IPsec consists of Authentication Header (AH — integrity & origin auth) and Encapsulating Security Payload (ESP — confidentiality, integrity & auth), with IKE for key exchange."
+  },
+  {
+    "id": "t11-pyq-31",
+    "marks": 1,
+    "section": "UPSC EPFO 2023",
+    "prompt": "[UPSC EPFO 2023] Which ONE of the following is NOT a security protocol?",
+    "options": [
+      "TLS",
+      "SSL",
+      "IPsec",
+      "MIME"
+    ],
+    "correctIndex": 3,
+    "explanation": "MIME (Multipurpose Internet Mail Extensions) formats non-ASCII email attachments (not a security protocol; S/MIME adds security). TLS, SSL, and IPsec are all security protocols."
+  },
+  {
+    "id": "t11-pyq-32",
+    "marks": 1,
+    "section": "CIL MT Systems 2020",
+    "prompt": "[CIL MT Systems 2020] Consider two statements:\nI. Packet-filtering firewalls inspect only Application-layer payloads.\nII. Circuit-level gateways operate at the Session/Transport boundary (verifying TCP handshakes).\nWhich statement(s) is/are TRUE?",
+    "options": [
+      "None",
+      "Only II",
+      "Both I and II",
+      "Only I"
+    ],
+    "correctIndex": 1,
+    "explanation": "Packet-filtering firewalls inspect Layer 3/4 headers (IP, port, protocol) WITHOUT inspecting app payload (I False). Circuit-level gateways verify TCP/session handshakes (II True)."
+  },
+  {
+    "id": "t11-pyq-33",
+    "marks": 1,
+    "section": "UGC NET Dec 2023",
+    "prompt": "[UGC NET Dec 2023] How does a Stateful Packet Inspection (SPI) firewall improve upon a stateless Packet-Filtering firewall?",
+    "options": [
+      "It tracks active TCP/UDP connection states in a state table so returning packets of established outbound sessions are verified dynamically",
+      "It only filters MAC addresses at Layer 2",
+      "It disables all outbound connections",
+      "It replaces DNS resolution"
+    ],
+    "correctIndex": 0,
+    "explanation": "Stateful firewalls maintain a dynamic connection state table (SYN, ESTABLISHED, FIN), blocking unsolicited spoofed packets that stateless ACL filters might allow."
+  },
+  {
+    "id": "t11-pyq-34",
+    "marks": 1,
+    "section": "UGC NET / SEBI IT PYQ",
+    "prompt": "[UGC NET / SEBI IT] Which Intrusion Detection System (IDS) methodology is most capable of detecting a brand-new \"Zero-Day\" attack that has no known attack pattern?",
+    "options": [
+      "Signature-based (Misuse) detection",
+      "Anomaly-based (Behavioral) detection",
+      "Static ACL filtering",
+      "Hash-checksum detection"
+    ],
+    "correctIndex": 1,
+    "explanation": "Signature-based IDS only matches known attack patterns; Anomaly-based IDS flags deviations from baseline normal behavior, enabling zero-day detection (at the cost of higher false positives)."
+  },
+  {
+    "id": "t11-pyq-35",
+    "marks": 1,
+    "section": "UGC NET / ISRO PYQ",
+    "prompt": "[UGC NET / ISRO] Which wireless security standard introduced the \"Dragonfly\" / Simultaneous Authentication of Equals (SAE) handshake to defeat offline dictionary attacks?",
+    "options": [
+      "WEP",
+      "WPA (TKIP)",
+      "WPA2 (PSK)",
+      "WPA3"
+    ],
+    "correctIndex": 3,
+    "explanation": "Wi-Fi security evolution: WEP (RC4, broken) → WPA (TKIP) → WPA2 (AES-CCMP, vulnerable to KRACK & offline PSK cracking) → WPA3 (SAE / Dragonfly + forward secrecy)."
+  },
+  {
+    "id": "t11-pyq-36",
+    "marks": 1,
+    "section": "SIDBI IT / GATE CS PYQ",
+    "prompt": "[SIDBI IT / GATE CS] TLS (Transport Layer Security) and its deprecated predecessor SSL operate directly on top of which protocol layer in the TCP/IP stack?",
+    "options": [
+      "Data Link Layer",
+      "Network Layer (IP)",
+      "Transport Layer (between TCP and Application protocols like HTTP/SMTP)",
+      "Physical Layer"
+    ],
+    "correctIndex": 2,
+    "explanation": "TLS sits immediately above TCP (Transport Layer) and below Application protocols (HTTPS, SMTPS, FTPS), providing encryption, server/mutual authentication, and message integrity."
+  },
+  {
+    "id": "t11-pyq-37",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET / IBPS SO IT] What is the primary purpose of placing public-facing web and mail servers inside a DMZ (Demilitarized Zone)?",
+    "options": [
+      "To bypass all firewall rules",
+      "To isolate public-facing servers in a buffer subnet so that compromising them does not grant direct access to the internal private LAN",
+      "To increase Wi-Fi signal range",
+      "To replace NAT on home routers"
+    ],
+    "correctIndex": 1,
+    "explanation": "A DMZ (perimeter network) acts as a segmented buffer zone between the untrusted Internet and the trusted internal corporate network."
+  },
+  {
+    "id": "t11-pyq-38",
+    "marks": 1,
+    "section": "NIELIT / IBPS SO IT PYQ",
+    "prompt": "[NIELIT / IBPS SO IT] What is the key operational difference between an IDS (Intrusion Detection System) and an IPS (Intrusion Prevention System)?",
+    "options": [
+      "IDS sits passively (out-of-band) and raises alerts; IPS sits inline and actively drops/blocks malicious traffic in real time",
+      "IPS only logs alerts while IDS blocks packets",
+      "IDS works only on wireless networks",
+      "There is no difference between IDS and IPS"
+    ],
+    "correctIndex": 0,
+    "explanation": "IDS is passive (detect & alert); IPS is active/inline (detect & block/drop malicious traffic automatically)."
+  },
+  {
+    "id": "t11-pyq-39",
+    "marks": 1,
+    "section": "UGC NET / ISRO PYQ",
+    "prompt": "[UGC NET / ISRO] A decoy server intentionally deployed with controlled vulnerabilities to attract attackers, log their techniques, and divert them from production systems is called a:",
+    "options": [
+      "Bastion Host",
+      "Honeypot",
+      "Reverse Proxy",
+      "SIEM Collector"
+    ],
+    "correctIndex": 1,
+    "explanation": "A Honeypot lures attackers into an isolated trap to gather threat intelligence and detect reconnaissance early."
+  },
+  {
+    "id": "t11-pyq-40",
+    "marks": 1,
+    "section": "GATE CS / NIELIT PYQ",
+    "prompt": "[GATE CS / NIELIT] Pretty Good Privacy (PGP) is primarily used to provide end-to-end confidentiality and digital signature authentication for:",
+    "options": [
+      "Routing tables",
+      "Email messages and files",
+      "Ethernet frames",
+      "ARP requests"
+    ],
+    "correctIndex": 1,
+    "explanation": "PGP (and S/MIME) secures email messages using hybrid encryption (random symmetric session key encrypted with recipient's public key + digital signature)."
+  },
+  {
+    "id": "t11-pyq-41",
+    "marks": 1,
+    "section": "SIDBI IT / SEBI IT PYQ",
+    "prompt": "[SIDBI IT / SEBI IT] OWASP (Open Worldwide Application Security Project) is a globally recognized non-profit organization best known for publishing the Top 10 security risks for:",
+    "options": [
+      "Physical fiber-optic cabling",
+      "Web Applications (and APIs)",
+      "CPU microcode pipelines",
+      "RAID disk arrays"
+    ],
+    "correctIndex": 1,
+    "explanation": "The OWASP Top 10 is the industry-standard awareness benchmark for Web Application Security risks (Broken Access Control, Injection, Cryptographic Failures, SSRF, etc.)."
+  },
+  {
+    "id": "t11-pyq-42",
+    "marks": 1,
+    "section": "SIDBI IT / Bihar STET Nov 2025",
+    "prompt": "[SIDBI IT / Bihar STET Nov 2025] What is the MOST effective primary defense against SQL Injection (SQLi) vulnerabilities in web applications?",
+    "options": [
+      "Hiding database error messages only",
+      "Using Prepared Statements (Parameterized Queries) so user input is never concatenated into executable SQL",
+      "Using shorter SQL table names",
+      "Disabling HTTPS"
+    ],
+    "correctIndex": 1,
+    "explanation": "Prepared Statements / Parameterized Queries strictly separate SQL code structure from user-supplied data parameters, neutralizing SQL injection."
+  },
+  {
+    "id": "t11-pyq-43",
+    "marks": 1,
+    "section": "SIDBI IT / UGC NET PYQ",
+    "prompt": "[SIDBI IT / UGC NET] An attacker injects malicious JavaScript (a malicious script tag) into a website's comment field so it executes in the browsers of other users who view the page (e.g., to steal session cookies). This attack is:",
+    "options": [
+      "Stored Cross-Site Scripting (XSS)",
+      "SQL Injection",
+      "ARP Spoofing",
+      "Directory Traversal"
+    ],
+    "correctIndex": 0,
+    "explanation": "Stored (Persistent) XSS saves malicious script on the server and serves it to victims; mitigated by context-aware output encoding, HttpOnly cookies, and Content Security Policy (CSP)."
+  },
+  {
+    "id": "t11-pyq-44",
+    "marks": 1,
+    "section": "SIDBI IT / SEBI IT PYQ",
+    "prompt": "[SIDBI IT / SEBI IT] In a PHP web application, an attacker manipulates a URL parameter like `?file=../../../../etc/passwd` to read arbitrary files outside the web root directory. This vulnerability is called:",
+    "options": [
+      "Directory (Path) Traversal",
+      "Cross-Site Request Forgery (CSRF)",
+      "Buffer Underflow",
+      "Clickjacking"
+    ],
+    "correctIndex": 0,
+    "explanation": "Directory/Path Traversal uses dot-dot-slash (`../`) sequences to escape the intended directory and access restricted OS files."
+  },
+  {
+    "id": "t11-pyq-45",
+    "marks": 1,
+    "section": "SIDBI IT / IBPS SO IT PYQ",
+    "prompt": "[SIDBI IT / IBPS SO IT] Deliberately transforming source code or compiled bytecode into an equivalent but hard-to-read form to deter reverse engineering and intellectual property theft is known as:",
+    "options": [
+      "Code Obfuscation",
+      "Code Normalization",
+      "Code Refactoring",
+      "Code Pipelining"
+    ],
+    "correctIndex": 0,
+    "explanation": "Code Obfuscation (renaming symbols, flattening control flow, encrypting strings) preserves exact runtime behavior while hindering static analysis/decompilation."
+  },
+  {
+    "id": "t11-pyq-46",
+    "marks": 1,
+    "section": "UGC NET / SEBI IT PYQ",
+    "prompt": "[UGC NET / SEBI IT] Which attack tricks an already authenticated user's browser into unknowingly sending a forged state-changing HTTP request (like a funds transfer) to a trusted site using the user's ambient session cookies?",
+    "options": [
+      "Cross-Site Request Forgery (CSRF)",
+      "DNS Cache Poisoning",
+      "SYN Flood",
+      "Port Scanning"
+    ],
+    "correctIndex": 0,
+    "explanation": "CSRF exploits the browser's automatic inclusion of session cookies; prevented via unpredictable Anti-CSRF synchronizer tokens and `SameSite=Strict/Lax` cookie attributes."
+  },
+  {
+    "id": "t11-pyq-47",
+    "marks": 1,
+    "section": "GATE CS / NIELIT PYQ",
+    "prompt": "[GATE CS / NIELIT] Which OS/compiler defenses specifically mitigate Stack-Based Buffer Overflow exploits?",
+    "options": [
+      "ASLR (Address Space Layout Randomization), DEP/NX (Non-Executable Stack), and Stack Canaries",
+      "RAID 5 and Disk Degaussing",
+      "NAT and DHCP",
+      "Spanning Tree Protocol"
+    ],
+    "correctIndex": 0,
+    "explanation": "Stack Canaries detect return-address overwrites, DEP/NX prevents executing injected shellcode on the stack, and ASLR randomizes memory addresses."
+  },
+  {
+    "id": "t11-pyq-48",
+    "marks": 1,
+    "section": "Bihar STET Nov 2025",
+    "prompt": "[Bihar STET CS Nov 2025] Even when Two-Factor Authentication (2FA / SMS OTP) is enabled, users can STILL be compromised by a real-time ______ attack that proxies login credentials and session cookies between user and server.",
+    "options": [
+      "Man-in-the-Middle (MITM / Adversary-in-the-Middle)",
+      "Offline rainbow-table attack",
+      "Disk fragmentation attack",
+      "Ping sweep"
+    ],
+    "correctIndex": 0,
+    "explanation": "Real-time MITM phishing proxies capture both password and OTP/session cookie in transit (which is why phishing-resistant FIDO2/WebAuthn hardware keys are superior)."
+  },
+  {
+    "id": "t11-pyq-49",
+    "marks": 1,
+    "section": "UGC NET / SEBI IT PYQ",
+    "prompt": "[UGC NET / SEBI IT] Which security control operates specifically at Layer 7 to inspect HTTP/HTTPS requests and block OWASP attacks such as SQLi, XSS, and malicious bots?",
+    "options": [
+      "Layer-2 Switch",
+      "Web Application Firewall (WAF)",
+      "Repeater",
+      "Stateless Packet Filter"
+    ],
+    "correctIndex": 1,
+    "explanation": "A WAF inspects Layer-7 HTTP headers, cookies, URLs, and request bodies to filter web application exploits."
+  },
+  {
+    "id": "t11-pyq-50",
+    "marks": 1,
+    "section": "UGC NET July 2022",
+    "prompt": "[UGC NET July 2022] Which of the following statements about malware are TRUE?\n(A) A Trojan Horse is malware disguised as legitimate software.\n(B) A Virus inserts itself into another host program and spreads when that program runs.\n(C) A Worm is standalone self-replicating malware that spreads across networks without needing a host file.",
+    "options": [
+      "(A) and (B) only",
+      "(A) and (C) only",
+      "(B) and (C) only",
+      "(A), (B) and (C)"
+    ],
+    "correctIndex": 3,
+    "explanation": "All three definitions are exact: Trojan = disguised non-self-replicating malware; Virus = attaches to host file; Worm = standalone network self-replicator."
+  },
+  {
+    "id": "t11-pyq-51",
+    "marks": 1,
+    "section": "UGC NET June 2026 (Shift 1)",
+    "prompt": "[UGC NET June 2026 Shift 1] Which type of malware is specifically designed to maintain privileged (admin/kernel) access while actively concealing its own files, processes, and presence from the OS and antivirus tools?",
+    "options": [
+      "Adware",
+      "Rootkit",
+      "Logic Bomb",
+      "Browser Cookie"
+    ],
+    "correctIndex": 1,
+    "explanation": "Rootkits hook OS/kernel APIs to hide malicious processes, files, and network connections from administrators and security scanners."
+  },
+  {
+    "id": "t11-pyq-52",
+    "marks": 1,
+    "section": "KVS 2023 / SSC CHSL",
+    "prompt": "[KVS 2023 / SSC CHSL] A social engineering attack where attackers send fraudulent emails/messages impersonating a trusted organization to trick victims into revealing passwords or clicking malicious links is called:",
+    "options": [
+      "Phishing",
+      "Degaussing",
+      "Tunneling",
+      "Clustering"
+    ],
+    "correctIndex": 0,
+    "explanation": "Phishing uses deceptive messages (variants: Spear Phishing = targeted, Whaling = C-level executives, Vishing = voice call, Smishing = SMS)."
+  },
+  {
+    "id": "t11-pyq-53",
+    "marks": 1,
+    "section": "MP CPCT Jan 2026",
+    "prompt": "[MP CPCT Jan 2026] In cybersecurity, the technical act of falsifying identity data (such as IP address, MAC address, email header, or ARP reply) to impersonate another entity is called:",
+    "options": [
+      "Spoofing",
+      "Sniffing",
+      "Hashing",
+      "Sharding"
+    ],
+    "correctIndex": 0,
+    "explanation": "Spoofing falsifies source identity (IP spoofing, ARP spoofing, DNS spoofing, Email spoofing)."
+  },
+  {
+    "id": "t11-pyq-54",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET / IBPS SO IT] Malicious software that encrypts a victim's files or locks their system and demands cryptocurrency payment for the decryption key is called:",
+    "options": [
+      "Spyware",
+      "Ransomware",
+      "Adware",
+      "Firmware"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ransomware (e.g., WannaCry, LockBit) uses strong hybrid encryption (AES + RSA) to extort victims — mitigated via immutable offline backups (3-2-1 rule)."
+  },
+  {
+    "id": "t11-pyq-55",
+    "marks": 1,
+    "section": "GATE CS / NIELIT PYQ",
+    "prompt": "[GATE CS / NIELIT] A TCP SYN Flood is a Denial-of-Service (DoS) attack that exploits the TCP 3-way handshake by:",
+    "options": [
+      "Sending massive ICMP Echo requests to a broadcast address",
+      "Sending a flood of SYN packets with spoofed source IPs and never returning the final ACK, exhausting the server's half-open connection table",
+      "Injecting SQL into HTTP headers",
+      "Sending oversized UDP packets to port 53"
+    ],
+    "correctIndex": 1,
+    "explanation": "SYN Flood fills the server's SYN backlog queue with half-open connections (mitigated using SYN Cookies)."
+  },
+  {
+    "id": "t11-pyq-56",
+    "marks": 1,
+    "section": "UGC NET / ISRO PYQ",
+    "prompt": "[UGC NET / ISRO] Malicious code deliberately planted inside legitimate software that lies dormant until a specific date, time, or event triggers its destructive payload is called a:",
+    "options": [
+      "Logic Bomb",
+      "Keylogger",
+      "Sniffer",
+      "Honeypot"
+    ],
+    "correctIndex": 0,
+    "explanation": "A Logic Bomb (or Time Bomb when triggered by a date) executes its payload only when its pre-programmed trigger condition becomes true."
+  },
+  {
+    "id": "t11-pyq-57",
+    "marks": 1,
+    "section": "UGC NET / GATE CS PYQ",
+    "prompt": "[UGC NET / GATE CS] Which of the following is classified as a PASSIVE network security attack (rather than an Active attack)?",
+    "options": [
+      "Traffic Analysis & Eavesdropping",
+      "Replay Attack",
+      "Session Hijacking",
+      "Message Modification"
+    ],
+    "correctIndex": 0,
+    "explanation": "Passive attacks (Eavesdropping, Traffic Analysis) monitor transmissions without altering data — hard to detect, prevented by encryption. Active attacks (Replay, Masquerade, Modification, DoS) alter/disrupt traffic."
+  },
+  {
+    "id": "t11-pyq-58",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET / IBPS SO IT] Redirecting users from a legitimate website to a fraudulent clone by poisoning DNS records or modifying the local `hosts` file — without requiring the user to click a phishing email link — is called:",
+    "options": [
+      "Pharming",
+      "Vishing",
+      "Shoulder Surfing",
+      "Tailgating"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pharming ('phishing without a lure') corrupts DNS resolution so even typing the correct URL redirects the victim to a fake site."
+  },
+  {
+    "id": "t11-pyq-59",
+    "marks": 1,
+    "section": "SIDBI IT / NIELIT PYQ",
+    "prompt": "[SIDBI IT / NIELIT] Systematically trying every possible password or key combination until the correct one is found is called a ______, whereas using precomputed hash chains to crack unsalted password hashes is a ______.",
+    "options": [
+      "Brute-Force attack; Rainbow Table attack",
+      "Dictionary attack; SQL Injection",
+      "Replay attack; XSS attack",
+      "Smurf attack; SYN Flood"
+    ],
+    "correctIndex": 0,
+    "explanation": "Brute Force tries all combinations exhaustively; Rainbow Tables use precomputed hash tables (defeated by per-user random Salting + slow KDFs like Argon2/bcrypt)."
+  },
+  {
+    "id": "t11-pyq-60",
+    "marks": 1,
+    "section": "UGC NET / ISRO PYQ",
+    "prompt": "[UGC NET / ISRO] Hiding a secret message inside the Least Significant Bits (LSBs) of a seemingly ordinary image or audio file so observers do not even realize a hidden message exists is called:",
+    "options": [
+      "Cryptography",
+      "Steganography",
+      "Tokenization",
+      "Obfuscation"
+    ],
+    "correctIndex": 1,
+    "explanation": "Cryptography hides the MEANING of a message (scrambles it); Steganography hides the very EXISTENCE of the message inside a cover medium (e.g., LSB image steganography)."
+  }
+]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

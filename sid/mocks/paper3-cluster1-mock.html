@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paper III — Cluster 1 Sectional CBT Mock (Core CS Foundations) — SIDBI Grade A/B IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .mock-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: #ffffff; border-radius: 14px; padding: 1.35rem 1.6rem; margin-bottom: 1.15rem;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+    }
+    .mock-banner .pill-badge {
+      display: inline-block; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+      color: #e0f2fe; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em;
+      text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 999px; margin-bottom: 0.55rem;
+    }
+    .mock-banner h1 { margin: 0 0 0.35rem; font-size: 1.55rem; color: #fff; line-height: 1.25; }
+    .mock-banner p { margin: 0; color: #dbeafe; font-size: 0.93rem; }
+    .mock-meta-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.65rem; margin-top: 0.95rem;
+    }
+    .mock-stat {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 9px; padding: 0.6rem 0.85rem;
+    }
+    .mock-stat strong { display: block; font-size: 1.02rem; color: #fff; }
+    .mock-stat span { font-size: 0.78rem; color: #cbd5e1; }
+    .mock-breadcrumb {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+      margin-bottom: 0.85rem; font-size: 0.86rem;
+    }
+    .mock-breadcrumb a { color: var(--primary, #1d4ed8); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#notes-hub">Study Notes</a></li>
+          <li><a href="./index.html" class="active">Mock Exam Center</a></li>
+          <li><a href="../revision/master-revision-hub.html">Revision Hub</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle Dark Mode">🌓</button>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="max-width: 1320px; padding-top: 1.1rem; padding-bottom: 2.5rem;">
+    <div class="mock-breadcrumb">
+      <div><a href="../index.html">← Dashboard</a> &nbsp;/&nbsp; <a href="./index.html">Mock Exam Center</a> &nbsp;/&nbsp; <span>Cluster 1 Sectional • Ch 01–07</span></div>
+      <div><a href="../revision/master-revision-hub.html">⚡ Rapid Revision Hub</a></div>
+    </div>
+
+    <section class="mock-banner">
+      <span class="pill-badge">Cluster 1 Sectional • Ch 01–07</span>
+      <h1>Paper III — Cluster 1 Sectional CBT Mock (Core CS Foundations)</h1>
+      <p>30 Calibrated 5-Option MCQs covering Ch 01–07: Software & Computer Fundamentals, Data Structures, Programming Languages, OOPs, DAA & Operating Systems.</p>
+      <div class="mock-meta-grid">
+          <div class="mock-stat"><strong>30 MCQs (4 Sections)</strong><span>Questions</span></div>
+          <div class="mock-stat"><strong>30 Marks (+1 / −0.25)</strong><span>Max Marks</span></div>
+          <div class="mock-stat"><strong>30 Minutes Live Timer</strong><span>Duration</span></div>
+          <div class="mock-stat"><strong>Ch 01 – Ch 07</strong><span>Coverage</span></div>
+      </div>
+    </section>
+
+    <div id="mcq-engine-root"></div>
+  </main>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.SIDBIPortal && typeof window.SIDBIPortal.initMCQEngine === 'function') {
+        window.SIDBIPortal.initMCQEngine({
+  "mountId": "mcq-engine-root",
+  "title": "Paper III — Cluster 1 Sectional CBT Mock (Core CS Foundations)",
+  "durationMinutes": 30,
+  "negativeMark": 0.25,
+  "questions": [
+    {
+      "id": "c1-01",
+      "marks": 1,
+      "section": "Fundamentals & Software • Compilers",
+      "prompt": "Which phase of a compiler groups characters from the source program into meaningful sequences called tokens?",
+      "options": [
+        "Lexical Analysis",
+        "Syntax Analysis",
+        "Semantic Analysis",
+        "Intermediate Code Generation",
+        "Code Optimization"
+      ],
+      "correctIndex": 0,
+      "explanation": "The lexical analyzer (scanner) converts the character stream into tokens."
+    },
+    {
+      "id": "c1-02",
+      "marks": 1,
+      "section": "Fundamentals & Software • Number Systems",
+      "prompt": "What is the 2's complement 8-bit binary representation of the decimal integer −28?",
+      "options": [
+        "11100100",
+        "11100011",
+        "10011100",
+        "11100101",
+        "11011100"
+      ],
+      "correctIndex": 0,
+      "explanation": "+28 = 00011100 → 1's complement = 11100011 → add 1 = 11100100."
+    },
+    {
+      "id": "c1-03",
+      "marks": 1,
+      "section": "Fundamentals & Software • Memory",
+      "prompt": "Which memory type requires periodic electrical refreshing because each bit is stored as charge in a tiny capacitor?",
+      "options": [
+        "DRAM (Dynamic RAM)",
+        "SRAM (Static RAM)",
+        "EEPROM",
+        "ROM",
+        "CPU Register"
+      ],
+      "correctIndex": 0,
+      "explanation": "DRAM uses 1 transistor + 1 capacitor per cell and needs periodic refresh; SRAM uses flip-flops."
+    },
+    {
+      "id": "c1-04",
+      "marks": 1,
+      "section": "Fundamentals & Software • Booting",
+      "prompt": "During system startup, which firmware routine executes Power-On Self-Test (POST) and locates the OS bootloader?",
+      "options": [
+        "BIOS / UEFI",
+        "Kernel Scheduler",
+        "Dynamic Linker",
+        "Shell Interpreter",
+        "Hypervisor"
+      ],
+      "correctIndex": 0,
+      "explanation": "BIOS/UEFI runs POST and hands control to the bootloader (e.g., GRUB or Windows Boot Manager)."
+    },
+    {
+      "id": "c1-05",
+      "marks": 1,
+      "section": "Fundamentals & Software • Logic Gates",
+      "prompt": "Which pair of logic gates are BOTH 'universal gates' capable of implementing any Boolean function?",
+      "options": [
+        "NAND and NOR",
+        "AND and OR",
+        "XOR and XNOR",
+        "NOT and AND",
+        "OR and XOR"
+      ],
+      "correctIndex": 0,
+      "explanation": "NAND alone or NOR alone can construct NOT, AND, OR, and thus any Boolean expression."
+    },
+    {
+      "id": "c1-06",
+      "marks": 1,
+      "section": "Data Structures • Trees",
+      "prompt": "In a Binary Search Tree (BST), which tree traversal always yields the stored keys in strictly ascending sorted order?",
+      "options": [
+        "Inorder (Left - Root - Right)",
+        "Preorder (Root - Left - Right)",
+        "Postorder (Left - Right - Root)",
+        "Level-order (BFS)",
+        "Reverse Preorder"
+      ],
+      "correctIndex": 0,
+      "explanation": "Inorder traversal visits left subtree (< root), then root, then right subtree (> root)."
+    },
+    {
+      "id": "c1-07",
+      "marks": 1,
+      "section": "Data Structures • Heaps",
+      "prompt": "What is the worst-case time complexity of building a binary Max-Heap from an unsorted array of n elements using Floyd's bottom-up heapify algorithm?",
+      "options": [
+        "O(n)",
+        "O(n log n)",
+        "O(log n)",
+        "O(n²)",
+        "O(1)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bottom-up Build-Heap runs in O(n) linear time because most nodes sit near the leaves with small heights."
+    },
+    {
+      "id": "c1-08",
+      "marks": 1,
+      "section": "Data Structures • Stacks & Queues",
+      "prompt": "What is the postfix (Reverse Polish) expression equivalent to the infix expression `A + B * C - D`?",
+      "options": [
+        "A B C * + D -",
+        "A B + C * D -",
+        "A B C * D - +",
+        "- + A * B C D",
+        "A B C + * D -"
+      ],
+      "correctIndex": 0,
+      "explanation": "Precedence: B*C first → (A + BC*) - D → ABC*+D-."
+    },
+    {
+      "id": "c1-09",
+      "marks": 1,
+      "section": "Data Structures • Hashing",
+      "prompt": "In open-addressing hash tables, which probing technique eliminates primary clustering while still suffering from secondary clustering?",
+      "options": [
+        "Quadratic Probing",
+        "Linear Probing",
+        "Separate Chaining",
+        "Double Hashing",
+        "Cuckoo Hashing"
+      ],
+      "correctIndex": 0,
+      "explanation": "Quadratic probing eliminates primary clustering, though keys hashing to the same slot follow the same probe sequence (secondary clustering)."
+    },
+    {
+      "id": "c1-10",
+      "marks": 1,
+      "section": "Data Structures • Graphs",
+      "prompt": "A connected undirected graph with V vertices and no cycles (a tree) contains exactly how many edges?",
+      "options": [
+        "V − 1",
+        "V",
+        "V + 1",
+        "V(V−1)/2",
+        "2V − 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Every tree on V vertices has exactly V − 1 edges."
+    },
+    {
+      "id": "c1-11",
+      "marks": 1,
+      "section": "Data Structures • AVL Trees",
+      "prompt": "In an AVL tree, the balance factor (height of left subtree minus height of right subtree) of every node must belong to which set?",
+      "options": [
+        "{−1, 0, +1}",
+        "{0, +1}",
+        "{−2, −1, 0, +1, +2}",
+        "{−1, +1}",
+        "{0, 1, 2}"
+      ],
+      "correctIndex": 0,
+      "explanation": "AVL trees maintain |h(L) − h(R)| ≤ 1 at every node using LL, RR, LR, and RL rotations."
+    },
+    {
+      "id": "c1-12",
+      "marks": 1,
+      "section": "Programming & OOPs • C/C++",
+      "prompt": "In C, which storage class preserves a local variable's value across multiple calls to the same function while keeping its scope local to that function?",
+      "options": [
+        "static",
+        "auto",
+        "register",
+        "extern",
+        "volatile"
+      ],
+      "correctIndex": 0,
+      "explanation": "A local `static` variable has function scope but program-lifetime storage in the data/BSS segment."
+    },
+    {
+      "id": "c1-13",
+      "marks": 1,
+      "section": "Programming & OOPs • Java/OOP",
+      "prompt": "Which OOP mechanism enables a subclass to provide a specific runtime implementation of a method already declared in its superclass (dynamic method dispatch)?",
+      "options": [
+        "Method Overriding (Runtime Polymorphism)",
+        "Method Overloading (Compile-time Polymorphism)",
+        "Encapsulation",
+        "Constructor Chaining",
+        "Operator Overloading"
+      ],
+      "correctIndex": 0,
+      "explanation": "Method overriding resolves the method call at runtime based on the actual object type (vtable / dynamic dispatch)."
+    },
+    {
+      "id": "c1-14",
+      "marks": 1,
+      "section": "Programming & OOPs • OOPs",
+      "prompt": "In C++, declaring a base class destructor as `virtual` prevents which critical runtime bug when deleting a derived object through a base class pointer?",
+      "options": [
+        "Memory leak / undefined behavior from skipping the derived class destructor",
+        "Compile-time diamond ambiguity",
+        "Stack overflow in recursion",
+        "Null pointer dereference",
+        "Integer overflow"
+      ],
+      "correctIndex": 0,
+      "explanation": "Without a virtual destructor, `delete basePtr` invokes only the base destructor, leaking derived-class resources."
+    },
+    {
+      "id": "c1-15",
+      "marks": 1,
+      "section": "Programming & OOPs • Python",
+      "prompt": "Which of the following Python built-in data types is IMMUTABLE?",
+      "options": [
+        "tuple",
+        "list",
+        "dict",
+        "set",
+        "bytearray"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tuples (like strings and ints) are immutable; lists, dicts, sets, and bytearrays are mutable."
+    },
+    {
+      "id": "c1-16",
+      "marks": 1,
+      "section": "Programming & OOPs • SOLID",
+      "prompt": "In SOLID OOP design principles, the 'L' (Liskov Substitution Principle) states that:",
+      "options": [
+        "Objects of a superclass should be replaceable with objects of a subclass without breaking program correctness",
+        "A class should have only one reason to change",
+        "High-level modules should depend on concrete implementations",
+        "Clients should depend on one monolithic interface",
+        "Classes should be open for modification and closed for extension"
+      ],
+      "correctIndex": 0,
+      "explanation": "LSP guarantees behavioral subtyping: derived classes must honor the contracts of their base class."
+    },
+    {
+      "id": "c1-17",
+      "marks": 1,
+      "section": "DAA • Recurrences",
+      "prompt": "Using the Master Theorem, what is the tight asymptotic bound for the recurrence `T(n) = 2T(n/2) + n` (Merge Sort)?",
+      "options": [
+        "Θ(n log n)",
+        "Θ(n)",
+        "Θ(n²)",
+        "Θ(log n)",
+        "Θ(n log² n)"
+      ],
+      "correctIndex": 0,
+      "explanation": "a=2, b=2 → n^(log_b a) = n^1 = f(n) → Master Theorem Case 2 gives Θ(n log n)."
+    },
+    {
+      "id": "c1-18",
+      "marks": 1,
+      "section": "DAA • Sorting",
+      "prompt": "Which sorting algorithm has O(n log n) WORST-case time complexity, is NOT in-place (requires O(n) auxiliary space), and is STABLE?",
+      "options": [
+        "Merge Sort",
+        "Quick Sort",
+        "Heap Sort",
+        "Selection Sort",
+        "Shell Sort"
+      ],
+      "correctIndex": 0,
+      "explanation": "Merge Sort is guaranteed O(n log n) and stable, requiring O(n) extra space. Heap Sort is in-place but unstable."
+    },
+    {
+      "id": "c1-19",
+      "marks": 1,
+      "section": "DAA • Shortest Path",
+      "prompt": "Which shortest-path algorithm correctly handles graphs with NEGATIVE edge weights and detects negative-weight cycles in O(V·E) time?",
+      "options": [
+        "Bellman-Ford Algorithm",
+        "Dijkstra's Algorithm",
+        "Prim's Algorithm",
+        "Kruskal's Algorithm",
+        "Breadth-First Search"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bellman-Ford relaxes all E edges V−1 times and checks on the V-th pass for negative cycles. Dijkstra fails on negative weights."
+    },
+    {
+      "id": "c1-20",
+      "marks": 1,
+      "section": "DAA • Greedy vs DP",
+      "prompt": "For the 0/1 Knapsack problem with n items and integer capacity W, which algorithmic paradigm guarantees an optimal solution in O(nW) pseudo-polynomial time?",
+      "options": [
+        "Dynamic Programming",
+        "Greedy by Value/Weight Ratio",
+        "Divide and Conquer without Memoization",
+        "Topological Sort",
+        "Union-Find"
+      ],
+      "correctIndex": 0,
+      "explanation": "Greedy works for Fractional Knapsack, but 0/1 Knapsack requires Dynamic Programming (O(nW))."
+    },
+    {
+      "id": "c1-21",
+      "marks": 1,
+      "section": "DAA • Complexity Classes",
+      "prompt": "If a decision problem X is in NP and every problem in NP can be polynomial-time reduced to X, then X is classified as:",
+      "options": [
+        "NP-Complete",
+        "In P",
+        "Undecidable",
+        "Co-NP only",
+        "PSPACE-easy"
+      ],
+      "correctIndex": 0,
+      "explanation": "NP-Complete = (X ∈ NP) AND (X is NP-Hard)."
+    },
+    {
+      "id": "c1-22",
+      "marks": 1,
+      "section": "DAA • MST",
+      "prompt": "Kruskal's Minimum Spanning Tree algorithm sorts edges by weight and uses which data structure to detect cycles in near-O(1) amortized time?",
+      "options": [
+        "Disjoint Set Union (Union-Find with Path Compression & Union by Rank)",
+        "Min-Heap Priority Queue",
+        "Adjacency Matrix",
+        "Trie",
+        "AVL Tree"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kruskal's uses Union-Find (DSU) to check whether endpoints belong to different connected components."
+    },
+    {
+      "id": "c1-23",
+      "marks": 1,
+      "section": "Operating Systems • Scheduling",
+      "prompt": "Which CPU scheduling algorithm is provably optimal for minimizing average waiting time (assuming all arrival times and burst times are known)?",
+      "options": [
+        "Shortest Job First / SRTF",
+        "First-Come First-Served (FCFS)",
+        "Round Robin",
+        "Priority Scheduling",
+        "Multilevel Queue"
+      ],
+      "correctIndex": 0,
+      "explanation": "SJF (non-preemptive) and SRTF (preemptive) provably achieve minimum average waiting time."
+    },
+    {
+      "id": "c1-24",
+      "marks": 1,
+      "section": "Operating Systems • Deadlocks",
+      "prompt": "Which of the following is NOT one of the four Coffman necessary conditions for a deadlock to occur?",
+      "options": [
+        "Preemption",
+        "Mutual Exclusion",
+        "Hold and Wait",
+        "Circular Wait",
+        "No Preemption"
+      ],
+      "correctIndex": 0,
+      "explanation": "Deadlock requires Mutual Exclusion, Hold & Wait, NO Preemption, and Circular Wait. Allowing Preemption breaks deadlock."
+    },
+    {
+      "id": "c1-25",
+      "marks": 1,
+      "section": "Operating Systems • Deadlocks",
+      "prompt": "Dijkstra's Banker's Algorithm is used in operating systems for:",
+      "options": [
+        "Deadlock Avoidance (checking Safe State before resource allocation)",
+        "Deadlock Detection after freeze",
+        "CPU Context Switching",
+        "Virtual Memory Page Replacement",
+        "Disk Head Scheduling"
+      ],
+      "correctIndex": 0,
+      "explanation": "Banker's Algorithm simulates allocation and grants a request only if the resulting state is Safe."
+    },
+    {
+      "id": "c1-26",
+      "marks": 1,
+      "section": "Operating Systems • Memory",
+      "prompt": "Which page replacement algorithm suffers from Belady's Anomaly, where allocating MORE page frames can paradoxically cause MORE page faults?",
+      "options": [
+        "FIFO (First-In First-Out)",
+        "LRU (Least Recently Used)",
+        "Optimal (OPT / Belady's)",
+        "LFU",
+        "Second-Chance Stack Algorithm"
+      ],
+      "correctIndex": 0,
+      "explanation": "FIFO is not a stack algorithm and can exhibit Belady's Anomaly; LRU and OPT never suffer from it."
+    },
+    {
+      "id": "c1-27",
+      "marks": 1,
+      "section": "Operating Systems • Memory",
+      "prompt": "Calculate the Effective Access Time (EAT) if TLB hit ratio is 90%, TLB lookup time is 10 ns, and main memory access time is 100 ns (single-level page table).",
+      "options": [
+        "120 ns",
+        "110 ns",
+        "130 ns",
+        "105 ns",
+        "150 ns"
+      ],
+      "correctIndex": 0,
+      "explanation": "EAT = 0.90×(10+100) + 0.10×(10+100+100) = 99 + 21 = 120 ns."
+    },
+    {
+      "id": "c1-28",
+      "marks": 1,
+      "section": "Operating Systems • Synchronization",
+      "prompt": "What is the key difference between a Binary Semaphore and a Mutex in OS synchronization?",
+      "options": [
+        "A Mutex enforces ownership (only the locking thread can unlock it); a Semaphore can be signaled by any thread",
+        "A Semaphore can only be used in user space",
+        "A Mutex allows up to N threads simultaneously",
+        "A Semaphore prevents priority inversion automatically",
+        "A Mutex cannot cause deadlock"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mutexes have strict thread ownership; semaphores are signaling counters without ownership enforcement."
+    },
+    {
+      "id": "c1-29",
+      "marks": 1,
+      "section": "Operating Systems • Thrashing",
+      "prompt": "In virtual memory systems, 'Thrashing' occurs when:",
+      "options": [
+        "Processes spend more time swapping pages between RAM and disk than executing actual CPU instructions",
+        "CPU utilization reaches 100% due to compute-bound jobs",
+        "Disk fragmentation exceeds 50%",
+        "A semaphore counter becomes negative",
+        "The TLB cache is completely full"
+      ],
+      "correctIndex": 0,
+      "explanation": "Thrashing happens when the sum of working sets exceeds available physical frames, causing constant page faults and collapsing CPU utilization."
+    },
+    {
+      "id": "c1-30",
+      "marks": 1,
+      "section": "Operating Systems • Disk Scheduling",
+      "prompt": "Which disk scheduling algorithm services requests in one direction until the end of the disk, then immediately jumps back to the beginning without servicing requests on the return sweep?",
+      "options": [
+        "C-SCAN (Circular SCAN)",
+        "SCAN (Elevator)",
+        "SSTF",
+        "FCFS",
+        "LOOK"
+      ],
+      "correctIndex": 0,
+      "explanation": "C-SCAN provides more uniform wait times by servicing requests only in one sweep direction and jumping back to track 0."
+    }
+  ]
+});
+      }
+    });
+  </script>
+</body>
+</html>

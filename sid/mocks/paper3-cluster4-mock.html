@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paper III — Cluster 4 Sectional CBT Mock (Data, AI & Emerging Tech) — SIDBI Grade A/B IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .mock-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: #ffffff; border-radius: 14px; padding: 1.35rem 1.6rem; margin-bottom: 1.15rem;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+    }
+    .mock-banner .pill-badge {
+      display: inline-block; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+      color: #e0f2fe; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em;
+      text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 999px; margin-bottom: 0.55rem;
+    }
+    .mock-banner h1 { margin: 0 0 0.35rem; font-size: 1.55rem; color: #fff; line-height: 1.25; }
+    .mock-banner p { margin: 0; color: #dbeafe; font-size: 0.93rem; }
+    .mock-meta-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.65rem; margin-top: 0.95rem;
+    }
+    .mock-stat {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 9px; padding: 0.6rem 0.85rem;
+    }
+    .mock-stat strong { display: block; font-size: 1.02rem; color: #fff; }
+    .mock-stat span { font-size: 0.78rem; color: #cbd5e1; }
+    .mock-breadcrumb {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+      margin-bottom: 0.85rem; font-size: 0.86rem;
+    }
+    .mock-breadcrumb a { color: var(--primary, #1d4ed8); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#notes-hub">Study Notes</a></li>
+          <li><a href="./index.html" class="active">Mock Exam Center</a></li>
+          <li><a href="../revision/master-revision-hub.html">Revision Hub</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle Dark Mode">🌓</button>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="max-width: 1320px; padding-top: 1.1rem; padding-bottom: 2.5rem;">
+    <div class="mock-breadcrumb">
+      <div><a href="../index.html">← Dashboard</a> &nbsp;/&nbsp; <a href="./index.html">Mock Exam Center</a> &nbsp;/&nbsp; <span>Cluster 4 Sectional • Ch 17–25</span></div>
+      <div><a href="../revision/master-revision-hub.html">⚡ Rapid Revision Hub</a></div>
+    </div>
+
+    <section class="mock-banner">
+      <span class="pill-badge">Cluster 4 Sectional • Ch 17–25</span>
+      <h1>Paper III — Cluster 4 Sectional CBT Mock (Data, AI & Emerging Tech)</h1>
+      <p>30 Calibrated 5-Option MCQs covering Ch 17–25: AI/ML, NLP, Big Data, Data Warehousing/Modelling, Visualisation, Statistical Computing, IoT & Mobile Computing.</p>
+      <div class="mock-meta-grid">
+          <div class="mock-stat"><strong>30 MCQs (7 Sections)</strong><span>Questions</span></div>
+          <div class="mock-stat"><strong>30 Marks (+1 / −0.25)</strong><span>Max Marks</span></div>
+          <div class="mock-stat"><strong>30 Minutes Live Timer</strong><span>Duration</span></div>
+          <div class="mock-stat"><strong>Ch 17 – Ch 25</strong><span>Coverage</span></div>
+      </div>
+    </section>
+
+    <div id="mcq-engine-root"></div>
+  </main>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.SIDBIPortal && typeof window.SIDBIPortal.initMCQEngine === 'function') {
+        window.SIDBIPortal.initMCQEngine({
+  "mountId": "mcq-engine-root",
+  "title": "Paper III — Cluster 4 Sectional CBT Mock (Data, AI & Emerging Tech)",
+  "durationMinutes": 30,
+  "negativeMark": 0.25,
+  "questions": [
+    {
+      "id": "c4-01",
+      "marks": 1,
+      "section": "AI & ML • Bias-Variance",
+      "prompt": "A machine learning model achieves 99.4% accuracy on the training set but only 64.2% accuracy on the unseen validation set. What is this phenomenon called, and which technique helps mitigate it?",
+      "options": [
+        "Overfitting (High Variance) — mitigated by Regularization (L1/L2), Dropout, or more training data",
+        "Underfitting (High Bias) — mitigated by removing features",
+        "Data Leakage — mitigated by increasing tree depth",
+        "Gradient Explosion — mitigated by removing normalization",
+        "Class Imbalance — mitigated by deleting validation data"
+      ],
+      "correctIndex": 0,
+      "explanation": "Overfitting memorizes training noise; L1/L2 regularization, pruning, dropout, and cross-validation reduce variance."
+    },
+    {
+      "id": "c4-02",
+      "marks": 1,
+      "section": "AI & ML • Metrics",
+      "prompt": "In a banking fraud detection classifier where only 0.5% of transactions are fraudulent, why is raw Accuracy misleading, and which metric pair is preferred?",
+      "options": [
+        "A trivial 'always-legitimate' model scores 99.5% accuracy; Precision, Recall, F1-Score, and PR-AUC are preferred",
+        "Accuracy ignores True Negatives; RMSE is preferred",
+        "Accuracy cannot be computed for binary classes; R² is preferred",
+        "Fraud models only use Mean Absolute Error",
+        "Accuracy is only valid for unsupervised clustering"
+      ],
+      "correctIndex": 0,
+      "explanation": "On severely imbalanced classes, Precision-Recall / F1 / PR-AUC properly evaluate detection of the rare positive class."
+    },
+    {
+      "id": "c4-03",
+      "marks": 1,
+      "section": "AI & ML • Algorithms",
+      "prompt": "Which ensemble learning method trains decision trees SEQUENTIALLY, where each new tree specifically corrects the residual errors of the previous ensemble?",
+      "options": [
+        "Gradient Boosting (e.g., XGBoost / LightGBM)",
+        "Random Forest (Bagging)",
+        "K-Means Clustering",
+        "Principal Component Analysis (PCA)",
+        "Naive Bayes"
+      ],
+      "correctIndex": 0,
+      "explanation": "Boosting is sequential error-correction (reduces bias); Bagging/Random Forest trains independent trees in parallel (reduces variance)."
+    },
+    {
+      "id": "c4-04",
+      "marks": 1,
+      "section": "AI & ML • Unsupervised",
+      "prompt": "Which unsupervised algorithm reduces high-dimensional correlated features into orthogonal principal components ordered by maximum variance explained?",
+      "options": [
+        "PCA (Principal Component Analysis)",
+        "Logistic Regression",
+        "Support Vector Machine",
+        "Apriori Algorithm",
+        "Linear Discriminant Analysis"
+      ],
+      "correctIndex": 0,
+      "explanation": "PCA performs eigen-decomposition/SVD of the covariance matrix to project data onto orthogonal max-variance axes."
+    },
+    {
+      "id": "c4-05",
+      "marks": 1,
+      "section": "AI & ML • Regularization",
+      "prompt": "Which regularization penalty adds the sum of ABSOLUTE values of weights (`λ Σ|w_i|`) and naturally drives unimportant feature weights to exact ZERO (performing feature selection)?",
+      "options": [
+        "L1 Regularization (Lasso)",
+        "L2 Regularization (Ridge)",
+        "Batch Normalization",
+        "Softmax Activation",
+        "Min-Max Scaling"
+      ],
+      "correctIndex": 0,
+      "explanation": "L1 (Lasso) produces sparse weights (feature selection); L2 (Ridge) shrinks weights smoothly toward zero without exact zeroing."
+    },
+    {
+      "id": "c4-06",
+      "marks": 1,
+      "section": "NLP • Transformers",
+      "prompt": "In the Transformer architecture ('Attention Is All You Need'), what mechanism enables every token to weigh the relevance of all other tokens in the sequence in parallel?",
+      "options": [
+        "Scaled Dot-Product Self-Attention (Multi-Head Attention)",
+        "Recurrent Hidden State Backpropagation",
+        "N-Gram Markov Chain",
+        "Porter Stemming",
+        "Edit Distance Matrix"
+      ],
+      "correctIndex": 0,
+      "explanation": "Self-Attention computes `softmax(QK^T / √d_k) V` across all token positions in parallel without sequential RNN bottlenecks."
+    },
+    {
+      "id": "c4-07",
+      "marks": 1,
+      "section": "NLP • Text Representations",
+      "prompt": "In TF-IDF weighting, what happens to the weight of a common stopword like 'the' that appears in almost every document of a corpus?",
+      "options": [
+        "Its IDF approaches 0, driving its TF-IDF score close to 0",
+        "Its TF-IDF score becomes maximum",
+        "Its IDF becomes infinite",
+        "It is converted into a named entity",
+        "It doubles the document vector norm"
+      ],
+      "correctIndex": 0,
+      "explanation": "IDF = log(N / df). When df ≈ N, log(1) = 0, down-weighting ubiquitous terms."
+    },
+    {
+      "id": "c4-08",
+      "marks": 1,
+      "section": "NLP • Tasks",
+      "prompt": "Extracting structured entities such as `SIDBI` (ORG), `Lucknow` (LOC), and `₹10 Crore` (MONEY) from unstructured financial news articles is known as:",
+      "options": [
+        "Named Entity Recognition (NER)",
+        "Lemmatization",
+        "Part-of-Speech Tagging",
+        "Machine Translation",
+        "Topic Clustering"
+      ],
+      "correctIndex": 0,
+      "explanation": "NER identifies and classifies named spans (Person, Org, Location, Date, Money) in text."
+    },
+    {
+      "id": "c4-09",
+      "marks": 1,
+      "section": "NLP • Preprocessing",
+      "prompt": "How does Lemmatization differ from Stemming in NLP pipelines?",
+      "options": [
+        "Lemmatization uses vocabulary and morphological analysis to return a valid dictionary root word ('better' → 'good'); Stemming heuristically chops suffixes ('studies' → 'studi')",
+        "Stemming is always slower and requires a GPU",
+        "Lemmatization only works on numbers",
+        "Stemming preserves exact semantic meaning always",
+        "Both are identical algorithms"
+      ],
+      "correctIndex": 0,
+      "explanation": "Lemmatization produces valid dictionary lemmas; stemming applies fast heuristic suffix stripping."
+    },
+    {
+      "id": "c4-10",
+      "marks": 1,
+      "section": "Big Data • Hadoop & Spark",
+      "prompt": "Why does Apache Spark execute iterative machine learning and analytics workloads up to 100× faster than classic Hadoop MapReduce?",
+      "options": [
+        "Spark performs in-memory DAG execution over RDDs/DataFrames instead of writing intermediate results to disk after every Map/Reduce stage",
+        "Spark does not support distributed clusters",
+        "Spark replaces TCP with UDP",
+        "Spark only processes small CSV files under 10 MB",
+        "Spark eliminates all data serialization"
+      ],
+      "correctIndex": 0,
+      "explanation": "Spark's in-memory DAG engine avoids heavy disk I/O between iterative stages."
+    },
+    {
+      "id": "c4-11",
+      "marks": 1,
+      "section": "Big Data • HDFS",
+      "prompt": "In Hadoop HDFS, what is the default replication factor for each data block (typically 128 MB) to guarantee fault tolerance across racks?",
+      "options": [
+        "3",
+        "1",
+        "2",
+        "5",
+        "10"
+      ],
+      "correctIndex": 0,
+      "explanation": "HDFS default replication factor is 3 (1 local rack, 2 on a remote rack for rack-aware fault tolerance)."
+    },
+    {
+      "id": "c4-12",
+      "marks": 1,
+      "section": "Big Data • CAP Theorem",
+      "prompt": "According to Brewer's CAP Theorem, during a network Partition (P) in a distributed data store, a system architect must trade off between:",
+      "options": [
+        "Consistency (C) and Availability (A)",
+        "Latency and Throughput",
+        "Encryption and Compression",
+        "SQL and NoSQL",
+        "CPU and RAM"
+      ],
+      "correctIndex": 0,
+      "explanation": "Since network partitions are inevitable in distributed systems, systems choose CP (e.g., HBase, MongoDB primary) or AP (e.g., Cassandra, DynamoDB)."
+    },
+    {
+      "id": "c4-13",
+      "marks": 1,
+      "section": "Big Data • Streaming",
+      "prompt": "In Apache Kafka, messages within a Topic are partitioned and strictly ordered:",
+      "options": [
+        "Within each individual Partition (append-only immutable commit log)",
+        "Globally across all clusters without keys",
+        "By alphabetical payload size",
+        "Only after consumer deletion",
+        "In random hash order"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kafka guarantees strict FIFO ordering within a partition, not globally across multiple partitions."
+    },
+    {
+      "id": "c4-14",
+      "marks": 1,
+      "section": "Data Warehousing & Modelling • Schemas",
+      "prompt": "In dimensional data warehousing, how does a Star Schema differ from a Snowflake Schema?",
+      "options": [
+        "Star Schema has denormalized dimension tables (simpler, faster joins); Snowflake Schema normalizes dimension tables into sub-dimensions (less redundancy, more joins)",
+        "Star Schema has no fact table",
+        "Snowflake Schema cannot store numeric measures",
+        "Star Schema is only for OLTP transactions",
+        "Snowflake Schema stores data in JSON only"
+      ],
+      "correctIndex": 0,
+      "explanation": "Star = denormalized dimensions for fast OLAP queries; Snowflake = normalized dimensions saving storage at the cost of extra joins."
+    },
+    {
+      "id": "c4-15",
+      "marks": 1,
+      "section": "Data Warehousing & Modelling • SCD",
+      "prompt": "In a Data Warehouse, which Slowly Changing Dimension (SCD) strategy preserves FULL historical versions by expiring the old row (`End_Date`, `Is_Current=N`) and inserting a new row whenever an attribute changes?",
+      "options": [
+        "SCD Type 2",
+        "SCD Type 0",
+        "SCD Type 1",
+        "SCD Type 3",
+        "SCD Type 5"
+      ],
+      "correctIndex": 0,
+      "explanation": "Type 1 overwrites; Type 2 adds a new versioned row (full history); Type 3 adds a 'previous_value' column (limited history)."
+    },
+    {
+      "id": "c4-16",
+      "marks": 1,
+      "section": "Data Warehousing & Modelling • OLAP",
+      "prompt": "Aggregating daily branch loan disbursements upward to Monthly and then Yearly totals along a Time hierarchy is which OLAP operation?",
+      "options": [
+        "Roll-up",
+        "Drill-down",
+        "Slice",
+        "Dice",
+        "Pivot"
+      ],
+      "correctIndex": 0,
+      "explanation": "Roll-up climbs up a concept hierarchy (summarization); Drill-down navigates to finer granularity."
+    },
+    {
+      "id": "c4-17",
+      "marks": 1,
+      "section": "Data Warehousing & Modelling • OLTP vs OLAP",
+      "prompt": "Which characteristic correctly describes an OLAP Data Warehouse compared to an OLTP core banking database?",
+      "options": [
+        "Subject-oriented, integrated, time-variant, non-volatile (Inmon's 4 traits) optimized for complex read-heavy analytical queries",
+        "Normalized to 3NF/BCNF for high-concurrency short writes",
+        "Stores only current-day operational records",
+        "Prohibits aggregate GROUP BY queries",
+        "Deletes historical snapshots nightly"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bill Inmon defined a Data Warehouse as Subject-oriented, Integrated, Time-variant, and Non-volatile."
+    },
+    {
+      "id": "c4-18",
+      "marks": 1,
+      "section": "Data Modelling • ER Diagrams",
+      "prompt": "In an Entity-Relationship (ER) model, a 'Weak Entity' (such as `Loan_Installment` dependent on `Loan`) is characterized by:",
+      "options": [
+        "Lacking a full primary key of its own and relying on a Partial Key plus the Identifying Owner's primary key (total participation)",
+        "Having zero attributes",
+        "Never participating in relationships",
+        "Being stored outside the database",
+        "Having a many-to-many self-join only"
+      ],
+      "correctIndex": 0,
+      "explanation": "Weak entities depend on an owner entity via an identifying relationship and use a partial key (discriminator)."
+    },
+    {
+      "id": "c4-19",
+      "marks": 1,
+      "section": "Data Visualisation • Chart Choice",
+      "prompt": "Which visualization is BEST suited for displaying the distribution, median, interquartile range (IQR), and statistical outliers of MSME loan ticket sizes across 5 states?",
+      "options": [
+        "Box Plot (Box-and-Whisker Plot)",
+        "Pie Chart",
+        "Stacked Area Chart",
+        "Gauge Chart",
+        "Radar Chart"
+      ],
+      "correctIndex": 0,
+      "explanation": "Box plots cleanly display Q1, Median, Q3, IQR whiskers, and outliers across categories."
+    },
+    {
+      "id": "c4-20",
+      "marks": 1,
+      "section": "Data Visualisation • Chart Choice",
+      "prompt": "To visualize the correlation and potential clustering between two continuous numerical variables (e.g., Credit Score vs. Interest Rate), which chart is most appropriate?",
+      "options": [
+        "Scatter Plot",
+        "Pie Chart",
+        "Donut Chart",
+        "Gantt Chart",
+        "Treemap"
+      ],
+      "correctIndex": 0,
+      "explanation": "Scatter plots reveal linear/non-linear relationships, clusters, and outliers between two continuous variables."
+    },
+    {
+      "id": "c4-21",
+      "marks": 1,
+      "section": "Data Visualisation • Principles",
+      "prompt": "Edward Tufte's 'Data-Ink Ratio' principle in data visualization recommends:",
+      "options": [
+        "Maximizing the share of ink devoted to displaying actual data while eliminating decorative chartjunk",
+        "Adding 3D perspective and heavy gridlines to every bar chart",
+        "Truncating the Y-axis on bar charts to exaggerate tiny differences",
+        "Using rainbow gradients for nominal categories",
+        "Replacing tables with 20-slice pie charts"
+      ],
+      "correctIndex": 0,
+      "explanation": "High data-ink ratio eliminates clutter (chartjunk) so visual perception focuses strictly on data."
+    },
+    {
+      "id": "c4-22",
+      "marks": 1,
+      "section": "Statistical Computing • Hypothesis Testing",
+      "prompt": "In statistical hypothesis testing, rejecting a TRUE Null Hypothesis (H₀) — a false positive — is called a:",
+      "options": [
+        "Type I Error (probability = α, significance level)",
+        "Type II Error (probability = β)",
+        "Standard Error",
+        "R-Squared Error",
+        "Sampling Bias"
+      ],
+      "correctIndex": 0,
+      "explanation": "Type I error = False Positive (α); Type II error = False Negative (β); Power = 1 − β."
+    },
+    {
+      "id": "c4-23",
+      "marks": 1,
+      "section": "Statistical Computing • Central Limit",
+      "prompt": "According to the Central Limit Theorem (CLT), as sample size `n` becomes sufficiently large (typically n ≥ 30), the sampling distribution of the sample mean approaches a:",
+      "options": [
+        "Normal Distribution with mean μ and standard deviation σ / √n",
+        "Uniform Distribution",
+        "Exponential Distribution",
+        "Bernoulli Distribution",
+        "Chi-Square Distribution with 1 df"
+      ],
+      "correctIndex": 0,
+      "explanation": "CLT guarantees sample means approximate N(μ, σ²/n) regardless of the underlying population shape (finite variance)."
+    },
+    {
+      "id": "c4-24",
+      "marks": 1,
+      "section": "Statistical Computing • Distributions",
+      "prompt": "Which discrete probability distribution models the number of rare independent events (such as server crashes or cyber-alerts) occurring in a fixed time interval given a constant average rate λ?",
+      "options": [
+        "Poisson Distribution",
+        "Binomial Distribution",
+        "Normal Distribution",
+        "Uniform Distribution",
+        "Student's t-Distribution"
+      ],
+      "correctIndex": 0,
+      "explanation": "Poisson(λ) models counts of independent events in fixed time/space intervals with mean = variance = λ."
+    },
+    {
+      "id": "c4-25",
+      "marks": 1,
+      "section": "Statistical Computing • Correlation",
+      "prompt": "If Pearson's correlation coefficient `r = −0.92` between two variables X and Y, what does this indicate?",
+      "options": [
+        "A very strong negative linear relationship (as X increases, Y tends to decrease)",
+        "Almost no relationship between X and Y",
+        "X definitely causes Y",
+        "A strong positive exponential relationship",
+        "Calculation error because r cannot be negative"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pearson r ∈ [−1, +1]; −0.92 denotes a strong inverse linear association (correlation ≠ causation)."
+    },
+    {
+      "id": "c4-26",
+      "marks": 1,
+      "section": "IoT • Protocols",
+      "prompt": "Which lightweight publish-subscribe messaging protocol running over TCP (port 1883 / 8883 TLS) is the de facto standard for constrained IoT sensors?",
+      "options": [
+        "MQTT (Message Queuing Telemetry Transport)",
+        "FTP",
+        "SMTP",
+        "SNMPv1",
+        "Telnet"
+      ],
+      "correctIndex": 0,
+      "explanation": "MQTT's tiny 2-byte header and brokered pub-sub QoS (0/1/2) make it ideal for low-bandwidth IoT telemetry."
+    },
+    {
+      "id": "c4-27",
+      "marks": 1,
+      "section": "IoT • CoAP & Edge",
+      "prompt": "Unlike MQTT (which runs over TCP), CoAP (Constrained Application Protocol) follows a RESTful request-response model running over which transport protocol?",
+      "options": [
+        "UDP (with optional DTLS security)",
+        "ICMP",
+        "ARP",
+        "SCTP",
+        "BGP"
+      ],
+      "correctIndex": 0,
+      "explanation": "CoAP runs over UDP (port 5683) with DTLS for ultra-low overhead RESTful IoT devices."
+    },
+    {
+      "id": "c4-28",
+      "marks": 1,
+      "section": "IoT • Edge Computing",
+      "prompt": "Why is Edge Computing increasingly paired with Industrial IoT (IIoT) deployments?",
+      "options": [
+        "Processes latency-sensitive telemetry near sensors, reducing cloud bandwidth usage and enabling local operation during WAN outages",
+        "Replaces all cloud data lakes completely",
+        "Increases round-trip network latency",
+        "Requires zero security patching",
+        "Eliminates sensors from the architecture"
+      ],
+      "correctIndex": 0,
+      "explanation": "Edge computing minimizes latency and backhaul bandwidth by filtering/inferencing locally near devices."
+    },
+    {
+      "id": "c4-29",
+      "marks": 1,
+      "section": "Mobile Computing • Cellular",
+      "prompt": "In cellular mobile networks, what is the process of seamlessly transferring an active voice/data session from one base station (cell) to another as the user moves?",
+      "options": [
+        "Handoff / Handover",
+        "Roaming Billing",
+        "Frequency Hopping",
+        "ARP Resolution",
+        "Port Forwarding"
+      ],
+      "correctIndex": 0,
+      "explanation": "Handover (hard or soft) transfers an ongoing call/session across cell boundaries without dropping connectivity."
+    },
+    {
+      "id": "c4-30",
+      "marks": 1,
+      "section": "Mobile Computing • 5G & Wireless",
+      "prompt": "Which three core usage scenarios define the ITU IMT-2020 (5G) wireless standard?",
+      "options": [
+        "eMBB (Enhanced Mobile Broadband), URLLC (Ultra-Reliable Low-Latency), and mMTC (Massive Machine-Type Communications)",
+        "GSM, EDGE, and GPRS",
+        "WPA2, WPA3, and WEP",
+        "NFC, Zigbee, and Bluetooth",
+        "SMTP, POP3, and IMAP"
+      ],
+      "correctIndex": 0,
+      "explanation": "5G targets eMBB (high throughput), URLLC (<1 ms mission-critical latency), and mMTC (massive IoT density)."
+    }
+  ]
+});
+      }
+    });
+  </script>
+</body>
+</html>

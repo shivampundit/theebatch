@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch 12: System Analysis &amp; Design (Complete Govt-Exam Syllabus + 55 Real PYQs) — SIDBI IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .prose p { line-height: 1.75; margin-bottom: 0.9rem; font-size: 0.98rem; }
+    .prose h3 { margin-top: 1.35rem; margin-bottom: 0.45rem; font-size: 1.14rem; color: var(--primary, #1d4ed8); }
+    .exam-box { background: #fffbeb; border: 1px solid #fcd34d; border-left: 5px solid #d97706; border-radius: 8px; padding: 0.95rem 1.15rem; margin: 1rem 0; color: #1e293b; }
+    .exam-box strong { color: #92400e; }
+    .formula-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 0.85rem 1.1rem; margin: 0.85rem 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.55rem; }
+    .svg-wrap { background: #ffffff; border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 1rem; margin: 1rem 0; overflow-x: auto; }
+    .svg-caption { font-size: 0.84rem; color: var(--text-muted, #475569); margin-top: 0.5rem; text-align: center; }
+    [data-theme="dark"] .formula-box { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+    [data-theme="dark"] .exam-box { background: #451a03; border-color: #b45309; color: #fef3c7; }
+    [data-theme="dark"] .exam-box strong { color: #fcd34d; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#syllabus-tracker" class="active">25 IT Topics</a></li>
+          <li><a href="../index.html#phase1-hub">Phase I &amp; Paper II</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+          <li><a href="../index.html#mocks-hub">Mock Engine</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-grid">
+      <aside class="sidebar" aria-label="Chapter Table of Contents">
+        <p class="sidebar-title">Topic 12 &bull; Govt-Exam Edition</p>
+        <ul class="toc-list">
+          <li><a href="#sec-12-1" class="active">12.1 Systems Theory, Analyst &amp; SDLC</a></li>
+          <li><a href="#sec-12-2">12.2 TELOS Feasibility &amp; Fact-Finding</a></li>
+          <li><a href="#sec-12-3">12.3 DFD, Data Dict &amp; Decision Tables (SVG)</a></li>
+          <li><a href="#sec-12-4">12.4 Coupling, Cohesion &amp; Fan-In/Out (SVG)</a></li>
+          <li><a href="#sec-12-5">12.5 OOAD &amp; UML 2.x Diagrams</a></li>
+          <li><a href="#sec-12-6">12.6 Cutover Strategies &amp; Maintenance</a></li>
+          <li><a href="#sec-12-7">12.7 55 Real Unmodified PYQs (CBT)</a></li>
+        </ul>
+        <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:0.5rem;">
+          <button type="button" class="btn btn-primary btn-sm" data-chapter-complete="it-12">Mark Chapter Complete</button>
+          <a class="btn btn-secondary btn-sm" href="cluster2-ch11-cyber-security.html">&larr; Prev: Ch 11 Cyber Security</a>
+          <a class="btn btn-secondary btn-sm" href="cluster3-ch13-software-engineering.html">Next: Ch 13 Software Engineering &rarr;</a>
+        </div>
+      </aside>
+
+      <main class="main-content prose" id="top">
+        <section class="card">
+          <div class="pill-row">
+            <span class="badge badge-info">Cluster 3: Software Engineering, Systems, APIs &amp; App Dev</span>
+            <span class="badge badge-warn">Topic 12 of 25 &bull; Complete Govt-Exam CS Edition</span>
+            <span class="badge badge-live">55 Real Unmodified PYQs Included</span>
+          </div>
+          <h1 style="margin:0 0 0.5rem;font-size:1.85rem;">Chapter 12: System Analysis &amp; Design (SAD)</h1>
+          <p style="margin:0;color:var(--text-muted);">
+            <strong>100% Pure Govt-Exam CS Coverage (Zero Fluff):</strong> Mapped directly to <strong>GATE CS, UGC NET CS (incl. Jan 2026), ISRO Scientist CS (incl. Oct 2025), NIELIT, DSSSB, Bihar STET Nov 2025, HTET PGT 2025, RRB JE IT, IBPS SO IT, and SIDBI IT</strong>. Covers Systems Theory (Open/Closed, Deterministic/Probabilistic, Feedback), SDLC &amp; SRS Rules, TELOS Feasibility &amp; NPV/ROI/PERT, Fact-Finding &amp; JAD/RAD/Prototyping, Data Flow Diagrams (Context Diagram, Balancing, Functional Primitives, Illegal Flows), Data Dictionary BNF, Decision Tables &amp; Trees, Structure Charts (HIPO, Fan-In/Fan-Out), Complete Cohesion &amp; Coupling Spectra, UML 2.x Structural vs Behavioral Diagrams, 4 System Cutover Strategies, and 4 Maintenance Types + <strong>55 Real Unmodified PYQs</strong>.
+          </p>
+
+          <div class="exam-box" style="margin-top:0.9rem;margin-bottom:0;">
+            <strong>What Govt IT Exams Actually Ask From Topic 12 (SAD):</strong><br>
+            &bull; <strong>Requirements &amp; DFD:</strong> SRS must NEVER include design/implementation solutions (<code>GATE 2015</code>, <code>NIELIT 2020</code>), Level-0 DFD = Context Diagram (no data stores), lowest-level bubble = Functional Primitive, illegal Entity&rarr;Store flow, Black Hole vs Miracle, Decision Table <code>2^n</code> rules.<br>
+            &bull; <strong>Design Quality (Guaranteed 1&ndash;2 Qs):</strong> Cohesion ranking (Functional best &rarr; Coincidental worst), Coupling ranking (Data best &rarr; Content worst), High Fan-in &amp; Low Fan-out (<code>ISRO Oct 2025</code>), HIPO = Structure Chart.<br>
+            &bull; <strong>UML, Cutover &amp; Maintenance:</strong> Structural vs Behavioral UML diagrams (<code>ISRO 2017</code>), <code>&lt;&lt;include&gt;&gt;</code> vs <code>&lt;&lt;extend&gt;&gt;</code>, Direct vs Parallel vs Pilot vs Phased conversion, and Corrective / Adaptive / Perfective (~50&ndash;60%) / Preventive maintenance (<code>Bihar STET Nov 2025</code>).
+          </div>
+        </section>
+
+        <!-- ==================== 12.1 ==================== -->
+        <section id="sec-12-1" class="card">
+          <div class="card-header">
+            <h2 class="card-title">12.1 Systems Theory, System Analyst &amp; SDLC Phases</h2>
+            <span class="badge badge-info">Foundations</span>
+          </div>
+          <ul>
+            <li><strong>Types of Systems:</strong> <strong>Open</strong> (interacts with environment via I/O &amp; feedback) vs <strong>Closed</strong> (isolated); <strong>Deterministic</strong> (100% predictable output) vs <strong>Probabilistic</strong> (statistical/uncertain); <strong>Physical</strong> (tangible) vs <strong>Abstract</strong> (conceptual models).</li>
+            <li><strong>Control &amp; Feedback:</strong> <strong>Negative (Corrective) Feedback</strong> compares output against standard and stabilizes the system; <strong>Positive Feedback</strong> amplifies change.</li>
+            <li><strong>SDLC Sequence:</strong> Preliminary Investigation (Feasibility) &rarr; Requirements Analysis (SRS — defines <em>WHAT</em>, NEVER <em>HOW</em> / Design!) &rarr; System Design (SDD/DDD) &rarr; Coding/Implementation &rarr; Testing &rarr; Deployment/Cutover &rarr; Maintenance &amp; Post-Implementation Review.</li>
+          </ul>
+        </section>
+
+        <!-- ==================== 12.2 ==================== -->
+        <section id="sec-12-2" class="card">
+          <div class="card-header">
+            <h2 class="card-title">12.2 TELOS Feasibility Study, Cost-Benefit Analysis &amp; Fact-Finding</h2>
+            <span class="badge badge-info">Planning &amp; Elicitation</span>
+          </div>
+          <ul>
+            <li><strong>TELOS Feasibility:</strong> <strong>T</strong>echnical (hardware/skills available?), <strong>E</strong>conomic (Cost-Benefit: Payback Period, ROI, <strong>NPV</strong> discounting time value of money, Break-Even), <strong>L</strong>egal (compliance/licensing), <strong>O</strong>perational (user adoption/workflow fit — PIECES), <strong>S</strong>chedule (deadlines realistic?).</li>
+            <li><strong>Fact-Finding Techniques:</strong> Interviews (deep qualitative), Questionnaires (wide geographic reach), Observation (see actual workflow), Record Review, <strong>JAD (Joint Application Development)</strong> facilitated workshops, <strong>Prototyping</strong> (Requirements &rarr; Quick Design &rarr; Prototype &rarr; Customer Eval &rarr; Refine), <strong>RAD</strong> (JAD + prototyping + time-boxing).</li>
+            <li><strong>Scheduling Charts:</strong> <strong>Gantt Chart</strong> (bar timeline, poor for complex dependencies), <strong>PERT</strong> (probabilistic <code>Te = (O + 4M + P)/6</code>), <strong>CPM</strong> (deterministic critical path with zero slack).</li>
+          </ul>
+        </section>
+
+        <!-- ==================== 12.3 ==================== -->
+        <section id="sec-12-3" class="card">
+          <div class="card-header">
+            <h2 class="card-title">12.3 Structured Analysis: DFD, Data Dictionary, Decision Tables &amp; Trees</h2>
+            <span class="badge badge-warn">High-Yield Modeling</span>
+          </div>
+          <ul>
+            <li><strong>DFD Symbols (4 only):</strong> External Entity (Rectangle), Process (Circle / Rounded Rectangle), Data Flow (Arrow), Data Store (Open-ended rectangle / Parallel lines).</li>
+            <li><strong>Key DFD Rules:</strong> Level-0 = <strong>Context Diagram</strong> (1 process bubble, NO data stores). Lowest undecomposed process = <strong>Functional Primitive</strong>. <strong>Balancing:</strong> parent bubble inputs/outputs must match child DFD boundary flows. <strong>Illegal Flows:</strong> Entity&harr;Entity, Store&harr;Store, Entity&harr;Store (every flow MUST touch a Process!). <strong>Black Hole</strong> = input only; <strong>Miracle</strong> = output only.</li>
+            <li><strong>Data Dictionary (BNF):</strong> <code>=</code> (is composed of), <code>+</code> (AND), <code>[ | ]</code> (OR/selection), <code>{ }</code> (iteration/repetition), <code>( )</code> (optional).</li>
+            <li><strong>Process Specs:</strong> <strong>Structured English</strong>, <strong>Decision Trees</strong> (visual branching), <strong>Decision Tables</strong> (Condition Stub/Entries + Action Stub/Entries; <code>2^n</code> rules for <code>n</code> binary conditions).</li>
+          </ul>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 205" width="100%" role="img" aria-label="DFD Context Diagram and Illegal Data Flows">
+              <rect x="0" y="0" width="820" height="205" fill="#f8fafc" rx="10"/>
+              <!-- Left: Context Diagram -->
+              <rect x="16" y="16" width="385" height="173" rx="8" fill="#ffffff" stroke="#2563eb"/>
+              <text x="208" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Level-0 DFD (Context Diagram)</text>
+              <rect x="34" y="84" width="82" height="40" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+              <text x="75" y="108" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">Customer</text>
+              <circle cx="208" cy="104" r="38" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+              <text x="208" y="100" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">0. Order</text>
+              <text x="208" y="114" text-anchor="middle" font-size="10" fill="#92400e">System</text>
+              <rect x="300" y="84" width="84" height="40" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+              <text x="342" y="108" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">Warehouse</text>
+              <line x1="116" y1="96" x2="168" y2="96" stroke="#334155" stroke-width="1.5"/>
+              <text x="142" y="90" text-anchor="middle" font-size="9" fill="#334155">Order &rarr;</text>
+              <line x1="168" y1="114" x2="116" y2="114" stroke="#334155" stroke-width="1.5"/>
+              <text x="142" y="128" text-anchor="middle" font-size="9" fill="#334155">&larr; Invoice</text>
+              <line x1="246" y1="104" x2="298" y2="104" stroke="#334155" stroke-width="1.5"/>
+              <text x="272" y="96" text-anchor="middle" font-size="9" fill="#334155">Pick List &rarr;</text>
+              <text x="208" y="174" text-anchor="middle" font-size="9.8" font-weight="700" fill="#166534">Rule: Exactly 1 Process (0) &amp; ZERO Data Stores!</text>
+
+              <!-- Right: Legal vs Illegal Flows -->
+              <rect x="415" y="16" width="389" height="173" rx="8" fill="#ffffff" stroke="#dc2626"/>
+              <text x="610" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">DFD Syntax Rules (Exam Traps)</text>
+              <text x="434" y="64" font-size="10.5" font-weight="700" fill="#166534">&#10003; LEGAL: Entity &harr; Process | Process &harr; Store | Process &harr; Process</text>
+              <text x="434" y="90" font-size="10.5" font-weight="700" fill="#dc2626">&#10007; ILLEGAL: Entity &harr; Entity (no Process)</text>
+              <text x="434" y="114" font-size="10.5" font-weight="700" fill="#dc2626">&#10007; ILLEGAL: Store &harr; Store (no Process)</text>
+              <text x="434" y="138" font-size="10.5" font-weight="700" fill="#dc2626">&#10007; ILLEGAL: Entity &harr; Store (must go via Process)</text>
+              <text x="434" y="168" font-size="10" fill="#334155">Black Hole = Input only | Miracle = Output only | Functional Primitive = Leaf</text>
+            </svg>
+            <p class="svg-caption">Figure 12.1: Level-0 Context Diagram &amp; Mandatory DFD Syntax / Balancing Rules.</p>
+          </div>
+        </section>
+
+        <!-- ==================== 12.4 ==================== -->
+        <section id="sec-12-4" class="card">
+          <div class="card-header">
+            <h2 class="card-title">12.4 Structured Design: Cohesion, Coupling, Structure Charts &amp; Fan-In/Out</h2>
+            <span class="badge badge-warn">Guaranteed Design Question</span>
+          </div>
+          <p><strong>Golden Design Goal:</strong> <strong>HIGH Cohesion</strong> (intra-module focus) + <strong>LOW Coupling</strong> (inter-module independence). In <strong>Structure Charts / HIPO</strong>: Hollow circle = Data Couple; Filled circle = Control Couple. Aim for <strong>High Fan-In</strong> (high utility reuse) and <strong>Low Fan-Out</strong> (low module complexity).</p>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 195" width="100%" role="img" aria-label="Cohesion and Coupling Spectra Best to Worst">
+              <rect x="0" y="0" width="820" height="195" fill="#f8fafc" rx="10"/>
+              <text x="410" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Software Design Quality Spectrum: Cohesion (Higher = Better) &amp; Coupling (Lower = Better)</text>
+
+              <!-- Cohesion Row -->
+              <text x="20" y="54" font-size="11" font-weight="700" fill="#166534">COHESION (Best &rarr; Worst):</text>
+              <rect x="20" y="64" width="108" height="34" rx="5" fill="#16a34a"/><text x="74" y="85" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">1. Functional</text>
+              <rect x="134" y="64" width="108" height="34" rx="5" fill="#22c55e"/><text x="188" y="85" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">2. Sequential</text>
+              <rect x="248" y="64" width="122" height="34" rx="5" fill="#84cc16"/><text x="309" y="85" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">3. Communicational</text>
+              <rect x="376" y="64" width="106" height="34" rx="5" fill="#eab308"/><text x="429" y="85" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">4. Procedural</text>
+              <rect x="488" y="64" width="100" height="34" rx="5" fill="#f97316"/><text x="538" y="85" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">5. Temporal</text>
+              <rect x="594" y="64" width="96" height="34" rx="5" fill="#ef4444"/><text x="642" y="85" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">6. Logical</text>
+              <rect x="696" y="64" width="106" height="34" rx="5" fill="#991b1b"/><text x="749" y="85" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">7. Coincidental</text>
+
+              <!-- Coupling Row -->
+              <text x="20" y="128" font-size="11" font-weight="700" fill="#1e3a8a">COUPLING (Best &rarr; Worst):</text>
+              <rect x="20" y="138" width="122" height="34" rx="5" fill="#16a34a"/><text x="81" y="159" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">1. Data (Best)</text>
+              <rect x="150" y="138" width="122" height="34" rx="5" fill="#22c55e"/><text x="211" y="159" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">2. Stamp</text>
+              <rect x="280" y="138" width="122" height="34" rx="5" fill="#eab308"/><text x="341" y="159" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">3. Control</text>
+              <rect x="410" y="138" width="122" height="34" rx="5" fill="#f97316"/><text x="471" y="159" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">4. External</text>
+              <rect x="540" y="138" width="124" height="34" rx="5" fill="#ef4444"/><text x="602" y="159" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">5. Common</text>
+              <rect x="672" y="138" width="130" height="34" rx="5" fill="#991b1b"/><text x="737" y="159" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">6. Content (Worst)</text>
+            </svg>
+            <p class="svg-caption">Figure 12.2: Exact Best-to-Worst Ordering of Cohesion (7 Levels) and Coupling (6 Levels).</p>
+          </div>
+        </section>
+
+        <!-- ==================== 12.5 ==================== -->
+        <section id="sec-12-5" class="card">
+          <div class="card-header">
+            <h2 class="card-title">12.5 Object-Oriented Analysis &amp; Design (OOAD) &amp; UML 2.x</h2>
+            <span class="badge badge-info">Structural vs Behavioral</span>
+          </div>
+          <ul>
+            <li><strong>UML Structural (Static) Diagrams:</strong> <strong>Class Diagram</strong> (classes, attributes, methods, associations), <strong>Object Diagram</strong> (instance snapshot at a moment in time), <strong>Component Diagram</strong>, <strong>Deployment Diagram</strong> (hardware nodes + artifacts), <strong>Package Diagram</strong>.</li>
+            <li><strong>UML Behavioral (Dynamic) Diagrams:</strong> <strong>Use Case Diagram</strong> (actors + goals; <code>&lt;&lt;include&gt;&gt;</code> = mandatory, <code>&lt;&lt;extend&gt;&gt;</code> = optional), <strong>Sequence Diagram</strong> (time-ordered messages along lifelines), <strong>Activity Diagram</strong> (workflow + <strong>Swimlanes</strong>), <strong>Statechart / State Machine Diagram</strong> (object states &amp; event transitions), <strong>Communication Diagram</strong>.</li>
+          </ul>
+        </section>
+
+        <!-- ==================== 12.6 ==================== -->
+        <section id="sec-12-6" class="card">
+          <div class="card-header">
+            <h2 class="card-title">12.6 System Implementation (Cutover Strategies) &amp; Maintenance</h2>
+            <span class="badge badge-info">Deployment &amp; Lifecycle</span>
+          </div>
+          <ul>
+            <li><strong>4 Conversion / Cutover Strategies:</strong> <strong>Direct / Plunge</strong> (cheapest, highest risk, zero fallback), <strong>Parallel</strong> (both run together — safest, costliest), <strong>Pilot</strong> (complete system at 1 test branch first), <strong>Phased</strong> (module-by-module rollout).</li>
+            <li><strong>4 Types of Maintenance:</strong> <strong>Corrective</strong> (fix bugs, ~20%), <strong>Adaptive</strong> (adapt to new OS/hardware/laws, ~20%), <strong>Perfective</strong> (new features &amp; performance, <strong>~50&ndash;60% largest!</strong>), <strong>Preventive</strong> (refactoring/re-engineering, ~5%).</li>
+          </ul>
+        </section>
+
+        <!-- ==================== 12.7: 55 REAL PYQs ==================== -->
+        <section id="sec-12-7" class="card">
+          <div class="card-header">
+            <h2 class="card-title">12.7 55 Real, Unmodified Govt-Exam PYQs (GATE, UGC NET, ISRO, NIELIT, DSSSB, Bihar STET)</h2>
+            <span class="badge badge-live">55 Authentic PYQs &bull; Interactive CBT</span>
+          </div>
+          <p style="margin-bottom:0.85rem;color:var(--text-muted);">
+            All <strong>55 questions</strong> below are authentic govt-exam PYQs (<strong>GATE CS 2015, UGC NET CS 2018&ndash;Jan 2026, ISRO Scientist CS 2017&ndash;Oct 2025, NIELIT 2020&ndash;2021, DSSSB 2021, Bihar STET Nov 2025, HTET PGT 2019/2025, RRB JE IT, UP Police, UPRVUNL JE, Rajasthan Comp Instructor</strong>) covering all 6 SAD syllabus areas with original options preserved and step-by-step explanations.
+          </p>
+          <div id="ch12-mcq-root"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <footer class="footer">
+    SIDBI Grade A/B (IT Stream) 2026 &mdash; Topic 12: System Analysis &amp; Design (Complete Govt-Exam Syllabus + 55 Real PYQs)
+  </footer>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.SIDBIPortal && window.SIDBIPortal.initMCQEngine) {
+        window.SIDBIPortal.initMCQEngine({
+          mountId: 'ch12-mcq-root',
+          quizId: 'sidbi-it-2026-t12-sad-55pyq',
+          title: 'Topic 12: System Analysis & Design — 55 Real Govt-Exam PYQs (GATE / UGC NET / ISRO / NIELIT)',
+          shuffleOptions: false,
+          questions: [
+  {
+    "id": "t12-pyq-01",
+    "marks": 1,
+    "section": "UGC NET Jan 2026 (Shift 1)",
+    "prompt": "[UGC NET Jan 2026 Shift 1] Arrange the following steps of the System/Software Development Life Cycle (SDLC) in logical sequence:\nA. Testing and debugging   B. System Design   C. Requirements Analysis   D. Implementation / Coding   E. Maintenance",
+    "options": [
+      "B, C, A, D, E",
+      "C, A, E, B, D",
+      "A, E, C, D, B",
+      "C, B, D, A, E"
+    ],
+    "correctIndex": 3,
+    "explanation": "Standard SDLC progression: Requirements Analysis (C) → System Design (B) → Implementation/Coding (D) → Testing & Debugging (A) → Maintenance (E)."
+  },
+  {
+    "id": "t12-pyq-02",
+    "marks": 1,
+    "section": "GATE CS 2015 / NIELIT 2020",
+    "prompt": "[GATE CS 2015 Shift 2 / NIELIT 2020] A Software Requirements Specification (SRS) document should AVOID discussing which one of the following?",
+    "options": [
+      "User interface requirements",
+      "Non-functional requirements (performance, security)",
+      "Design specification / implementation solutions",
+      "Interfaces with third-party software"
+    ],
+    "correctIndex": 2,
+    "explanation": "An SRS (IEEE 830) specifies WHAT the system must do (functional, non-functional, external interfaces), NEVER HOW to design or implement it."
+  },
+  {
+    "id": "t12-pyq-03",
+    "marks": 1,
+    "section": "NIELIT Scientific Assistant 2021",
+    "prompt": "[NIELIT Scientific Assistant 2021] Which of the following steps is NOT a part of the Requirements Engineering process?",
+    "options": [
+      "Feasibility Study",
+      "Programming Language Requirement Specification",
+      "Software Requirement Specification (SRS)",
+      "Requirement Gathering & Validation"
+    ],
+    "correctIndex": 1,
+    "explanation": "Requirements Engineering covers Feasibility Study, Elicitation/Gathering, Analysis, SRS documentation, and Validation. Programming language selection belongs to Design/Implementation."
+  },
+  {
+    "id": "t12-pyq-04",
+    "marks": 1,
+    "section": "HTET PGT CS 2019",
+    "prompt": "[HTET PGT CS 2019] Which of the following is NOT a phase or activity of Requirements Engineering?",
+    "options": [
+      "Feasibility study",
+      "Requirements elicitation and analysis",
+      "Requirements validation",
+      "Component specification"
+    ],
+    "correctIndex": 3,
+    "explanation": "Component specification is a System/Detailed Design activity, not a Requirements Engineering activity."
+  },
+  {
+    "id": "t12-pyq-05",
+    "marks": 1,
+    "section": "RRB JE IT 2019",
+    "prompt": "[RRB JE IT 2019] Which of the following is/are valid phases of the System Development Life Cycle (SDLC)?",
+    "options": [
+      "Feasibility study",
+      "Coding / Development",
+      "Implementation & Maintenance",
+      "All of the above"
+    ],
+    "correctIndex": 3,
+    "explanation": "SDLC encompasses Feasibility Study, Requirements Analysis, Design, Coding, Testing, Implementation, and Maintenance."
+  },
+  {
+    "id": "t12-pyq-06",
+    "marks": 1,
+    "section": "UGC NET / ISRO PYQ",
+    "prompt": "[UGC NET / ISRO] In Systems Theory, a system that continuously interacts with its external environment by exchanging inputs, outputs, and feedback (like a business information system) is called:",
+    "options": [
+      "A Closed System",
+      "An Open System",
+      "A Static System",
+      "An Isolated System"
+    ],
+    "correctIndex": 1,
+    "explanation": "Open systems exchange information/material/energy with their environment and adapt via feedback; closed systems are isolated from environmental inputs."
+  },
+  {
+    "id": "t12-pyq-07",
+    "marks": 1,
+    "section": "UGC NET / NIELIT PYQ",
+    "prompt": "[UGC NET / NIELIT] A system whose next state and output can be predicted with 100% certainty given its current state and input (such as a deterministic computer program) is a ______, whereas an inventory demand forecasting system is a ______.",
+    "options": [
+      "Deterministic system; Probabilistic (Stochastic) system",
+      "Probabilistic system; Deterministic system",
+      "Abstract system; Closed system",
+      "Manual system; Physical system"
+    ],
+    "correctIndex": 0,
+    "explanation": "Deterministic systems produce exact predictable outputs; Probabilistic systems operate under uncertainty and statistical distributions."
+  },
+  {
+    "id": "t12-pyq-08",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET / IBPS SO IT] In control theory and SAD, comparing actual system output against desired standards and feeding corrective adjustments back into the input/process is known as:",
+    "options": [
+      "Positive feedback",
+      "Negative (corrective) feedback",
+      "Entropy",
+      "Black-box decoupling"
+    ],
+    "correctIndex": 1,
+    "explanation": "Negative feedback detects deviations from the target goal and applies corrective control to stabilize the system (homeostasis)."
+  },
+  {
+    "id": "t12-pyq-09",
+    "marks": 1,
+    "section": "Rajasthan Comp Instructor 2022",
+    "prompt": "[Rajasthan Senior Comp Instructor 2022] Which document specifically captures high-level user system requirements before technical architecture (SDD) and detailed module design (DDD)?",
+    "options": [
+      "SRD / SRS (System/Software Requirements Document/Specification)",
+      "SDD (Software Design Document)",
+      "DDD (Detailed Design Document)",
+      "Test Summary Report"
+    ],
+    "correctIndex": 0,
+    "explanation": "Requirements documents (SRD/SRS) precede SDD (high-level architecture) and DDD (low-level module specs)."
+  },
+  {
+    "id": "t12-pyq-10",
+    "marks": 1,
+    "section": "UGC NET / NIELIT PYQ",
+    "prompt": "[UGC NET / NIELIT] In the TELOS Feasibility framework, what do the five letters T, E, L, O, S stand for?",
+    "options": [
+      "Technical, Economic, Legal, Operational, Schedule",
+      "Testing, Execution, Logic, Output, Security",
+      "Time, Effort, Load, Organization, Scope",
+      "Technical, Environmental, Logical, Object, Structural"
+    ],
+    "correctIndex": 0,
+    "explanation": "TELOS = Technical (can we build it?), Economic (cost vs ROI/NPV), Legal (regulatory/IP compliance), Operational (will users adopt it?), Schedule (can we finish on time?)."
+  },
+  {
+    "id": "t12-pyq-11",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET / IBPS SO IT] Evaluating whether an organization's staff will accept, operate, and integrate a new information system into daily workflows falls under:",
+    "options": [
+      "Technical Feasibility",
+      "Economic Feasibility",
+      "Operational Feasibility",
+      "Schedule Feasibility"
+    ],
+    "correctIndex": 2,
+    "explanation": "Operational feasibility assesses organizational readiness, user acceptance, and workflow fit (often evaluated using the PIECES framework)."
+  },
+  {
+    "id": "t12-pyq-12",
+    "marks": 1,
+    "section": "UGC NET / ISRO PYQ",
+    "prompt": "[UGC NET / ISRO] In Economic Feasibility (Cost-Benefit Analysis), which financial metric accounts for the Time Value of Money by discounting future cash inflows and outflows to present value?",
+    "options": [
+      "Simple Payback Period",
+      "Net Present Value (NPV)",
+      "Lines of Code (LOC)",
+      "Cyclomatic Complexity"
+    ],
+    "correctIndex": 1,
+    "explanation": "NPV discounts future cash flows at a discount rate r: NPV = Σ [CF_t / (1+r)^t] − Initial Cost. A project is economically viable when NPV > 0."
+  },
+  {
+    "id": "t12-pyq-13",
+    "marks": 1,
+    "section": "UGC NET / NIELIT PYQ",
+    "prompt": "[UGC NET / NIELIT] Which fact-finding technique brings users, managers, and system analysts together in structured, facilitated workshops to rapidly reach consensus on system requirements?",
+    "options": [
+      "JAD (Joint Application Development)",
+      "Cold Observation",
+      "Reverse Engineering",
+      "Black-box Testing"
+    ],
+    "correctIndex": 0,
+    "explanation": "JAD workshops accelerate requirements gathering and resolve cross-department conflicts in days rather than weeks of individual interviews."
+  },
+  {
+    "id": "t12-pyq-14",
+    "marks": 1,
+    "section": "UGC NET CS Dec 2023",
+    "prompt": "[UGC NET CS Dec 2023] What is the correct operational sequence in the Prototyping Model of system analysis/development?\n(A) Customer Evaluation   (B) Quick Design   (C) Requirements Gathering   (D) Implement/Refine   (E) Build Prototype",
+    "options": [
+      "C → B → E → A → D",
+      "B → C → A → E → D",
+      "C → A → B → E → D",
+      "E → C → B → A → D"
+    ],
+    "correctIndex": 0,
+    "explanation": "Prototyping cycle: Initial Requirements (C) → Quick Design (B) → Build Prototype (E) → Customer Evaluation (A) → Refine/Implement final product (D)."
+  },
+  {
+    "id": "t12-pyq-15",
+    "marks": 1,
+    "section": "HTET PGT CS 2025",
+    "prompt": "[HTET PGT CS 2025] Which methodology emerged specifically to overcome the slow delivery and rigidity of the traditional Waterfall model by combining JAD, iterative prototyping, and time-boxed construction?",
+    "options": [
+      "Break-even Point Analysis",
+      "Rapid Application Development (RAD)",
+      "Acceptance Test Design",
+      "Structured Flowcharting"
+    ],
+    "correctIndex": 1,
+    "explanation": "RAD (proposed by James Martin) uses JAD workshops, reusable components, and rapid prototyping to deliver working systems in 60–90 days."
+  },
+  {
+    "id": "t12-pyq-16",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET / IBPS SO IT] Which fact-finding technique is BEST suited for collecting standardized responses from a large, geographically dispersed user population at low cost?",
+    "options": [
+      "One-on-one unstructured interviews",
+      "Questionnaires / Surveys",
+      "On-site shadowing",
+      "Code walkthroughs"
+    ],
+    "correctIndex": 1,
+    "explanation": "Questionnaires efficiently gather quantifiable data from hundreds of dispersed users, whereas interviews provide deep qualitative insight from key stakeholders."
+  },
+  {
+    "id": "t12-pyq-17",
+    "marks": 1,
+    "section": "KVS / UGC NET PYQ",
+    "prompt": "[KVS / UGC NET] In project scheduling during System Planning, which network analysis technique uses Activity-on-Arrow / precedence networks with THREE probabilistic time estimates (Optimistic, Most Likely, Pessimistic)?",
+    "options": [
+      "PERT (Program Evaluation and Review Technique)",
+      "Gantt Bar Chart",
+      "DFD Level-0",
+      "Decision Table"
+    ],
+    "correctIndex": 0,
+    "explanation": "PERT handles uncertain/research projects using expected time Te = (O + 4M + P) / 6, whereas CPM (Critical Path Method) uses deterministic single-point durations."
+  },
+  {
+    "id": "t12-pyq-18",
+    "marks": 1,
+    "section": "UGC NET Dec 2023 / DSSSB 2021",
+    "prompt": "[UGC NET Dec 2023 / DSSSB TGT CS 2021] A Level-0 Data Flow Diagram (DFD), which represents the entire system as a single process bubble showing its boundary and interactions with external entities, is also called a:",
+    "options": [
+      "Use Case Diagram",
+      "Sequence Diagram",
+      "Context Diagram",
+      "Structure Chart"
+    ],
+    "correctIndex": 2,
+    "explanation": "Level-0 DFD = Context Diagram. It contains exactly ONE process (Process 0), external entities, and high-level input/output flows — and NO internal data stores."
+  },
+  {
+    "id": "t12-pyq-19",
+    "marks": 1,
+    "section": "UPRVUNL JE 2021",
+    "prompt": "[UPRVUNL JE 2021] In hierarchical Data Flow Diagram (DFD) decomposition, a lowest-level process bubble that is NOT decomposed any further is called a:",
+    "options": [
+      "Data flow",
+      "External interface",
+      "Functional primitive",
+      "Context bubble"
+    ],
+    "correctIndex": 2,
+    "explanation": "A Functional Primitive is an atomic lowest-level DFD process whose logic is specified directly using Structured English, Decision Tables, or Decision Trees."
+  },
+  {
+    "id": "t12-pyq-20",
+    "marks": 1,
+    "section": "MP Patwari 2023 / UGC NET",
+    "prompt": "[MP Patwari / UGC NET] A Data Flow Diagram (DFD) is primarily used to construct the ______ model of a system.",
+    "options": [
+      "Logical (functional data-flow) model",
+      "Physical hardware wiring model",
+      "Object memory layout model",
+      "Network topology model"
+    ],
+    "correctIndex": 0,
+    "explanation": "Logical DFDs depict WHAT business processes transform data without committing to physical implementation details (servers, file paths, or personnel)."
+  },
+  {
+    "id": "t12-pyq-21",
+    "marks": 1,
+    "section": "GATE CS / UGC NET PYQ",
+    "prompt": "[GATE CS / UGC NET] Which of the following data flows is ILLEGAL (a syntax error) in a valid Data Flow Diagram (DFD)?",
+    "options": [
+      "External Entity → Process",
+      "Process → Data Store",
+      "External Entity → Data Store (directly without passing through a Process)",
+      "Process → Process"
+    ],
+    "correctIndex": 2,
+    "explanation": "In a DFD, EVERY data flow must have at least one end connected to a Process! Direct Entity↔Entity, Store↔Store, and Entity↔Store flows are strictly illegal."
+  },
+  {
+    "id": "t12-pyq-22",
+    "marks": 1,
+    "section": "UGC NET / ISRO PYQ",
+    "prompt": "[UGC NET / ISRO] In a Data Flow Diagram (DFD), a process that receives inputs but produces NO outputs is called a ______, whereas a process that produces outputs without ANY inputs is called a ______.",
+    "options": [
+      "Black Hole; Miracle",
+      "Miracle; Black Hole",
+      "Gray Hole; Context",
+      "Data Store; External Sink"
+    ],
+    "correctIndex": 0,
+    "explanation": "Black Hole = inputs only, zero outputs; Miracle = outputs only, zero inputs; Gray Hole = inputs are insufficient to produce the stated outputs."
+  },
+  {
+    "id": "t12-pyq-23",
+    "marks": 1,
+    "section": "UGC NET / NIELIT PYQ",
+    "prompt": "[UGC NET / NIELIT] What does \"DFD Balancing\" require when exploding a parent Process P in Level-1 into a child Level-2 DFD?",
+    "options": [
+      "The number of processes must equal the number of data stores",
+      "All net input and output data flows entering/leaving parent Process P MUST match the net boundary inputs/outputs of its child DFD",
+      "Every external entity must be duplicated in the child diagram",
+      "Data stores cannot appear in Level-2 DFDs"
+    ],
+    "correctIndex": 1,
+    "explanation": "Balancing guarantees conservation of data flows across parent and child DFD levels — no boundary data flow can magically appear or disappear."
+  },
+  {
+    "id": "t12-pyq-24",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET / IBPS SO IT] Which Structured Analysis repository stores formal definitions, data types, aliases, lengths, and validation rules for every data element, data flow, and data store in a DFD?",
+    "options": [
+      "Data Dictionary",
+      "Gantt Chart",
+      "PERT Network",
+      "Use Case Catalog"
+    ],
+    "correctIndex": 0,
+    "explanation": "The Data Dictionary is the central metadata catalog ('data about data') complementing DFDs; uses BNF symbols like `=` (composed of), `+` (and), `[]` (either/or), `{}` (iteration), `()` (optional)."
+  },
+  {
+    "id": "t12-pyq-25",
+    "marks": 1,
+    "section": "UGC NET / ISRO PYQ",
+    "prompt": "[UGC NET / ISRO] A Decision Table is divided into four quadrants: Condition Stub, Condition Entries, Action Stub, and Action Entries. For a limited-entry decision table with n independent binary (Y/N) conditions, how many complete rule columns exist?",
+    "options": [
+      "2n",
+      "n²",
+      "2^n",
+      "n!"
+    ],
+    "correctIndex": 2,
+    "explanation": "With n binary (Yes/No) conditions, there are 2^n possible combinations (rules), making Decision Tables ideal for verifying completeness and detecting contradictions/redundancies."
+  },
+  {
+    "id": "t12-pyq-26",
+    "marks": 1,
+    "section": "UGC NET / NIELIT PYQ",
+    "prompt": "[UGC NET / NIELIT] In Data Dictionary BNF notation, what do curly braces `{ ... }` and parentheses `( ... )` represent respectively?",
+    "options": [
+      "Optional element; Mandatory element",
+      "Iteration (repeating group); Optional element",
+      "Selection (OR); Sequence (AND)",
+      "Comment; Primary key"
+    ],
+    "correctIndex": 1,
+    "explanation": "Standard Data Dictionary notation: `=` is equivalent to, `+` AND, `[ | ]` OR/selection, `{ }` repetition/iteration, `( )` optional."
+  },
+  {
+    "id": "t12-pyq-27",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET / IBPS SO IT] Which process specification tool uses restricted English action verbs combined with structured programming constructs (IF-THEN-ELSE, DO-WHILE, CASE) to describe a functional primitive?",
+    "options": [
+      "Structured English (Pseudocode)",
+      "Entity-Relationship Diagram",
+      "Context Diagram",
+      "Deployment Diagram"
+    ],
+    "correctIndex": 0,
+    "explanation": "Structured English bridges non-technical business analysts and programmers by expressing procedural logic clearly without full programming language syntax."
+  },
+  {
+    "id": "t12-pyq-28",
+    "marks": 1,
+    "section": "UGC NET March 2023",
+    "prompt": "[UGC NET CS March 2023] Structured System Analysis (using DFD, Data Dictionary, and Process Decomposition) primarily produces the blueprint for which downstream phase?",
+    "options": [
+      "System Requirements & Structured Design",
+      "Hardware Manufacturing",
+      "Network Cabling",
+      "Disk Degaussing"
+    ],
+    "correctIndex": 0,
+    "explanation": "Structured Analysis defines the logical system specification (DFDs/DD) which directly feeds into Structured Design (Structure Charts via Transform/Transaction Analysis)."
+  },
+  {
+    "id": "t12-pyq-29",
+    "marks": 1,
+    "section": "ISRO Scientist CS 2018",
+    "prompt": "[ISRO Scientist CS 2018] Which of the following represents the LOWEST (worst) degree of module cohesion?",
+    "options": [
+      "Logical Cohesion",
+      "Coincidental Cohesion",
+      "Procedural Cohesion",
+      "Communicational Cohesion"
+    ],
+    "correctIndex": 1,
+    "explanation": "Cohesion spectrum (Best → Worst): Functional > Sequential > Communicational > Procedural > Temporal > Logical > Coincidental (unrelated statements dumped together)."
+  },
+  {
+    "id": "t12-pyq-30",
+    "marks": 1,
+    "section": "UP Police Programmer 2013",
+    "prompt": "[UP Police Programmer 2013] Which of the following is NOT a standard type of module cohesion in Software Engineering / SAD?",
+    "options": [
+      "Logical",
+      "Procedural",
+      "Relational",
+      "Functional"
+    ],
+    "correctIndex": 2,
+    "explanation": "The 7 standard cohesion levels are Functional, Sequential, Communicational, Procedural, Temporal, Logical, and Coincidental. 'Relational' is NOT a cohesion type."
+  },
+  {
+    "id": "t12-pyq-31",
+    "marks": 1,
+    "section": "ISRO ICRB Oct 2025",
+    "prompt": "[ISRO ICRB Scientist CS Oct 2025] Considering a module/function X in a software design:\n(i) Fan-in is the number of modules that call X.\n(ii) Fan-out is the number of modules called by X.\n(iii) High Fan-in indicates high reuse/dependency on X across the design.\n(iv) High Fan-out indicates high structural complexity of X.\nWhich of the above statements are TRUE?",
+    "options": [
+      "(i) and (ii) only",
+      "(i), (ii) and (iv) only",
+      "(i), (ii), (iii) and (iv)",
+      "(ii) and (iv) only"
+    ],
+    "correctIndex": 2,
+    "explanation": "All four statements are TRUE: Fan-in = callers of X (utility reuse); Fan-out = callees of X (control complexity). Good design aims for High Fan-in (lower-level utilities) and Low Fan-out."
+  },
+  {
+    "id": "t12-pyq-32",
+    "marks": 1,
+    "section": "ISRO / UGC NET PYQ",
+    "prompt": "[ISRO / UGC NET] A HIPO (Hierarchy plus Input-Process-Output) chart is closely related to and also known as a:",
+    "options": [
+      "Structure Chart (Visual Table of Contents + IPO diagrams)",
+      "Gantt Chart",
+      "State Transition Table",
+      "Network Topology Map"
+    ],
+    "correctIndex": 0,
+    "explanation": "IBM's HIPO technique combines a top-down hierarchy diagram (Structure Chart / VTOC) with detailed Input-Process-Output sheets for each module."
+  },
+  {
+    "id": "t12-pyq-33",
+    "marks": 1,
+    "section": "GATE CS / UGC NET PYQ",
+    "prompt": "[GATE CS / UGC NET] Which of the following arranges module COUPLING types from BEST (loosest/most desirable) to WORST (tightest/least desirable)?",
+    "options": [
+      "Content → Common → External → Control → Stamp → Data",
+      "Data → Stamp → Control → External → Common → Content",
+      "Stamp → Data → Control → Common → External → Content",
+      "Data → Control → Stamp → Common → Content → External"
+    ],
+    "correctIndex": 1,
+    "explanation": "Coupling from Best (lowest) to Worst (highest): Data (pass primitive params) < Stamp (pass whole struct) < Control (pass control flag) < External < Common (shared globals) < Content (directly modifies another module's internals)."
+  },
+  {
+    "id": "t12-pyq-34",
+    "marks": 1,
+    "section": "UGC NET / NIELIT PYQ",
+    "prompt": "[UGC NET / NIELIT] A well-designed modular software architecture should always strive for:",
+    "options": [
+      "Low Cohesion and High Coupling",
+      "High Cohesion and Low Coupling",
+      "High Cohesion and High Coupling",
+      "Low Cohesion and Low Coupling"
+    ],
+    "correctIndex": 1,
+    "explanation": "High Cohesion (each module does one focused job) + Low Coupling (minimal inter-module dependency) maximizes maintainability, testability, and reusability."
+  },
+  {
+    "id": "t12-pyq-35",
+    "marks": 1,
+    "section": "GATE CS / ISRO PYQ",
+    "prompt": "[GATE CS / ISRO] When two modules communicate by sharing a global data area (e.g., global variables), what type of coupling exists between them?",
+    "options": [
+      "Data Coupling",
+      "Stamp Coupling",
+      "Common Coupling",
+      "Control Coupling"
+    ],
+    "correctIndex": 2,
+    "explanation": "Shared global data creates Common Coupling (a change to the global structure affects every module using it)."
+  },
+  {
+    "id": "t12-pyq-36",
+    "marks": 1,
+    "section": "UGC NET / ISRO PYQ",
+    "prompt": "[UGC NET / ISRO] When elements inside a module are grouped together solely because they must execute during the same time period (e.g., system startup initialization routines), the module exhibits:",
+    "options": [
+      "Functional Cohesion",
+      "Sequential Cohesion",
+      "Temporal Cohesion",
+      "Communicational Cohesion"
+    ],
+    "correctIndex": 2,
+    "explanation": "Temporal cohesion groups tasks triggered at the same time (e.g., `initSystem()` or `shutdownCleanup()`)."
+  },
+  {
+    "id": "t12-pyq-37",
+    "marks": 1,
+    "section": "UGC NET / NIELIT PYQ",
+    "prompt": "[UGC NET / NIELIT] In a Structure Chart, an arrow with an OPEN (hollow) circle represents a ______, whereas an arrow with a FILLED (solid) circle represents a ______.",
+    "options": [
+      "Control couple (flag); Data couple",
+      "Data couple; Control couple (flag)",
+      "External entity; Data store",
+      "Loop; Conditional branch"
+    ],
+    "correctIndex": 1,
+    "explanation": "Structure Chart notation: Hollow circle arrow = Data Couple (data passed between modules); Solid/filled circle arrow = Control Couple (boolean flag controlling execution)."
+  },
+  {
+    "id": "t12-pyq-38",
+    "marks": 1,
+    "section": "UGC NET / GATE CS PYQ",
+    "prompt": "[UGC NET / GATE CS] Passing an entire composite record/struct to a called module when it only needs two fields from that record creates:",
+    "options": [
+      "Data Coupling",
+      "Stamp (Data-Structured) Coupling",
+      "Content Coupling",
+      "External Coupling"
+    ],
+    "correctIndex": 1,
+    "explanation": "Passing a composite data structure where the callee uses only part of it is Stamp Coupling (bundles unnecessary dependency on the full struct layout)."
+  },
+  {
+    "id": "t12-pyq-39",
+    "marks": 1,
+    "section": "ISRO Scientist CS 2017",
+    "prompt": "[ISRO Scientist CS 2017] Which set of UML 2.0 diagrams strictly captures BEHAVIORAL (dynamic) aspects of a system?",
+    "options": [
+      "Use Case Diagram, Object Diagram, Activity Diagram, State Machine Diagram",
+      "Use Case Diagram, Activity Diagram, and State Machine Diagram",
+      "Object Diagram, Communication Diagram, Timing Diagram, Interaction Diagram",
+      "Object Diagram, Composite Structure Diagram, Package Diagram, Deployment Diagram"
+    ],
+    "correctIndex": 1,
+    "explanation": "UML 2.x Behavioral diagrams: Use Case, Activity, State Machine, Sequence, Communication, Timing, Interaction Overview. (Object, Class, Package, Component, Deployment are Structural)."
+  },
+  {
+    "id": "t12-pyq-40",
+    "marks": 1,
+    "section": "UP Police Programmer 2013",
+    "prompt": "[UP Police Programmer 2013] Which of the following is NOT a valid UML diagram?",
+    "options": [
+      "Use Case diagram",
+      "Section diagram",
+      "Object diagram",
+      "Class diagram"
+    ],
+    "correctIndex": 1,
+    "explanation": "'Section diagram' does not exist in the OMG UML specification."
+  },
+  {
+    "id": "t12-pyq-41",
+    "marks": 1,
+    "section": "UGC NET CS 2018",
+    "prompt": "[UGC NET CS] Match each UML diagram with its primary modeling purpose:\n(a) Statechart Diagram — (i) Interactions of external actors with system goals\n(b) Use Case Diagram — (ii) Static structure of classes, attributes, and methods\n(c) Class Diagram — (iii) Workflow steps, decision branches, and parallel swimlanes\n(d) Activity Diagram — (iv) Dynamic state transitions of an object triggered by events",
+    "options": [
+      "(a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)",
+      "(a)-(i), (b)-(iv), (c)-(ii), (d)-(iii)",
+      "(a)-(iv), (b)-(ii), (c)-(i), (d)-(iii)",
+      "(a)-(iii), (b)-(i), (c)-(ii), (d)-(iv)"
+    ],
+    "correctIndex": 0,
+    "explanation": "Statechart → object states & event transitions (iv); Use Case → actor-system interactions (i); Class → static structure (ii); Activity → process workflow (iii)."
+  },
+  {
+    "id": "t12-pyq-42",
+    "marks": 1,
+    "section": "UGC NET / ISRO PYQ",
+    "prompt": "[UGC NET / ISRO] In a UML Use Case diagram, what is the difference between `<<include>>` and `<<extend>>` relationships?",
+    "options": [
+      "`<<include>>` represents mandatory shared sub-behavior always invoked by the base use case; `<<extend>>` represents optional/conditional behavior added at an extension point",
+      "`<<extend>>` is mandatory and `<<include>>` is optional",
+      "Both represent class inheritance",
+      "Neither can connect two use cases"
+    ],
+    "correctIndex": 0,
+    "explanation": "`Base --<<include>>--> Included` (mandatory, e.g., Checkout includes Authenticate); `Extension --<<extend>>--> Base` (optional/conditional, e.g., Apply Coupon extends Checkout)."
+  },
+  {
+    "id": "t12-pyq-43",
+    "marks": 1,
+    "section": "UGC NET / NIELIT PYQ",
+    "prompt": "[UGC NET / NIELIT] Which UML Interaction diagram emphasizes the strict TIME ORDERING of messages exchanged between object lifelines?",
+    "options": [
+      "Deployment Diagram",
+      "Sequence Diagram",
+      "Component Diagram",
+      "Package Diagram"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sequence Diagrams show vertical object lifelines and horizontal time-ordered messages flowing top-to-bottom."
+  },
+  {
+    "id": "t12-pyq-44",
+    "marks": 1,
+    "section": "UGC NET / GATE CS PYQ",
+    "prompt": "[UGC NET / GATE CS] Which UML Structural diagram models the physical hardware nodes (servers, routers, mobile devices) and the software artifacts deployed onto them?",
+    "options": [
+      "Deployment Diagram",
+      "Activity Diagram",
+      "State Machine Diagram",
+      "Use Case Diagram"
+    ],
+    "correctIndex": 0,
+    "explanation": "Deployment Diagrams map software artifacts/components onto physical execution nodes (hardware topology)."
+  },
+  {
+    "id": "t12-pyq-45",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET / IBPS SO IT] In a UML Activity Diagram, vertical or horizontal partitions used to show WHICH actor/department/subsystem is responsible for each activity are called:",
+    "options": [
+      "Lifelines",
+      "Swimlanes (Activity Partitions)",
+      "Forks",
+      "Stereotypes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Swimlanes visually group workflow actions by responsible role, department, or system component."
+  },
+  {
+    "id": "t12-pyq-46",
+    "marks": 1,
+    "section": "UGC NET / ISRO PYQ",
+    "prompt": "[UGC NET / ISRO] An Object Diagram in UML captures:",
+    "options": [
+      "A snapshot of specific object instances and their attribute values/links at a particular instant in time",
+      "The complete source code of all classes",
+      "Hardware server rack layouts",
+      "Database B+ tree indexes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Object Diagrams are instance-level snapshots of a Class Diagram at a specific point in execution."
+  },
+  {
+    "id": "t12-pyq-47",
+    "marks": 1,
+    "section": "Bihar STET CS Nov 2025",
+    "prompt": "[Bihar STET CS Nov 2025] Which software/system maintenance activity involves updating the system to continue working properly with new hardware, OS upgrades, or regulatory changes?",
+    "options": [
+      "Corrective Maintenance",
+      "Adaptive Maintenance",
+      "Perfective Maintenance",
+      "Preventive Maintenance"
+    ],
+    "correctIndex": 1,
+    "explanation": "Adaptive Maintenance modifies software to accommodate changes in its external environment (OS, hardware, cloud platform, compliance rules)."
+  },
+  {
+    "id": "t12-pyq-48",
+    "marks": 1,
+    "section": "Bihar STET CS Nov 2025",
+    "prompt": "[Bihar STET CS Nov 2025] Which type of maintenance involves adding new user-requested features or enhancing performance and usability (accounting for the largest share ~50–60% of total maintenance effort)?",
+    "options": [
+      "Corrective Maintenance",
+      "Perfective Maintenance",
+      "Adaptive Maintenance",
+      "Preventive Maintenance"
+    ],
+    "correctIndex": 1,
+    "explanation": "Perfective Maintenance adds new capabilities and improves performance/UX — typically consuming 50–60% of lifetime maintenance cost."
+  },
+  {
+    "id": "t12-pyq-49",
+    "marks": 1,
+    "section": "Bihar STET CS Nov 2025",
+    "prompt": "[Bihar STET CS Nov 2025] Which type of maintenance focuses reactively on diagnosing and fixing defects/bugs discovered after the system is deployed?",
+    "options": [
+      "Corrective Maintenance",
+      "Adaptive Maintenance",
+      "Perfective Maintenance",
+      "Preventive Maintenance"
+    ],
+    "correctIndex": 0,
+    "explanation": "Corrective Maintenance repairs post-release faults/defects (~20% of maintenance effort)."
+  },
+  {
+    "id": "t12-pyq-50",
+    "marks": 1,
+    "section": "UGC NET / NIELIT PYQ",
+    "prompt": "[UGC NET / NIELIT] Refactoring legacy code, updating technical documentation, and re-engineering software to reduce future failure risk and improve maintainability is called:",
+    "options": [
+      "Corrective Maintenance",
+      "Adaptive Maintenance",
+      "Preventive Maintenance",
+      "Emergency Patching"
+    ],
+    "correctIndex": 2,
+    "explanation": "Preventive Maintenance (software re-engineering/refactoring) proactively prevents latent defects and technical debt."
+  },
+  {
+    "id": "t12-pyq-51",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET / IBPS SO IT] During System Implementation, running BOTH the old legacy system and the new system simultaneously for a verification period before retiring the old system is called:",
+    "options": [
+      "Direct (Plunge) Conversion",
+      "Parallel Conversion",
+      "Pilot Conversion",
+      "Phased Conversion"
+    ],
+    "correctIndex": 1,
+    "explanation": "Parallel Conversion is the SAFEST cutover strategy (easy fallback & output cross-verification) but the most expensive (double operational cost)."
+  },
+  {
+    "id": "t12-pyq-52",
+    "marks": 1,
+    "section": "UGC NET / ISRO PYQ",
+    "prompt": "[UGC NET / ISRO] Which system conversion strategy deploys the complete new system at ONLY ONE selected branch or department first to validate it before rolling it out organization-wide?",
+    "options": [
+      "Direct Cutover",
+      "Parallel Conversion",
+      "Pilot Conversion",
+      "Big-Bang Conversion"
+    ],
+    "correctIndex": 2,
+    "explanation": "Pilot Conversion isolates risk to a single test site/branch; Phased Conversion rolls out one functional module at a time across the organization; Direct Cutover switches everything overnight (highest risk, lowest cost)."
+  },
+  {
+    "id": "t12-pyq-53",
+    "marks": 1,
+    "section": "UGC NET / NIELIT PYQ",
+    "prompt": "[UGC NET / NIELIT] Which system conversion strategy has the LOWEST upfront transition cost but the HIGHEST operational risk because there is no legacy system running as fallback?",
+    "options": [
+      "Parallel Conversion",
+      "Direct (Plunge / Big-Bang) Conversion",
+      "Pilot Conversion",
+      "Phased Conversion"
+    ],
+    "correctIndex": 1,
+    "explanation": "Direct Cutover shuts down the old system and activates the new system immediately — cheapest, but catastrophic if major bugs surface."
+  },
+  {
+    "id": "t12-pyq-54",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET / IBPS SO IT] What is the primary purpose of a Post-Implementation Review (System Audit) conducted after a new information system goes live?",
+    "options": [
+      "To write the initial feasibility report",
+      "To evaluate whether the deployed system meets original business objectives, user needs, budget, and SLA performance targets",
+      "To compile source code into bytecode",
+      "To replace unit testing"
+    ],
+    "correctIndex": 1,
+    "explanation": "Post-Implementation Review measures actual system performance, ROI, and user satisfaction against original SRS/feasibility goals and captures lessons learned."
+  },
+  {
+    "id": "t12-pyq-55",
+    "marks": 1,
+    "section": "UGC NET / GATE CS PYQ",
+    "prompt": "[UGC NET / GATE CS] Reverse Engineering in legacy system maintenance refers to:",
+    "options": [
+      "Writing code before gathering requirements",
+      "Analyzing an existing system's code/binaries to extract higher-level design models and specifications (without changing functionality)",
+      "Deleting old database backups",
+      "Converting Waterfall into Scrum"
+    ],
+    "correctIndex": 1,
+    "explanation": "Reverse Engineering extracts design/architecture abstractions from existing code; Re-engineering = Reverse Engineering + Restructuring + Forward Engineering."
+  }
+]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

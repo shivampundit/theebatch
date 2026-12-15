@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch 23: Statistical Computing (Probability, Bayes, Distributions, Hypothesis Testing, R &amp; Python + 55 PYQs) — SIDBI IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .prose p { line-height: 1.75; margin-bottom: 0.9rem; font-size: 0.98rem; }
+    .prose h3 { margin-top: 1.35rem; margin-bottom: 0.45rem; font-size: 1.14rem; color: var(--primary, #1d4ed8); }
+    .exam-box { background: #fffbeb; border: 1px solid #fcd34d; border-left: 5px solid #d97706; border-radius: 8px; padding: 0.95rem 1.15rem; margin: 1rem 0; color: #1e293b; }
+    .exam-box strong { color: #92400e; }
+    .formula-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 0.85rem 1.1rem; margin: 0.85rem 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.55rem; }
+    .svg-wrap { background: #ffffff; border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 1rem; margin: 1rem 0; overflow-x: auto; }
+    .svg-caption { font-size: 0.84rem; color: var(--text-muted, #475569); margin-top: 0.5rem; text-align: center; }
+    [data-theme="dark"] .formula-box { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+    [data-theme="dark"] .exam-box { background: #451a03; border-color: #b45309; color: #fef3c7; }
+    [data-theme="dark"] .exam-box strong { color: #fcd34d; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#syllabus-tracker" class="active">25 IT Topics</a></li>
+          <li><a href="../index.html#phase1-hub">Phase I &amp; Paper II</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+          <li><a href="../index.html#mocks-hub">Mock Engine</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-grid">
+      <aside class="sidebar" aria-label="Chapter Table of Contents">
+        <p class="sidebar-title">Topic 23 &bull; Cluster 4</p>
+        <ul class="toc-list">
+          <li><a href="#sec-23-1" class="active">23.1 Descriptive Stats &amp; Correlation</a></li>
+          <li><a href="#sec-23-2">23.2 Probability, Bayes &amp; Distributions (SVG)</a></li>
+          <li><a href="#sec-23-3">23.3 Hypothesis Testing, p-Value &amp; ANOVA (SVG)</a></li>
+          <li><a href="#sec-23-4">23.4 R (dplyr/datasets/tools) &amp; Python</a></li>
+          <li><a href="#sec-23-5">23.5 55 Real GATE DA &amp; SIDBI PYQs</a></li>
+        </ul>
+        <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:0.5rem;">
+          <button type="button" class="btn btn-primary btn-sm" data-chapter-complete="it-23">Mark Chapter Complete</button>
+          <a class="btn btn-secondary btn-sm" href="cluster4-ch22-data-warehousing.html">&larr; Prev: Ch 22 Data Warehousing</a>
+          <a class="btn btn-secondary btn-sm" href="cluster4-ch24-iot.html">Next: Ch 24 Internet of Things (IoT) &rarr;</a>
+        </div>
+      </aside>
+
+      <main class="main-content prose" id="top">
+        <section class="card">
+          <div class="pill-row">
+            <span class="badge badge-info">Cluster 4: Data, AI/ML &amp; Emerging Tech</span>
+            <span class="badge badge-warn">Topic 23 of 25 &bull; Complete GATE DA + R/Python Edition</span>
+            <span class="badge badge-live">55 Real GATE DA / UGC NET / SIDBI PYQs</span>
+          </div>
+          <h1 style="margin:0 0 0.5rem;font-size:1.85rem;">Chapter 23: Statistical Computing (Probability, Inference, R &amp; Python)</h1>
+          <p style="margin:0;color:var(--text-muted);">
+            <strong>100% Pure Govt-Exam CS/DA Syllabus + SIDBI Grade B IT Calibration:</strong> Embeds SIDBI IT's exact R package questions (<strong><code>dplyr</code>, <code>datasets</code>, <code>tools</code></strong>) alongside the #1 highest-weighted GATE DA unit — Descriptive Statistics (Bessel's <code>n&minus;1</code>, Pearson vs Spearman, Skewness/Kurtosis, Empirical Rule 68-95-99.7%, Chebyshev <code>1&minus;1/k&sup2;</code>), Probability &amp; Bayes' Theorem (Base-Rate Fallacy, Linearity of Expectation, <code>Var(aX+b)=a&sup2;Var(X)</code>), All Key Distributions (Binomial, Poisson, Geometric, Exponential, Uniform, Normal, t, Chi-Square, F, CLT), Hypothesis Testing (Type I/II Errors, Power, p-value, Z/t/ANOVA/Chi-Square/Mann-Whitney U, MLE, Bootstrapping, Monte Carlo), and R/Python (<code>NumPy</code>, <code>SciPy.stats</code>, <code>Pandas</code>) + <strong>55 Interactive PYQs</strong>.
+          </p>
+        </section>
+
+        <!-- SECTION 23.1 -->
+        <section class="card" id="sec-23-1">
+          <h2>23.1 Descriptive Statistics, Dispersion, Moments &amp; Correlation</h2>
+          <div class="formula-box">
+            <strong>Core Descriptive Formulas:</strong><br>
+            &bull; <strong>Sample Variance (Bessel's Correction):</strong> <code>s&sup2; = &Sigma;(x<sub>i</sub> &minus; x&#772;)&sup2; / (n &minus; 1)</code> (unbiased estimator of &sigma;&sup2;)<br>
+            &bull; <strong>Coefficient of Variation:</strong> <code>CV = (&sigma; / &mu;) &times; 100%</code> (unit-free relative dispersion)<br>
+            &bull; <strong>Pearson r:</strong> <code>Cov(X,Y) / (&sigma;<sub>X</sub>&sigma;<sub>Y</sub>) &isin; [&minus;1, +1]</code> (linear only! <code>r=0</code> does NOT guarantee independence)<br>
+            &bull; <strong>Chebyshev's Inequality (ANY distribution):</strong> <code>P(|X &minus; &mu;| &lt; k&sigma;) &ge; 1 &minus; 1/k&sup2;</code> (for k=2 &rArr; &ge;75%)
+          </div>
+          <ul>
+            <li><strong>Central Tendency &amp; Shape:</strong> <strong>Median</strong> resists outliers; <strong>Geometric Mean</strong> averages compound returns (CAGR); <strong>Harmonic Mean</strong> averages rates (F1-score). <strong>Kurtosis</strong> measures tail heaviness (Leptokurtic = fat tails). <strong>Spearman &rho;</strong> ranks data to detect monotonic non-linear relationships.</li>
+          </ul>
+        </section>
+
+        <!-- SECTION 23.2 -->
+        <section class="card" id="sec-23-2">
+          <h2>23.2 Probability, Bayes' Theorem, Key Distributions &amp; CLT</h2>
+          <ul>
+            <li><strong>Probability Traps:</strong> Non-zero Mutually Exclusive events are ALWAYS <strong>Dependent</strong>. <code>E[X+Y] = E[X]+E[Y]</code> ALWAYS holds; <code>Var(aX+b) = a&sup2;Var(X)</code>; <code>Var(X&minus;Y) = Var(X)+Var(Y)&minus;2Cov(X,Y)</code>; <code>Var(X) = E[X&sup2;] &minus; (E[X])&sup2;</code>. For continuous RVs, <code>P(X = c) = 0</code>.</li>
+            <li><strong>Key Distributions Cheat-Sheet:</strong>
+              <ul>
+                <li><strong>Binomial(n, p):</strong> Mean = <code>np</code>, Var = <code>np(1&minus;p)</code>.</li>
+                <li><strong>Poisson(&lambda;):</strong> Rare event counts; <strong>Mean = Var = &lambda;</strong>.</li>
+                <li><strong>Memoryless Pair:</strong> <strong>Geometric</strong> (discrete trials) &amp; <strong>Exponential(&lambda;)</strong> (continuous wait time, Mean = <code>1/&lambda;</code>).</li>
+                <li><strong>Uniform(a, b):</strong> Mean = <code>(a+b)/2</code>, Var = <code>(b&minus;a)&sup2;/12</code>.</li>
+                <li><strong>Normal N(&mu;, &sigma;&sup2;):</strong> <strong>68&ndash;95&ndash;99.7%</strong> within &plusmn;1&sigma;, &plusmn;2&sigma;, &plusmn;3&sigma;. <strong>CLT:</strong> Sample mean <code>X&#772; ~ N(&mu;, &sigma;&sup2;/n)</code> with Standard Error <code>SE = &sigma;/&radic;n</code> (quadruple <code>n</code> to halve Margin of Error!).</li>
+                <li><strong>Sampling Distributions:</strong> <strong>Student's t</strong> (heavier tails than Z when &sigma; unknown), <strong>Chi-Square &chi;&sup2;<sub>k</sub></strong> (sum of k squared Zs), <strong>F-Distribution</strong> (ratio of scaled &chi;&sup2;s for ANOVA).</li>
+              </ul>
+            </li>
+          </ul>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 190" width="100%" height="auto" role="img" aria-label="Normal Distribution Empirical Rule 68-95-99.7">
+              <rect x="0" y="0" width="820" height="190" fill="#f8fafc" rx="8"/>
+              <text x="410" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Normal Distribution Empirical Rule (68% &ndash; 95% &ndash; 99.7%)</text>
+              <!-- Base axis -->
+              <line x1="60" y1="150" x2="760" y2="150" stroke="#334155" stroke-width="1.8"/>
+              <!-- Shaded 1-sigma band -->
+              <path d="M 310 150 L 310 86 Q 410 22 510 86 L 510 150 Z" fill="#bfdbfe" opacity="0.75"/>
+              <!-- Bell curve -->
+              <path d="M 80 149 C 160 148, 220 140, 270 116 C 320 88, 360 44, 410 44 C 460 44, 500 88, 550 116 C 600 140, 660 148, 740 149" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+              <!-- Vertical sigma lines -->
+              <line x1="410" y1="44" x2="410" y2="150" stroke="#1e3a8a" stroke-dasharray="4,3" stroke-width="1.4"/>
+              <line x1="310" y1="86" x2="310" y2="150" stroke="#2563eb" stroke-dasharray="3,3" stroke-width="1.2"/>
+              <line x1="510" y1="86" x2="510" y2="150" stroke="#2563eb" stroke-dasharray="3,3" stroke-width="1.2"/>
+              <line x1="210" y1="138" x2="210" y2="150" stroke="#64748b" stroke-width="1.2"/>
+              <line x1="610" y1="138" x2="610" y2="150" stroke="#64748b" stroke-width="1.2"/>
+              <line x1="110" y1="146" x2="110" y2="150" stroke="#64748b" stroke-width="1.2"/>
+              <line x1="710" y1="146" x2="710" y2="150" stroke="#64748b" stroke-width="1.2"/>
+
+              <!-- Labels -->
+              <text x="110" y="166" text-anchor="middle" font-size="10" fill="#334155">&mu;&minus;3&sigma;</text>
+              <text x="210" y="166" text-anchor="middle" font-size="10" fill="#334155">&mu;&minus;2&sigma;</text>
+              <text x="310" y="166" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">&mu;&minus;1&sigma;</text>
+              <text x="410" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">&mu;</text>
+              <text x="510" y="166" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">&mu;+1&sigma;</text>
+              <text x="610" y="166" text-anchor="middle" font-size="10" fill="#334155">&mu;+2&sigma;</text>
+              <text x="710" y="166" text-anchor="middle" font-size="10" fill="#334155">&mu;+3&sigma;</text>
+
+              <text x="410" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">68.2% (&plusmn;1&sigma;)</text>
+              <text x="410" y="182" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">&plusmn;2&sigma; = 95.4% (Z = 1.96 for exact 95% CI) &bull; &plusmn;3&sigma; = 99.7%</text>
+            </svg>
+            <p class="svg-caption">Figure 23.1: Standard Normal Bell Curve Showing the 68&ndash;95&ndash;99.7% Empirical Rule.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 23.3 -->
+        <section class="card" id="sec-23-3">
+          <h2>23.3 Hypothesis Testing, Type I/II Errors, ANOVA &amp; Resampling</h2>
+          <ul>
+            <li><strong>Decision Rule:</strong> If <code>p-value &lt; &alpha;</code> (e.g., 0.05), <strong>Reject H<sub>0</sub></strong>. <strong>Type I Error (&alpha;)</strong> = rejecting a TRUE H<sub>0</sub> (False Positive); <strong>Type II Error (&beta;)</strong> = failing to reject a FALSE H<sub>0</sub> (False Negative); <strong>Power = 1 &minus; &beta;</strong> (increases with sample size <code>n</code>).</li>
+            <li><strong>Test Selection:</strong> 1/2 means (&sigma; known &rarr; Z-test; &sigma; unknown &rarr; t-test); &ge;3 group means &rarr; <strong>One-Way ANOVA (F-test)</strong>; Categorical association &rarr; <strong>Chi-Square</strong> with <code>df = (r&minus;1)(c&minus;1)</code>; Non-parametric alternative to 2-sample t-test &rarr; <strong>Mann-Whitney U</strong>. Control multiple-testing false positives via <strong>Bonferroni (<code>&alpha;/m</code>)</strong>.</li>
+            <li><strong>Estimation &amp; Computation:</strong> <strong>MLE</strong> maximizes log-likelihood; <strong>Bootstrapping</strong> resamples <em>with replacement</em> for empirical CIs; <strong>Monte Carlo Simulation</strong> runs thousands of random trials for VaR/risk integrals.</li>
+          </ul>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 155" width="100%" height="auto" role="img" aria-label="Hypothesis Testing Error Matrix">
+              <rect x="0" y="0" width="820" height="155" fill="#f8fafc" rx="8"/>
+              <text x="410" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Hypothesis Testing Decision Matrix (Type I vs Type II Error &amp; Power)</text>
+
+              <rect x="210" y="38" width="280" height="26" fill="#e2e8f0" stroke="#94a3b8"/>
+              <text x="350" y="55" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Reality: H&#8320; is TRUE</text>
+              <rect x="490" y="38" width="280" height="26" fill="#e2e8f0" stroke="#94a3b8"/>
+              <text x="630" y="55" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Reality: H&#8320; is FALSE</text>
+
+              <rect x="50" y="64" width="160" height="40" fill="#e2e8f0" stroke="#94a3b8"/>
+              <text x="130" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Reject H&#8320; (p &lt; &alpha;)</text>
+              <rect x="210" y="64" width="280" height="40" fill="#fee2e2" stroke="#dc2626"/>
+              <text x="350" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">Type I Error (&alpha; &mdash; False Positive)</text>
+              <rect x="490" y="64" width="280" height="40" fill="#dcfce7" stroke="#16a34a"/>
+              <text x="630" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14532d">Correct! Statistical Power (1 &minus; &beta;)</text>
+
+              <rect x="50" y="104" width="160" height="40" fill="#e2e8f0" stroke="#94a3b8"/>
+              <text x="130" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Fail to Reject H&#8320;</text>
+              <rect x="210" y="104" width="280" height="40" fill="#dcfce7" stroke="#16a34a"/>
+              <text x="350" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14532d">Correct Retention (Confidence 1 &minus; &alpha;)</text>
+              <rect x="490" y="104" width="280" height="40" fill="#fef3c7" stroke="#d97706"/>
+              <text x="630" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Type II Error (&beta; &mdash; False Negative)</text>
+            </svg>
+            <p class="svg-caption">Figure 23.2: Type I Error (&alpha;), Type II Error (&beta;), Confidence (1 &minus; &alpha;), and Statistical Power (1 &minus; &beta;).</p>
+          </div>
+        </section>
+
+        <!-- SECTION 23.4 -->
+        <section class="card" id="sec-23-4">
+          <h2>23.4 Statistical Computing in R (dplyr, datasets, tools) &amp; Python</h2>
+          <ul>
+            <li><strong>R Language Essentials (<em>SIDBI 1M PYQ!</em>):</strong>
+              <ul>
+                <li><strong><code>dplyr</code>:</strong> Tidyverse data manipulation (<code>filter()</code>, <code>select()</code>, <code>mutate()</code>, <code>summarise()</code>, <code>arrange()</code>, <code>group_by()</code>).</li>
+                <li><strong><code>datasets</code>:</strong> Base R sample datasets (<code>iris</code>, <code>mtcars</code>, <code>airquality</code>).</li>
+                <li><strong><code>tools</code>:</strong> Base R package development, checking, and administration utilities.</li>
+                <li><strong>Syntax Rules:</strong> <strong>1-based indexing</strong> (<code>v[1]</code>), assignment via <code>&lt;-</code>, categoricals via <code>factor()</code>, linear regression via <code>lm(y ~ x1 + x2, data=df)</code>, and pass <code>na.rm = TRUE</code> to ignore <code>NA</code>s.</li>
+              </ul>
+            </li>
+            <li><strong>Python Statistical Stack:</strong> <strong><code>NumPy</code></strong> (fast contiguous C vectorization; watch <code>ddof=0</code> default!), <strong><code>Pandas</code></strong> (<code>df.describe()</code>, <code>std()</code> defaults to <code>ddof=1</code>), <strong><code>scipy.stats</code></strong> (distributions &amp; hypothesis tests), <strong><code>statsmodels</code></strong> (R-style regression/ARIMA tables).</li>
+          </ul>
+        </section>
+
+        <!-- SECTION 23.5: 55 REAL PYQs -->
+        <section class="card" id="sec-23-5">
+          <h2>23.5 55 Real GATE DA, UGC NET &amp; SIDBI-Calibrated PYQs (CBT Practice)</h2>
+          <p>All <strong>55 questions</strong> below cover <strong>Descriptive Stats (Bessel, Pearson/Spearman, Chebyshev), Probability &amp; Bayes' Theorem (Base-Rate Fallacy), Distributions (Binomial, Poisson, Memoryless Geometric/Exponential, Normal/CLT, t/Chi-Square/F), Hypothesis Testing (Type I/II, p-value, ANOVA, Mann-Whitney U, MLE, Bootstrapping), and R (<code>dplyr</code>/<code>datasets</code>/<code>tools</code>) + Python (<code>NumPy</code>/<code>SciPy</code>/<code>Pandas</code>)</strong>. Options locked in original order (<code>shuffleOptions: false</code>).</p>
+          <div id="ch23-mcq-root"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.SIDBIPortal && window.SIDBIPortal.initMCQEngine) {
+        window.SIDBIPortal.initMCQEngine({
+          mountId: 'ch23-mcq-root',
+          quizId: 'sidbi-it-2026-t23-stats-55pyq',
+          title: 'Topic 23: Statistical Computing — 55 Real GATE DA / UGC NET / SIDBI PYQs',
+          shuffleOptions: false,
+          questions: [
+  {
+    "id": "t23-pyq-01",
+    "marks": 1,
+    "section": "GATE DA / Statistics PYQ",
+    "prompt": "[GATE DA / Statistics] Why does the unbiased Sample Variance formula `s² = Σ(x_i − x̄)² / (n − 1)` divide by `(n − 1)` instead of `n` (Bessel's Correction)?",
+    "options": [
+      "Because dividing by `n` systematically UNDERESTIMATES the true population variance σ² (since sample values are closer to the sample mean x̄ than to the true population mean μ, consuming 1 degree of freedom)",
+      "Because `n` can be zero",
+      "To make variance negative",
+      "Because `n − 1` is always an even number"
+    ],
+    "correctIndex": 0,
+    "explanation": "Estimating μ using sample mean x̄ uses up 1 degree of freedom; Bessel's correction `(n − 1)` makes `E[s²] = σ²` unbiased."
+  },
+  {
+    "id": "t23-pyq-02",
+    "marks": 2,
+    "section": "Statistics Numerical PYQ",
+    "prompt": "[Statistics Numerical] For the population dataset `{2, 4, 4, 4, 5, 5, 7, 9}`, what are the Population Mean (μ), Population Variance (σ²), and Population Standard Deviation (σ)?",
+    "options": [
+      "μ = 5, σ² = 4, σ = 2",
+      "μ = 4, σ² = 4, σ = 2",
+      "μ = 5, σ² = 16, σ = 4",
+      "μ = 5, σ² = 2, σ = 1.41"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sum = 40, N = 8 => μ = 5. Squared deviations from 5: 9+1+1+1+0+0+4+16 = 32. σ² = 32 / 8 = 4 => σ = √4 = 2."
+  },
+  {
+    "id": "t23-pyq-03",
+    "marks": 1,
+    "section": "GATE DA / Statistics PYQ",
+    "prompt": "[GATE DA / Statistics] Which measure of central tendency is MOST resistant (robust) to extreme outliers in heavily skewed salary/income data?",
+    "options": [
+      "Arithmetic Mean",
+      "Median (50th percentile)",
+      "Mid-range",
+      "Harmonic Mean with zero"
+    ],
+    "correctIndex": 1,
+    "explanation": "The Median has a 50% breakdown point (insensitive to extreme upper/lower outliers), whereas a single billionaire massively inflates the Arithmetic Mean."
+  },
+  {
+    "id": "t23-pyq-04",
+    "marks": 2,
+    "section": "GATE DA / Correlation Numerical",
+    "prompt": "[GATE DA / Statistics] Given `Cov(X, Y) = 12`, `SD(X) = 4`, and `SD(Y) = 5`, what is the Pearson Correlation Coefficient `r` between X and Y?",
+    "options": [
+      "0.30",
+      "0.60",
+      "0.80",
+      "1.20"
+    ],
+    "correctIndex": 1,
+    "explanation": "r = Cov(X, Y) / (SD(X) × SD(Y)) = 12 / (4 × 5) = 12 / 20 = 0.60. Pearson r always lies in [−1, +1]."
+  },
+  {
+    "id": "t23-pyq-05",
+    "marks": 1,
+    "section": "Statistics / Correlation PYQ",
+    "prompt": "[Statistics] How does Spearman's Rank Correlation (`ρ`) differ from Pearson's Correlation (`r`)?",
+    "options": [
+      "Pearson measures strictly LINEAR relationships on raw values; Spearman computes Pearson correlation on ranked values, capturing ANY monotonic (even non-linear) relationship and resisting outliers",
+      "Spearman works only on binary 0/1 columns",
+      "Pearson can exceed +5.0",
+      "Spearman requires normally distributed data"
+    ],
+    "correctIndex": 0,
+    "explanation": "For `y = x³` (monotonic non-linear), Spearman `ρ = 1.0`, whereas Pearson `r < 1.0`."
+  },
+  {
+    "id": "t23-pyq-06",
+    "marks": 1,
+    "section": "Statistics / Empirical Rule PYQ",
+    "prompt": "[Statistics] For a Normal (Gaussian) distribution `N(μ, σ²)`, the Empirical Rule states that approximately what percentages of observations fall within `±1σ`, `±2σ`, and `±3σ` of the mean?",
+    "options": [
+      "50%, 75%, 90%",
+      "68%, 95%, 99.7%",
+      "60%, 80%, 95%",
+      "70%, 90%, 99%"
+    ],
+    "correctIndex": 1,
+    "explanation": "68–95–99.7% rule is one of the most tested facts in all of statistics and Six Sigma quality control."
+  },
+  {
+    "id": "t23-pyq-07",
+    "marks": 1,
+    "section": "GATE DA / Chebyshev Numerical",
+    "prompt": "[GATE DA / Statistics] Chebyshev's Inequality guarantees that for ANY arbitrary distribution (even heavily skewed, non-Normal!) with finite variance, AT LEAST what fraction of data lies within `k = 2` standard deviations of the mean?",
+    "options": [
+      "50% (1/2)",
+      "75% (1 − 1/2²)",
+      "95%",
+      "99.7%"
+    ],
+    "correctIndex": 1,
+    "explanation": "Chebyshev's Inequality: P(|X − μ| < kσ) >= 1 − 1/k². For k = 2: 1 − 1/4 = 3/4 = 75% (holds for ALL distributions!)."
+  },
+  {
+    "id": "t23-pyq-08",
+    "marks": 1,
+    "section": "Statistics / Moments PYQ",
+    "prompt": "[Statistics] While Skewness (3rd standardized moment) measures distribution asymmetry, Kurtosis (4th standardized moment) primarily measures:",
+    "options": [
+      "Tail heaviness / propensity for extreme outliers (Leptokurtic = heavy tails; Platykurtic = light tails)",
+      "The arithmetic mean",
+      "The sample size N",
+      "The correlation between two variables"
+    ],
+    "correctIndex": 0,
+    "explanation": "Normal distribution has Kurtosis = 3 (Excess Kurtosis = 0). Financial return distributions are typically Leptokurtic (fat tails -> more black-swan crashes than Normal predicts)."
+  },
+  {
+    "id": "t23-pyq-09",
+    "marks": 1,
+    "section": "Statistics / Averages PYQ",
+    "prompt": "[Statistics / Finance] To calculate the average annual compound return (CAGR) over 5 years (`+20%, -10%, +15%, +5%, +10%`), which mean is mathematically correct?",
+    "options": [
+      "Arithmetic Mean",
+      "Geometric Mean",
+      "Mode",
+      "Mid-range"
+    ],
+    "correctIndex": 1,
+    "explanation": "Geometric Mean averages multiplicative growth rates/ratios; Harmonic Mean averages rates/speeds over equal distances (e.g., F1-score = Harmonic Mean of Precision & Recall!)."
+  },
+  {
+    "id": "t23-pyq-10",
+    "marks": 1,
+    "section": "Statistics / Dispersion PYQ",
+    "prompt": "[Statistics] To compare the relative variability of two datasets measured in completely different units (e.g., Student Heights in cm vs Borrower Salaries in ₹), which dimensionless metric is used?",
+    "options": [
+      "Coefficient of Variation (CV = (σ / μ) × 100%)",
+      "Raw Variance σ²",
+      "Raw Range (Max − Min)",
+      "Median"
+    ],
+    "correctIndex": 0,
+    "explanation": "CV divides standard deviation by mean, cancelling units so relative dispersion can be compared cleanly across scales."
+  },
+  {
+    "id": "t23-pyq-11",
+    "marks": 1,
+    "section": "GATE DA / Covariance Trap",
+    "prompt": "[GATE DA] If two random variables X and Y have `Cov(X, Y) = 0` (Pearson correlation `r = 0`), which statement is ALWAYS mathematically true?",
+    "options": [
+      "X and Y MUST be statistically independent",
+      "X and Y have NO LINEAR correlation, but they may still have a strong NON-LINEAR relationship (e.g., Y = X² for symmetric X)",
+      "X and Y must both equal zero",
+      "Variance of X must be zero"
+    ],
+    "correctIndex": 1,
+    "explanation": "Classic GATE DA trap! Independence => Cov(X,Y) = 0, but the converse is FALSE: `Cov = 0` does NOT imply independence (except for jointly Normal random variables)."
+  },
+  {
+    "id": "t23-pyq-12",
+    "marks": 2,
+    "section": "GATE DA 2024 / Bayes Numerical",
+    "prompt": "[GATE DA / Bayes' Theorem] A rare fraud pattern occurs in 1% of transactions (`P(F) = 0.01`). An alert detector has 99% Sensitivity (`P(+|F) = 0.99`) and a 5% False Positive Rate (`P(+|~F) = 0.05`). If a transaction triggers an alert (+), what is the exact probability `P(F|+)` that it is actually fraudulent?",
+    "options": [
+      "99.0%",
+      "50.0%",
+      "16.67% (1/6)",
+      "1.0%"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bayes' Theorem: P(F|+) = (0.01 × 0.99) / (0.01 × 0.99 + 0.99 × 0.05) = 0.0099 / (0.0099 + 0.0495) = 0.0099 / 0.0594 = 1/6 ≈ 16.67% (Base-Rate Fallacy!)."
+  },
+  {
+    "id": "t23-pyq-13",
+    "marks": 2,
+    "section": "GATE DA / Variance Transformation",
+    "prompt": "[GATE DA] If a random variable X has `E[X] = 10` and `Var(X) = 4`, what are `E[3X + 5]` and `Var(3X + 5)`?",
+    "options": [
+      "E = 35, Var = 17",
+      "E = 35, Var = 36",
+      "E = 30, Var = 12",
+      "E = 35, Var = 12"
+    ],
+    "correctIndex": 1,
+    "explanation": "Expectation is linear: E[3X + 5] = 3(10) + 5 = 35. Adding a constant shifts location without changing spread, and scaling multiplies variance by a²: Var(3X + 5) = 3² × Var(X) = 9 × 4 = 36."
+  },
+  {
+    "id": "t23-pyq-14",
+    "marks": 1,
+    "section": "GATE DA / Probability Axioms PYQ",
+    "prompt": "[GATE DA] Two events A and B each have positive probability (`P(A) > 0, P(B) > 0`) and are Mutually Exclusive (`A ∩ B = ∅`). Are A and B statistically Independent?",
+    "options": [
+      "Yes, mutually exclusive always implies independent",
+      "No — mutually exclusive events with positive probability are ALWAYS DEPENDENT (since P(A ∩ B) = 0 ≠ P(A)·P(B))",
+      "Only if P(A) = P(B)",
+      "Cannot be determined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Huge exam trap! If A happens, B CANNOT happen (P(B|A) = 0 ≠ P(B)), so non-zero mutually exclusive events are strongly dependent!"
+  },
+  {
+    "id": "t23-pyq-15",
+    "marks": 1,
+    "section": "GATE DA / Random Variables PYQ",
+    "prompt": "[GATE DA] For a Continuous Random Variable X with Probability Density Function `f(x)`, what is the exact probability `P(X = 5.0)` at a single exact point?",
+    "options": [
+      "f(5.0)",
+      "0 (probabilities for continuous variables are non-zero only over intervals ∫f(x)dx)",
+      "1.0",
+      "0.5"
+    ],
+    "correctIndex": 1,
+    "explanation": "The integral over a zero-width point `[5, 5]` is always 0. Hence `P(a <= X <= b) = P(a < X < b) = F(b) − F(a)`."
+  },
+  {
+    "id": "t23-pyq-16",
+    "marks": 1,
+    "section": "GATE DA / Variance of Sum PYQ",
+    "prompt": "[GATE DA] For any two random variables X and Y (NOT necessarily independent), what is the exact formula for `Var(X − Y)`?",
+    "options": [
+      "Var(X) − Var(Y)",
+      "Var(X) + Var(Y) − 2·Cov(X, Y)",
+      "Var(X) + Var(Y) + 2·Cov(X, Y)",
+      "Var(X) × Var(Y)"
+    ],
+    "correctIndex": 1,
+    "explanation": "Var(aX + bY) = a²Var(X) + b²Var(Y) + 2ab·Cov(X,Y). Even for independent X and Y, `Var(X − Y) = Var(X) + Var(Y)` (variances ALWAYS add!)."
+  },
+  {
+    "id": "t23-pyq-17",
+    "marks": 1,
+    "section": "Probability / CDF Properties PYQ",
+    "prompt": "[GATE DA / UGC NET] Which property MUST every valid Cumulative Distribution Function `F(x) = P(X <= x)` satisfy?",
+    "options": [
+      "Non-decreasing, right-continuous, lim(x -> −∞) F(x) = 0, and lim(x -> +∞) F(x) = 1",
+      "Strictly decreasing from 1 to 0",
+      "Can take negative values",
+      "Total area under F(x) equals 1"
+    ],
+    "correctIndex": 0,
+    "explanation": "Note: Total area under the PDF `f(x)` equals 1, whereas the CDF `F(x)` rises monotonically from 0 to 1."
+  },
+  {
+    "id": "t23-pyq-18",
+    "marks": 1,
+    "section": "Probability / Markov Inequality PYQ",
+    "prompt": "[GATE DA] For a non-negative random variable `X >= 0` with mean `E[X] = 20`, Markov's Inequality `P(X >= a) <= E[X] / a` gives what upper bound on `P(X >= 100)`?",
+    "options": [
+      "0.05",
+      "0.20",
+      "0.50",
+      "0.80"
+    ],
+    "correctIndex": 1,
+    "explanation": "P(X >= 100) <= 20 / 100 = 0.20 (at most 20%)."
+  },
+  {
+    "id": "t23-pyq-19",
+    "marks": 1,
+    "section": "Probability / Law of Large Numbers PYQ",
+    "prompt": "[Statistics / Probability] The Law of Large Numbers (LLN) states that as the sample size n grows toward infinity, the sample mean `X̄_n` converges to:",
+    "options": [
+      "Zero",
+      "The true population expected value μ",
+      "The population variance σ²",
+      "Infinity"
+    ],
+    "correctIndex": 1,
+    "explanation": "LLN guarantees sample averages converge to true expectation; CLT describes the Gaussian shape of the sampling distribution around μ."
+  },
+  {
+    "id": "t23-pyq-20",
+    "marks": 1,
+    "section": "GATE DA / Expectation Linearity PYQ",
+    "prompt": "[GATE DA] Linearity of Expectation `E[X + Y] = E[X] + E[Y]` holds:",
+    "options": [
+      "ONLY when X and Y are independent",
+      "ALWAYS, whether X and Y are independent or dependent!",
+      "ONLY for Normal distributions",
+      "ONLY when Cov(X,Y) = 0"
+    ],
+    "correctIndex": 1,
+    "explanation": "E[X + Y] = E[X] + E[Y] ALWAYS holds unconditionally (unlike E[XY] = E[X]E[Y], which requires zero covariance/independence)."
+  },
+  {
+    "id": "t23-pyq-21",
+    "marks": 1,
+    "section": "Probability / Variance Identity PYQ",
+    "prompt": "[GATE DA] Which computational identity expresses Variance in terms of the first two raw moments?",
+    "options": [
+      "Var(X) = E[X²] − (E[X])²",
+      "Var(X) = (E[X])² − E[X²]",
+      "Var(X) = E[X] / 2",
+      "Var(X) = E[X²] + (E[X])²"
+    ],
+    "correctIndex": 0,
+    "explanation": "Var(X) = E[(X − μ)²] = E[X²] − (E[X])² >= 0 (hence E[X²] >= (E[X])² always!)."
+  },
+  {
+    "id": "t23-pyq-22",
+    "marks": 1,
+    "section": "Probability / Conditional Independence PYQ",
+    "prompt": "[GATE DA / AI] Two events A and B are Conditionally Independent given C if:",
+    "options": [
+      "P(A ∩ B | C) = P(A | C) · P(B | C)",
+      "P(A ∩ B) = 0",
+      "P(A | C) + P(B | C) = 1",
+      "P(C) = 0"
+    ],
+    "correctIndex": 0,
+    "explanation": "Conditional independence is the foundational assumption behind Naive Bayes classifiers and Bayesian Belief Networks."
+  },
+  {
+    "id": "t23-pyq-23",
+    "marks": 2,
+    "section": "GATE DA / Binomial Numerical",
+    "prompt": "[GATE DA] A Binomial random variable `X ~ Binomial(n = 100, p = 0.2)` models the number of loan defaults out of 100 independent borrowers. What are its Mean `E[X]` and Standard Deviation `SD(X)`?",
+    "options": [
+      "Mean = 20, SD = 16",
+      "Mean = 20, SD = 4",
+      "Mean = 80, SD = 4",
+      "Mean = 20, SD = 2"
+    ],
+    "correctIndex": 1,
+    "explanation": "For Binomial(n, p): Mean = np = 100 × 0.2 = 20; Variance = np(1 − p) = 20 × 0.8 = 16 => SD = √16 = 4."
+  },
+  {
+    "id": "t23-pyq-24",
+    "marks": 1,
+    "section": "GATE DA / Poisson PYQ",
+    "prompt": "[GATE DA / UGC NET] Which discrete probability distribution models the count of rare independent events arriving in a fixed interval of time/space (e.g., server crashes per week or calls per minute) and has the unique property that its Mean EQUALS its Variance (`E[X] = Var(X) = λ`)?",
+    "options": [
+      "Binomial Distribution",
+      "Poisson Distribution",
+      "Uniform Distribution",
+      "Student's t-Distribution"
+    ],
+    "correctIndex": 1,
+    "explanation": "Poisson(λ): P(X = k) = (e^(−λ) · λ^k) / k!, with Mean = λ and Variance = λ (e.g., P(X = 0) = e^(−λ))."
+  },
+  {
+    "id": "t23-pyq-25",
+    "marks": 1,
+    "section": "GATE DA / Memoryless Property PYQ",
+    "prompt": "[GATE DA] Which PAIR of distributions (one Discrete, one Continuous) are the ONLY standard distributions possessing the 'Memoryless Property' `P(X > s + t | X > s) = P(X > t)`?",
+    "options": [
+      "Binomial and Normal",
+      "Geometric (discrete) and Exponential (continuous)",
+      "Poisson and Chi-Square",
+      "Uniform and Student's t"
+    ],
+    "correctIndex": 1,
+    "explanation": "Geometric (trials until first success) and Exponential (waiting time between Poisson arrivals, Mean = 1/λ) are memoryless."
+  },
+  {
+    "id": "t23-pyq-26",
+    "marks": 2,
+    "section": "GATE DA / Central Limit Theorem PYQ",
+    "prompt": "[GATE DA] A non-normal population has Mean μ = 500 and Standard Deviation σ = 20. If we draw random samples of size n = 100, according to the Central Limit Theorem (CLT), what is the approximate distribution and Standard Error (`SE = σ / √n`) of the Sample Mean `X̄`?",
+    "options": [
+      "Approximately Normal with Mean = 500 and Standard Error = 2.0",
+      "Approximately Normal with Mean = 500 and Standard Error = 20.0",
+      "Uniform with Mean = 50 and SE = 0.2",
+      "Poisson with λ = 500"
+    ],
+    "correctIndex": 0,
+    "explanation": "By CLT, for large n (typically n >= 30), X̄ ~ N(μ, σ²/n) regardless of population shape! Here SE = 20 / √100 = 20 / 10 = 2.0."
+  },
+  {
+    "id": "t23-pyq-27",
+    "marks": 1,
+    "section": "Statistics / t-Distribution PYQ",
+    "prompt": "[Statistics] How does Student's t-Distribution (used when population σ is unknown and n is small) compare to the Standard Normal Z-Distribution?",
+    "options": [
+      "It is symmetric and bell-shaped like Z, but has HEAVIER (fatter) tails — approaching the Standard Normal Z-Distribution as degrees of freedom `df -> ∞`",
+      "It is strictly positive (skewed right)",
+      "It is identical to the Uniform distribution",
+      "It has thinner tails than Z"
+    ],
+    "correctIndex": 0,
+    "explanation": "Extra uncertainty from estimating σ with sample `s` produces heavier tails in t-distributions; for df > 30, t closely approximates Z."
+  },
+  {
+    "id": "t23-pyq-28",
+    "marks": 1,
+    "section": "Statistics / Chi-Square & F-Distribution PYQ",
+    "prompt": "[Statistics] The sum of squares of k independent Standard Normal random variables (`Z1² + Z2² + ... + Zk²`) follows which distribution?",
+    "options": [
+      "Chi-Square Distribution with k degrees of freedom (`χ²_k`)",
+      "Bernoulli Distribution",
+      "Exponential Distribution",
+      "Binomial Distribution"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sum of k squared Standard Normals = `χ²_k` (always >= 0, right-skewed). The ratio of two scaled independent `χ²` variables gives the F-Distribution (used in ANOVA)."
+  },
+  {
+    "id": "t23-pyq-29",
+    "marks": 1,
+    "section": "Statistics / Normal Z-Score PYQ",
+    "prompt": "[Statistics] An exam score X follows `N(μ = 70, σ = 10)`. A student scores `X = 85`. What is the student's standardized Z-Score?",
+    "options": [
+      "+0.85",
+      "+1.50",
+      "−1.50",
+      "+15.0"
+    ],
+    "correctIndex": 1,
+    "explanation": "Z = (X − μ) / σ = (85 − 70) / 10 = +1.50 (1.5 standard deviations above the mean)."
+  },
+  {
+    "id": "t23-pyq-30",
+    "marks": 1,
+    "section": "Statistics / Uniform Distribution PYQ",
+    "prompt": "[GATE DA] For a Continuous Uniform distribution `U(a, b)`, what are its Mean and Variance?",
+    "options": [
+      "Mean = (a + b) / 2, Variance = (b − a)² / 12",
+      "Mean = a × b, Variance = (b − a) / 2",
+      "Mean = (b − a) / 2, Variance = (a + b)² / 12",
+      "Mean = 0, Variance = 1 always"
+    ],
+    "correctIndex": 0,
+    "explanation": "Classic GATE DA formula: U(a, b) has Mean = (a+b)/2 and Variance = (b−a)²/12."
+  },
+  {
+    "id": "t23-pyq-31",
+    "marks": 1,
+    "section": "Statistics / Exponential Distribution PYQ",
+    "prompt": "[GATE DA] If customer requests arrive at a web server as a Poisson process at rate `λ = 4` requests/second, the inter-arrival time T between consecutive requests follows an Exponential(4) distribution with Mean waiting time:",
+    "options": [
+      "4 seconds",
+      "0.25 seconds (1 / λ)",
+      "16 seconds",
+      "1 second"
+    ],
+    "correctIndex": 1,
+    "explanation": "Exponential(λ) has PDF `λ e^(−λt)` for t >= 0, Mean = `1/λ = 1/4 = 0.25 s`, and Variance = `1/λ²`."
+  },
+  {
+    "id": "t23-pyq-32",
+    "marks": 1,
+    "section": "Statistics / Log-Normal PYQ",
+    "prompt": "[Finance & Statistics] If `ln(X)` follows a Normal distribution, then X (commonly used to model positive right-skewed stock prices, incomes, and API response latencies) follows a:",
+    "options": [
+      "Log-Normal Distribution",
+      "Bernoulli Distribution",
+      "Discrete Uniform Distribution",
+      "Geometric Distribution"
+    ],
+    "correctIndex": 0,
+    "explanation": "Log-Normal variables are strictly positive (`X > 0`) and right-skewed — core to Black-Scholes finance and web latency modelling."
+  },
+  {
+    "id": "t23-pyq-33",
+    "marks": 1,
+    "section": "Statistics / Confidence Interval PYQ",
+    "prompt": "[Statistics] Keeping sample standard deviation σ and confidence level (95%) fixed, to cut the Margin of Error of a Confidence Interval (`z · σ / √n`) in HALF, by what factor must you increase the sample size n?",
+    "options": [
+      "2×",
+      "4× (since Margin of Error shrinks as 1 / √n)",
+      "8×",
+      "10×"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because Standard Error has `√n` in the denominator, quadrupling sample size `4n` divides Margin of Error by `√4 = 2`."
+  },
+  {
+    "id": "t23-pyq-34",
+    "marks": 1,
+    "section": "GATE DA / UGC NET Hypothesis Testing PYQ",
+    "prompt": "[GATE DA / UGC NET] In statistical Hypothesis Testing, rejecting a Null Hypothesis `H0` when `H0` is actually TRUE is called a ________ (probability = `α`), whereas failing to reject a FALSE `H0` is a ________ (probability = `β`).",
+    "options": [
+      "Type I Error (False Positive); Type II Error (False Negative)",
+      "Type II Error; Type I Error",
+      "Standard Error; Sampling Bias",
+      "Confidence Level; Power"
+    ],
+    "correctIndex": 0,
+    "explanation": "Type I Error = α (Significance Level — convicting an innocent person); Type II Error = β (acquitting a guilty person); Statistical Power = 1 − β."
+  },
+  {
+    "id": "t23-pyq-35",
+    "marks": 1,
+    "section": "GATE DA / p-Value PYQ",
+    "prompt": "[GATE DA / Statistics] In an A/B test conducted at significance level `α = 0.05`, the computed p-value is `p = 0.012`. What is the correct statistical decision?",
+    "options": [
+      "Reject the Null Hypothesis H0 (since p = 0.012 < α = 0.05, the observed effect is statistically significant)",
+      "Fail to reject H0",
+      "Accept that H0 is 100% proven true",
+      "Multiply α by 10"
+    ],
+    "correctIndex": 0,
+    "explanation": "Rule: 'If p is low (p < α), the null must go!' Remember: p-value is P(observing data this extreme | H0 is true) — NOT P(H0 is true)!"
+  },
+  {
+    "id": "t23-pyq-36",
+    "marks": 1,
+    "section": "Statistics / ANOVA PYQ",
+    "prompt": "[Statistics / UGC NET] To test whether the mean loan approval times differ significantly across FOUR different bank branches simultaneously (without inflating Type I error via repeated pairwise t-tests), which statistical test is appropriate?",
+    "options": [
+      "One-Way ANOVA (Analysis of Variance — F-test comparing Between-Group variance to Within-Group variance)",
+      "Single-sample Z-test",
+      "Pearson Correlation",
+      "Simple Linear Regression"
+    ],
+    "correctIndex": 0,
+    "explanation": "ANOVA computes `F = MS_between / MS_within`; running 6 separate pairwise t-tests inflates family-wise Type I error (Bonferroni correction or Tukey HSD post-hoc controls it)."
+  },
+  {
+    "id": "t23-pyq-37",
+    "marks": 2,
+    "section": "Statistics / Chi-Square Numerical",
+    "prompt": "[UGC NET / Statistics] A Chi-Square Test of Independence is performed on a Contingency Table with 3 rows (Loan Types) and 4 columns (Regions). How many Degrees of Freedom (df) does the test statistic have?",
+    "options": [
+      "12",
+      "7",
+      "6",
+      "5"
+    ],
+    "correctIndex": 2,
+    "explanation": "For an r × c contingency table, df = (r − 1)(c − 1) = (3 − 1)(4 − 1) = 2 × 3 = 6."
+  },
+  {
+    "id": "t23-pyq-38",
+    "marks": 1,
+    "section": "Statistics / Non-Parametric Tests PYQ",
+    "prompt": "[Statistics] When sample data is heavily skewed or ordinal and violates the Normality assumption of an Independent Two-Sample t-test, which Non-Parametric rank-based test is its direct alternative?",
+    "options": [
+      "Mann-Whitney U Test (Wilcoxon Rank-Sum Test)",
+      "One-Sample Z-test",
+      "F-Test for Equality of Variances",
+      "Ordinary Least Squares"
+    ],
+    "correctIndex": 0,
+    "explanation": "Parametric -> Non-Parametric equivalents: 2-sample t-test -> Mann-Whitney U; Paired t-test -> Wilcoxon Signed-Rank; One-Way ANOVA -> Kruskal-Wallis H Test."
+  },
+  {
+    "id": "t23-pyq-39",
+    "marks": 1,
+    "section": "GATE DA / Estimation (MLE) PYQ",
+    "prompt": "[GATE DA] Maximum Likelihood Estimation (MLE) finds the parameter estimate `θ̂` that:",
+    "options": [
+      "Maximizes the probability (likelihood `L(θ | data)`) of observing the given sample data (usually solved by maximizing log-likelihood `ℓ(θ)`)",
+      "Minimizes the sample size n",
+      "Always sets θ = 0",
+      "Ignores the observed data"
+    ],
+    "correctIndex": 0,
+    "explanation": "Taking the log converts products `Π f(x_i | θ)` into sums `Σ log f(x_i | θ)` without changing the argmax."
+  },
+  {
+    "id": "t23-pyq-40",
+    "marks": 1,
+    "section": "Statistical Computing / Resampling PYQ",
+    "prompt": "[Statistical Computing] What is 'Bootstrapping' (Bradley Efron) in computational statistics?",
+    "options": [
+      "Repeatedly drawing B random samples WITH REPLACEMENT (each of size n) from the observed dataset to empirically estimate standard errors and confidence intervals without strong parametric assumptions",
+      "Booting a Linux kernel from BIOS",
+      "Deleting half of the rows without replacement",
+      "Running a SQL `JOIN`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bootstrap resampling with replacement powers empirical confidence intervals AND Random Forest Bagging!"
+  },
+  {
+    "id": "t23-pyq-41",
+    "marks": 1,
+    "section": "Statistical Computing / Monte Carlo PYQ",
+    "prompt": "[Statistical Computing / Finance] Running 100,000 randomized simulations drawing from input probability distributions to estimate Value-at-Risk (VaR) or complex integrals is known as:",
+    "options": [
+      "Monte Carlo Simulation",
+      "Binary Search",
+      "Dynamic Programming",
+      "Alpha-Beta Pruning"
+    ],
+    "correctIndex": 0,
+    "explanation": "Monte Carlo methods use repeated random sampling (and Law of Large Numbers) to approximate intractable analytical expectations/risks."
+  },
+  {
+    "id": "t23-pyq-42",
+    "marks": 1,
+    "section": "Statistics / Statistical Power PYQ",
+    "prompt": "[Statistics] Statistical Power (`1 − β`) is the probability of correctly rejecting a FALSE Null Hypothesis. Which action INCREASES Statistical Power?",
+    "options": [
+      "Increasing the sample size n (or observing a larger true effect size)",
+      "Shrinking the sample size to n = 3",
+      "Adding huge random measurement noise",
+      "Reducing α to 0.000001 while keeping n tiny"
+    ],
+    "correctIndex": 0,
+    "explanation": "Larger sample size n shrinks Standard Error, making true effects much easier to detect (higher Power, typically targeted >= 80%)."
+  },
+  {
+    "id": "t23-pyq-43",
+    "marks": 1,
+    "section": "Statistics / Multiple Testing PYQ",
+    "prompt": "[Statistics / A/B Testing] If an analyst runs 20 independent hypothesis tests simultaneously at `α = 0.05` on pure random noise, roughly 1 test will falsely show `p < 0.05` by sheer luck. Which simple adjustment controls the Family-Wise Error Rate by dividing α by the number of tests (`α / m`)?",
+    "options": [
+      "Bonferroni Correction",
+      "Bessel's Correction",
+      "Sturges' Rule",
+      "Laplace Smoothing"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bonferroni sets per-test threshold to `α / m` (here 0.05 / 20 = 0.0025); Benjamini-Hochberg controls False Discovery Rate (FDR)."
+  },
+  {
+    "id": "t23-pyq-44",
+    "marks": 1,
+    "section": "Statistics / Sampling Methods PYQ",
+    "prompt": "[Statistics / Survey Design] Dividing a bank's customer base into homogeneous subgroups (e.g., Retail, MSME, Corporate) and then drawing a proportional random sample from EVERY subgroup guarantees representation of small segments. This is called:",
+    "options": [
+      "Stratified Random Sampling",
+      "Convenience Sampling",
+      "Cluster Sampling (sampling only a few whole groups)",
+      "Snowball Sampling"
+    ],
+    "correctIndex": 0,
+    "explanation": "Stratified Sampling samples proportionally from EVERY stratum (lowers variance; crucial in ML `train_test_split(..., stratify=y)` for imbalanced classes!)."
+  },
+  {
+    "id": "t23-pyq-45",
+    "marks": 1,
+    "section": "Statistics / Bayesian vs Frequentist PYQ",
+    "prompt": "[Statistics] How does Bayesian Inference fundamentally differ from Frequentist Inference?",
+    "options": [
+      "Bayesian inference treats unknown parameters θ as random variables with a Prior distribution P(θ) updated via Bayes' rule into a Posterior P(θ|data); Frequentist inference treats θ as fixed unknown constants",
+      "Frequentist inference forbids p-values",
+      "Bayesian inference never uses observed data",
+      "Both produce identical formulas with zero priors"
+    ],
+    "correctIndex": 0,
+    "explanation": "Posterior ∝ Likelihood × Prior. MAP (Maximum A Posteriori) estimation with a Gaussian prior directly corresponds to L2 Ridge regularization!"
+  },
+  {
+    "id": "t23-pyq-46",
+    "marks": 1,
+    "section": "SIDBI Grade B IT Memory-Based (1M)",
+    "prompt": "[SIDBI Grade B IT Memory-Based] In the R statistical programming language, which Tidyverse package provides the grammar of data manipulation verbs (`filter()`, `select()`, `mutate()`, `summarise()`, `arrange()`, `group_by()`)?",
+    "options": [
+      "`dplyr`",
+      "`datasets`",
+      "`tools`",
+      "`graphics`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Exact SIDBI IT question cluster! In R: `dplyr` = Tidyverse data manipulation; `datasets` = built-in R sample datasets (`iris`, `mtcars`, `airquality`); `tools` = base R package development & administration utilities."
+  },
+  {
+    "id": "t23-pyq-47",
+    "marks": 1,
+    "section": "SIDBI Grade B IT Memory-Based Calibration",
+    "prompt": "[SIDBI IT Calibration — R Packages] Match the three R language packages tested in competitive IT exams with their exact purpose:\n(A) `datasets`   (B) `dplyr`   (C) `tools`\n(I) High-speed data frame manipulation (`filter`, `mutate`, `summarise`)\n(II) Base R collection of built-in sample datasets (`iris`, `mtcars`)\n(III) Base R utilities for package building, checking, and documentation administration",
+    "options": [
+      "A-II, B-I, C-III",
+      "A-I, B-II, C-III",
+      "A-III, B-I, C-II",
+      "A-II, B-III, C-I"
+    ],
+    "correctIndex": 0,
+    "explanation": "`datasets` -> built-in datasets (II); `dplyr` -> data manipulation (I); `tools` -> R package dev/admin utilities (III)."
+  },
+  {
+    "id": "t23-pyq-48",
+    "marks": 1,
+    "section": "R Language Fundamentals PYQ",
+    "prompt": "[R Programming] Unlike Python and C (which use 0-based indexing), R vectors and matrices use ________ indexing, and the idiomatic assignment operator in R is ________.",
+    "options": [
+      "0-based; `==`",
+      "1-based (`v[1]` is the first element); `<-`",
+      "Negative-only; `:=`",
+      "Random; `->` only"
+    ],
+    "correctIndex": 1,
+    "explanation": "R is 1-indexed (`v[1]` = first element), uses `<-` for assignment, `c(1, 2, 3)` to create atomic vectors, and `|>` / `%>%` for piping."
+  },
+  {
+    "id": "t23-pyq-49",
+    "marks": 1,
+    "section": "R Language / Data Structures PYQ",
+    "prompt": "[R Programming] Which R data structure represents categorical variables stored as integer codes mapped to named text 'Levels' (essential for regression dummy coding and ANOVA)?",
+    "options": [
+      "`factor`",
+      "`matrix`",
+      "`complex`",
+      "`raw`"
+    ],
+    "correctIndex": 0,
+    "explanation": "R `factor()` encodes categorical data (unordered or ordered) with explicit `levels`; `data.frame` stores heterogeneous tabular columns (each column is a vector of equal length)."
+  },
+  {
+    "id": "t23-pyq-50",
+    "marks": 1,
+    "section": "R Language / Statistical Modelling PYQ",
+    "prompt": "[R Programming] In R, what does the formula syntax `lm(Salary ~ Experience + Education, data = df)` fit?",
+    "options": [
+      "An Ordinary Least Squares Linear Regression model predicting `Salary` from `Experience` and `Education`",
+      "A k-Means clustering model",
+      "A SQL table creation",
+      "A Deep CNN"
+    ],
+    "correctIndex": 0,
+    "explanation": "`lm()` fits Linear Models (OLS); `glm(..., family = binomial)` fits Generalized Linear Models such as Logistic Regression."
+  },
+  {
+    "id": "t23-pyq-51",
+    "marks": 1,
+    "section": "Python Scientific Computing / NumPy PYQ",
+    "prompt": "[Python Stats / NumPy] Why are vectorized NumPy array operations (`a + b`) 10× to 100× faster than equivalent Python `for` loops over standard lists?",
+    "options": [
+      "NumPy stores homogeneous typed elements in contiguous C memory buffers and executes element-wise loops in compiled C/SIMD routines without Python per-element interpreter overhead",
+      "NumPy skips floating-point arithmetic",
+      "Python lists cannot hold floats",
+      "NumPy runs inside a SQL database"
+    ],
+    "correctIndex": 0,
+    "explanation": "Contiguous C arrays + vectorization + Broadcasting make NumPy the bedrock of Pandas, SciPy, scikit-learn, and PyTorch."
+  },
+  {
+    "id": "t23-pyq-52",
+    "marks": 1,
+    "section": "Python / SciPy & Statsmodels PYQ",
+    "prompt": "[Python Statistical Computing] Which Python module provides ready-to-use probability distributions (`norm`, `binom`, `poisson`) and hypothesis tests (`ttest_ind`, `chi2_contingency`, `f_oneway`, `mannwhitneyu`)?",
+    "options": [
+      "`scipy.stats`",
+      "`os.path`",
+      "`json`",
+      "`urllib`"
+    ],
+    "correctIndex": 0,
+    "explanation": "`scipy.stats` covers distributions and classical hypothesis tests; `statsmodels` produces rich R-style econometrics/regression summary tables (p-values, R², AIC/BIC, Durbin-Watson, ARIMA)."
+  },
+  {
+    "id": "t23-pyq-53",
+    "marks": 1,
+    "section": "Python / Pandas Stats PYQ",
+    "prompt": "[Python / Pandas] In Pandas, calling `df.describe()` on a numeric DataFrame returns which summary statistics by default?",
+    "options": [
+      "`count`, `mean`, `std`, `min`, `25%` (Q1), `50%` (Median), `75%` (Q3), and `max`",
+      "Only the first 5 rows",
+      "Only column data types",
+      "Only SQL foreign keys"
+    ],
+    "correctIndex": 0,
+    "explanation": "`df.describe()` gives an instant 8-stat overview; `df.info()` shows dtypes and non-null counts; `df.corr()` computes pairwise correlation matrix."
+  },
+  {
+    "id": "t23-pyq-54",
+    "marks": 1,
+    "section": "R Language / Missing Values PYQ",
+    "prompt": "[R Programming] In R, if vector `x <- c(10, 20, NA, 30)` contains a missing value `NA`, what does `mean(x)` return by default, and how do you compute the mean ignoring `NA`?",
+    "options": [
+      "Returns `20` by default",
+      "Returns `NA` by default; pass `mean(x, na.rm = TRUE)` to ignore missing values and get `20`",
+      "Crashes R immediately",
+      "Returns `0` by default"
+    ],
+    "correctIndex": 1,
+    "explanation": "R propagates `NA` conservatively in aggregations (`mean`, `sum`, `sd`) unless you explicitly pass `na.rm = TRUE`."
+  },
+  {
+    "id": "t23-pyq-55",
+    "marks": 1,
+    "section": "Python / Pandas Variance Trap PYQ",
+    "prompt": "[Python Statistical Computing] What subtle default difference exists between `np.std(arr)` (NumPy) and `df['col'].std()` (Pandas)?",
+    "options": [
+      "NumPy defaults to Population SD (`ddof=0`, dividing by `n`); Pandas defaults to Sample SD (`ddof=1`, Bessel's correction dividing by `n − 1`)",
+      "Both default to `ddof=5`",
+      "Pandas cannot compute standard deviation",
+      "NumPy computes only the Median"
+    ],
+    "correctIndex": 0,
+    "explanation": "Famous Python data-science gotcha! Always be explicit with `ddof=1` in NumPy when computing sample standard deviation."
+  }
+]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

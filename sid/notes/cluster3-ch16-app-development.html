@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch 16: Application Development (Complete Syllabus + Cloud/K8s + 55 PYQs) — SIDBI IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .prose p { line-height: 1.75; margin-bottom: 0.9rem; font-size: 0.98rem; }
+    .prose h3 { margin-top: 1.35rem; margin-bottom: 0.45rem; font-size: 1.14rem; color: var(--primary, #1d4ed8); }
+    .exam-box { background: #fffbeb; border: 1px solid #fcd34d; border-left: 5px solid #d97706; border-radius: 8px; padding: 0.95rem 1.15rem; margin: 1rem 0; color: #1e293b; }
+    .exam-box strong { color: #92400e; }
+    .formula-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 0.85rem 1.1rem; margin: 0.85rem 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.55rem; }
+    .svg-wrap { background: #ffffff; border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 1rem; margin: 1rem 0; overflow-x: auto; }
+    .svg-caption { font-size: 0.84rem; color: var(--text-muted, #475569); margin-top: 0.5rem; text-align: center; }
+    [data-theme="dark"] .formula-box { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+    [data-theme="dark"] .exam-box { background: #451a03; border-color: #b45309; color: #fef3c7; }
+    [data-theme="dark"] .exam-box strong { color: #fcd34d; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#syllabus-tracker" class="active">25 IT Topics</a></li>
+          <li><a href="../index.html#phase1-hub">Phase I &amp; Paper II</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+          <li><a href="../index.html#mocks-hub">Mock Engine</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-grid">
+      <aside class="sidebar" aria-label="Chapter Table of Contents">
+        <p class="sidebar-title">Topic 16 &bull; Cluster 3 Finale</p>
+        <ul class="toc-list">
+          <li><a href="#sec-16-1" class="active">16.1 Web Stack, DOM, JS &amp; SPA/PWA</a></li>
+          <li><a href="#sec-16-2">16.2 J2EE, WebLogic, Spring Boot &amp; OS</a></li>
+          <li><a href="#sec-16-3">16.3 Cloud (IaaS/PaaS/SaaS) &amp; VMs (SVG)</a></li>
+          <li><a href="#sec-16-4">16.4 Docker, Kubernetes &amp; CI/CD (SVG)</a></li>
+          <li><a href="#sec-16-5">16.5 55 Real Govt-Exam &amp; SIDBI PYQs</a></li>
+        </ul>
+        <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:0.5rem;">
+          <button type="button" class="btn btn-primary btn-sm" data-chapter-complete="it-16">Mark Chapter Complete</button>
+          <a class="btn btn-secondary btn-sm" href="cluster3-ch15-api-usage.html">&larr; Prev: Ch 15 API Usage</a>
+          <a class="btn btn-secondary btn-sm" href="cluster4-ch17-ai-ml.html">Next: Ch 17 AI &amp; Machine Learning &rarr;</a>
+        </div>
+      </aside>
+
+      <main class="main-content prose" id="top">
+        <section class="card">
+          <div class="pill-row">
+            <span class="badge badge-info">Cluster 3: Software Engineering, Systems, APIs &amp; App Dev</span>
+            <span class="badge badge-warn">Topic 16 of 25 &bull; Cluster 3 Complete</span>
+            <span class="badge badge-live">55 Real Govt-Exam &amp; SIDBI PYQs</span>
+          </div>
+          <h1 style="margin:0 0 0.5rem;font-size:1.85rem;">Chapter 16: Application Development, Cloud &amp; DevOps</h1>
+          <p style="margin:0;color:var(--text-muted);">
+            <strong>100% Pure Govt-Exam CS Syllabus + Full SIDBI Grade B IT Calibration:</strong> Covers Frontend Web Stack (HTML5/SVG/Canvas, CSS3 Box Model, DOM, JavaScript scoping/coercion/AJAX, Web Storage vs Cookies, SPA/SSR/PWA, ReactOS vs React.js trap), Enterprise Java &amp; Backend (MVC, Servlet Lifecycle, JSP, JDBC Drivers, <strong>Oracle WebLogic J2EE</strong>, <strong>Spring Boot</strong> IoC/DI/Actuator/HikariCP, ORM, <strong>Windows Server 2016 64-bit</strong> &amp; <strong>Linux scaling</strong>), Cloud Computing &amp; Virtualization (<strong>IaaS/PaaS/SaaS</strong>, FaaS, Public/Private/Hybrid, <strong>Type 1 vs Type 2 Hypervisors</strong>, Full vs Para Virtualization, Multi-Tenancy, CDN, Redis), and Containers/DevOps (<strong>Docker vs VMs</strong>, <strong>Kubernetes Pods, HPA/VPA, Internal ClusterIP vs External LoadBalancer/Ingress</strong>, CI/CD, Blue-Green vs Canary, IaC, Kafka, Elasticsearch, 12-Factor App, Observability) + <strong>55 Interactive PYQs</strong>.
+          </p>
+        </section>
+
+        <!-- SECTION 16.1 -->
+        <section class="card" id="sec-16-1">
+          <h2>16.1 Web Frontend Stack: HTML5, CSS3, DOM, JavaScript &amp; Modern Web Apps</h2>
+          <ul>
+            <li><strong>HTML5 &amp; CSS3 Core:</strong> <code>&lt;svg&gt;</code> (scalable XML DOM vectors) vs <code>&lt;canvas&gt;</code> (JS bitmap pixel drawing). <strong>CSS Box Model (inside &rarr; out):</strong> <code>Content &rarr; Padding &rarr; Border &rarr; Margin</code>.</li>
+            <li><strong>DOM &amp; JavaScript Exam Traps:</strong>
+              <ul>
+                <li>Uninitialized <code>var x;</code> evaluates to <code>undefined</code> (NOT <code>null</code>).</li>
+                <li><code>==</code> coerces types (<code>'5' == 5</code> is <code>true</code>); <code>===</code> checks strict value + type (<code>false</code>).</li>
+                <li><code>var</code> is function-scoped; ES6 <code>let</code> &amp; <code>const</code> are block-scoped (<code>{ ... }</code>).</li>
+                <li><strong>AJAX (<code>fetch</code>/XHR):</strong> Updates DOM asynchronously without full page reload.</li>
+              </ul>
+            </li>
+            <li><strong>Browser Storage Matrix:</strong> <code>localStorage</code> (~5&ndash;10 MB, persists across restarts, never sent to server) vs <code>sessionStorage</code> (cleared on tab close) vs <strong>HTTP Cookies</strong> (~4 KB, auto-sent on matching HTTP requests; use <code>HttpOnly</code> + <code>Secure</code> + <code>SameSite</code>).</li>
+            <li><strong>SPA, PWA &amp; Cross-Platform Mobile:</strong> <strong>SPA</strong> (React/Angular) loads 1 HTML shell + client routing; <strong>PWA</strong> uses a <strong>Service Worker</strong> (HTTPS) for offline caching &amp; push alerts. Cross-platform mobile: <strong>Flutter</strong> (Dart) &amp; <strong>React Native</strong> (JS/TS).</li>
+            <li><strong>SIDBI IT Trap:</strong> <strong>ReactOS</strong> IS an open-source Windows-compatible Operating System; <strong>React / React.js</strong> is Meta's JavaScript UI library (NOT an OS!).</li>
+          </ul>
+        </section>
+
+        <!-- SECTION 16.2 -->
+        <section class="card" id="sec-16-2">
+          <h2>16.2 Enterprise Backend: J2EE, WebLogic, Spring Boot &amp; Server OS</h2>
+          <ul>
+            <li><strong>MVC Architecture:</strong> <strong>Model</strong> (business logic &amp; DB state), <strong>View</strong> (UI presentation), <strong>Controller</strong> (routes requests &amp; coordinates Model/View).</li>
+            <li><strong>Java EE / Jakarta EE &amp; WebLogic (<em>SIDBI IT PYQ!</em>):</strong>
+              <ul>
+                <li><strong>Oracle WebLogic Server:</strong> Enterprise <strong>J2EE / Jakarta EE</strong> application server (provides Servlets/JSP + EJB, JTA, JMS, JNDI, clustering; heavier than Servlet-only Tomcat).</li>
+                <li><strong>Servlet Lifecycle:</strong> <code>init()</code> (once) &rarr; <code>service()</code> / <code>doGet()</code> / <code>doPost()</code> (per request) &rarr; <code>destroy()</code> (once). Every <strong>JSP</strong> is compiled into a Servlet on first request.</li>
+                <li><strong>JDBC 4 Driver Types:</strong> Type 1 (JDBC-ODBC), Type 2 (Native-API), Type 3 (Middleware), <strong>Type 4 (100% Pure Java Thin Driver — production standard)</strong>.</li>
+              </ul>
+            </li>
+            <li><strong>Spring Boot Design (<em>SIDBI IT Interview!</em>):</strong>
+              <ul>
+                <li><code>@SpringBootApplication</code> = <code>@Configuration</code> + <code>@EnableAutoConfiguration</code> + <code>@ComponentScan</code>.</li>
+                <li><strong>IoC / Dependency Injection:</strong> Spring Container wires dependencies for loose coupling &amp; testability.</li>
+                <li><strong>3-Tier Layering:</strong> <code>@RestController</code> (HTTP/DTOs) &rarr; <code>@Service</code> (Business rules + <code>@Transactional</code>) &rarr; <code>@Repository</code> (JPA/Hibernate ORM + <strong>HikariCP</strong> connection pooling).</li>
+                <li><strong>Spring Boot Actuator:</strong> Production health &amp; metrics endpoints (<code>/actuator/health</code>) for Kubernetes probes.</li>
+              </ul>
+            </li>
+            <li><strong>Server OS Facts (<em>SIDBI IT Exam + Interview!</em>):</strong> <strong>Windows Server 2016</strong> is strictly <strong>64-bit (x64) only</strong>. <strong>Linux</strong> is the #1 OS for scaling cloud apps (open-source zero per-core licensing, lightweight headless footprint, native kernel <code>cgroups</code>/<code>namespaces</code> for containers, DevOps automation).</li>
+          </ul>
+        </section>
+
+        <!-- SECTION 16.3 -->
+        <section class="card" id="sec-16-3">
+          <h2>16.3 Cloud Computing (IaaS / PaaS / SaaS / FaaS) &amp; Virtualization</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Provider Manages</th>
+                  <th>Customer Manages</th>
+                  <th>Real-World Examples</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>IaaS</strong></td><td>Hardware, Network, Hypervisor</td><td>Guest OS patches, Runtime, Apps, Data</td><td>AWS EC2, Azure VMs, Google Compute Engine</td></tr>
+                <tr><td><strong>PaaS</strong></td><td>Hardware, OS, Runtime, Scaling</td><td>Application Code &amp; Data</td><td>Google App Engine, Azure App Service, Heroku</td></tr>
+                <tr><td><strong>SaaS</strong></td><td>Full Stack (Infra &rarr; App Code)</td><td>User Config &amp; Business Data</td><td>Gmail, Salesforce, Microsoft 365</td></tr>
+                <tr><td><strong>FaaS (Serverless)</strong></td><td>Everything incl. auto scale-to-zero</td><td>Stateless Event Functions</td><td>AWS Lambda, Azure Functions</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Virtualization &amp; Hypervisors (<em>SIDBI IT &amp; SBI SO 2024 PYQ!</em>):</strong>
+              <ul>
+                <li><strong>Type 1 (Bare-Metal) Hypervisors:</strong> Run directly on hardware — <strong>VMware ESXi, KVM, Microsoft Hyper-V, Xen</strong>.</li>
+                <li><strong>Type 2 (Hosted) Hypervisors:</strong> Run atop a host OS — <strong>Oracle VirtualBox, VMware Workstation</strong>.</li>
+                <li><strong>Full Virtualization</strong> (unmodified guest OS via Intel VT-x/AMD-V) vs <strong>Paravirtualization</strong> (modified guest OS makes explicit hypercalls).</li>
+              </ul>
+            </li>
+            <li><strong>Scaling Building Blocks:</strong> <strong>Horizontal Scaling</strong> (Scale Out: stateless replicas behind Load Balancer) vs Vertical Scaling (Scale Up); <strong>CDN</strong> (edge static caching); <strong>Redis/Memcached</strong> (sub-ms RAM caching); <strong>Kafka/RabbitMQ</strong> (async decoupling &amp; spike buffering); <strong>Elasticsearch</strong> (distributed inverted-index full-text search &amp; ELK logs).</li>
+          </ul>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 225" width="100%" height="auto" role="img" aria-label="Virtual Machine vs Docker Container Architecture">
+              <rect x="0" y="0" width="820" height="225" fill="#f8fafc" rx="8"/>
+              <text x="410" y="23" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">Virtual Machines (Hypervisor) vs Containers (Docker / Linux Kernel)</text>
+
+              <!-- Left: VM Stack -->
+              <text x="200" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">Traditional VMs (Heavy — Separate Guest OS)</text>
+              <rect x="45" y="182" width="310" height="28" rx="4" fill="#cbd5e1" stroke="#475569"/>
+              <text x="200" y="200" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Physical Server Hardware</text>
+
+              <rect x="45" y="148" width="310" height="28" rx="4" fill="#fee2e2" stroke="#dc2626"/>
+              <text x="200" y="166" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">Hypervisor (Type 1: ESXi/KVM or Type 2: VirtualBox)</text>
+
+              <rect x="45" y="110" width="148" height="32" rx="4" fill="#fef3c7" stroke="#d97706"/>
+              <text x="119" y="130" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">Guest OS #1 (GBs)</text>
+              <rect x="207" y="110" width="148" height="32" rx="4" fill="#fef3c7" stroke="#d97706"/>
+              <text x="281" y="130" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">Guest OS #2 (GBs)</text>
+
+              <rect x="45" y="58" width="148" height="46" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+              <text x="119" y="78" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">App A + Bins/Libs</text>
+              <text x="119" y="94" text-anchor="middle" font-size="9" fill="#1e40af">Full OS isolation</text>
+
+              <rect x="207" y="58" width="148" height="46" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+              <text x="281" y="78" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">App B + Bins/Libs</text>
+              <text x="281" y="94" text-anchor="middle" font-size="9" fill="#1e40af">Minutes to boot</text>
+
+              <!-- Divider -->
+              <line x1="410" y1="36" x2="410" y2="212" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+              <!-- Right: Container Stack -->
+              <text x="615" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">Containers (Lightweight — Shared Host Kernel)</text>
+              <rect x="460" y="182" width="310" height="28" rx="4" fill="#cbd5e1" stroke="#475569"/>
+              <text x="615" y="200" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Physical / Cloud Server Hardware</text>
+
+              <rect x="460" y="148" width="310" height="28" rx="4" fill="#dcfce7" stroke="#16a34a"/>
+              <text x="615" y="166" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14532d">Shared Host Linux Kernel (Namespaces + cgroups)</text>
+
+              <rect x="460" y="114" width="310" height="28" rx="4" fill="#e0e7ff" stroke="#4f46e5"/>
+              <text x="615" y="132" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3730a3">Container Runtime (containerd / Docker Engine)</text>
+
+              <rect x="460" y="58" width="96" height="50" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+              <text x="508" y="80" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">Container 1</text>
+              <text x="508" y="96" text-anchor="middle" font-size="9" fill="#1e40af">App A + Libs</text>
+
+              <rect x="567" y="58" width="96" height="50" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+              <text x="615" y="80" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">Container 2</text>
+              <text x="615" y="96" text-anchor="middle" font-size="9" fill="#1e40af">App B + Libs</text>
+
+              <rect x="674" y="58" width="96" height="50" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+              <text x="722" y="80" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">Container 3</text>
+              <text x="722" y="96" text-anchor="middle" font-size="9" fill="#1e40af">ms/sec boot</text>
+            </svg>
+            <p class="svg-caption">Figure 16.1: Hardware-Level Virtualization (VMs) vs OS-Level Virtualization (Docker Containers).</p>
+          </div>
+        </section>
+
+        <!-- SECTION 16.4 -->
+        <section class="card" id="sec-16-4">
+          <h2>16.4 Kubernetes Orchestration, DevOps, CI/CD &amp; Observability</h2>
+          <ul>
+            <li><strong>Docker Workflow:</strong> <code>Dockerfile</code> (recipe) &rarr; <code>Image</code> (immutable template) &rarr; <code>Container</code> (running instance).</li>
+            <li><strong>Kubernetes Architecture (<em>SIDBI IT Interview!</em>):</strong>
+              <ul>
+                <li><strong>Pod:</strong> Smallest deployable unit (1+ containers sharing IP/volumes). Managed by <strong>Deployments</strong>.</li>
+                <li><strong>Scaling in Kubernetes:</strong> <strong>HPA</strong> (Horizontal Pod Autoscaler — adds Pod replicas on CPU/RPS spikes), <strong>VPA</strong> (Vertical Pod Autoscaler — adjusts CPU/RAM), and <strong>Cluster Autoscaler</strong> (provisions cloud VM nodes).</li>
+                <li><strong>Load Balancing in Kubernetes (Internal &amp; External):</strong> <strong>Internal</strong> via <code>ClusterIP</code> Services (<code>kube-proxy</code>/eBPF) for east-west Pod-to-Pod traffic; <strong>External</strong> via <code>LoadBalancer</code> Service or L7 <strong>Ingress Controller</strong> for north-south user traffic.</li>
+                <li><strong>Health Probes:</strong> <strong>Readiness Probe</strong> (controls Service traffic routing) vs <strong>Liveness Probe</strong> (restarts deadlocked container).</li>
+              </ul>
+            </li>
+            <li><strong>DevOps &amp; Release Engineering:</strong> <strong>CI</strong> (auto build/test) &rarr; <strong>Continuous Delivery</strong> (manual prod gate) vs <strong>Continuous Deployment</strong> (auto push to prod). <strong>Blue-Green</strong> (instant switch/rollback) vs <strong>Canary</strong> (5% &rarr; 100% gradual rollout). <strong>IaC</strong> (Terraform/Ansible). <strong>12-Factor Config:</strong> store secrets in Env Vars/Vault, never in Git. <strong>3 Pillars of Observability:</strong> <em>Logs, Metrics, Distributed Traces</em>.</li>
+          </ul>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 170" width="100%" height="auto" role="img" aria-label="Kubernetes External and Internal Load Balancing plus HPA Scaling">
+              <rect x="0" y="0" width="820" height="170" fill="#f8fafc" rx="8"/>
+              <text x="410" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Kubernetes Traffic Flow: External Ingress/LB &rarr; Internal ClusterIP &rarr; HPA Auto-Scaled Pods</text>
+
+              <rect x="18" y="54" width="105" height="62" rx="7" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+              <text x="70" y="80" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Internet Users</text>
+              <text x="70" y="98" text-anchor="middle" font-size="9.5" fill="#334155">HTTPS Traffic</text>
+
+              <rect x="150" y="54" width="165" height="62" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+              <text x="232" y="77" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">External Load Balancer</text>
+              <text x="232" y="94" text-anchor="middle" font-size="9.5" fill="#78350f">Cloud LB / L7 Ingress</text>
+              <text x="232" y="108" text-anchor="middle" font-size="9" fill="#92400e">(North-South Traffic)</text>
+
+              <rect x="342" y="54" width="160" height="62" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+              <text x="422" y="77" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Internal ClusterIP Svc</text>
+              <text x="422" y="94" text-anchor="middle" font-size="9.5" fill="#1e40af">kube-proxy / eBPF</text>
+              <text x="422" y="108" text-anchor="middle" font-size="9" fill="#1d4ed8">(East-West Internal LB)</text>
+
+              <rect x="530" y="40" width="270" height="90" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+              <text x="665" y="58" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14532d">Deployment + HPA (Auto-Scales Pods)</text>
+              <rect x="545" y="68" width="72" height="46" rx="5" fill="#ffffff" stroke="#15803d"/>
+              <text x="581" y="95" text-anchor="middle" font-size="10" font-weight="700" fill="#14532d">Pod 1</text>
+              <rect x="629" y="68" width="72" height="46" rx="5" fill="#ffffff" stroke="#15803d"/>
+              <text x="665" y="95" text-anchor="middle" font-size="10" font-weight="700" fill="#14532d">Pod 2</text>
+              <rect x="713" y="68" width="72" height="46" rx="5" fill="#ffffff" stroke="#15803d" stroke-dasharray="4,2"/>
+              <text x="749" y="95" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">Pod N+</text>
+
+              <line x1="123" y1="85" x2="150" y2="85" stroke="#334155" stroke-width="1.8"/>
+              <line x1="315" y1="85" x2="342" y2="85" stroke="#334155" stroke-width="1.8"/>
+              <line x1="502" y1="85" x2="530" y2="85" stroke="#334155" stroke-width="1.8"/>
+              <text x="410" y="154" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">Readiness Probe gates Service routing; Liveness Probe restarts unhealthy containers automatically.</text>
+            </svg>
+            <p class="svg-caption">Figure 16.2: Kubernetes Dual Load Balancing (External Ingress/LB + Internal ClusterIP) and Horizontal Pod Autoscaling.</p>
+          </div>
+
+          <div class="exam-box">
+            <strong>Cluster 3 Milestone Complete!</strong> Topics 12&ndash;16 (SAD, Software Engineering, MIS, API Usage, Application Development) are now 100% upgraded. Next up: <strong>Cluster 4 (Data, AI/ML &amp; Emerging Tech — Topics 17&ndash;25)</strong> starting with <strong>Chapter 17: AI &amp; Machine Learning</strong>!
+          </div>
+        </section>
+
+        <!-- SECTION 16.5: 55 REAL PYQs -->
+        <section class="card" id="sec-16-5">
+          <h2>16.5 55 Real Govt-Exam &amp; SIDBI-Calibrated PYQs (Interactive CBT Practice)</h2>
+          <p>All <strong>55 questions</strong> below cover <strong>Web Stack (HTML5/CSS3/DOM/JS/SPA/PWA), Enterprise Java (J2EE/WebLogic/Servlet/JDBC/Spring Boot), Server OS (Windows Server 2016 64-bit &amp; Linux), Cloud Computing (IaaS/PaaS/SaaS &amp; Hypervisors), and Docker/Kubernetes/CI-CD/Observability</strong>. Options are locked in original order (<code>shuffleOptions: false</code>).</p>
+          <div id="ch16-mcq-root"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.SIDBIPortal && window.SIDBIPortal.initMCQEngine) {
+        window.SIDBIPortal.initMCQEngine({
+          mountId: 'ch16-mcq-root',
+          quizId: 'sidbi-it-2026-t16-appdev-55pyq',
+          title: 'Topic 16: Application Development — 55 Real Govt-Exam & SIDBI-Calibrated PYQs',
+          shuffleOptions: false,
+          questions: [
+  {
+    "id": "t16-pyq-01",
+    "marks": 1,
+    "section": "UGC NET / DSSSB Web Tech PYQ",
+    "prompt": "[UGC NET / DSSSB] In JavaScript, if a variable is declared as `var thing;` without assigning a value, what is its runtime value?",
+    "options": [
+      "null",
+      "undefined",
+      "0",
+      "NaN"
+    ],
+    "correctIndex": 1,
+    "explanation": "A declared but uninitialized JavaScript variable evaluates to `undefined`. `null` must be explicitly assigned to indicate an intentional absence of an object value."
+  },
+  {
+    "id": "t16-pyq-02",
+    "marks": 1,
+    "section": "UGC NET / NIELIT PYQ",
+    "prompt": "[UGC NET / NIELIT] What is the difference between `==` and `===` in JavaScript?",
+    "options": [
+      "`==` compares value after type coercion; `===` (strict equality) compares BOTH value and data type without type coercion",
+      "`===` performs automatic type coercion; `==` does not",
+      "`===` is used only for HTML tags",
+      "Both operators behave identically"
+    ],
+    "correctIndex": 0,
+    "explanation": "In JS, `'5' == 5` is `true` (coerced), whereas `'5' === 5` is `false` because string !== number."
+  },
+  {
+    "id": "t16-pyq-03",
+    "marks": 1,
+    "section": "NIELIT / DSSSB Web Tech PYQ",
+    "prompt": "[NIELIT / DSSSB] Which of the following is a SERVER-SIDE technology rather than a client-side browser scripting language?",
+    "options": [
+      "JavaScript (in browser)",
+      "Java Servlet / JSP",
+      "CSS3",
+      "HTML5"
+    ],
+    "correctIndex": 1,
+    "explanation": "Java Servlets and JSP execute on a server-side Web/Application Container (Tomcat, WebLogic, WildFly), whereas HTML5, CSS3, and browser JavaScript execute client-side."
+  },
+  {
+    "id": "t16-pyq-04",
+    "marks": 1,
+    "section": "UGC NET / Web Tech PYQ",
+    "prompt": "[UGC NET / Web Tech] What is the key difference between HTML5 `localStorage`, `sessionStorage`, and HTTP Cookies?",
+    "options": [
+      "`localStorage` persists across browser restarts (~5-10 MB, never sent with HTTP requests); `sessionStorage` clears when the tab closes; Cookies (~4 KB) are automatically sent to the server on matching HTTP requests",
+      "Cookies can store 500 MB; `localStorage` clears every 1 second",
+      "`localStorage` is sent in every HTTP request header automatically",
+      "All three are stored on the remote SQL server"
+    ],
+    "correctIndex": 0,
+    "explanation": "Web Storage (`localStorage` persistent, `sessionStorage` per-tab) stays strictly client-side (~5-10 MB). Cookies (~4 KB) travel with HTTP requests and support HttpOnly/Secure flags for session tokens."
+  },
+  {
+    "id": "t16-pyq-05",
+    "marks": 1,
+    "section": "UGC NET / Web Tech PYQ",
+    "prompt": "[UGC NET / Web Tech] What does AJAX stand for, and what primary UX capability does it provide?",
+    "options": [
+      "Asynchronous JavaScript and XML — updating parts of a webpage asynchronously in the background without a full page reload",
+      "Automatic Java Application eXecution — compiling Java to C++",
+      "Advanced JSON Access eXtension — replacing TCP with UDP",
+      "Active JavaScript Architecture XML — disabling DOM manipulation"
+    ],
+    "correctIndex": 0,
+    "explanation": "AJAX (using `fetch()` or `XMLHttpRequest`) exchanges JSON/XML asynchronously with the backend and dynamically updates the DOM without reloading the entire page."
+  },
+  {
+    "id": "t16-pyq-06",
+    "marks": 1,
+    "section": "DSSSB / NIELIT PYQ",
+    "prompt": "[DSSSB / NIELIT] In the CSS Box Model, moving from the innermost content area outward, what is the exact order of layers?",
+    "options": [
+      "Content -> Margin -> Border -> Padding",
+      "Content -> Padding -> Border -> Margin",
+      "Padding -> Content -> Margin -> Border",
+      "Border -> Padding -> Content -> Margin"
+    ],
+    "correctIndex": 1,
+    "explanation": "CSS Box Model from inside out: Content -> Padding (inner spacing) -> Border -> Margin (outer spacing)."
+  },
+  {
+    "id": "t16-pyq-07",
+    "marks": 1,
+    "section": "UGC NET / Web Tech PYQ",
+    "prompt": "[UGC NET / Web Tech] What is the DOM (Document Object Model) in web browsers?",
+    "options": [
+      "A relational database engine inside Chrome",
+      "A platform- and language-neutral in-memory tree representation of an HTML/XML document that JavaScript can read and mutate dynamically",
+      "A hardware network interface card",
+      "A CSS encryption cipher"
+    ],
+    "correctIndex": 1,
+    "explanation": "The browser parses HTML into the DOM tree of nodes/elements, allowing JS to attach event listeners and dynamically update content, structure, and styles."
+  },
+  {
+    "id": "t16-pyq-08",
+    "marks": 1,
+    "section": "Modern Web App Dev PYQ",
+    "prompt": "[Modern Web Dev] How does a Single-Page Application (SPA, e.g., React/Angular) differ from a traditional Multi-Page Application (MPA)?",
+    "options": [
+      "An SPA loads a single HTML shell once and dynamically rewrites views client-side via JS & APIs; an MPA requests a full new HTML page from the server on every navigation",
+      "An SPA cannot call REST APIs",
+      "An MPA never uses HTML",
+      "An SPA requires zero JavaScript"
+    ],
+    "correctIndex": 0,
+    "explanation": "SPAs offer smooth app-like client-side routing via JS + APIs; Server-Side Rendering (SSR) or hybrid frameworks (Next.js) are often added to improve SEO and First Contentful Paint."
+  },
+  {
+    "id": "t16-pyq-09",
+    "marks": 1,
+    "section": "Modern Web App Dev PYQ",
+    "prompt": "[Modern Web Dev] Which browser technology powers Progressive Web Apps (PWAs) to enable offline caching, background sync, and push notifications?",
+    "options": [
+      "Service Worker (plus Web App Manifest & HTTPS)",
+      "FTP Daemon",
+      "BIOS Firmware",
+      "Telnet Client"
+    ],
+    "correctIndex": 0,
+    "explanation": "A Service Worker is a background JS proxy script running independently of the web page that intercepts network requests for offline caching and handles push notifications (requires HTTPS)."
+  },
+  {
+    "id": "t16-pyq-10",
+    "marks": 1,
+    "section": "UGC NET / JavaScript PYQ",
+    "prompt": "[UGC NET / JS] In modern ES6+ JavaScript, how do `let` and `const` differ from `var` in scoping?",
+    "options": [
+      "`var` is function-scoped (and hoisted with undefined); `let` and `const` are block-scoped (`{ ... }`) and sit in the Temporal Dead Zone before declaration",
+      "`var` is block-scoped; `let` is global-only",
+      "`const` allows reassigning the variable identifier freely",
+      "All three have identical block scope"
+    ],
+    "correctIndex": 0,
+    "explanation": "`let` and `const` are block-scoped (eliminating classic `var` loop-closure bugs); `const` prevents reassigning the binding itself."
+  },
+  {
+    "id": "t16-pyq-11",
+    "marks": 1,
+    "section": "Web Architecture PYQ",
+    "prompt": "[Web Tech] In the MVC (Model-View-Controller) application architecture, which layer encapsulates business logic and database state?",
+    "options": [
+      "View",
+      "Model",
+      "Controller",
+      "CSS Stylesheet"
+    ],
+    "correctIndex": 1,
+    "explanation": "Model = data & domain business logic; View = UI presentation; Controller = receives user/HTTP input, invokes Model, and selects the View/response."
+  },
+  {
+    "id": "t16-pyq-12",
+    "marks": 1,
+    "section": "UGC NET / HTML5 PYQ",
+    "prompt": "[UGC NET / HTML5] Which HTML5 element allows resolution-independent vector graphics defined in XML, versus immediate-mode bitmap drawing via JavaScript?",
+    "options": [
+      "`<svg>` for XML vector graphics; `<canvas>` for JS bitmap pixel drawing",
+      "`<canvas>` for XML vector graphics; `<svg>` for SQL tables",
+      "`<div>` for 3D video rendering only",
+      "`<table>` for vector graphics"
+    ],
+    "correctIndex": 0,
+    "explanation": "`<svg>` is DOM-based scalable XML vectors; `<canvas>` provides a scriptable 2D/WebGL bitmap drawing surface."
+  },
+  {
+    "id": "t16-pyq-13",
+    "marks": 1,
+    "section": "SIDBI IT Memory-Based Calibration",
+    "prompt": "[SIDBI Grade B IT Memory-Based] Which of the following is a real open-source Windows-compatible operating system, versus a JavaScript UI library (commonly confused in OS vs framework MCQs)?",
+    "options": [
+      "ReactOS is an open-source OS (binary-compatible with Windows); React (React.js) is Meta's JavaScript UI library (NOT an OS)",
+      "React.js is a Linux kernel distribution; SUSE is a browser plugin",
+      "Both ReactOS and React.js are relational databases",
+      "SUSE Linux is not an operating system"
+    ],
+    "correctIndex": 0,
+    "explanation": "Watch this exact SIDBI trap! ReactOS IS an actual open-source OS (like SUSE Linux), whereas React / React.js is a frontend JS library (NOT an OS)."
+  },
+  {
+    "id": "t16-pyq-14",
+    "marks": 1,
+    "section": "SIDBI Grade B IT Memory-Based",
+    "prompt": "[SIDBI Grade B IT Memory-Based] Oracle WebLogic Server is an enterprise application server built specifically for which platform specification?",
+    "options": [
+      "PHP LAMP Stack",
+      "J2EE / Jakarta EE (Java Enterprise Edition)",
+      "Ruby on Rails",
+      "Python Django"
+    ],
+    "correctIndex": 1,
+    "explanation": "Oracle WebLogic Server is a flagship enterprise J2EE / Java EE (now Jakarta EE) application server widely used in Indian banking/financial IT (alongside IBM WebSphere and Red Hat JBoss/WildFly)."
+  },
+  {
+    "id": "t16-pyq-15",
+    "marks": 1,
+    "section": "UGC NET / Java EE PYQ",
+    "prompt": "[UGC NET / Java EE] What is the exact lifecycle method sequence of a Java Servlet managed by a Servlet Container (such as Apache Tomcat or WebLogic)?",
+    "options": [
+      "start() -> run() -> stop()",
+      "init() -> service() [doGet/doPost] -> destroy()",
+      "main() -> compile() -> exit()",
+      "connect() -> query() -> close()"
+    ],
+    "correctIndex": 1,
+    "explanation": "The Servlet container loads the servlet, calls `init()` once, invokes `service()` (dispatching to `doGet`/`doPost`) for every concurrent HTTP request, and calls `destroy()` once before unloading."
+  },
+  {
+    "id": "t16-pyq-16",
+    "marks": 1,
+    "section": "UGC NET / IBPS SO IT PYQ",
+    "prompt": "[UGC NET / IBPS SO IT] Which JDBC driver type is a 100% Pure Java 'Thin Driver' that converts JDBC calls directly into the database vendor's native network protocol (preferred in enterprise production)?",
+    "options": [
+      "Type 1 (JDBC-ODBC Bridge)",
+      "Type 2 (Native-API Driver)",
+      "Type 3 (Network Protocol Middleware Driver)",
+      "Type 4 (Thin / Pure Java Direct-to-Database Driver)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Type 4 (Thin Driver) is pure Java, platform-independent, requires zero client native libraries, and talks directly over TCP sockets to Oracle/PostgreSQL/MySQL."
+  },
+  {
+    "id": "t16-pyq-17",
+    "marks": 1,
+    "section": "SIDBI IT Interview Calibration",
+    "prompt": "[SIDBI IT Interview / Spring Boot] In Spring Boot application development, the single `@SpringBootApplication` annotation combines which three core Spring annotations?",
+    "options": [
+      "`@Entity`, `@Table`, and `@Column`",
+      "`@Configuration`, `@EnableAutoConfiguration`, and `@ComponentScan`",
+      "`@GetMapping`, `@PostMapping`, and `@DeleteMapping`",
+      "`@Transactional`, `@Async`, and `@Cacheable`"
+    ],
+    "correctIndex": 1,
+    "explanation": "`@SpringBootApplication` = `@SpringBootConfiguration` (`@Configuration`) + `@EnableAutoConfiguration` (auto-wires beans from classpath) + `@ComponentScan`."
+  },
+  {
+    "id": "t16-pyq-18",
+    "marks": 1,
+    "section": "Java / Spring Boot PYQ",
+    "prompt": "[Java / Spring Boot] What is the core principle of Dependency Injection (DI) / Inversion of Control (IoC) in enterprise frameworks like Spring?",
+    "options": [
+      "Classes manually instantiate all their dependencies with `new` inside every method",
+      "The framework's IoC Container creates and injects required dependency objects into a class (via constructor/setter), promoting loose coupling and unit testability",
+      "Disabling garbage collection in the JVM",
+      "Compiling Java straight into SQL"
+    ],
+    "correctIndex": 1,
+    "explanation": "IoC/DI inverts object creation control from application code to the Spring Container, making components loosely coupled and easy to mock in JUnit tests."
+  },
+  {
+    "id": "t16-pyq-19",
+    "marks": 1,
+    "section": "Java / Spring Boot PYQ",
+    "prompt": "[Spring Boot] In a layered Spring Boot REST microservice, what is the standard separation of responsibilities across `@RestController`, `@Service`, and `@Repository`?",
+    "options": [
+      "`@RestController` handles HTTP routing/serialization, `@Service` holds business logic & transactions (`@Transactional`), and `@Repository` handles database persistence (JPA/Hibernate)",
+      "`@Repository` renders HTML buttons; `@RestController` runs SQL migrations",
+      "All three annotations are strictly for frontend CSS",
+      "Spring Boot forbids layered architecture"
+    ],
+    "correctIndex": 0,
+    "explanation": "Clean 3-tier Spring Boot layering: Controller (Web/API boundary + DTO validation) -> Service (Business rules + transaction boundary) -> Repository (Data access / ORM)."
+  },
+  {
+    "id": "t16-pyq-20",
+    "marks": 1,
+    "section": "Java / Spring Boot PYQ",
+    "prompt": "[Spring Boot] Which Spring Boot module provides production-ready health checks (`/actuator/health`), JVM metrics, and Prometheus/Micrometer observability endpoints out of the box?",
+    "options": [
+      "Spring Boot Actuator",
+      "Spring JDBC Bridge",
+      "Java Applet Viewer",
+      "Swing Layout Manager"
+    ],
+    "correctIndex": 0,
+    "explanation": "Spring Boot Actuator exposes operational endpoints (`/health`, `/metrics`, `/info`) used by Kubernetes liveness/readiness probes and monitoring dashboards."
+  },
+  {
+    "id": "t16-pyq-21",
+    "marks": 1,
+    "section": "UGC NET / Java EE PYQ",
+    "prompt": "[UGC NET / Java EE] When a JSP (JavaServer Page) is requested for the very first time, how does the web container execute it?",
+    "options": [
+      "The browser compiles the JSP directly in JavaScript",
+      "The server translates the JSP into a Java Servlet source file (`.java`), compiles it to bytecode (`.class`), and executes it as a Servlet",
+      "It is executed as a Bash shell script",
+      "It is converted into a PDF file"
+    ],
+    "correctIndex": 1,
+    "explanation": "Every JSP is internally translated into a Java Servlet by the JSP engine (`jspInit`, `_jspService`, `jspDestroy`) and runs as compiled JVM bytecode."
+  },
+  {
+    "id": "t16-pyq-22",
+    "marks": 1,
+    "section": "Enterprise App Dev / ORM PYQ",
+    "prompt": "[Enterprise App Dev] What does ORM (Object-Relational Mapping — e.g., Hibernate/JPA, SQLAlchemy, Entity Framework) do in enterprise applications?",
+    "options": [
+      "Maps object-oriented domain classes/objects to relational database tables/rows automatically, reducing boilerplate JDBC/SQL code",
+      "Replaces TCP/IP with Bluetooth",
+      "Compresses PNG images",
+      "Manages physical RAID disks"
+    ],
+    "correctIndex": 0,
+    "explanation": "ORM bridges the object-relational impedance mismatch by mapping classes to tables and fields to columns (while still requiring awareness of N+1 query pitfalls!)."
+  },
+  {
+    "id": "t16-pyq-23",
+    "marks": 1,
+    "section": "Java / Enterprise Servers PYQ",
+    "prompt": "[Enterprise Java] What is the primary difference between a Web Container (like Apache Tomcat) and a full Jakarta EE / J2EE Application Server (like Oracle WebLogic or WildFly)?",
+    "options": [
+      "A Web Container supports Servlets/JSP; a full Application Server additionally provides EJB, JTA distributed transactions, JMS messaging, JNDI, and clustering out of the box",
+      "Tomcat runs only Python; WebLogic runs only C",
+      "WebLogic cannot serve HTTP requests",
+      "There is no difference"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tomcat is a lightweight Servlet/JSP container; full J2EE servers like WebLogic implement the complete enterprise spec (EJB, JMS, JTA, JNDI, managed clustering)."
+  },
+  {
+    "id": "t16-pyq-24",
+    "marks": 1,
+    "section": "SIDBI Grade B IT Memory-Based",
+    "prompt": "[SIDBI Grade B IT Memory-Based] Microsoft Windows Server 2016 is available in which processor architecture(s)?",
+    "options": [
+      "32-bit (x86) only",
+      "64-bit (x64) only",
+      "Both 32-bit and 64-bit equally",
+      "16-bit DOS mode only"
+    ],
+    "correctIndex": 1,
+    "explanation": "Starting from Windows Server 2008 R2 onward (including Windows Server 2012, 2016, 2019, 2022), Microsoft ships Windows Server strictly in 64-bit (x64) editions only."
+  },
+  {
+    "id": "t16-pyq-25",
+    "marks": 1,
+    "section": "SIDBI IT Interview Calibration",
+    "prompt": "[SIDBI IT Interview Calibration] Between Linux, Windows, and macOS, why is Linux the dominant server OS for horizontally scaling production cloud applications?",
+    "options": [
+      "Because Linux has no command-line interface",
+      "Linux is open-source (zero per-core licensing cost), lightweight/headless, natively powers containers (cgroups/namespaces), offers superior automation/stability, and runs almost all Kubernetes nodes",
+      "Because Windows cannot run TCP/IP",
+      "Because macOS is open-source GPL software"
+    ],
+    "correctIndex": 1,
+    "explanation": "Linux dominates cloud scaling due to zero OS licensing cost at scale, minimal memory/CPU overhead (headless), native kernel container primitives (namespaces + cgroups), rock-solid uptime, and DevOps automation."
+  },
+  {
+    "id": "t16-pyq-26",
+    "marks": 1,
+    "section": "Java / App Dev PYQ",
+    "prompt": "[Java / SIDBI IT] In a Spring Boot / Java application, why is a Connection Pool (such as HikariCP) used instead of opening a fresh JDBC database connection per HTTP request?",
+    "options": [
+      "Opening and tearing down TCP + DB auth handshakes per request is slow and exhausts DB sockets; a Connection Pool reuses pre-opened connections for low latency and controlled concurrency",
+      "Connection pools disable SQL transactions",
+      "JDBC cannot connect to databases without HikariCP",
+      "Connection pools convert SQL into NoSQL"
+    ],
+    "correctIndex": 0,
+    "explanation": "HikariCP (Spring Boot's default pool) maintains a bounded pool of warm database connections, drastically cutting per-request latency and protecting the DB from connection storms."
+  },
+  {
+    "id": "t16-pyq-27",
+    "marks": 1,
+    "section": "SIDBI Grade B IT / SBI SO PYQ",
+    "prompt": "[SIDBI IT / SBI SO 2024] Which cloud service model delivers complete, ready-to-use end-user applications over the internet (e.g., Gmail, Salesforce, Microsoft 365), where the provider manages infrastructure, OS, runtime, AND application code?",
+    "options": [
+      "IaaS (Infrastructure as a Service)",
+      "PaaS (Platform as a Service)",
+      "SaaS (Software as a Service)",
+      "FaaS (Function as a Service)"
+    ],
+    "correctIndex": 2,
+    "explanation": "SaaS delivers turnkey software over the web (consumer manages only user config/data). PaaS provides runtime/OS (consumer deploys apps). IaaS provides VMs/storage/networks (consumer manages OS + apps)."
+  },
+  {
+    "id": "t16-pyq-28",
+    "marks": 1,
+    "section": "SBI SO AM 2024 Memory-Based",
+    "prompt": "[SBI SO AM 2024 Memory-Based] Which of the following is a Type 2 (Hosted) Hypervisor that runs on top of a conventional host Operating System rather than directly on bare metal?",
+    "options": [
+      "VMware ESXi",
+      "KVM",
+      "Oracle VirtualBox",
+      "Xen"
+    ],
+    "correctIndex": 2,
+    "explanation": "Type 1 (Bare-Metal) Hypervisors run directly on physical hardware: VMware ESXi, Microsoft Hyper-V, KVM, Xen. Type 2 (Hosted) Hypervisors run as an app atop a host OS: Oracle VirtualBox, VMware Workstation."
+  },
+  {
+    "id": "t16-pyq-29",
+    "marks": 1,
+    "section": "SIDBI IT / UGC NET Cloud PYQ",
+    "prompt": "[SIDBI IT / UGC NET] In cloud computing, what is the primary software layer (also called Virtual Machine Monitor — VMM) that partitions a single physical server into multiple isolated Virtual Machines?",
+    "options": [
+      "Hypervisor",
+      "Compiler",
+      "DHCP Relay",
+      "Boot Sector Virus"
+    ],
+    "correctIndex": 0,
+    "explanation": "A Hypervisor (VMM) abstracts physical CPU, RAM, disk, and NICs so multiple guest VMs with independent operating systems can share one physical host safely."
+  },
+  {
+    "id": "t16-pyq-30",
+    "marks": 1,
+    "section": "UGC NET / SBI SO Cloud PYQ",
+    "prompt": "[UGC NET / SBI SO] How does Full Virtualization differ from Paravirtualization?",
+    "options": [
+      "Full Virtualization runs unmodified guest OSes using binary translation/hardware-assist (Intel VT-x / AMD-V); Paravirtualization modifies the guest OS kernel to make explicit hypercalls to the hypervisor",
+      "Paravirtualization requires no hypervisor at all",
+      "Full Virtualization cannot run Windows",
+      "Both require rewriting every user application in Assembly"
+    ],
+    "correctIndex": 0,
+    "explanation": "Full Virtualization hides the virtualization layer completely (guest OS unaware); Paravirtualization modifies the guest OS to cooperate via hypercalls for lower overhead."
+  },
+  {
+    "id": "t16-pyq-31",
+    "marks": 1,
+    "section": "UGC NET / NIELIT Cloud PYQ",
+    "prompt": "[UGC NET / NIELIT] Under the Shared Responsibility Model, in which cloud service model does the CUSTOMER remain responsible for patching the Guest Operating System and configuring OS-level firewalls?",
+    "options": [
+      "SaaS",
+      "PaaS",
+      "IaaS (e.g., AWS EC2, Azure VMs)",
+      "None of the above"
+    ],
+    "correctIndex": 2,
+    "explanation": "In IaaS, the cloud provider secures physical hardware/hypervisor, while the customer manages the guest OS patches, runtime, middleware, application code, and data."
+  },
+  {
+    "id": "t16-pyq-32",
+    "marks": 1,
+    "section": "UGC NET / Cloud Computing PYQ",
+    "prompt": "[UGC NET] Which cloud deployment model combines an on-premises Private Cloud (for sensitive core banking data) with a Public Cloud (for burst/scalable web workloads) linked via secure connectivity?",
+    "options": [
+      "Community Cloud",
+      "Hybrid Cloud",
+      "Isolated Air-Gapped LAN",
+      "Peer-to-Peer Cloud"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hybrid Cloud blends private and public clouds, enabling regulated industries (like banking/SIDBI/SEBI) to keep sensitive data on-prem/private while bursting elastic workloads to public cloud."
+  },
+  {
+    "id": "t16-pyq-33",
+    "marks": 1,
+    "section": "Cloud / Serverless PYQ",
+    "prompt": "[Cloud Computing] In Serverless / Function-as-a-Service (FaaS — e.g., AWS Lambda, Azure Functions), how are customers billed and how do functions scale?",
+    "options": [
+      "Fixed monthly fee for idle dedicated bare-metal racks",
+      "Pay-per-execution (milliseconds of compute + invocations), automatically scaling to zero when idle and bursting on event triggers",
+      "Billed only per hard disk sector",
+      "Manual SSH login required to start every function"
+    ],
+    "correctIndex": 1,
+    "explanation": "FaaS executes stateless event-driven functions on demand, auto-scales seamlessly, and bills strictly for actual execution time/invocations (watch for 'cold start' latency)."
+  },
+  {
+    "id": "t16-pyq-34",
+    "marks": 1,
+    "section": "NIST Cloud Characteristics PYQ",
+    "prompt": "[UGC NET / NIST Cloud] Which of the following is NOT one of NIST's five essential characteristics of Cloud Computing?",
+    "options": [
+      "On-demand self-service",
+      "Broad network access and Resource pooling",
+      "Rapid elasticity and Measured service",
+      "Mandatory physical server ownership by the end-user"
+    ],
+    "correctIndex": 3,
+    "explanation": "NIST's 5 essential cloud characteristics: On-demand self-service, Broad network access, Resource pooling (multi-tenancy), Rapid elasticity, and Measured service (pay-as-you-go)."
+  },
+  {
+    "id": "t16-pyq-35",
+    "marks": 1,
+    "section": "Cloud Architecture / SaaS PYQ",
+    "prompt": "[Cloud Architecture] In a Multi-Tenant SaaS application using a shared database schema (`tenant_id` column on every table), what is the single most critical security risk if a developer forgets one `WHERE tenant_id = ?` filter?",
+    "options": [
+      "Cross-tenant data leakage (one organization viewing another customer's private data)",
+      "CPU clock throttling",
+      "Loss of HTTPS certificates",
+      "DNS NXDOMAIN error"
+    ],
+    "correctIndex": 0,
+    "explanation": "Shared-schema multi-tenancy is cost-effective but requires strict Row-Level Security (RLS) or ORM-level tenant scoping to guarantee zero cross-tenant data leakage."
+  },
+  {
+    "id": "t16-pyq-36",
+    "marks": 1,
+    "section": "Cloud Computing PYQ",
+    "prompt": "[Cloud Computing] What is the difference between Horizontal Scaling (Scale Out) and Vertical Scaling (Scale Up)?",
+    "options": [
+      "Horizontal adds more server nodes behind a load balancer; Vertical upgrades CPU/RAM on a single existing server",
+      "Vertical adds more servers; Horizontal shrinks RAM",
+      "Horizontal requires shutting down the app permanently",
+      "Both mean upgrading hard disk RPM only"
+    ],
+    "correctIndex": 0,
+    "explanation": "Vertical scaling (Scale Up) hits hardware limits and creates a single point of failure; Horizontal scaling (Scale Out) adds stateless replicas behind a load balancer for high availability and near-linear growth."
+  },
+  {
+    "id": "t16-pyq-37",
+    "marks": 1,
+    "section": "Cloud / AWS-Azure PYQ",
+    "prompt": "[Cloud Computing] Which cloud architectural component caches static assets (JS/CSS/images/video) at globally distributed edge PoPs close to end users to slash latency?",
+    "options": [
+      "CDN (Content Delivery Network — e.g., CloudFront, Cloudflare)",
+      "DHCP Server",
+      "SMTP Relay",
+      "Primary Key Index"
+    ],
+    "correctIndex": 0,
+    "explanation": "A CDN serves cached content from geographically nearest edge nodes, offloading origin servers and dramatically improving page load times."
+  },
+  {
+    "id": "t16-pyq-38",
+    "marks": 1,
+    "section": "Cloud Computing / PaaS PYQ",
+    "prompt": "[UGC NET / Cloud] Google App Engine, Heroku, AWS Elastic Beanstalk, and Azure App Service are classic examples of which cloud service model?",
+    "options": [
+      "IaaS",
+      "PaaS (Platform as a Service)",
+      "SaaS",
+      "DaaS"
+    ],
+    "correctIndex": 1,
+    "explanation": "PaaS abstracts OS patching, runtime setup, and auto-scaling so developers simply push application code."
+  },
+  {
+    "id": "t16-pyq-39",
+    "marks": 1,
+    "section": "Cloud / Distributed Caching PYQ",
+    "prompt": "[System Design / SIDBI Interview] Why are in-memory key-value stores like Redis or Memcached placed in front of relational databases in high-traffic applications?",
+    "options": [
+      "To replace ACID compliance permanently",
+      "To serve frequently read data from RAM in sub-millisecond latency (Cache-Aside pattern), reducing load on disk-backed SQL databases",
+      "To encrypt SSL certificates",
+      "To compile Java bytecode"
+    ],
+    "correctIndex": 1,
+    "explanation": "Redis/Memcached dramatically accelerate read-heavy workloads, store distributed sessions, and power distributed rate-limit counters."
+  },
+  {
+    "id": "t16-pyq-40",
+    "marks": 1,
+    "section": "SBI SO / DevOps PYQ",
+    "prompt": "[SBI SO / DevOps] What is the fundamental architectural difference between a Virtual Machine (VM) and a Docker Container?",
+    "options": [
+      "A VM bundles a full separate Guest OS kernel atop a Hypervisor (heavy, slow boot); a Container shares the Host OS kernel using Linux namespaces & cgroups (lightweight, millisecond/second startup)",
+      "Containers require a separate Guest OS for each process; VMs share one kernel",
+      "Docker Containers cannot run on Linux",
+      "VMs cannot run databases"
+    ],
+    "correctIndex": 0,
+    "explanation": "Containers virtualize at the OS level (sharing the host Linux kernel with process/network/filesystem isolation via namespaces & resource caps via cgroups), making them far lighter and faster than VMs."
+  },
+  {
+    "id": "t16-pyq-41",
+    "marks": 1,
+    "section": "Docker / DevOps PYQ",
+    "prompt": "[DevOps / Docker] In Docker terminology, what is the relationship between a `Dockerfile`, a Docker `Image`, and a Docker `Container`?",
+    "options": [
+      "`Dockerfile` is the build recipe -> `docker build` produces an immutable `Image` (template) -> `docker run` launches a live runnable `Container` instance",
+      "`Container` builds a `Dockerfile` which deletes the `Image`",
+      "Images are mutable running processes; Containers are static text files",
+      "All three are synonyms"
+    ],
+    "correctIndex": 0,
+    "explanation": "Analogy to OOP: `Dockerfile` = source code, `Image` = immutable compiled Class, `Container` = running Object instance."
+  },
+  {
+    "id": "t16-pyq-42",
+    "marks": 1,
+    "section": "Kubernetes / DevOps PYQ",
+    "prompt": "[Kubernetes] What is the smallest deployable computing unit that you can create and manage in Kubernetes?",
+    "options": [
+      "Cluster",
+      "Pod (wrapping one or more tightly coupled containers sharing network IP & storage volumes)",
+      "Virtual Machine",
+      "Dockerfile"
+    ],
+    "correctIndex": 1,
+    "explanation": "A Kubernetes Pod is the atomic unit of scheduling — usually hosting one primary container (plus optional sidecar containers like logging/service-mesh proxies) sharing localhost and storage volumes."
+  },
+  {
+    "id": "t16-pyq-43",
+    "marks": 2,
+    "section": "SIDBI IT Interview Calibration",
+    "prompt": "[SIDBI IT Interview Calibration] How do you automatically scale an application horizontally in Kubernetes based on real-time CPU, memory, or custom RPS metrics?",
+    "options": [
+      "By manually SSHing into worker nodes and running `docker run`",
+      "Using a Horizontal Pod Autoscaler (HPA) to adjust Pod replica counts on a Deployment, paired with a Cluster Autoscaler to add/remove underlying cloud nodes when capacity is full",
+      "By editing `/etc/hosts` manually",
+      "By switching from Linux to DOS"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kubernetes offers 3 autoscalers: HPA (scales Pod replica count horizontally), VPA (adjusts Pod CPU/RAM requests vertically), and Cluster Autoscaler (provisions/terminates underlying VM nodes)."
+  },
+  {
+    "id": "t16-pyq-44",
+    "marks": 2,
+    "section": "SIDBI IT Interview Calibration",
+    "prompt": "[SIDBI IT Interview Calibration] Is Load Balancing in Kubernetes internal or external?",
+    "options": [
+      "Strictly internal only — Kubernetes cannot expose external traffic",
+      "Strictly external only — Pods cannot communicate internally",
+      "BOTH: Internal load balancing happens via `ClusterIP` Services (`kube-proxy`/eBPF) between Pods, while External load balancing happens via `LoadBalancer` Services or an `Ingress` Controller (L7 HTTP/S routing)",
+      "Kubernetes has no load balancing capability"
+    ],
+    "correctIndex": 2,
+    "explanation": "Direct SIDBI IT Interview answer! Kubernetes supports BOTH internal L4 load balancing (`ClusterIP` Service via `kube-proxy`) and external traffic routing (`NodePort`, cloud `LoadBalancer`, and L7 `Ingress` / Gateway API)."
+  },
+  {
+    "id": "t16-pyq-45",
+    "marks": 1,
+    "section": "DevOps / CI-CD PYQ",
+    "prompt": "[DevOps / CI-CD] What is the difference between Continuous Delivery and Continuous Deployment?",
+    "options": [
+      "Continuous Delivery automatically builds, tests, and stages release-ready artifacts awaiting a manual approval gate to production; Continuous Deployment automatically deploys every passing build straight to production with zero manual gate",
+      "Continuous Delivery skips all automated testing",
+      "Continuous Deployment requires burning DVDs manually",
+      "Both terms mean manual FTP uploads"
+    ],
+    "correctIndex": 0,
+    "explanation": "CI (Continuous Integration) = automated build + unit tests on every commit; Continuous Delivery = always deployable (manual prod button); Continuous Deployment = fully automated push to production."
+  },
+  {
+    "id": "t16-pyq-46",
+    "marks": 1,
+    "section": "DevOps / Deployment Strategies PYQ",
+    "prompt": "[DevOps] In which zero-downtime deployment strategy do you maintain TWO identical production environments (one active serving 100% traffic, one idle receiving the new version) and switch the router instantly — allowing instant rollback?",
+    "options": [
+      "Big-Bang Recreate Deployment",
+      "Blue-Green Deployment",
+      "Waterfall Cutover",
+      "Manual Patching"
+    ],
+    "correctIndex": 1,
+    "explanation": "Blue-Green keeps two full prod environments for instant router switch & rollback (higher infra cost). Canary releases the new version gradually to a small % of users (e.g., 5% -> 25% -> 100%)."
+  },
+  {
+    "id": "t16-pyq-47",
+    "marks": 1,
+    "section": "DevOps / Deployment Strategies PYQ",
+    "prompt": "[DevOps] Releasing a new software version initially to only 5% of live production users to monitor error rates and latency before gradually rolling out to 100% is called:",
+    "options": [
+      "Canary Deployment",
+      "Cold-Site Recovery",
+      "Shadow Paging",
+      "Static Linking"
+    ],
+    "correctIndex": 0,
+    "explanation": "Canary Deployment limits blast radius by testing the new release on a small slice of real traffic first."
+  },
+  {
+    "id": "t16-pyq-48",
+    "marks": 1,
+    "section": "DevOps / IaC PYQ",
+    "prompt": "[DevOps] Tools like Terraform, AWS CloudFormation, and Ansible implement which core DevOps practice?",
+    "options": [
+      "Infrastructure as Code (IaC) — provisioning and managing servers/networks via version-controlled declarative code",
+      "Manual Click-Ops only",
+      "Frontend CSS Styling",
+      "Database Normalization"
+    ],
+    "correctIndex": 0,
+    "explanation": "IaC stores infrastructure definitions in Git, guaranteeing reproducible, auditable, drift-free environments across Dev/QA/Prod."
+  },
+  {
+    "id": "t16-pyq-49",
+    "marks": 1,
+    "section": "Git / Version Control PYQ",
+    "prompt": "[DevOps / Git] In Git version control, how does `git merge` differ from `git rebase`?",
+    "options": [
+      "`git merge` preserves complete branch history by creating a new merge commit; `git rebase` replays commits onto the target branch tip to create a clean linear history (rewriting commit hashes)",
+      "`git rebase` deletes the remote repository",
+      "`git merge` works only without branches",
+      "Both commands are identical"
+    ],
+    "correctIndex": 0,
+    "explanation": "Golden rule of Git: never `git rebase` commits already pushed to a shared public branch like `main` because rebasing rewrites commit SHAs."
+  },
+  {
+    "id": "t16-pyq-50",
+    "marks": 1,
+    "section": "System Design / Async Messaging PYQ",
+    "prompt": "[System Design / App Dev] Why do scalable distributed applications use asynchronous Message Queues / Event Brokers (such as Apache Kafka or RabbitMQ) between microservices?",
+    "options": [
+      "To tightly couple every service synchronously",
+      "To decouple producers from consumers, buffer traffic spikes (load leveling), guarantee reliable async delivery, and keep user-facing APIs fast",
+      "To replace HTTPS encryption",
+      "To store static CSS files"
+    ],
+    "correctIndex": 1,
+    "explanation": "Message queues (Kafka/RabbitMQ/SQS) absorb traffic bursts and offload slow tasks (emails, notifications, PDF/report generation) asynchronously."
+  },
+  {
+    "id": "t16-pyq-51",
+    "marks": 1,
+    "section": "SIDBI IT Interview Calibration",
+    "prompt": "[SIDBI IT Interview Calibration] What is the primary benefit of using Elasticsearch in enterprise search and log analytics architectures (ELK Stack)?",
+    "options": [
+      "It provides distributed, near-real-time full-text search and fast inverted-index aggregations far faster than SQL `LIKE '%term%'` scans",
+      "It replaces primary ACID core-banking ledgers",
+      "It compiles C++ binaries",
+      "It acts as a Layer-2 Ethernet switch"
+    ],
+    "correctIndex": 0,
+    "explanation": "Elasticsearch uses Apache Lucene's distributed inverted index for sub-second full-text search, fuzzy matching, and centralized microservice log analytics (ELK: Elasticsearch, Logstash, Kibana)."
+  },
+  {
+    "id": "t16-pyq-52",
+    "marks": 1,
+    "section": "Kubernetes / Observability PYQ",
+    "prompt": "[Kubernetes] What is the difference between a Kubernetes `Liveness Probe` and a `Readiness Probe`?",
+    "options": [
+      "`Liveness` restarts a deadlocked/unhealthy container; `Readiness` temporarily removes a busy/starting Pod from Service load-balancer traffic without restarting it",
+      "`Readiness` deletes the cluster; `Liveness` sends emails",
+      "Both always kill the worker node",
+      "Neither uses HTTP endpoints"
+    ],
+    "correctIndex": 0,
+    "explanation": "Readiness controls whether a Pod receives traffic; Liveness detects stuck containers that must be restarted by the kubelet."
+  },
+  {
+    "id": "t16-pyq-53",
+    "marks": 1,
+    "section": "Cloud-Native / 12-Factor App PYQ",
+    "prompt": "[Cloud-Native App Dev] According to the Twelve-Factor App methodology for cloud-native microservices, where should environment-specific configuration (DB URLs, API secrets) be stored?",
+    "options": [
+      "Hardcoded directly inside source code and committed to Git",
+      "Stored in Environment Variables (or external secret managers like Vault/KMS), strictly separated from application code",
+      "Written inside public HTML comments",
+      "Stored inside client browser cookies"
+    ],
+    "correctIndex": 1,
+    "explanation": "Factor III (Config) mandates strict separation of config from code via environment variables / secret managers so the exact same immutable container image runs cleanly across Dev, UAT, and Prod."
+  },
+  {
+    "id": "t16-pyq-54",
+    "marks": 1,
+    "section": "Mobile App Dev PYQ",
+    "prompt": "[App Dev] Cross-platform mobile frameworks like Flutter (Dart) and React Native (JavaScript/TypeScript) allow teams to:",
+    "options": [
+      "Maintain a single shared codebase that compiles/renders to both Android and iOS apps with near-native performance",
+      "Run iOS apps only inside Internet Explorer",
+      "Eliminate all backend APIs",
+      "Replace Android OS with Windows 95"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cross-platform frameworks (Flutter uses its own Impeller/Skia rendering engine; React Native bridges to native UI components) cut development cost vs maintaining separate Kotlin and Swift codebases."
+  },
+  {
+    "id": "t16-pyq-55",
+    "marks": 1,
+    "section": "Observability / DevOps PYQ",
+    "prompt": "[DevOps / Observability] What are the 'Three Pillars of Observability' required to debug distributed cloud-native microservices in production?",
+    "options": [
+      "Logs, Metrics, and Distributed Traces",
+      "HTML, CSS, and JavaScript",
+      "IaaS, PaaS, and SaaS",
+      "TCP, UDP, and ICMP"
+    ],
+    "correctIndex": 0,
+    "explanation": "Logs (structured event records — ELK/Loki), Metrics (time-series counters/latency — Prometheus/Grafana), and Distributed Traces (end-to-end request correlation IDs — OpenTelemetry/Jaeger)."
+  }
+]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

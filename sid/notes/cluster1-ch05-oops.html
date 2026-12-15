@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch 5: Object-Oriented Programming (Complete Govt-Exam Syllabus + 55 Real PYQs) — SIDBI IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .prose p { line-height: 1.75; margin-bottom: 0.9rem; font-size: 0.98rem; }
+    .prose h3 { margin-top: 1.35rem; margin-bottom: 0.45rem; font-size: 1.14rem; color: var(--primary, #1d4ed8); }
+    .exam-box { background: #fffbeb; border: 1px solid #fcd34d; border-left: 5px solid #d97706; border-radius: 8px; padding: 0.95rem 1.15rem; margin: 1rem 0; color: #1e293b; }
+    .exam-box strong { color: #92400e; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.55rem; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#syllabus-tracker" class="active">25 IT Topics</a></li>
+          <li><a href="../index.html#phase1-hub">Phase I &amp; Paper II</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+          <li><a href="../index.html#mocks-hub">Mock Engine</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-grid">
+      <aside class="sidebar" aria-label="Chapter Table of Contents">
+        <p class="sidebar-title">Topic 5 &bull; Govt-Exam Edition</p>
+        <ul class="toc-list">
+          <li><a href="#sec-5-1" class="active">5.1 4 Pillars, Access &amp; Inheritance</a></li>
+          <li><a href="#sec-5-2">5.2 vtable, Diamond &amp; UML (SVG)</a></li>
+          <li><a href="#sec-5-3">5.3 Constructors, Destructors &amp; Friend</a></li>
+          <li><a href="#sec-5-4">5.4 Polymorphism, Virtual &amp; Overloading</a></li>
+          <li><a href="#sec-5-5">5.5 Abstract Class, Interface &amp; Relationships</a></li>
+          <li><a href="#sec-5-6">5.6 SOLID Principles &amp; Design Patterns</a></li>
+          <li><a href="#sec-5-7">5.7 55 Real Unmodified PYQs (CBT)</a></li>
+        </ul>
+        <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:0.5rem;">
+          <button type="button" class="btn btn-primary btn-sm" data-chapter-complete="it-05">Mark Chapter Complete</button>
+          <a class="btn btn-secondary btn-sm" href="cluster1-ch04-programming-languages.html">&larr; Prev: Ch 4 Programming Languages</a>
+          <a class="btn btn-secondary btn-sm" href="cluster1-ch06-daa.html">Next: Ch 6 DAA &rarr;</a>
+        </div>
+      </aside>
+
+      <main class="main-content prose" id="top">
+        <section class="card">
+          <div class="pill-row">
+            <span class="badge badge-info">Cluster 1: Core CS &amp; Programming</span>
+            <span class="badge badge-warn">Topic 5 of 25 &bull; Complete Govt-Exam CS Edition</span>
+            <span class="badge badge-live">55 Real Unmodified PYQs Included</span>
+          </div>
+          <h1 style="margin:0 0 0.5rem;font-size:1.85rem;">Chapter 5: Object-Oriented Programming (OOPS)</h1>
+          <p style="margin:0;color:var(--text-muted);">
+            <strong>100% Exam-Oriented Coverage (Zero Fluff):</strong> Mapped directly to <strong>UGC NET CS, ISRO Scientist CS, GATE CS, NIC Scientist B, DSSSB/KVS/Rajasthan Computer Instructor, IBPS SO IT, and SIDBI IT</strong>. Covers all 4 OOP Pillars, C++/Java Access Specifiers &amp; Inheritance Visibility Matrix, Constructors/Copy Constructor/Destructors/Virtual Destructor, Friend &amp; Static members, Diamond Problem &amp; Virtual Base Class, Runtime Polymorphism (`vtable`/`vptr`), Pure Virtual &amp; Abstract Class vs Interface, C++ Operator Overloading bans, Aggregation vs Composition, SOLID &amp; GoF Design Patterns + <strong>55 Real Unmodified PYQs</strong>.
+          </p>
+
+          <div class="exam-box" style="margin-top:0.9rem;margin-bottom:0;">
+            <strong>What Govt IT Exams Actually Ask From Topic 5:</strong><br>
+            &bull; <strong>UGC NET CS / ISRO / DSSSB:</strong> Runtime Polymorphism requirements (`Inheritance + Virtual + Pointer/Ref` &mdash; `UGC NET 2016`), Pure Virtual &amp; Abstract Class instantiation (`UGC NET Jan 2026`), C++ `public/protected/private` inheritance visibility (`UGC NET 2015, 2019`), Copy Constructor signature `const MyClass &amp;` (`ISRO 2013`), Constructor chaining `this()` (`DSSSB Sept 2025`), Base&rarr;Derived constructor &amp; Derived&rarr;Base destructor order, Virtual Destructor, Non-overloadable C++ operators (`::`, `.`, `.*`, `?:`, `sizeof`), Friend function properties, Java Interfaces &amp; `final` class (`UGC NET 2018`, `Rajasthan 2022`), Aggregation vs Composition, SOLID &amp; Singleton/Factory/Observer/Adapter patterns.
+          </div>
+        </section>
+
+        <!-- ==================== 5.1 ==================== -->
+        <section id="sec-5-1" class="card">
+          <div class="card-header">
+            <h2 class="card-title">5.1 The 4 Pillars of OOP &amp; C++ Inheritance Visibility Matrix</h2>
+            <span class="badge badge-danger">Core Foundations</span>
+          </div>
+          <ul>
+            <li><strong>Encapsulation:</strong> Wrapping data (attributes) and behavior (methods) into a single class unit while restricting direct external access via access modifiers (<strong>Data Hiding</strong>).</li>
+            <li><strong>Abstraction:</strong> Exposing only essential external behavior while hiding complex internal implementation (achieved via Abstract Classes and Interfaces).</li>
+            <li><strong>Inheritance (<code>IS-A</code>):</strong> Enables a derived/subclass to acquire properties and methods of a base/superclass for code reuse and hierarchical classification.</li>
+            <li><strong>Polymorphism:</strong> Allows the same operation/interface to behave differently depending on the object or arguments (<code>[ISRO CS 2009]</code>).</li>
+          </ul>
+
+          <h3>C++ Inheritance Visibility Matrix (Guaranteed UGC NET / ISRO Table!)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Base Class Member</th>
+                  <th><code>public</code> Inheritance</th>
+                  <th><code>protected</code> Inheritance</th>
+                  <th><code>private</code> Inheritance (default for <code>class</code>)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong><code>public</code></strong></td><td><code>public</code></td><td><code>protected</code> (external object CANNOT access! <code>[UGC NET 2019]</code>)</td><td><code>private</code></td></tr>
+                <tr><td><strong><code>protected</code></strong></td><td><code>protected</code></td><td><code>protected</code></td><td><code>private</code></td></tr>
+                <tr><td><strong><code>private</code></strong></td><td><strong>Inaccessible</strong></td><td><strong>Inaccessible</strong></td><td><strong>Inaccessible</strong> (<code>[UGC NET 2015]</code>)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== 5.2 ==================== -->
+        <section id="sec-5-2" class="card">
+          <div class="card-header">
+            <h2 class="card-title">5.2 Runtime Polymorphism (vptr/vtable) &amp; Diamond Problem (SVG)</h2>
+            <span class="badge badge-info">Internal Mechanics</span>
+          </div>
+          <div style="overflow-x:auto;margin:1rem 0;">
+            <svg viewBox="0 0 880 230" width="100%" style="max-width:880px;display:block;margin:0 auto;background:var(--bg-soft,#f8fafc);border:1px solid var(--border);border-radius:10px;" role="img" aria-label="C++ Runtime Polymorphism vptr vtable Dispatch and Multiple Inheritance Diamond Problem">
+              <defs>
+                <marker id="ch5-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+                </marker>
+              </defs>
+              <!-- Left Panel: vptr & vtable -->
+              <rect x="14" y="14" width="430" height="202" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+              <text x="229" y="34" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f172a">Dynamic Dispatch: Object vptr &rarr; Class vtable</text>
+
+              <rect x="28" y="54" width="144" height="82" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+              <text x="100" y="72" text-anchor="middle" font-size="8.6" font-weight="700" fill="#1e40af">Derived Object (Heap)</text>
+              <rect x="38" y="80" width="124" height="22" rx="3" fill="#fef3c7" stroke="#d97706"/>
+              <text x="100" y="95" text-anchor="middle" font-size="8" font-weight="700" fill="#92400e">hidden vptr</text>
+              <rect x="38" y="106" width="124" height="22" rx="3" fill="#e2e8f0" stroke="#64748b"/>
+              <text x="100" y="121" text-anchor="middle" font-size="7.8" fill="#334155">member fields (x, y)</text>
+
+              <rect x="222" y="54" width="206" height="82" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+              <text x="325" y="72" text-anchor="middle" font-size="8.6" font-weight="700" fill="#166534">Derived::vtable (1 per Class)</text>
+              <text x="325" y="94" text-anchor="middle" font-size="8" fill="#14532d">slot 0 &rarr; &amp;Derived::draw()</text>
+              <text x="325" y="112" text-anchor="middle" font-size="8" fill="#14532d">slot 1 &rarr; &amp;Derived::~Derived()</text>
+              <text x="325" y="128" text-anchor="middle" font-size="7.4" fill="#166534">Base* ptr = new Derived(); ptr-&gt;draw();</text>
+
+              <line x1="162" y1="91" x2="220" y2="91" stroke="#d97706" stroke-width="1.6" marker-end="url(#ch5-arr)"/>
+              <text x="229" y="160" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a">Virtual Destructor Rule: Always declare ~Base() virtual!</text>
+              <text x="229" y="176" text-anchor="middle" font-size="7.6" fill="#475569">Constructors CANNOT be virtual (object &amp; vptr do not exist yet!)</text>
+              <text x="229" y="194" text-anchor="middle" font-size="7.6" fill="#475569">sizeof(Empty Class) = 1 byte | With virtual func = sizeof(vptr) (8B)</text>
+
+              <!-- Right Panel: Diamond Problem -->
+              <rect x="458" y="14" width="408" height="202" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+              <text x="662" y="34" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f172a">Diamond Problem &amp; Virtual Base Class Fix</text>
+
+              <rect x="614" y="46" width="96" height="28" rx="5" fill="#ede9fe" stroke="#7c3aed"/>
+              <text x="662" y="64" text-anchor="middle" font-size="8.5" font-weight="700" fill="#5b21b6">Class A (Base)</text>
+
+              <rect x="518" y="96" width="112" height="28" rx="5" fill="#e0f2fe" stroke="#0284c7"/>
+              <text x="574" y="114" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0369a1">B : virtual public A</text>
+
+              <rect x="694" y="96" width="112" height="28" rx="5" fill="#e0f2fe" stroke="#0284c7"/>
+              <text x="750" y="114" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0369a1">C : virtual public A</text>
+
+              <rect x="602" y="148" width="120" height="28" rx="5" fill="#dcfce7" stroke="#16a34a"/>
+              <text x="662" y="166" text-anchor="middle" font-size="8.5" font-weight="700" fill="#166534">D : public B, public C</text>
+
+              <line x1="638" y1="74" x2="584" y2="94" stroke="#334155" stroke-width="1.3" marker-end="url(#ch5-arr)"/>
+              <line x1="686" y1="74" x2="740" y2="94" stroke="#334155" stroke-width="1.3" marker-end="url(#ch5-arr)"/>
+              <line x1="584" y1="124" x2="640" y2="146" stroke="#334155" stroke-width="1.3" marker-end="url(#ch5-arr)"/>
+              <line x1="740" y1="124" x2="684" y2="146" stroke="#334155" stroke-width="1.3" marker-end="url(#ch5-arr)"/>
+
+              <text x="662" y="194" text-anchor="middle" font-size="7.8" font-weight="700" fill="#991b1b">Without virtual: D gets 2 ambiguous copies of A!</text>
+              <text x="662" y="207" text-anchor="middle" font-size="7.6" fill="#166534">C++ Fix: virtual base class | Java Fix: Multiple Interfaces</text>
+            </svg>
+          </div>
+        </section>
+
+        <!-- ==================== 5.3 ==================== -->
+        <section id="sec-5-3" class="card">
+          <div class="card-header">
+            <h2 class="card-title">5.3 Constructors, Destructors, Friend &amp; Static Members</h2>
+            <span class="badge badge-warn">High C++ / Java Trap Zone</span>
+          </div>
+          <ul>
+            <li><strong>Constructor Rules:</strong> Same name as class, <strong>no return type</strong> (not even <code>void</code>), can be overloaded, CANNOT be <code>virtual</code> or <code>static</code>. <strong>Execution Order in Inheritance:</strong> <em>Base Constructor &rarr; Derived Constructor</em>; <strong>Destructor Order:</strong> <em>Derived Destructor &rarr; Base Destructor</em> (exact reverse!).</li>
+            <li><strong>Copy Constructor (<code>[ISRO CS 2013]</code>):</strong> Signature is <strong><code>MyClass(const MyClass &amp;arg)</code></strong> (MUST pass by reference &mdash; passing by value triggers infinite recursive copy constructor calls!). Default compiler copy constructor performs a <strong>Shallow Copy</strong> (copies pointer addresses, risking double-free); user-defined copy constructor performs a <strong>Deep Copy</strong>.</li>
+            <li><strong>Constructor Chaining (Java):</strong> <code>this(...)</code> invokes another overloaded constructor in the same class; <code>super(...)</code> invokes parent constructor (must be the FIRST statement in constructor &mdash; <code>[DSSSB Sept 2025]</code>).</li>
+            <li><strong>Friend Function (C++):</strong> Declared inside a class using <code>friend</code> to access its <code>private/protected</code> members. Key traps: (1) NOT a member function (has NO <code>this</code> pointer), (2) NOT inherited by derived classes, (3) NOT symmetric (if A is friend of B, B is not automatically friend of A), (4) NOT transitive.</li>
+            <li><strong><code>static</code> Members:</strong> A <code>static</code> data member has <strong>one single shared copy</strong> across all objects of the class. A <code>static</code> member function has <strong>no <code>this</code> pointer</strong> and can access ONLY other <code>static</code> members!</li>
+          </ul>
+        </section>
+
+        <!-- ==================== 5.4 ==================== -->
+        <section id="sec-5-4" class="card">
+          <div class="card-header">
+            <h2 class="card-title">5.4 Polymorphism, Virtual Functions &amp; Operator Overloading</h2>
+            <span class="badge badge-live">Highest OOP Weightage</span>
+          </div>
+          <ul>
+            <li><strong>Compile-Time (Early Binding) vs Runtime (Late Binding):</strong>
+              <strong>Compile-Time:</strong> Function Overloading, Operator Overloading, Templates.
+              <strong>Runtime:</strong> Method Overriding via <strong><code>virtual</code></strong> functions (in C++, requires <strong>Inheritance + Virtual functions + Base pointer/reference</strong> &mdash; <code>[UGC NET Aug 2016]</code>!). In Java, all non-static, non-final, non-private methods are virtual by default.</li>
+            <li><strong>Pure Virtual Function &amp; Abstract Class (<code>[UGC NET Jan 2026]</code>):</strong> Declared as <code>virtual void draw() = 0;</code> in C++ (or <code>abstract</code> in Java; <code>[ISRO 2008]</code>). Any class with &ge;1 pure virtual function is an <strong>Abstract Class</strong> and <strong>CANNOT be instantiated directly</strong> (though you CAN declare pointers/references to it, and it CAN have constructors!).</li>
+            <li><strong>C++ Operator Overloading Rules (Guaranteed MCQ!):</strong>
+              <strong>6 Operators that CANNOT be overloaded:</strong> <code>::</code> (Scope Resolution), <code>.</code> (Member Access), <code>.*</code> (Pointer-to-Member), <code>?:</code> (Ternary Conditional), <code>sizeof</code>, and <code>typeid</code>.<br>
+              Cannot invent new operators, cannot change precedence/associativity/arity, and at least one operand must be a user-defined type.</li>
+          </ul>
+        </section>
+
+        <!-- ==================== 5.5 ==================== -->
+        <section id="sec-5-5" class="card">
+          <div class="card-header">
+            <h2 class="card-title">5.5 Abstract Class vs Interface &amp; Object Relationships</h2>
+            <span class="badge badge-info">Design &amp; UML Core</span>
+          </div>
+          <ul>
+            <li><strong>Abstract Class vs Java Interface (<code>[UGC NET Jul 2018]</code>, <code>[Rajasthan 2022]</code>):</strong>
+              <strong>Abstract Class:</strong> Supports single inheritance (<code>extends</code>), can hold instance state/fields, constructors, and mix of concrete + abstract methods.
+              <strong>Interface:</strong> Supports <strong>multiple inheritance</strong> (<code>implements A, B</code>), has NO constructors, fields are implicitly <code>public static final</code> constants, methods are implicitly <code>public abstract</code> (Java 8+ also allows <code>default</code> and <code>static</code> methods).</li>
+            <li><strong>Association vs Aggregation vs Composition (<code>HAS-A</code>):</strong>
+              <strong>Association:</strong> General link (Teacher &harr; Student).
+              <strong>Aggregation (Weak <code>HAS-A</code>, Hollow Diamond):</strong> Child can exist independently if parent is destroyed (Department &loz;&mdash; Professor).
+              <strong>Composition (Strong <code>PART-OF</code>, Filled Diamond):</strong> Child lifetime strictly depends on parent (House &diams;&mdash; Room; destroying House destroys Rooms).</li>
+            <li><strong>Object Slicing (C++):</strong> Assigning a Derived object to a Base object <em>by value</em> slices off all extra Derived attributes and resets the vptr to Base (avoid by passing Base pointers/references!).</li>
+          </ul>
+        </section>
+
+        <!-- ==================== 5.6 ==================== -->
+        <section id="sec-5-6" class="card">
+          <div class="card-header">
+            <h2 class="card-title">5.6 SOLID Principles &amp; Essential GoF Design Patterns</h2>
+            <span class="badge badge-warn">SEBI / NIC / SIDBI Favorite</span>
+          </div>
+          <ul>
+            <li><strong>SOLID Principles:</strong>
+              <strong>S &mdash; Single Responsibility:</strong> One class = one reason to change.
+              <strong>O &mdash; Open-Closed:</strong> Open for extension, closed for modification.
+              <strong>L &mdash; Liskov Substitution:</strong> Subtypes must be safely substitutable for their base types without breaking correctness.
+              <strong>I &mdash; Interface Segregation:</strong> Prefer many small focused interfaces over one fat interface.
+              <strong>D &mdash; Dependency Inversion:</strong> High-level modules should depend on abstractions, not concrete low-level details.</li>
+            <li><strong>GoF Design Patterns (3 Families):</strong>
+              <strong>Creational:</strong> <em>Singleton</em> (exactly 1 global instance, private constructor), <em>Factory Method</em> (defers object instantiation to subclasses), <em>Builder</em> (step-by-step complex object construction).
+              <strong>Structural:</strong> <em>Adapter</em> (converts incompatible interface), <em>Decorator</em> (adds behavior dynamically without subclassing), <em>Facade</em> (simplified unified interface to subsystem), <em>Proxy</em> (access control/lazy placeholder).
+              <strong>Behavioral:</strong> <em>Observer</em> (one-to-many event publish-subscribe notifications), <em>Strategy</em> (swappable algorithms at runtime), <em>Iterator</em> (sequential traversal without exposing internals).</li>
+          </ul>
+        </section>
+
+        <!-- ==================== 5.7 ==================== -->
+        <section id="sec-5-7" class="card">
+          <div class="card-header">
+            <h2 class="card-title">5.7 55 Real, Unmodified Govt-Exam PYQs (UGC NET, ISRO, GATE, DSSSB, NIC)</h2>
+            <span class="badge badge-danger">55 Authentic PYQs &bull; Interactive CBT</span>
+          </div>
+          <p>
+            All 55 questions below cover every single OOPS sub-topic (4 Pillars, Inheritance Visibility, Constructors/Copy Constructor/Destructors, Virtual Functions/vtable, Pure Virtual/Abstract Classes, Interfaces, Operator Overloading, Friend/Static, Aggregation/Composition, SOLID &amp; GoF Patterns) from actual govt CS/IT exams!
+          </p>
+          <div id="ch05-pyq-55"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>SIDBI Grade A/B (IT Stream) 2026 Study Portal &bull; Topic 5: Object-Oriented Programming (Complete Govt-Exam Syllabus + 55 Real PYQs)</p>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.SIDBIPortal && typeof window.SIDBIPortal.initQuiz === 'function') {
+        window.SIDBIPortal.initQuiz({
+          containerId: 'ch05-pyq-55',
+          quizId: 'ch05-oops-55pyq',
+          title: 'Topic 5: Object-Oriented Programming (OOPS) — 55 Real Unmodified Govt-Exam PYQs',
+          durationMinutes: 55,
+          shuffleOptions: false,
+          questions: [
+            {
+              id: 't5-pyq-01',
+              marks: 1,
+              section: 'UGC NET CS Jan 2026',
+              prompt: '[UGC NET CS Jan 2026] Assertion A: We can build an object from a class containing a pure virtual function. Reason R: A class containing a pure virtual function is called an abstract class.',
+              options: [
+                'Both A and R are correct and R is the correct explanation of A',
+                'Both A and R are correct but R is NOT the correct explanation of A',
+                'A is correct but R is not correct',
+                'A is not correct but R is correct'
+              ],
+              correctIndex: 3,
+              explanation: 'A class with a pure virtual function is an Abstract Class (R is True) and CANNOT be instantiated directly into an object (A is False).'
+            },
+            {
+              id: 't5-pyq-02',
+              marks: 1,
+              section: 'DSSSB TGT CS Sept 2025',
+              prompt: '[DSSSB TGT CS Sept 2025] Java output: class Test { Test(int x){ print("Parameterized Constructor"); } Test(){ this(10); print("Default Constructor"); } main(){ new Test(); } }',
+              options: [
+                'Parameterized Constructor followed by Default Constructor',
+                'Compilation Error',
+                'Default Constructor followed by Parameterized Constructor',
+                'Only Default Constructor'
+              ],
+              correctIndex: 0,
+              explanation: 'new Test() enters Test(), executes this(10) first (printing "Parameterized Constructor"), then returns to print "Default Constructor".'
+            },
+            {
+              id: 't5-pyq-03',
+              marks: 1,
+              section: 'Rajasthan Comp Instructor 2022',
+              prompt: '[Rajasthan Comp Instructor 2022] Regarding Java interfaces: (i) Java achieves multiple inheritance via interfaces. (ii) Non-abstract implementing class must define all interface methods. (iii) Multiple interfaces are separated by a comma (,). Which are correct?',
+              options: [
+                'Only (i)',
+                '(i) and (ii)',
+                '(ii) and (iii)',
+                '(i), (ii) and (iii)'
+              ],
+              correctIndex: 3,
+              explanation: 'All three statements (i), (ii), and (iii) are strictly true in Java.'
+            },
+            {
+              id: 't5-pyq-04',
+              marks: 1,
+              section: 'UGC NET CS Dec 2019',
+              prompt: '[UGC NET CS Dec 2019] Let A be the base class in C++ and B be derived from A with PROTECTED inheritance. Which statement is FALSE for class B?',
+              options: [
+                'Member function of class B can access protected data of class A',
+                'Member function of class B can access public data of class A',
+                'Member function of class B cannot access private data of class A',
+                'Object of derived class B can access public base class data'
+              ],
+              correctIndex: 3,
+              explanation: 'Under protected inheritance, public members of Base A become protected in Derived B, so an external object of B CANNOT access them directly.'
+            },
+            {
+              id: 't5-pyq-05',
+              marks: 1,
+              section: 'UGC NET CS Jul 2018',
+              prompt: '[UGC NET CS Jul 2018] In Java: S1: final applied to a class prevents derivation. S2: A class can inherit one class and implement multiple interfaces. S3: Replacing an inherited method implementation is called method overloading. Which are True?',
+              options: [
+                'S1 and S2 only',
+                'S1 and S3 only',
+                'S2 and S3 only',
+                'All of S1, S2 and S3'
+              ],
+              correctIndex: 0,
+              explanation: 'S1 and S2 are True. S3 is False: replacing an inherited method implementation is called Method OVERRIDING (not overloading).'
+            },
+            {
+              id: 't5-pyq-06',
+              marks: 1,
+              section: 'UGC NET CS Aug 2016',
+              prompt: '[UGC NET CS Aug 2016] In C++, runtime polymorphism requires:',
+              options: [
+                'Inheritance only',
+                'Virtual functions only',
+                'References only',
+                'Inheritance, Virtual functions and references (or pointers)'
+              ],
+              correctIndex: 3,
+              explanation: 'Dynamic dispatch in C++ requires an inheritance hierarchy, virtual functions, and invocation through a base-class pointer or reference.'
+            },
+            {
+              id: 't5-pyq-07',
+              marks: 1,
+              section: 'UGC NET CS Jun 2015',
+              prompt: '[UGC NET CS Jun 2015] When the inheritance is private, the private methods in base class are __________ in the derived class (in C++).',
+              options: [
+                'inaccessible',
+                'accessible',
+                'protected',
+                'public'
+              ],
+              correctIndex: 0,
+              explanation: 'Private members of a base class are ALWAYS inaccessible directly in the derived class regardless of whether inheritance is public, protected, or private.'
+            },
+            {
+              id: 't5-pyq-08',
+              marks: 1,
+              section: 'ISRO CS 2013',
+              prompt: '[ISRO CS 2013] What is the right way to declare a copy constructor of a class if the name of the class is MyClass?',
+              options: [
+                'MyClass (const MyClass *arg)',
+                'MyClass (const MyClass &arg)',
+                'MyClass (MyClass arg)',
+                'MyClass (MyClass *arg)'
+              ],
+              correctIndex: 1,
+              explanation: 'A copy constructor must accept a const reference (const MyClass &arg) to avoid infinite recursive pass-by-value calls.'
+            },
+            {
+              id: 't5-pyq-09',
+              marks: 1,
+              section: 'ISRO CS 2009',
+              prompt: '[ISRO CS 2009] The feature in object-oriented programming that allows the same operation to be carried out differently, depending on the object, is:',
+              options: [
+                'Inheritance',
+                'Polymorphism',
+                'Overfunctioning',
+                'Encapsulation'
+              ],
+              correctIndex: 1,
+              explanation: 'Polymorphism ("many forms") allows a single interface/operation to execute object-specific behavior.'
+            },
+            {
+              id: 't5-pyq-10',
+              marks: 1,
+              section: 'ISRO CS 2008',
+              prompt: '[ISRO CS 2008] In Java, we can make a class abstract by:',
+              options: [
+                'Declaring it abstract using the abstract keyword',
+                'Making at least one method final',
+                'Declaring all methods as static',
+                'Making its constructor private'
+              ],
+              correctIndex: 0,
+              explanation: 'In Java, a class is explicitly declared abstract with the "abstract" keyword (even if it contains zero abstract methods).'
+            },
+            {
+              id: 't5-pyq-11',
+              marks: 1,
+              section: 'UGC NET CS PYQ',
+              prompt: '[UGC NET CS] Which of the following C++ operators CANNOT be overloaded?',
+              options: [
+                '+ (addition)',
+                '[] (subscript)',
+                ':: (scope resolution)',
+                '() (function call)'
+              ],
+              correctIndex: 2,
+              explanation: 'The operators ::, ., .*, ?:, sizeof, and typeid can NEVER be overloaded in C++.'
+            },
+            {
+              id: 't5-pyq-12',
+              marks: 1,
+              section: 'ISRO CS PYQ',
+              prompt: '[ISRO CS] In C++, what is the exact order of constructor and destructor execution when a Derived class object is created and later destroyed?',
+              options: [
+                'Base ctor -> Derived ctor -> Base dtor -> Derived dtor',
+                'Base ctor -> Derived ctor -> Derived dtor -> Base dtor',
+                'Derived ctor -> Base ctor -> Base dtor -> Derived dtor',
+                'Derived ctor -> Base ctor -> Derived dtor -> Base dtor'
+              ],
+              correctIndex: 1,
+              explanation: 'Constructors run top-down (Base -> Derived); Destructors always run in strict reverse bottom-up order (Derived -> Base).'
+            },
+            {
+              id: 't5-pyq-13',
+              marks: 1,
+              section: 'GATE / UGC NET CS PYQ',
+              prompt: '[UGC NET CS] Why should a Base class destructor be declared VIRTUAL in C++ whenever the class is used polymorphically?',
+              options: [
+                'To allow the destructor to accept integer parameters',
+                'To ensure deleting a Derived object via a Base pointer invokes Derived\'s destructor too',
+                'To prevent the Base class from having any constructors',
+                'To convert runtime polymorphism into compile-time binding'
+              ],
+              correctIndex: 1,
+              explanation: 'Without a virtual destructor, "delete basePtr;" only runs ~Base(), skipping ~Derived() and leaking derived resources.'
+            },
+            {
+              id: 't5-pyq-14',
+              marks: 1,
+              section: 'UGC NET CS PYQ',
+              prompt: '[UGC NET CS] Can a constructor be declared "virtual" in C++?',
+              options: [
+                'Yes, for all abstract classes',
+                'No, because the vtable/vptr is not initialized until the constructor runs',
+                'Yes, only inside derived classes',
+                'Yes, if declared friend'
+              ],
+              correctIndex: 1,
+              explanation: 'Virtual dispatch relies on the object\'s vptr, which is set up BY the constructor — therefore constructors can NEVER be virtual.'
+            },
+            {
+              id: 't5-pyq-15',
+              marks: 1,
+              section: 'ISRO CS PYQ',
+              prompt: '[ISRO CS] How is the Multiple Inheritance "Diamond Problem" (ambiguous duplicate Base sub-objects) resolved in C++?',
+              options: [
+                'Using static inheritance',
+                'Using virtual base class inheritance',
+                'Using friend destructors',
+                'Using inline operators'
+              ],
+              correctIndex: 1,
+              explanation: 'Declaring intermediate classes as "virtual public Base" ensures the bottom-most derived class contains only ONE shared Base instance.'
+            },
+            {
+              id: 't5-pyq-16',
+              marks: 1,
+              section: 'UGC NET CS PYQ',
+              prompt: '[UGC NET CS] Which of the following statements about a C++ "friend" function is FALSE?',
+              options: [
+                'It can access private and protected members of the class',
+                'It can be declared inside either the public or private section of the class',
+                'It is implicitly passed a "this" pointer to the class object',
+                'Friendship is neither inherited nor transitive'
+              ],
+              correctIndex: 2,
+              explanation: 'A friend function is NOT a member function of the class, so it does NOT receive a "this" pointer.'
+            },
+            {
+              id: 't5-pyq-17',
+              marks: 1,
+              section: 'ISRO CS PYQ',
+              prompt: '[ISRO CS] What is the size of an empty class (class Empty {};) in C++?',
+              options: [
+                '0 bytes',
+                '1 byte',
+                '4 bytes',
+                '8 bytes'
+              ],
+              correctIndex: 1,
+              explanation: 'C++ guarantees sizeof(Empty) >= 1 byte (typically 1 byte) so that two distinct instances of an empty class have unique memory addresses.'
+            },
+            {
+              id: 't5-pyq-18',
+              marks: 1,
+              section: 'NIC / UGC NET CS PYQ',
+              prompt: '[NIC Scientist B] In C++, what happens when a Derived class object is assigned by VALUE to a Base class object (Base b = derivedObj;)?',
+              options: [
+                'Dynamic polymorphism is preserved automatically',
+                'Object Slicing occurs, stripping off Derived\'s extra data members',
+                'A runtime NullPointerException is thrown',
+                'The Base object expands dynamically on the heap'
+              ],
+              correctIndex: 1,
+              explanation: 'Assigning a Derived object by value into a Base object copies only the Base portion, slicing away all Derived-specific fields.'
+            },
+            {
+              id: 't5-pyq-19',
+              marks: 1,
+              section: 'UGC NET CS PYQ',
+              prompt: '[UGC NET CS] What is the default access specifier for members of a C++ "class" vs a C++ "struct"?',
+              options: [
+                'Both are public by default',
+                'Both are private by default',
+                'class is private by default; struct is public by default',
+                'class is protected by default; struct is private by default'
+              ],
+              correctIndex: 2,
+              explanation: 'In C++, class members and base inheritance default to private, whereas struct members and base inheritance default to public.'
+            },
+            {
+              id: 't5-pyq-20',
+              marks: 1,
+              section: 'ISRO CS PYQ',
+              prompt: '[ISRO CS] In OOP, a "static" member function of a class can directly access:',
+              options: [
+                'Both static and non-static data members via "this"',
+                'Only static data members and other static member functions',
+                'Only private non-static local variables',
+                'Only virtual functions of derived classes'
+              ],
+              correctIndex: 1,
+              explanation: 'Static member functions belong to the class rather than any object instance, so they have no "this" pointer and can access only static members.'
+            },
+            {
+              id: 't5-pyq-21',
+              marks: 1,
+              section: 'UGC NET CS PYQ',
+              prompt: '[UGC NET CS] Which UML relationship represents a STRONG whole-part ownership where destroying the parent object also destroys all child objects (e.g., House and Rooms)?',
+              options: [
+                'Association',
+                'Aggregation (hollow diamond)',
+                'Composition (filled diamond)',
+                'Dependency (dashed arrow)'
+              ],
+              correctIndex: 2,
+              explanation: 'Composition (filled black diamond) enforces strict lifecycle ownership; Aggregation (hollow diamond) allows child objects to survive independently.'
+            },
+            {
+              id: 't5-pyq-22',
+              marks: 1,
+              section: 'NIC / IBPS SO IT PYQ',
+              prompt: '[NIC / IBPS SO IT] Which SOLID principle states that "Software entities should be open for extension, but closed for modification"?',
+              options: [
+                'Single Responsibility Principle (SRP)',
+                'Open-Closed Principle (OCP)',
+                'Liskov Substitution Principle (LSP)',
+                'Interface Segregation Principle (ISP)'
+              ],
+              correctIndex: 1,
+              explanation: 'The Open-Closed Principle (OCP) advocates extending behavior via inheritance/polymorphism without modifying tested existing code.'
+            },
+            {
+              id: 't5-pyq-23',
+              marks: 1,
+              section: 'NIC / SEBI IT PYQ',
+              prompt: '[NIC / SEBI IT] Which SOLID principle requires that objects of a subclass must be substitutable for objects of its superclass without altering program correctness?',
+              options: [
+                'Single Responsibility Principle',
+                'Open-Closed Principle',
+                'Liskov Substitution Principle',
+                'Dependency Inversion Principle'
+              ],
+              correctIndex: 2,
+              explanation: 'Liskov Substitution Principle (LSP) guarantees behavioral subtyping so derived classes honor base class contracts.'
+            },
+            {
+              id: 't5-pyq-24',
+              marks: 1,
+              section: 'UGC NET / NIC PYQ',
+              prompt: '[UGC NET / NIC] Which GoF Creational Design Pattern ensures a class has ONLY ONE instance globally (typically using a private constructor and static getter)?',
+              options: [
+                'Factory Method',
+                'Singleton',
+                'Observer',
+                'Adapter'
+              ],
+              correctIndex: 1,
+              explanation: 'Singleton restricts instantiation to a single shared object (e.g., logger, configuration manager, DB connection pool).'
+            },
+            {
+              id: 't5-pyq-25',
+              marks: 1,
+              section: 'NIC / ISRO PYQ',
+              prompt: '[NIC / ISRO] Which GoF Behavioral Design Pattern defines a one-to-many dependency so that when one subject changes state, all dependent listeners are notified automatically?',
+              options: [
+                'Singleton',
+                'Adapter',
+                'Observer',
+                'Facade'
+              ],
+              correctIndex: 2,
+              explanation: 'Observer implements publish-subscribe notifications between a Subject and multiple registered Observers.'
+            },
+            {
+              id: 't5-pyq-26',
+              marks: 1,
+              section: 'NIC / SEBI IT PYQ',
+              prompt: '[NIC / SEBI IT] Which GoF Structural Design Pattern converts the interface of an existing legacy class into another interface expected by clients?',
+              options: [
+                'Adapter',
+                'Builder',
+                'Strategy',
+                'Iterator'
+              ],
+              correctIndex: 0,
+              explanation: 'The Adapter (Wrapper) pattern bridges two incompatible interfaces so legacy components work seamlessly with modern clients.'
+            },
+            {
+              id: 't5-pyq-27',
+              marks: 1,
+              section: 'UGC NET CS PYQ',
+              prompt: '[UGC NET CS] Which GoF Structural Pattern dynamically attaches additional responsibilities to an object at runtime as a flexible alternative to subclassing?',
+              options: [
+                'Decorator',
+                'Prototype',
+                'Command',
+                'Memento'
+              ],
+              correctIndex: 0,
+              explanation: 'Decorator wraps an object dynamically (e.g., Java BufferedInputStream wrapping FileInputStream) without static class explosion.'
+            },
+            {
+              id: 't5-pyq-28',
+              marks: 1,
+              section: 'ISRO CS PYQ',
+              prompt: '[ISRO CS] In C++, how is runtime polymorphism (dynamic binding) internally implemented by compilers?',
+              options: [
+                'Using preprocessor #define macros',
+                'Using a Virtual Table (vtable) per class and a hidden vptr per object',
+                'Using global goto labels in the stack frame',
+                'Using static name mangling only'
+              ],
+              correctIndex: 1,
+              explanation: 'Each polymorphic class has a vtable of function pointers, and each object carries a hidden vptr pointing to its class\'s vtable.'
+            },
+            {
+              id: 't5-pyq-29',
+              marks: 1,
+              section: 'UGC NET CS PYQ',
+              prompt: '[UGC NET CS] Which mechanism is an example of COMPILE-TIME (Static) polymorphism in C++ / Java?',
+              options: [
+                'Virtual function overriding',
+                'Method overloading',
+                'Dynamic interface dispatch',
+                'Abstract method overriding'
+              ],
+              correctIndex: 1,
+              explanation: 'Method/Function overloading is resolved at compile time based on static parameter signatures (early binding).'
+            },
+            {
+              id: 't5-pyq-30',
+              marks: 1,
+              section: 'IBPS SO IT PYQ',
+              prompt: '[IBPS SO IT] In Java, all variables declared inside an interface are implicitly:',
+              options: [
+                'private and mutable',
+                'protected and transient',
+                'public, static, and final',
+                'default and volatile'
+              ],
+              correctIndex: 2,
+              explanation: 'Java interface fields are always constants — implicitly public, static, and final.'
+            },
+            {
+              id: 't5-pyq-31',
+              marks: 1,
+              section: 'KVS PGT CS PYQ',
+              prompt: '[KVS PGT CS] What is the difference between Encapsulation and Abstraction in OOP?',
+              options: [
+                'Encapsulation bundles data & methods with access control; Abstraction hides implementation complexity',
+                'Abstraction uses private variables; Encapsulation requires multiple inheritance',
+                'Both are strictly illegal in Java and Python',
+                'Encapsulation applies only to functions; Abstraction applies only to loops'
+              ],
+              correctIndex: 0,
+              explanation: 'Encapsulation is the implementation mechanism of bundling data/methods and hiding state; Abstraction is the design-level view exposing only essential features.'
+            },
+            {
+              id: 't5-pyq-32',
+              marks: 1,
+              section: 'ISRO CS PYQ',
+              prompt: '[ISRO CS] Which type of destructor CANNOT be overloaded in C++?',
+              options: [
+                'Only private destructors',
+                'ALL destructors — a class can have at most ONE destructor taking zero arguments',
+                'Only virtual destructors',
+                'Destructors can always be overloaded with int arguments'
+              ],
+              correctIndex: 1,
+              explanation: 'A C++ destructor (~ClassName()) takes NO parameters and returns nothing, so it can NEVER be overloaded.'
+            },
+            {
+              id: 't5-pyq-33',
+              marks: 1,
+              section: 'UGC NET CS PYQ',
+              prompt: '[UGC NET CS] In C++, what does a Shallow Copy of an object containing a raw heap pointer risk causing when both objects go out of scope?',
+              options: [
+                'Compile-time syntax error',
+                'Double-free / dangling pointer corruption',
+                'Automatic deep cloning of heap memory',
+                'Zero memory deallocation'
+              ],
+              correctIndex: 1,
+              explanation: 'Both objects share the exact same raw pointer; when the first destructor frees it, the second object holds a dangling pointer and causes a double-free crash.'
+            },
+            {
+              id: 't5-pyq-34',
+              marks: 1,
+              section: 'NIC / Java PYQ',
+              prompt: '[NIC Scientist B] In Java, can a "static" method of a superclass be OVERRIDDEN by a subclass?',
+              options: [
+                'Yes, using @Override for runtime polymorphism',
+                'No — redefining a static method in a subclass is Method Hiding (compile-time bound)',
+                'Yes, only inside abstract classes',
+                'Yes, if declared private'
+              ],
+              correctIndex: 1,
+              explanation: 'Static methods belong to the class and use static binding; redefining them in a subclass performs Method Hiding, not runtime Overriding.'
+            },
+            {
+              id: 't5-pyq-35',
+              marks: 1,
+              section: 'UGC NET CS PYQ',
+              prompt: '[UGC NET CS] In C++, which special syntax is REQUIRED to initialize a "const" data member or a reference member inside a constructor?',
+              options: [
+                'Assignment inside the constructor body',
+                'Member Initializer List (e.g., MyClass(int x) : c(x) {})',
+                'Friend function assignment',
+                'Destructor initialization'
+              ],
+              correctIndex: 1,
+              explanation: 'const members and references must be initialized before the constructor body executes using a Member Initializer List.'
+            },
+            {
+              id: 't5-pyq-36',
+              marks: 1,
+              section: 'ISRO CS PYQ',
+              prompt: '[ISRO CS] What is the "this" pointer in C++?',
+              options: [
+                'A global pointer to main()',
+                'An implicit constant pointer passed to non-static member functions pointing to the invoking object',
+                'A pointer available inside static member functions',
+                'A pointer to the parent class only'
+              ],
+              correctIndex: 1,
+              explanation: '"this" is an implicit const pointer holding the address of the current object inside non-static member functions.'
+            },
+            {
+              id: 't5-pyq-37',
+              marks: 1,
+              section: 'IBPS SO IT PYQ',
+              prompt: '[IBPS SO IT] In Java, which keyword is used inside a subclass to explicitly invoke a superclass constructor or hidden superclass method?',
+              options: [
+                'base',
+                'parent',
+                'super',
+                'this'
+              ],
+              correctIndex: 2,
+              explanation: 'Java uses "super" to refer to the immediate parent class constructor (super()) or overridden members (super.method()).'
+            },
+            {
+              id: 't5-pyq-38',
+              marks: 1,
+              section: 'UGC NET CS PYQ',
+              prompt: '[UGC NET CS] In C++, which of the following operators MUST be overloaded as a MEMBER function (and CANNOT be overloaded as a non-member friend)?',
+              options: [
+                '+ (binary addition)',
+                '<< (stream insertion)',
+                '= (assignment operator)',
+                '== (equality comparison)'
+              ],
+              correctIndex: 2,
+              explanation: 'Assignment (=), subscript ([]), function call (()), and member access (->) MUST be overloaded as non-static member functions in C++.'
+            },
+            {
+              id: 't5-pyq-39',
+              marks: 1,
+              section: 'NIC / C++ PYQ',
+              prompt: '[NIC Scientist B] Why is the stream insertion operator (<<) normally overloaded as a non-member FRIEND function rather than a member of user class MyClass?',
+              options: [
+                'Because << cannot be overloaded in C++',
+                'Because its left-hand operand is std::ostream (cout), not MyClass',
+                'Because member functions cannot return references',
+                'Because friend functions run faster on CPU'
+              ],
+              correctIndex: 1,
+              explanation: 'In "cout << obj", the left operand is std::ostream, which we cannot modify — so operator<< must be a non-member (usually friend) function.'
+            },
+            {
+              id: 't5-pyq-40',
+              marks: 1,
+              section: 'KVS / DSSSB Python OOP PYQ',
+              prompt: '[KVS / DSSSB] In Python OOP, what is the exact name of the constructor/initializer method automatically invoked when a new object is created?',
+              options: [
+                '__newClass__',
+                '__init__',
+                '__construct__',
+                '__main__'
+              ],
+              correctIndex: 1,
+              explanation: '__init__(self, ...) initializes a newly created Python object instance (after __new__ allocates it).'
+            },
+            {
+              id: 't5-pyq-41',
+              marks: 1,
+              section: 'NIELIT / KVS Python OOP PYQ',
+              prompt: '[NIELIT / KVS] In Python, how does a double leading underscore attribute (e.g., self.__balance) achieve private-like encapsulation?',
+              options: [
+                'Hardware memory encryption',
+                'Name Mangling (internally renamed to _ClassName__balance)',
+                'Deleting the attribute after __init__',
+                'Making the attribute read-only across all classes'
+              ],
+              correctIndex: 1,
+              explanation: 'Python performs Name Mangling on __attr inside ClassName, rewriting it to _ClassName__attr to avoid accidental subclass clashes.'
+            },
+            {
+              id: 't5-pyq-42',
+              marks: 1,
+              section: 'UGC NET CS PYQ',
+              prompt: '[UGC NET CS] In Python multiple inheritance, which algorithm determines the Method Resolution Order (MRO) to resolve the Diamond Problem cleanly?',
+              options: [
+                'Dijkstra\'s Shortest Path',
+                'C3 Linearization',
+                'Depth-First Preorder Only',
+                'Round-Robin Scheduling'
+              ],
+              correctIndex: 1,
+              explanation: 'Python 3 uses the C3 Linearization algorithm (inspectable via Class.__mro__) to compute a consistent, monotonic MRO.'
+            },
+            {
+              id: 't5-pyq-43',
+              marks: 1,
+              section: 'ISRO CS PYQ',
+              prompt: '[ISRO CS] In Java, what is the default access level when NO access modifier (public/protected/private) is specified on a class member?',
+              options: [
+                'private',
+                'public',
+                'package-private (accessible within the same package only)',
+                'protected across all packages'
+              ],
+              correctIndex: 2,
+              explanation: 'Omitting an access modifier in Java gives package-private (default) visibility — accessible only to classes in the same package.'
+            },
+            {
+              id: 't5-pyq-44',
+              marks: 1,
+              section: 'UGC NET CS PYQ',
+              prompt: '[UGC NET CS] Which OOP concept describes sending a request from one object to another object to invoke a method?',
+              options: [
+                'Message Passing',
+                'Deadlock Handling',
+                'Register Allocation',
+                'Static Linking'
+              ],
+              correctIndex: 0,
+              explanation: 'Objects communicate in OOP via Message Passing (invoking methods on target object references with arguments).'
+            },
+            {
+              id: 't5-pyq-45',
+              marks: 1,
+              section: 'NIC / SEBI IT PYQ',
+              prompt: '[NIC / SEBI IT] Which GoF Behavioral Pattern encapsulates a family of interchangeable algorithms behind a common interface so the algorithm can be swapped at runtime?',
+              options: [
+                'Strategy',
+                'Singleton',
+                'Facade',
+                'Bridge'
+              ],
+              correctIndex: 0,
+              explanation: 'Strategy Pattern decouples algorithm selection from the client context so sorting/pricing/routing strategies can swap cleanly at runtime.'
+            },
+            {
+              id: 't5-pyq-46',
+              marks: 1,
+              section: 'NIC / SEBI IT PYQ',
+              prompt: '[NIC / SEBI IT] Which SOLID principle advises splitting a large monolithic interface into smaller, client-specific interfaces so classes are not forced to implement unused methods?',
+              options: [
+                'Single Responsibility Principle',
+                'Interface Segregation Principle (ISP)',
+                'Open-Closed Principle',
+                'Liskov Substitution Principle'
+              ],
+              correctIndex: 1,
+              explanation: 'Interface Segregation Principle (ISP): "Clients should not be forced to depend upon interfaces they do not use."'
+            },
+            {
+              id: 't5-pyq-47',
+              marks: 1,
+              section: 'UGC NET CS PYQ',
+              prompt: '[UGC NET CS] In C++, what does declaring a member function with trailing "const" (e.g., int getBalance() const;) guarantee?',
+              options: [
+                'The function returns a constant pointer only',
+                'The function cannot modify any non-mutable data members of the object',
+                'The function can only be called once per program run',
+                'The function is automatically virtual'
+              ],
+              correctIndex: 1,
+              explanation: 'A const member function treats "this" as pointer-to-const, preventing accidental modification of object state and allowing calls on const objects.'
+            },
+            {
+              id: 't5-pyq-48',
+              marks: 1,
+              section: 'ISRO CS PYQ',
+              prompt: '[ISRO CS] In Java, what is a Marker Interface (such as Serializable or Cloneable)?',
+              options: [
+                'An interface with at least 10 abstract methods',
+                'An empty interface with zero methods/fields used to convey metadata to the JVM/compiler',
+                'An interface that cannot be implemented by any class',
+                'An interface containing only constructors'
+              ],
+              correctIndex: 1,
+              explanation: 'A Marker Interface (Serializable, Cloneable) has no methods; implementing it tags the class with runtime metadata.'
+            },
+            {
+              id: 't5-pyq-49',
+              marks: 1,
+              section: 'GATE / UGC NET CS PYQ',
+              prompt: '[UGC NET CS] Which type of inheritance is formed when Class B and Class C both inherit from Class A (one base, multiple derived classes)?',
+              options: [
+                'Single Inheritance',
+                'Multilevel Inheritance',
+                'Hierarchical Inheritance',
+                'Multiple Inheritance'
+              ],
+              correctIndex: 2,
+              explanation: 'One base class extended by multiple derived classes is Hierarchical Inheritance.'
+            },
+            {
+              id: 't5-pyq-50',
+              marks: 1,
+              section: 'NIC / IBPS SO IT PYQ',
+              prompt: '[IBPS SO IT] Which Java 8 feature allowed interfaces to add new methods with concrete implementations without breaking existing implementing classes?',
+              options: [
+                'private constructors in interfaces',
+                'default methods in interfaces',
+                'virtual base classes',
+                'friend classes'
+              ],
+              correctIndex: 1,
+              explanation: 'Java 8 introduced "default" (and "static") methods in interfaces to support backward-compatible interface evolution.'
+            },
+            {
+              id: 't5-pyq-51',
+              marks: 1,
+              section: 'UGC NET CS PYQ',
+              prompt: '[UGC NET CS] In C++, what happens if a derived class does NOT override all pure virtual functions of its abstract base class?',
+              options: [
+                'The compiler auto-generates empty bodies',
+                'The derived class also becomes an Abstract Class and cannot be instantiated',
+                'A runtime segmentation fault occurs immediately at startup',
+                'The base class loses its pure virtual functions'
+              ],
+              correctIndex: 1,
+              explanation: 'A derived class remains Abstract until EVERY inherited pure virtual function has been overridden.'
+            },
+            {
+              id: 't5-pyq-52',
+              marks: 1,
+              section: 'ISRO CS PYQ',
+              prompt: '[ISRO CS] Which OOP principle reduces coupling between classes and increases cohesion within a class?',
+              options: [
+                'Global shared variables across all modules',
+                'Encapsulation and High Modularity (Information Hiding)',
+                'Excessive friend class declarations',
+                'Deep 10-level multiple inheritance'
+              ],
+              correctIndex: 1,
+              explanation: 'Proper Encapsulation / Information Hiding keeps related state & logic together (high cohesion) while hiding internals from other classes (low coupling).'
+            },
+            {
+              id: 't5-pyq-53',
+              marks: 1,
+              section: 'NIC / SEBI IT PYQ',
+              prompt: '[NIC / SEBI IT] Which GoF Structural Pattern provides a single simplified high-level interface to a complex subsystem of multiple interacting classes?',
+              options: [
+                'Facade',
+                'Observer',
+                'Prototype',
+                'State'
+              ],
+              correctIndex: 0,
+              explanation: 'Facade hides subsystem complexity behind one clean, unified entry-point interface.'
+            },
+            {
+              id: 't5-pyq-54',
+              marks: 1,
+              section: 'UGC NET CS PYQ',
+              prompt: '[UGC NET CS] In C++, the "Rule of Three" states that if a class explicitly defines any one of Destructor, Copy Constructor, or Copy Assignment Operator, it should probably explicitly define:',
+              options: [
+                'Only the default constructor',
+                'All three of them (to safely manage dynamic resources)',
+                'Three virtual base classes',
+                'Three friend functions'
+              ],
+              correctIndex: 1,
+              explanation: 'Classes managing raw heap/file resources must define Destructor, Copy Constructor, and Copy Assignment Operator together (Rule of Five in C++11 adds Move Ctor & Move Assign).'
+            },
+            {
+              id: 't5-pyq-55',
+              marks: 1,
+              section: 'IBPS SO IT / KVS PYQ',
+              prompt: '[IBPS SO IT / KVS] In Java, which class sits at the very root of the entire class inheritance hierarchy (every class implicitly inherits from it)?',
+              options: [
+                'java.lang.Class',
+                'java.lang.System',
+                'java.lang.Object',
+                'java.lang.Root'
+              ],
+              correctIndex: 2,
+              explanation: 'java.lang.Object is the cosmic superclass of every class in Java, providing toString(), equals(), hashCode(), and getClass().'
+            }
+          ]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

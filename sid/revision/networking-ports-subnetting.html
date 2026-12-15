@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Networking Ports, Protocols & Subnetting Rapid Sheet — SIDBI Grade A/B IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .trap-box { background:#fffbeb; border:1px solid #fcd34d; border-left:5px solid #d97706; border-radius:8px; padding:0.85rem 1.05rem; margin:0.9rem 0; color:#1e293b; }
+    .trap-box strong { color:#92400e; }
+    .formula-box { background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #2563eb; border-radius:8px; padding:0.85rem 1.05rem; margin:0.85rem 0; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.89rem; color:#0f172a; overflow-x:auto; }
+    [data-theme="dark"] .formula-box { background:#0f172a; border-color:#334155; color:#e2e8f0; }
+    [data-theme="dark"] .trap-box { background:#451a03; border-color:#b45309; color:#fef3c7; }
+    [data-theme="dark"] .trap-box strong { color:#fcd34d; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html"><span class="brand-badge">IT</span><span>SIDBI Grade A/B IT 2026</span></a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#notes-hub">Study Notes</a></li>
+          <li><a href="../mocks/index.html">Mock Exam Center</a></li>
+          <li><a href="master-revision-hub.html" class="active">Revision Hub</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+  <div class="container" style="max-width:1040px;padding-top:1.25rem;padding-bottom:2.5rem;">
+    <section class="card" style="margin-bottom:1.1rem;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.65rem;margin-bottom:0.5rem;">
+        <div><span class="badge badge-live">Rapid Revision Sheet</span> <span class="badge badge-info">Well-Known Ports, CIDR Masks, OSI/TCP-IP & Wireless Standards</span></div>
+        <div style="display:flex;gap:0.5rem;">
+          <a class="btn btn-secondary btn-sm" href="master-revision-hub.html">&larr; 25-Subject Tabbed Hub</a>
+          <a class="btn btn-primary btn-sm" href="../mocks/index.html">Practice Mocks &rarr;</a>
+        </div>
+      </div>
+      <h1 style="margin:0.2rem 0 0.4rem;font-size:1.7rem;">Networking Ports, Protocols & Subnetting Rapid Sheet</h1>
+      <p style="margin:0;color:var(--text-muted);font-size:0.94rem;">Complete one-page networking reference covering every protocol, port, device layer, CIDR subnet calculation, and SIDBI IT trap.</p>
+    </section>
+    
+    <section class="card" style="margin-bottom:1rem;">
+      <h2>1. Must-Know TCP/UDP Port Numbers</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Port(s)</th><th>Protocol</th><th>Transport</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><strong>20 / 21</strong></td><td>FTP</td><td>TCP</td><td>20 = Active Data; <strong>21 = Control Commands</strong> (SIDBI 1M!)</td></tr>
+          <tr><td><strong>22</strong></td><td>SSH / SFTP</td><td>TCP</td><td>Encrypted remote shell &amp; file transfer (replaces Telnet 23)</td></tr>
+          <tr><td><strong>25 / 110 / 143</strong></td><td>SMTP / POP3 / IMAP</td><td>TCP</td><td>SMTP sends mail; POP3 downloads; <strong>IMAP syncs on server</strong></td></tr>
+          <tr><td><strong>53</strong></td><td>DNS</td><td><strong>UDP + TCP</strong></td><td>UDP for queries; TCP for zone transfers &amp; large DNSSEC replies</td></tr>
+          <tr><td><strong>67 / 68</strong></td><td>DHCP</td><td>UDP</td><td>Dynamic IP assignment (DORA: Discover-Offer-Request-Ack)</td></tr>
+          <tr><td><strong>80 / 443</strong></td><td>HTTP / HTTPS</td><td>TCP (QUIC UDP for HTTP/3)</td><td>Web traffic &amp; TLS 1.3 encrypted web/APIs</td></tr>
+          <tr><td><strong>123 / 161 / 179</strong></td><td>NTP / SNMP / BGP</td><td>UDP / UDP / TCP</td><td><strong>NTP</strong> = clock sync; SNMP = monitoring; BGP = inter-AS routing</td></tr>
+          <tr><td><strong>1883 / 5683</strong></td><td>MQTT / CoAP</td><td>TCP / UDP</td><td>IoT Telemetry (MQTT TLS 8883; CoAP DTLS 5684)</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section class="card" style="margin-bottom:1rem;">
+      <h2>2. CIDR Subnetting Instant Lookup Table</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>CIDR</th><th>Subnet Mask</th><th>Host Bits</th><th>Total IPs</th><th>Usable Hosts (2<sup>h</sup>&minus;2)</th></tr></thead>
+        <tbody>
+          <tr><td><code>/24</code></td><td><code>255.255.255.0</code></td><td>8</td><td>256</td><td><strong>254</strong></td></tr>
+          <tr><td><code>/25</code></td><td><code>255.255.255.128</code></td><td>7</td><td>128</td><td><strong>126</strong></td></tr>
+          <tr><td><code>/26</code></td><td><code>255.255.255.192</code></td><td>6</td><td>64</td><td><strong>62</strong></td></tr>
+          <tr><td><code>/27</code></td><td><code>255.255.255.224</code></td><td>5</td><td>32</td><td><strong>30</strong></td></tr>
+          <tr><td><code>/28</code></td><td><code>255.255.255.240</code></td><td>4</td><td>16</td><td><strong>14</strong></td></tr>
+          <tr><td><code>/30</code></td><td><code>255.255.255.252</code></td><td>2</td><td>4</td><td><strong>2</strong> (Point-to-Point router link)</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section class="card">
+      <h2>3. IEEE 802 Standards &amp; SIDBI Networking Traps</h2>
+      <div class="trap-box">
+        <strong>Rapid-Fire SIDBI Checklist:</strong> 802.3 = Ethernet (CSMA/CD) | 802.5 = Token Ring (Active Monitor) | <strong>802.11 = Wi-Fi (CSMA/CA, DSSS, Access Point, Channels 1/6/11)</strong> | 802.15.1 = Bluetooth (7 active slaves) | 802.15.4 = Zigbee/6LoWPAN | <strong>STP/MSTP runs on Switches (Layer 2), NOT Hubs!</strong> | Class A <code>12.11.1.4</code> Network ID = <code>12.0.0.0</code>.
+      </div>
+    </section>
+    
+  </div>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

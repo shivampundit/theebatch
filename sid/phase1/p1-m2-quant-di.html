@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phase I Module 2: Quantitative Aptitude &amp; Data Interpretation — SIDBI Grade A/B IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .prose p { line-height: 1.78; margin-bottom: 0.95rem; font-size: 0.99rem; }
+    .prose h3 { margin-top: 1.35rem; margin-bottom: 0.5rem; font-size: 1.15rem; color: var(--primary, #1d4ed8); }
+    .pyq-box { background: #fffbeb; border: 1px solid #fcd34d; border-left: 5px solid #d97706; border-radius: 8px; padding: 1rem 1.15rem; margin: 1rem 0; color: #1e293b; }
+    .pyq-box strong { color: #92400e; }
+    .shortcut-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.85rem; margin: 1rem 0; }
+    .shortcut-card { background: var(--bg-soft, #f8fafc); border: 1px solid var(--border); border-left: 4px solid #0284c7; border-radius: 8px; padding: 0.85rem 1rem; font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#phase1-hub" class="active">Phase I &amp; Paper II</a></li>
+          <li><a href="../index.html#syllabus-tracker">25 IT Topics</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+          <li><a href="../index.html#mocks-hub">Mock Engine</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-grid">
+      <aside class="sidebar" aria-label="Module Table of Contents">
+        <p class="sidebar-title">Phase I &bull; Module 2 (Quant + DI)</p>
+        <ul class="toc-list">
+          <li><a href="#sec-q-1" class="active">2.1 15-Min Strategy &amp; Speed Tables</a></li>
+          <li><a href="#sec-q-2">2.2 Core Arithmetic Shortcut Playbook</a></li>
+          <li><a href="#sec-q-3">2.3 Banking DI Playbook &amp; Visual (SVG)</a></li>
+          <li><a href="#sec-q-4">2.4 20 Must-Know Formulas + 20 MCQs</a></li>
+        </ul>
+        <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:0.5rem;">
+          <a class="btn btn-secondary btn-sm" href="p1-m1-ga-sidbi-msme.html">&larr; Prev: M1 GA &amp; MSME</a>
+          <a class="btn btn-secondary btn-sm" href="../index.html#phase1-hub">Phase I &amp; Paper II Hub</a>
+        </div>
+      </aside>
+
+      <main class="main-content prose" id="top">
+        <section class="card">
+          <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.55rem;">
+            <span class="badge badge-info">Phase I Screening (Paper I)</span>
+            <span class="badge badge-warn">Module 2 of 4 &bull; 15 Qs | 15 Marks | 15 Min</span>
+            <span class="badge badge-live">High-Speed Banking Quant &amp; DI</span>
+          </div>
+          <h1 style="margin:0 0 0.5rem;font-size:1.85rem;">Phase I Module 2: Quantitative Aptitude &amp; Data Interpretation</h1>
+          <p style="margin:0;color:var(--text-muted);">
+            <strong>15-Minute Screening Game Plan:</strong> You have exactly <strong>60 seconds per question</strong> with &minus;0.25 negative marking. Never get trapped in a lengthy Mensuration or 3-variable Word Problem early! Follow the proven banking sequence: <em>Speed Math (Approximation + Quadratic Sign-Rule + Number Series, 4 min) &rarr; 1 Clean DI Set (5 Qs, 5 min) &rarr; Selective High-ROI Arithmetic (6 min)</em>.
+          </p>
+
+          <div class="pyq-box" style="margin-top:0.95rem;margin-bottom:0;">
+            <strong>Expected SIDBI Paper I Quant Distribution (15 Questions):</strong><br>
+            &bull; <strong>Data Interpretation (5 Qs):</strong> 1 Tabular / Bar / Pie / Caselet set (average, ratio, % more/less).<br>
+            &bull; <strong>Speed Math (4&ndash;5 Qs):</strong> Approximation, Quadratic Equation Comparison, Missing/Wrong Number Series.<br>
+            &bull; <strong>Arithmetic Word Problems (5&ndash;6 Qs):</strong> Percentage, Ratio/Partnership, Profit &amp; Loss, SI/CI, Mixture &amp; Alligation, Time &amp; Work, Boats/Trains, Probability.
+          </div>
+        </section>
+
+        <!-- ==================== 2.1 ==================== -->
+        <section id="sec-q-1" class="card">
+          <div class="card-header">
+            <h2 class="card-title">2.1 Fraction&ndash;Percentage Table &amp; Quadratic Sign-Rule Shortcut</h2>
+            <span class="badge badge-danger">Saves 3+ Minutes Instantly</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fraction</th>
+                  <th>%</th>
+                  <th>Fraction</th>
+                  <th>%</th>
+                  <th>Fraction</th>
+                  <th>%</th>
+                  <th>Fraction</th>
+                  <th>%</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>1/3</code></td><td>33.33%</td><td><code>1/6</code></td><td>16.67%</td><td><code>1/9</code></td><td>11.11%</td><td><code>1/12</code></td><td>8.33%</td></tr>
+                <tr><td><code>2/3</code></td><td>66.67%</td><td><code>5/6</code></td><td>83.33%</td><td><code>1/11</code></td><td>9.09%</td><td><code>1/15</code></td><td>6.67%</td></tr>
+                <tr><td><code>1/7</code></td><td>14.28%</td><td><code>1/8</code></td><td>12.5%</td><td><code>3/8</code></td><td>37.5%</td><td><code>5/8</code></td><td>62.5%</td></tr>
+                <tr><td><code>7/8</code></td><td>87.5%</td><td><code>1/16</code></td><td>6.25%</td><td><code>1/14</code></td><td>7.14%</td><td><code>1/13</code></td><td>7.69%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Quadratic Equation Sign-Table Shortcut (<code>ax&sup2; + bx + c = 0</code>)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Equation Signs (<code>b</code>, <code>c</code>)</th>
+                  <th>Root Signs</th>
+                  <th>Instant Exam Kill-Shot</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>+ , +</code></td><td><strong>&minus; , &minus;</strong></td><td>If Eq 1 has <code>(+, +)</code> &rarr; <code>(&minus;, &minus;)</code> and Eq 2 has <code>(&minus;, +)</code> &rarr; <code>(+, +)</code>, then <strong><code>x &lt; y</code> in 2 seconds!</strong></td></tr>
+                <tr><td><code>&minus; , +</code></td><td><strong>+ , +</strong></td><td>Both roots positive; split middle term by <em>sum</em>.</td></tr>
+                <tr><td><code>+ , &minus;</code></td><td><strong>&minus; (bigger), + (smaller)</strong></td><td>If BOTH equations have <code>c &lt; 0</code> (constant term negative), answer is ALWAYS <strong>Cannot be Determined (CND)</strong> without solving!</td></tr>
+                <tr><td><code>&minus; , &minus;</code></td><td><strong>+ (bigger), &minus; (smaller)</strong></td><td>Split middle term by <em>difference</em>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== 2.2 ==================== -->
+        <section id="sec-q-2" class="card">
+          <div class="card-header">
+            <h2 class="card-title">2.2 Core Arithmetic Shortcut Playbook</h2>
+            <span class="badge badge-live">High-ROI Word Problems</span>
+          </div>
+          <div class="shortcut-grid">
+            <div class="shortcut-card">
+              <strong>1. Percentages &amp; Successive Change</strong><br>
+              Net % change for <code>a%</code> then <code>b%</code>: <code>a + b + (ab)/100</code>.<br>
+              If price rises by <code>x%</code>, cut consumption by <code>[x / (100 + x)] &times; 100%</code> to keep spend constant.
+            </div>
+            <div class="shortcut-card">
+              <strong>2. Profit, Loss &amp; Markup</strong><br>
+              <code>CP / MP = (100 &minus; Discount%) / (100 + Profit%)</code>.<br>
+              Two items sold at same SP (one at <code>+x%</code>, one at <code>&minus;x%</code>) &rarr; ALWAYS net <strong>Loss = <code>x&sup2;/100 %</code></strong>!
+            </div>
+            <div class="shortcut-card">
+              <strong>3. SI vs CI Difference Shortcuts</strong><br>
+              <strong>2-Year:</strong> <code>CI &minus; SI = P(R/100)&sup2;</code>.<br>
+              <strong>3-Year:</strong> <code>CI &minus; SI = P(R/100)&sup2;(3 + R/100)</code>.<br>
+              Half-yearly compounding: halve <code>R</code>, double <code>T</code>.
+            </div>
+            <div class="shortcut-card">
+              <strong>4. Mixture &amp; Alligation</strong><br>
+              <code>Qty(Cheap) / Qty(Dear) = (Dear &minus; Mean) / (Mean &minus; Cheap)</code>.<br>
+              Repeated replacement (<code>n</code> times): <code>Final = Initial &times; (1 &minus; x/V)<sup>n</sup></code>.
+            </div>
+            <div class="shortcut-card">
+              <strong>5. Time &amp; Work (LCM Method)</strong><br>
+              Take <code>Total Work = LCM(days)</code> &rarr; find daily efficiency.<br>
+              Chain Rule: <code>(M<sub>1</sub>D<sub>1</sub>H<sub>1</sub>)/W<sub>1</sub> = (M<sub>2</sub>D<sub>2</sub>H<sub>2</sub>)/W<sub>2</sub></code>.
+            </div>
+            <div class="shortcut-card">
+              <strong>6. Speed, Trains &amp; Boats</strong><br>
+              <code>km/h &times; 5/18 = m/s</code>. Avg speed for equal distances = <code>2xy/(x+y)</code>.<br>
+              Boat: <code>Still = (Down + Up)/2</code>; <code>Stream = (Down &minus; Up)/2</code>.
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 2.3 ==================== -->
+        <section id="sec-q-3" class="card">
+          <div class="card-header">
+            <h2 class="card-title">2.3 Banking Data Interpretation (DI) Visual &amp; Worked Set (SVG)</h2>
+            <span class="badge badge-info">5-Mark Guaranteed Cluster</span>
+          </div>
+          <p>
+            In banking DI, 90% of questions boil down to just 4 operations: <strong>Average</strong>, <strong>Ratio</strong>, <strong>% More/Less</strong> (<code>[(A &minus; B)/B] &times; 100</code> &mdash; always put the <em>"than/of"</em> value in the denominator!), and <strong>Pie Chart Degree Conversion</strong> (<code>1% = 3.6&deg;</code>; <code>10% = 36&deg;</code>; <code>25% = 90&deg;</code>).
+          </p>
+
+          <div style="overflow-x:auto;margin:1rem 0;">
+            <svg viewBox="0 0 880 245" width="100%" style="max-width:880px;display:block;margin:0 auto;background:var(--bg-soft,#f8fafc);border:1px solid var(--border);border-radius:10px;" role="img" aria-label="SIDBI Zonal MSME Disbursements 2025 vs 2026 Bar Chart and Sector Share Donut">
+              <!-- Left Panel: Grouped Bar Chart -->
+              <rect x="14" y="14" width="520" height="217" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+              <text x="274" y="34" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f172a">DI Reference Chart: SIDBI MSME Disbursements (₹ Crore) &mdash; 2025 vs 2026</text>
+
+              <line x1="62" y1="196" x2="508" y2="196" stroke="#64748b" stroke-width="1.3"/>
+              <line x1="62" y1="196" x2="62" y2="54" stroke="#64748b" stroke-width="1.3"/>
+              <text x="54" y="199" text-anchor="end" font-size="7.5" fill="#475569">0</text>
+              <text x="54" y="159" text-anchor="end" font-size="7.5" fill="#475569">200</text>
+              <text x="54" y="119" text-anchor="end" font-size="7.5" fill="#475569">400</text>
+              <text x="54" y="79" text-anchor="end" font-size="7.5" fill="#475569">600</text>
+
+              <!-- North: 400 vs 500 -->
+              <rect x="88" y="116" width="32" height="80" fill="#93c5fd"/>
+              <text x="104" y="112" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1e40af">400</text>
+              <rect x="124" y="96" width="32" height="100" fill="#1d4ed8"/>
+              <text x="140" y="92" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1e3a8a">500</text>
+              <text x="122" y="210" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a">North</text>
+
+              <!-- West: 500 vs 600 -->
+              <rect x="196" y="96" width="32" height="100" fill="#93c5fd"/>
+              <text x="212" y="92" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1e40af">500</text>
+              <rect x="232" y="76" width="32" height="120" fill="#1d4ed8"/>
+              <text x="248" y="72" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1e3a8a">600</text>
+              <text x="230" y="210" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a">West</text>
+
+              <!-- South: 450 vs 540 -->
+              <rect x="304" y="106" width="32" height="90" fill="#93c5fd"/>
+              <text x="320" y="102" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1e40af">450</text>
+              <rect x="340" y="88" width="32" height="108" fill="#1d4ed8"/>
+              <text x="356" y="84" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1e3a8a">540</text>
+              <text x="338" y="210" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a">South</text>
+
+              <!-- East: 250 vs 360 -->
+              <rect x="412" y="146" width="32" height="50" fill="#93c5fd"/>
+              <text x="428" y="142" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1e40af">250</text>
+              <rect x="448" y="124" width="32" height="72" fill="#1d4ed8"/>
+              <text x="464" y="120" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1e3a8a">360</text>
+              <text x="446" y="210" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a">East</text>
+
+              <!-- Legend -->
+              <rect x="370" y="45" width="10" height="10" fill="#93c5fd"/>
+              <text x="384" y="54" font-size="7.8" fill="#334155">FY 2025 (Total 1,600)</text>
+              <rect x="370" y="60" width="10" height="10" fill="#1d4ed8"/>
+              <text x="384" y="69" font-size="7.8" fill="#334155">FY 2026 (Total 2,000)</text>
+
+              <!-- Right Panel: Quick DI Worked Solutions -->
+              <rect x="548" y="14" width="318" height="217" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+              <text x="707" y="34" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f172a">Instant DI Benchmarks (From Chart)</text>
+              <text x="564" y="60" font-size="8.4" font-weight="700" fill="#1d4ed8">1. Overall YoY Growth (2025 &rarr; 2026):</text>
+              <text x="564" y="75" font-size="8" fill="#334155">(2000 &minus; 1600) / 1600 = 400/1600 = +25%</text>
+              <text x="564" y="100" font-size="8.4" font-weight="700" fill="#1d4ed8">2. Highest % Growth Zone:</text>
+              <text x="564" y="115" font-size="8" fill="#334155">East: (360&minus;250)/250 = 110/250 = +44%!</text>
+              <text x="564" y="140" font-size="8.4" font-weight="700" fill="#1d4ed8">3. Average FY 2026 Disbursement/Zone:</text>
+              <text x="564" y="155" font-size="8" fill="#334155">2000 / 4 = ₹500 Crore</text>
+              <text x="564" y="180" font-size="8.4" font-weight="700" fill="#1d4ed8">4. Pie Central Angle of West (FY 2026):</text>
+              <text x="564" y="195" font-size="8" fill="#334155">(600 / 2000) &times; 360&deg; = 30% &times; 3.6 = 108&deg;</text>
+            </svg>
+          </div>
+        </section>
+
+        <!-- ==================== 2.4 ==================== -->
+        <section id="sec-q-4" class="card">
+          <div class="card-header">
+            <h2 class="card-title">2.4 20 Speed-Revision Formulas + 20 Exam MCQs</h2>
+            <span class="badge badge-danger">15-Min Timed Screening Drill</span>
+          </div>
+          <ol style="columns:1;padding-left:1.25rem;line-height:1.68;">
+            <li><strong>Sum of first <code>n</code> natural numbers</strong> = <code>n(n+1)/2</code>; squares = <code>n(n+1)(2n+1)/6</code>.</li>
+            <li><strong>Percentage Change</strong> = <code>[(New &minus; Old) / Old] &times; 100</code>.</li>
+            <li><strong>Successive Discounts <code>d<sub>1</sub>, d<sub>2</sub></code></strong> = <code>d<sub>1</sub> + d<sub>2</sub> &minus; (d<sub>1</sub>d<sub>2</sub>)/100</code>.</li>
+            <li><strong>Markup&ndash;Discount Identity</strong>: <code>CP / MP = (100 &minus; D%) / (100 + P%)</code>.</li>
+            <li><strong>Same SP (+x% &amp; &minus;x%)</strong> always yields a <strong>Loss of <code>x&sup2;/100 %</code></strong>.</li>
+            <li><strong>2-Year CI &minus; SI</strong> = <code>P(R/100)&sup2;</code>; <strong>3-Year CI &minus; SI</strong> = <code>P(R/100)&sup2;(3 + R/100)</code>.</li>
+            <li><strong>Partnership Profit Ratio</strong> = <code>Capital<sub>1</sub>&times;Time<sub>1</sub> : Capital<sub>2</sub>&times;Time<sub>2</sub></code>.</li>
+            <li><strong>Quadratic Shortcut</strong>: If BOTH equations have negative constant terms (<code>c &lt; 0</code>), answer is immediately <strong>CND</strong>!</li>
+            <li><strong>Alligation Ratio</strong>: <code>(Dear &minus; Mean) : (Mean &minus; Cheap)</code> gives quantity ratio of Cheaper to Dearer.</li>
+            <li><strong>Repeated Replacement</strong>: <code>Remaining Pure = V &times; (1 &minus; x/V)<sup>n</sup></code>.</li>
+            <li><strong>Combined 2-Worker Time</strong> = <code>(ab) / (a + b)</code>; Outlet Pipe = negative efficiency.</li>
+            <li><strong>Average Speed (Equal Distance)</strong> = <code>2xy / (x + y)</code> (Harmonic Mean, NOT Arithmetic Mean!).</li>
+            <li><strong>Unit Conversion</strong>: <code>km/h &times; 5/18 = m/s</code>; <code>m/s &times; 18/5 = km/h</code>.</li>
+            <li><strong>Train Crossing Pole</strong>: Distance = <code>L<sub>train</sub></code>; <strong>Crossing Platform</strong>: <code>L<sub>train</sub> + L<sub>platform</sub></code>.</li>
+            <li><strong>Boat Speed in Still Water</strong> = <code>(Downstream + Upstream)/2</code>; <strong>Stream</strong> = <code>(Down &minus; Up)/2</code>.</li>
+            <li><strong>Pie Chart Angle</strong>: <code>1% = 3.6&deg;</code>; <code>Central Angle = (Part / Total) &times; 360&deg;</code>.</li>
+            <li><strong>Number Series Patterns</strong>: Check Difference-of-Differences, <code>&times;n &plusmn; k</code>, Squares/Cubes <code>n&sup2;&plusmn;n</code>, and Alternating series first!</li>
+            <li><strong>AP <code>n</code>th term</strong> = <code>a + (n&minus;1)d</code>; <strong>Sum</strong> = <code>(n/2)[2a + (n&minus;1)d]</code>.</li>
+            <li><strong>Combinations</strong>: <code><sup>n</sup>C<sub>r</sub> = n! / [r!(n&minus;r)!]</code>; <strong>Permutations</strong>: <code><sup>n</sup>P<sub>r</sub> = n! / (n&minus;r)!</code>.</li>
+            <li><strong>Probability</strong>: <code>P(At least one) = 1 &minus; P(None)</code>; 52-card deck has 4 suits &times; 13 cards (12 face cards).</li>
+          </ol>
+
+          <hr style="border:none;border-top:1px solid var(--border);margin:1.25rem 0;">
+          <h3 style="margin-bottom:0.5rem;">Phase I Module 2 Timed CBT Drill (20 Questions &bull; 5 Options &bull; 15 Min &bull; &minus;0.25 Neg)</h3>
+          <div id="p1-m2-quiz"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>SIDBI Grade A/B (IT Stream) 2026 Study Portal &bull; Phase I Module 2: Quantitative Aptitude &amp; Data Interpretation</p>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.SIDBIPortal && typeof window.SIDBIPortal.initQuiz === 'function') {
+        window.SIDBIPortal.initQuiz({
+          containerId: 'p1-m2-quiz',
+          quizId: 'p1-m2-quant-di',
+          title: 'Phase I Module 2: Quantitative Aptitude & DI — 20 MCQs',
+          durationMinutes: 15,
+          questions: [
+            {
+              id: 'p1m2-q1',
+              marks: 1,
+              section: 'Approximation',
+              prompt: 'What approximate value should come in place of (?) in: 37.5% of 640 + 16.67% of 360 = ?',
+              options: [
+                '260',
+                '280',
+                '300',
+                '320',
+                '340'
+              ],
+              correctIndex: 2,
+              explanation: '37.5% = 3/8 -> (3/8)*640 = 240. 16.67% = 1/6 -> (1/6)*360 = 60. Total = 240 + 60 = 300.'
+            },
+            {
+              id: 'p1m2-q2',
+              marks: 1,
+              section: 'Number Series',
+              prompt: 'Find the missing number in the series: 12, 18, 30, 48, 72, ?',
+              options: [
+                '96',
+                '100',
+                '102',
+                '108',
+                '114'
+              ],
+              correctIndex: 2,
+              explanation: 'Differences are +6, +12, +18, +24 (multiples of 6). Next difference = +30 -> 72 + 30 = 102.'
+            },
+            {
+              id: 'p1m2-q3',
+              marks: 1,
+              section: 'Number Series',
+              prompt: 'Find the missing number in the series: 5, 11, 24, 51, 106, ?',
+              options: [
+                '212',
+                '215',
+                '217',
+                '220',
+                '224'
+              ],
+              correctIndex: 2,
+              explanation: 'Pattern is *2+1, *2+2, *2+3, *2+4. Next = 106 * 2 + 5 = 212 + 5 = 217.'
+            },
+            {
+              id: 'p1m2-q4',
+              marks: 1,
+              section: 'Quadratic Equations',
+              prompt: 'Compare x and y: (I) x^2 + 9x + 20 = 0  and  (II) y^2 - 7y + 12 = 0',
+              options: [
+                'x > y',
+                'x >= y',
+                'x < y',
+                'x <= y',
+                'CND / x = y'
+              ],
+              correctIndex: 2,
+              explanation: 'By Sign-Rule: Eq I (+,+) gives both negative roots (-4, -5); Eq II (-,+) gives both positive roots (+3, +4). Instantly x < y!'
+            },
+            {
+              id: 'p1m2-q5',
+              marks: 1,
+              section: 'Quadratic Equations',
+              prompt: 'Compare x and y: (I) x^2 - 2x - 35 = 0  and  (II) y^2 + 3y - 28 = 0',
+              options: [
+                'x > y',
+                'x >= y',
+                'x < y',
+                'x <= y',
+                'CND / x = y'
+              ],
+              correctIndex: 4,
+              explanation: 'Both equations have negative constant terms (c < 0), so each has one positive and one negative root -> Relationship Cannot be Determined (CND)!'
+            },
+            {
+              id: 'p1m2-q6',
+              marks: 1,
+              section: 'Percentages',
+              prompt: 'An MSME\'s revenue rose by 20% in FY25 and then fell by 10% in FY26. What is the net percentage change over the two years?',
+              options: [
+                '+6%',
+                '+8%',
+                '+10%',
+                '+12%',
+                '-8%'
+              ],
+              correctIndex: 1,
+              explanation: 'Successive formula: +20 - 10 + (20 * -10)/100 = 10 - 2 = +8%.'
+            },
+            {
+              id: 'p1m2-q7',
+              marks: 1,
+              section: 'Profit & Loss',
+              prompt: 'A trader sells two machines for Rs 24,000 each, gaining 20% on the first and losing 20% on the second. What is his overall percentage profit or loss?',
+              options: [
+                'No profit, no loss',
+                '2% net profit',
+                '4% net loss',
+                '4% net profit',
+                '8% net loss'
+              ],
+              correctIndex: 2,
+              explanation: 'When two items have the same SP with +x% and -x%, there is always a net loss of x^2/100 % = 400/100 = 4% loss.'
+            },
+            {
+              id: 'p1m2-q8',
+              marks: 1,
+              section: 'CI vs SI Shortcut',
+              prompt: 'What is the difference between Compound Interest and Simple Interest on Rs 25,000 at 8% per annum for 2 years?',
+              options: [
+                'Rs 120',
+                'Rs 140',
+                'Rs 160',
+                'Rs 180',
+                'Rs 200'
+              ],
+              correctIndex: 2,
+              explanation: '2-year CI - SI = P * (R/100)^2 = 25000 * (8/100)^2 = 25000 * 64 / 10000 = Rs 160.'
+            },
+            {
+              id: 'p1m2-q9',
+              marks: 1,
+              section: 'Ratio & Partnership',
+              prompt: 'A invests Rs 40,000 for 12 months and B invests Rs 60,000 for 8 months in an MSME venture. Out of a total profit of Rs 1,20,000, what is A\'s share?',
+              options: [
+                'Rs 48,000',
+                'Rs 54,000',
+                'Rs 60,000',
+                'Rs 64,000',
+                'Rs 72,000'
+              ],
+              correctIndex: 2,
+              explanation: 'Profit ratio = (40000 * 12) : (60000 * 8) = 480000 : 480000 = 1 : 1. So A gets Rs 60,000.'
+            },
+            {
+              id: 'p1m2-q10',
+              marks: 1,
+              section: 'Mixture & Alligation',
+              prompt: 'In what ratio must tea costing Rs 60/kg be mixed with tea costing Rs 85/kg so that the resulting mixture costs Rs 70/kg?',
+              options: [
+                '2 : 3',
+                '3 : 2',
+                '3 : 4',
+                '4 : 3',
+                '5 : 3'
+              ],
+              correctIndex: 1,
+              explanation: 'By Alligation: (Dear - Mean) : (Mean - Cheap) = (85 - 70) : (70 - 60) = 15 : 10 = 3 : 2.'
+            },
+            {
+              id: 'p1m2-q11',
+              marks: 1,
+              section: 'Time & Work',
+              prompt: 'A can complete an audit in 12 days and B can complete it in 18 days. Working together, in how many days will they finish the audit?',
+              options: [
+                '6.5 days',
+                '7.2 days',
+                '7.5 days',
+                '8.0 days',
+                '9.0 days'
+              ],
+              correctIndex: 1,
+              explanation: 'LCM(12, 18) = 36 units. Efficiencies: A = 3, B = 2 -> Combined = 5 units/day. Days = 36 / 5 = 7.2 days.'
+            },
+            {
+              id: 'p1m2-q12',
+              marks: 1,
+              section: 'Time, Speed & Distance',
+              prompt: 'An officer drives from Lucknow to Kanpur at 60 km/h and returns along the same route at 40 km/h. What is the average speed for the entire round trip?',
+              options: [
+                '45 km/h',
+                '48 km/h',
+                '50 km/h',
+                '52 km/h',
+                '54 km/h'
+              ],
+              correctIndex: 1,
+              explanation: 'For equal distances, Avg Speed = 2xy / (x + y) = (2 * 60 * 40) / (60 + 40) = 4800 / 100 = 48 km/h.'
+            },
+            {
+              id: 'p1m2-q13',
+              marks: 1,
+              section: 'Trains',
+              prompt: 'A 150-meter-long train running at 72 km/h crosses a railway platform in 20 seconds. What is the length of the platform?',
+              options: [
+                '200 m',
+                '250 m',
+                '300 m',
+                '350 m',
+                '400 m'
+              ],
+              correctIndex: 1,
+              explanation: 'Speed = 72 * 5/18 = 20 m/s. Total distance in 20s = 20 * 20 = 400 m. Platform = 400 - 150 = 250 m.'
+            },
+            {
+              id: 'p1m2-q14',
+              marks: 1,
+              section: 'Boats & Streams',
+              prompt: 'A boat travels 30 km downstream in 2 hours and 18 km upstream in 2 hours. What is the speed of the stream?',
+              options: [
+                '2 km/h',
+                '3 km/h',
+                '4 km/h',
+                '6 km/h',
+                '12 km/h'
+              ],
+              correctIndex: 1,
+              explanation: 'Downstream speed = 30/2 = 15 km/h; Upstream speed = 18/2 = 9 km/h. Stream = (15 - 9)/2 = 3 km/h.'
+            },
+            {
+              id: 'p1m2-q15',
+              marks: 1,
+              section: 'Probability',
+              prompt: 'A bag contains 4 red and 6 blue balls. If 2 balls are drawn at random without replacement, what is the probability that both balls are blue?',
+              options: [
+                '1/3',
+                '2/5',
+                '3/5',
+                '4/15',
+                '7/15'
+              ],
+              correctIndex: 0,
+              explanation: 'P(both blue) = 6C2 / 10C2 = 15 / 45 = 1/3.'
+            },
+            {
+              id: 'p1m2-q16',
+              marks: 1,
+              section: 'DI Set (Refer Chart)',
+              prompt: '[DI Chart: FY25 = N:400, W:500, S:450, E:250 | FY26 = N:500, W:600, S:540, E:360] What is the ratio of North Zone\'s FY26 disbursement to East Zone\'s FY25 disbursement?',
+              options: [
+                '1 : 2',
+                '2 : 1',
+                '3 : 2',
+                '4 : 3',
+                '5 : 2'
+              ],
+              correctIndex: 1,
+              explanation: 'North FY26 = 500 Cr; East FY25 = 250 Cr. Ratio = 500 : 250 = 2 : 1.'
+            },
+            {
+              id: 'p1m2-q17',
+              marks: 1,
+              section: 'DI Set (Refer Chart)',
+              prompt: '[DI Chart] By what percentage did South Zone\'s disbursement increase from FY25 (450 Cr) to FY26 (540 Cr)?',
+              options: [
+                '15%',
+                '18%',
+                '20%',
+                '22%',
+                '25%'
+              ],
+              correctIndex: 2,
+              explanation: 'Increase = (540 - 450) / 450 * 100 = 90 / 450 * 100 = 20%.'
+            },
+            {
+              id: 'p1m2-q18',
+              marks: 1,
+              section: 'DI Set (Refer Chart)',
+              prompt: '[DI Chart] What is the difference between the average zonal disbursement in FY26 (Total 2,000 Cr) and FY25 (Total 1,600 Cr)?',
+              options: [
+                'Rs 75 Cr',
+                'Rs 80 Cr',
+                'Rs 100 Cr',
+                'Rs 125 Cr',
+                'Rs 150 Cr'
+              ],
+              correctIndex: 2,
+              explanation: 'Avg FY26 = 2000/4 = 500 Cr; Avg FY25 = 1600/4 = 400 Cr. Difference = 500 - 400 = Rs 100 Cr.'
+            },
+            {
+              id: 'p1m2-q19',
+              marks: 1,
+              section: 'DI Set (Refer Chart)',
+              prompt: '[DI Chart] If FY26 total disbursements (2,000 Cr) are drawn as a Pie Chart, what is the central angle representing North Zone (500 Cr)?',
+              options: [
+                '72 degrees',
+                '90 degrees',
+                '108 degrees',
+                '120 degrees',
+                '144 degrees'
+              ],
+              correctIndex: 1,
+              explanation: 'North share = 500 / 2000 = 25%. Central angle = 25% of 360 = 90 degrees.'
+            },
+            {
+              id: 'p1m2-q20',
+              marks: 1,
+              section: 'DI Set (Refer Chart)',
+              prompt: '[DI Chart] West Zone\'s FY26 disbursement (600 Cr) is approximately what percent MORE than North Zone\'s FY25 disbursement (400 Cr)?',
+              options: [
+                '33.3%',
+                '40.0%',
+                '50.0%',
+                '60.0%',
+                '66.7%'
+              ],
+              correctIndex: 2,
+              explanation: '% more = (600 - 400) / 400 * 100 = 200 / 400 * 100 = 50.0%.'
+            }
+          ]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

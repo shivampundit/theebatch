@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paper III (Part A) — Full-Length IT CBT Mock 04 (50 Qs | 75 Marks | 60 Min) — SIDBI IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.55rem; }
+    .mock-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; margin-top: 0.85rem; }
+    .mock-stat { background: var(--surface-alt, #f8fafc); border: 1px solid var(--border, #e2e8f0); border-radius: 8px; padding: 0.75rem 0.9rem; }
+    .mock-stat strong { display: block; font-size: 1.05rem; color: var(--primary, #1d4ed8); }
+    .mock-stat span { font-size: 0.82rem; color: var(--text-muted, #475569); }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#syllabus-tracker">25 IT Topics</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+          <li><a href="../index.html#mocks-hub" class="active">Mock Engine</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container" style="max-width: 1080px; padding-top: 1.25rem; padding-bottom: 2.5rem;">
+    <section class="card" style="margin-bottom: 1.25rem;">
+      <div class="pill-row">
+        <span class="badge badge-info">Phase II &bull; Paper III (Part A — IT Objective)</span>
+        <span class="badge badge-warn">Full-Length CBT Mock 04 of 05</span>
+        <span class="badge badge-live">Exact SIDBI Blueprint: 25&times;1M + 25&times;2M</span>
+      </div>
+      <h1 style="margin:0 0 0.45rem;font-size:1.75rem;">SIDBI Grade A/B IT 2026 — Full-Length Objective Mock 04</h1>
+      <p style="margin:0;color:var(--text-muted);font-size:0.95rem;">
+        100% fresh fourth full-length CBT mock: <strong>25 standalone 1-Mark MCQs (Q1&ndash;Q25)</strong> + <strong>15 standalone 2-Mark Python/Java/Round-Robin/Halstead/McCabe/FPA/Cosine/Sturges/Chebyshev/Subnetting numericals (Q26&ndash;Q40)</strong> + <strong>2 realistic 5-question Passages (Cloud-Native Microservices/Kafka/Blue-Green/Observability &amp; Credit Risk Inference/VIF/R/Data-Viz) (Q41&ndash;Q50)</strong>.
+      </p>
+      <div class="mock-meta-grid">
+        <div class="mock-stat"><strong>50 Questions</strong><span>5 Options (A&ndash;E) Shuffled</span></div>
+        <div class="mock-stat"><strong>75 Marks Total</strong><span>25&times;1M + 25&times;2M Mix</span></div>
+        <div class="mock-stat"><strong>60 Minutes</strong><span>Auto-Submit CBT Timer</span></div>
+        <div class="mock-stat"><strong>&minus;0.25 Penalty</strong><span>Per Wrong Answer</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div id="mock-04-root"></div>
+    </section>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.SIDBIPortal && window.SIDBIPortal.initMCQEngine) {
+        window.SIDBIPortal.initMCQEngine({
+          mountId: 'mock-04-root',
+          quizId: 'sidbi-it-2026-paper3-mock-04',
+          title: 'Paper III (Part A) — Full-Length IT Objective Mock 04 (75 Marks)',
+          durationMinutes: 60,
+          negativeMark: 0.25,
+          shuffleOptions: true,
+          questions: [
+  {
+    "id": "m4-q01",
+    "marks": 1,
+    "section": "Sec A (1M) • DSA",
+    "prompt": "Which graph traversal algorithm uses a Queue (FIFO) and guarantees finding the shortest path (minimum number of edges) in an UNWEIGHTED graph?",
+    "options": [
+      "Depth-First Search (DFS)",
+      "Breadth-First Search (BFS)",
+      "Topological Sort",
+      "Kruskal's Algorithm",
+      "Bellman-Ford Algorithm"
+    ],
+    "correctIndex": 1,
+    "explanation": "BFS explores vertices level-by-level using a FIFO Queue, guaranteeing minimum-hop paths in unweighted graphs."
+  },
+  {
+    "id": "m4-q02",
+    "marks": 1,
+    "section": "Sec A (1M) • DSA & Complexity",
+    "prompt": "Using a Min-Heap of size `k`, what is the time complexity to find the `k`-th largest element in an unsorted array of `n` elements?",
+    "options": [
+      "O(n²)",
+      "O(n log k)",
+      "O(k log n²)",
+      "O(1)",
+      "O(2^n)"
+    ],
+    "correctIndex": 1,
+    "explanation": "Maintain a Min-Heap of size k: each of the n elements takes O(log k) heapify time => O(n log k) total."
+  },
+  {
+    "id": "m4-q03",
+    "marks": 1,
+    "section": "Sec A (1M) • OOPs",
+    "prompt": "In Object-Oriented Programming, binding data attributes and the methods that operate on them together into a single class unit while restricting direct external access (`private` fields + `public` getters/setters) is called:",
+    "options": [
+      "Polymorphism",
+      "Encapsulation",
+      "Multiple Inheritance",
+      "Dynamic Dispatch",
+      "Method Overloading"
+    ],
+    "correctIndex": 1,
+    "explanation": "Encapsulation bundles data and behavior and enforces access-modifier boundaries (`private`, `protected`, `public`)."
+  },
+  {
+    "id": "m4-q04",
+    "marks": 1,
+    "section": "Sec A (1M) • Operating Systems",
+    "prompt": "When processes spend more CPU time swapping pages between RAM and disk than executing useful instructions (caused by insufficient physical frames for active working sets), this condition is called:",
+    "options": [
+      "Spooling",
+      "Thrashing",
+      "Fragmentation",
+      "Context Switching",
+      "Pipelining"
+    ],
+    "correctIndex": 1,
+    "explanation": "Thrashing collapses CPU utilization — mitigated by Working-Set tracking or Page-Fault Frequency (PFF) frame allocation."
+  },
+  {
+    "id": "m4-q05",
+    "marks": 1,
+    "section": "Sec A (1M) • Operating Systems",
+    "prompt": "Which IPC (Inter-Process Communication) mechanism is the FASTEST for exchanging large volumes of data between two processes on the same host because it avoids repeated kernel-to-user-space copying after initial setup?",
+    "options": [
+      "Shared Memory",
+      "Named Pipes (FIFO)",
+      "TCP Loopback Sockets",
+      "Disk Files",
+      "UNIX Signals"
+    ],
+    "correctIndex": 0,
+    "explanation": "Once a Shared Memory segment is mapped into both processes' address spaces, reads/writes run at RAM speed without kernel syscalls (synchronized via semaphores)."
+  },
+  {
+    "id": "m4-q06",
+    "marks": 1,
+    "section": "Sec A (1M) • DBMS & SQL",
+    "prompt": "Which SQL transaction isolation anomaly occurs when Transaction T1 reads a set of rows matching a `WHERE` condition twice, and Transaction T2 inserts a NEW matching row in between, causing a new row to appear on the second read?",
+    "options": [
+      "Dirty Read",
+      "Non-Repeatable Read",
+      "Phantom Read",
+      "Lost Update",
+      "Deadlock"
+    ],
+    "correctIndex": 2,
+    "explanation": "Phantom Reads are prevented only by `SERIALIZABLE` isolation (or Range/Predicate Locks)."
+  },
+  {
+    "id": "m4-q07",
+    "marks": 1,
+    "section": "Sec A (1M) • DBMS Normalization",
+    "prompt": "In relational database design, Fourth Normal Form (4NF) specifically eliminates which type of dependency?",
+    "options": [
+      "Partial Dependency",
+      "Transitive Dependency",
+      "Non-trivial Multi-Valued Dependency (MVD: `X ->> Y` where `X` is not a superkey)",
+      "Join Dependency",
+      "Trivial Functional Dependency"
+    ],
+    "correctIndex": 2,
+    "explanation": "1NF -> atomic values; 2NF -> no partial dependency; 3NF -> no transitive dependency; BCNF -> determinant is superkey; 4NF -> no non-trivial MVDs; 5NF -> no join dependencies."
+  },
+  {
+    "id": "m4-q08",
+    "marks": 1,
+    "section": "Sec A (1M) • Computer Architecture",
+    "prompt": "Which hazard in a pipelined CPU occurs when an instruction tries to read a register whose value has NOT yet been written back by an immediately preceding instruction (`RAW` — Read After Write)?",
+    "options": [
+      "Structural Hazard",
+      "Data Hazard (solved by Operand Forwarding / Bypassing)",
+      "Control Hazard",
+      "Page Fault",
+      "Cache Coherence Miss"
+    ],
+    "correctIndex": 1,
+    "explanation": "Data Hazards (RAW) are mitigated by Forwarding/Bypassing; Control Hazards (branches) by Branch Prediction; Structural Hazards by duplicating hardware units."
+  },
+  {
+    "id": "m4-q09",
+    "marks": 1,
+    "section": "Sec A (1M) • Computer Networks",
+    "prompt": "Which protocol is used by the `ping` and `traceroute` utilities to report network reachability, 'Destination Unreachable', and 'Time Exceeded' error diagnostics?",
+    "options": [
+      "ARP",
+      "ICMP (Internet Control Message Protocol)",
+      "DHCP",
+      "SMTP",
+      "SNMP"
+    ],
+    "correctIndex": 1,
+    "explanation": "ICMP Echo Request/Reply powers `ping`; ICMP Time Exceeded (TTL=0) powers `traceroute`."
+  },
+  {
+    "id": "m4-q10",
+    "marks": 1,
+    "section": "Sec A (1M) • Computer Networks",
+    "prompt": "In TCP Congestion Control, how does the Congestion Window (`cwnd`) grow during the 'Slow Start' phase until reaching `ssthresh`?",
+    "options": [
+      "Linearly (+1 MSS per RTT)",
+      "Exponentially (doubles every RTT: 1, 2, 4, 8...)",
+      "Decreases by half every RTT",
+      "Remains constant at 1 MSS",
+      "Randomly"
+    ],
+    "correctIndex": 1,
+    "explanation": "Slow Start grows `cwnd` exponentially (+1 MSS per ACK -> doubles per RTT); Congestion Avoidance grows linearly (+1 MSS per RTT)."
+  },
+  {
+    "id": "m4-q11",
+    "marks": 1,
+    "section": "Sec A (1M) • Cyber Security",
+    "prompt": "Which security mechanism forces a user's authenticated browser to unknowingly submit an unauthorized HTTP request (e.g., transferring funds) to another trusted site where the user is still logged in — prevented by `SameSite` cookies and anti-CSRF tokens?",
+    "options": [
+      "SQL Injection",
+      "Cross-Site Request Forgery (CSRF)",
+      "Buffer Overflow",
+      "ARP Spoofing",
+      "Port Scanning"
+    ],
+    "correctIndex": 1,
+    "explanation": "CSRF exploits automatic browser cookie transmission on cross-site requests; anti-CSRF synchronizer tokens and `SameSite=Strict/Lax` block it."
+  },
+  {
+    "id": "m4-q12",
+    "marks": 1,
+    "section": "Sec A (1M) • Cyber Security",
+    "prompt": "In a Public Key Infrastructure (PKI), which authority cryptographically signs and issues X.509 Digital Certificates binding an organization's public key to its verified identity?",
+    "options": [
+      "Certificate Authority (CA)",
+      "DHCP Server",
+      "DNS Stub Resolver",
+      "Proxy Cache",
+      "NAT Gateway"
+    ],
+    "correctIndex": 0,
+    "explanation": "A trusted Certificate Authority (CA) verifies identity and digitally signs X.509 certificates; CRL and OCSP check certificate revocation."
+  },
+  {
+    "id": "m4-q13",
+    "marks": 1,
+    "section": "Sec A (1M) • System Analysis & Design",
+    "prompt": "In Data Flow Diagrams (DFDs), which connection is STRICTLY ILLEGAL and violates structured analysis rules?",
+    "options": [
+      "External Entity -> Process",
+      "Process -> Data Store",
+      "Data Store -> Data Store directly without a mediating Process",
+      "Process -> External Entity",
+      "Process -> Process"
+    ],
+    "correctIndex": 2,
+    "explanation": "In DFDs, data cannot move directly between External Entity <-> Data Store, External Entity <-> External Entity, or Data Store <-> Data Store — a Process must always mediate."
+  },
+  {
+    "id": "m4-q14",
+    "marks": 1,
+    "section": "Sec A (1M) • Software Engineering",
+    "prompt": "Which Agile XP (Extreme Programming) engineering practice follows the 'Red -> Green -> Refactor' cycle by writing a failing automated unit test BEFORE writing production code?",
+    "options": [
+      "Waterfall Testing",
+      "Test-Driven Development (TDD)",
+      "Mutation Testing",
+      "Beta Testing",
+      "Smoke Testing"
+    ],
+    "correctIndex": 1,
+    "explanation": "TDD ensures clean modular design and near-100% automated unit test coverage."
+  },
+  {
+    "id": "m4-q15",
+    "marks": 1,
+    "section": "Sec A (1M) • MIS",
+    "prompt": "In Robert Kaplan & David Norton's Balanced Scorecard (used in executive MIS), organizational performance is measured across which four perspectives?",
+    "options": [
+      "Financial, Customer, Internal Business Processes, and Learning & Growth",
+      "Hardware, Software, Network, and Storage",
+      "Data, Information, Knowledge, and Wisdom",
+      "TPS, MIS, DSS, and ESS",
+      "Input, Process, Output, and Feedback"
+    ],
+    "correctIndex": 0,
+    "explanation": "The Balanced Scorecard prevents short-term financial tunnel vision by tracking Customer, Internal Process, and Learning & Growth KPIs."
+  },
+  {
+    "id": "m4-q16",
+    "marks": 1,
+    "section": "Sec A (1M) • API Usage",
+    "prompt": "Which HTTP status code pair accurately distinguishes 'Unauthenticated (missing/invalid login token)' from 'Authenticated but Unauthorized (lacks role permission)'?",
+    "options": [
+      "400 vs 404",
+      "401 Unauthorized vs 403 Forbidden",
+      "403 Forbidden vs 401 Unauthorized",
+      "502 vs 504",
+      "201 vs 204"
+    ],
+    "correctIndex": 1,
+    "explanation": "401 = authentication missing/invalid; 403 = authenticated user is forbidden from accessing the resource."
+  },
+  {
+    "id": "m4-q17",
+    "marks": 1,
+    "section": "Sec A (1M) • Cloud & Server OS",
+    "prompt": "Microsoft Windows Server 2016 was released strictly in which processor architecture(s)?",
+    "options": [
+      "32-bit (x86) only",
+      "64-bit (x64) only",
+      "Both 32-bit and 64-bit equally",
+      "16-bit DOS mode",
+      "8-bit embedded only"
+    ],
+    "correctIndex": 1,
+    "explanation": "Windows Server 2016 (like all Windows Server versions since 2008 R2) is strictly 64-bit (x64) only."
+  },
+  {
+    "id": "m4-q18",
+    "marks": 1,
+    "section": "Sec A (1M) • AI & Machine Learning",
+    "prompt": "How does Bagging (e.g., Random Forest) primarily reduce generalization error compared to Boosting (e.g., XGBoost)?",
+    "options": [
+      "Bagging trains deep trees in parallel on bootstrap samples to reduce VARIANCE; Boosting trains shallow weak learners sequentially to reduce BIAS",
+      "Boosting trains models in parallel to increase variance",
+      "Bagging uses only a single linear hyperplane",
+      "Boosting only works on unlabeled data",
+      "Both require zero hyperparameters"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bagging cuts Variance (overfitting); Boosting cuts Bias (underfitting)."
+  },
+  {
+    "id": "m4-q19",
+    "marks": 1,
+    "section": "Sec A (1M) • Deep Learning & GenAI",
+    "prompt": "Which Generative AI neural network architecture trains a Generator and a Discriminator in an adversarial zero-sum game to synthesize realistic images or tabular samples?",
+    "options": [
+      "Generative Adversarial Network (GAN)",
+      "k-Nearest Neighbors",
+      "Decision Tree",
+      "Apriori",
+      "Isolation Forest"
+    ],
+    "correctIndex": 0,
+    "explanation": "GANs (Ian Goodfellow, 2014) pit Generator vs Discriminator until generated outputs are indistinguishable from real samples."
+  },
+  {
+    "id": "m4-q20",
+    "marks": 1,
+    "section": "Sec A (1M) • NLP",
+    "prompt": "How does Lemmatization differ from Stemming in NLP text normalization?",
+    "options": [
+      "Stemming heuristically strips suffixes (often yielding non-dictionary stems like `'studi'`); Lemmatization uses vocabulary & morphological analysis to return a valid dictionary base lemma (`'better' -> 'good'`)",
+      "Lemmatization deletes all nouns",
+      "Stemming translates English to Hindi",
+      "Both produce identical outputs on `'went'` and `'ran'`",
+      "Stemming requires a 70B LLM"
+    ],
+    "correctIndex": 0,
+    "explanation": "Lemmatization yields valid dictionary words using POS context; Stemming is faster rule-based suffix chopping."
+  },
+  {
+    "id": "m4-q21",
+    "marks": 1,
+    "section": "Sec A (1M) • Big Data",
+    "prompt": "Which Microsoft Azure cloud analytics service unifies Big Data Spark processing and enterprise Data Warehousing (alongside Azure HDInsight for managed open-source Hadoop/Spark)?",
+    "options": [
+      "Azure Synapse Analytics",
+      "Microsoft Access",
+      "Windows Paint",
+      "Azure Notepad",
+      "Office Publisher"
+    ],
+    "correctIndex": 0,
+    "explanation": "Azure Synapse Analytics (and Azure HDInsight) are Microsoft Azure's flagship Big Data analytics offerings."
+  },
+  {
+    "id": "m4-q22",
+    "marks": 1,
+    "section": "Sec A (1M) • Data Modelling",
+    "prompt": "In a relational Data Model, a Transitive Dependency occurs when:",
+    "options": [
+      "A non-key column functionally depends on another non-key column, which depends on the Primary Key (`PK -> B -> C`)",
+      "A Primary Key has 2 columns",
+      "A Foreign Key references a parent table",
+      "A column allows integers",
+      "Two tables are joined with `INNER JOIN`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Eliminating transitive dependencies moves a relation from 2NF into 3NF."
+  },
+  {
+    "id": "m4-q23",
+    "marks": 1,
+    "section": "Sec A (1M) • Data Visualisation",
+    "prompt": "In Edward Tufte's data visualization principles, tiny word-sized, axis-free inline trend graphics embedded directly inside KPI tables are called:",
+    "options": [
+      "Sparklines",
+      "Dendrograms",
+      "Choropleths",
+      "Radar Charts",
+      "Histograms"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sparklines embed high-density trend context directly alongside tabular numbers."
+  },
+  {
+    "id": "m4-q24",
+    "marks": 1,
+    "section": "Sec A (1M) • IoT",
+    "prompt": "Which lightweight Publish-Subscribe IoT protocol runs over TCP (default port 1883 / TLS 8883) with a central Broker and QoS levels 0, 1, and 2?",
+    "options": [
+      "MQTT",
+      "FTP",
+      "ICMP",
+      "ARP",
+      "POP3"
+    ],
+    "correctIndex": 0,
+    "explanation": "MQTT (Message Queuing Telemetry Transport) is the #1 lightweight Pub/Sub telemetry protocol for IoT."
+  },
+  {
+    "id": "m4-q25",
+    "marks": 1,
+    "section": "Sec A (1M) • Mobile Security",
+    "prompt": "Why do mobile banking apps enforce SSL / Certificate Pinning inside the mobile client?",
+    "options": [
+      "To pin the bank's expected server public key/certificate inside the app and block Man-in-the-Middle attacks even if a rogue Root CA is installed on the phone",
+      "To disable HTTPS encryption",
+      "To share user PINs over Bluetooth",
+      "To bypass Android sandboxing",
+      "To speed up screen brightness"
+    ],
+    "correctIndex": 0,
+    "explanation": "Certificate Pinning prevents MitM proxies from intercepting sensitive banking API traffic."
+  },
+  {
+    "id": "m4-q26",
+    "marks": 2,
+    "section": "Sec B (2M) • Python Code Trace",
+    "prompt": "What is the exact integer printed by the following Python 3 snippet?\n```python\ns = {1, 2, 2, 3}\nd = {'a': 1, 'b': 2}\nprint(len(s) + len(d))\n```",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "Set `{1, 2, 2, 3}` deduplicates `2`, giving `len(s) = 3`. Dictionary `d` has 2 keys (`len(d) = 2`). `3 + 2 = 5`."
+  },
+  {
+    "id": "m4-q27",
+    "marks": 2,
+    "section": "Sec B (2M) • Python Mutable Default Trap",
+    "prompt": "What is the exact output of the following Python 3 code?\n```python\ndef add_item(x, acc=[]):\n    acc.append(x)\n    return acc\n\nadd_item(1)\nprint(add_item(2))\n```",
+    "options": [
+      "[2]",
+      "[1, 2]",
+      "[1]",
+      "[[1], [2]]",
+      "SyntaxError"
+    ],
+    "correctIndex": 1,
+    "explanation": "Default mutable arguments in Python (`acc=[]`) are evaluated ONCE at function definition time and shared across all subsequent calls => `[1, 2]`."
+  },
+  {
+    "id": "m4-q28",
+    "marks": 2,
+    "section": "Sec B (2M) • Java OOPs / Output Trace",
+    "prompt": "In Java, Class `Parent` defines `void show() { System.out.print(\"P\"); }` and Class `Child extends Parent` overrides `void show() { System.out.print(\"C\"); }`. What is printed by:\n```java\nParent obj = new Child();\nobj.show();\n```",
+    "options": [
+      "P",
+      "C",
+      "PC",
+      "Compilation Error",
+      "ClassCastException"
+    ],
+    "correctIndex": 1,
+    "explanation": "Runtime Polymorphism (Dynamic Method Dispatch) invokes the overridden `Child.show()` method based on the actual runtime object (`new Child()`), printing `C`."
+  },
+  {
+    "id": "m4-q29",
+    "marks": 2,
+    "section": "Sec B (2M) • DSA Binary Trees",
+    "prompt": "What is the MAXIMUM number of nodes possible in a Binary Tree of height `h = 4` (where a single-node root tree has height `0`)?",
+    "options": [
+      "15",
+      "16",
+      "31",
+      "32",
+      "63"
+    ],
+    "correctIndex": 2,
+    "explanation": "Max nodes in a binary tree of height `h` (0-indexed root) = `2^(h + 1) − 1 = 2^5 − 1 = 31`."
+  },
+  {
+    "id": "m4-q30",
+    "marks": 2,
+    "section": "Sec B (2M) • OS CPU Scheduling (Round Robin)",
+    "prompt": "Three processes arrive at `t = 0` in order `P1, P2, P3` with CPU burst times `10, 4, 6` ms respectively. Using Round Robin scheduling with Time Quantum `q = 4` ms (and zero context-switch overhead), what is the Average Turnaround Time?",
+    "options": [
+      "12.00 ms",
+      "14.00 ms",
+      "15.33 ms",
+      "16.67 ms",
+      "20.00 ms"
+    ],
+    "correctIndex": 2,
+    "explanation": "Gantt: P1[0–4], P2[4–8](done=8), P3[8–12], P1[12–16], P3[16–18](done=18), P1[18–20](done=20). Avg TAT = (20 + 8 + 18) / 3 = 46 / 3 = 15.33 ms."
+  },
+  {
+    "id": "m4-q31",
+    "marks": 2,
+    "section": "Sec B (2M) • SQL Correlated Subquery vs Self-Join",
+    "prompt": "Which SQL query accurately returns the SECOND HIGHEST distinct salary from an `Employees(emp_id, salary)` table?",
+    "options": [
+      "`SELECT MAX(salary) FROM Employees WHERE salary < (SELECT MAX(salary) FROM Employees);`",
+      "`SELECT MIN(salary) FROM Employees;`",
+      "`SELECT salary FROM Employees WHERE salary = MAX(salary);`",
+      "`SELECT TOP 1 salary FROM Employees ORDER BY salary ASC;`",
+      "`SELECT COUNT(salary) FROM Employees;`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Finding the maximum salary strictly less than the global maximum works across all SQL dialects (Oracle, PostgreSQL, MySQL, SQL Server) even with ties!"
+  },
+  {
+    "id": "m4-q32",
+    "marks": 2,
+    "section": "Sec B (2M) • Halstead Software Science",
+    "prompt": "A program has `n1 = 8` distinct operators, `n2 = 8` distinct operands, `N1 = 20` total operators, and `N2 = 28` total operands. Compute its Halstead Program Volume `V = N × log2(n)`:",
+    "options": [
+      "64",
+      "128",
+      "192",
+      "256",
+      "384"
+    ],
+    "correctIndex": 2,
+    "explanation": "Vocabulary `n = 8 + 8 = 16` (`log2(16) = 4`). Length `N = 20 + 28 = 48`. Volume `V = 48 × 4 = 192` bits."
+  },
+  {
+    "id": "m4-q33",
+    "marks": 2,
+    "section": "Sec B (2M) • McCabe Cyclomatic Complexity",
+    "prompt": "A single connected function's Control Flow Graph contains `6` binary predicate/decision nodes (`if`/`while`). What is its McCabe Cyclomatic Complexity `V(G)`?",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "8",
+      "12"
+    ],
+    "correctIndex": 2,
+    "explanation": "V(G) = D + 1 = 6 + 1 = 7 independent paths."
+  },
+  {
+    "id": "m4-q34",
+    "marks": 2,
+    "section": "Sec B (2M) • Function Point Numerical",
+    "prompt": "An application has Unadjusted Function Points `UFP = 500` and all 14 General System Characteristics are rated `2` (Moderate). Using `VAF = 0.65 + 0.01 × ΣFi`, what is the final Function Point count?",
+    "options": [
+      "435.0",
+      "465.0",
+      "500.0",
+      "528.0",
+      "565.0"
+    ],
+    "correctIndex": 1,
+    "explanation": "ΣFi = 14 × 2 = 28. VAF = 0.65 + 0.28 = 0.93. FP = 500 × 0.93 = 465.0."
+  },
+  {
+    "id": "m4-q35",
+    "marks": 2,
+    "section": "Sec B (2M) • NLP Cosine Similarity",
+    "prompt": "Two TF-IDF document vectors are `A = (1, 2, 2)` and `B = (2, 1, 2)`. What is their Cosine Similarity?",
+    "options": [
+      "0.5556 (5/9)",
+      "0.6667 (6/9)",
+      "0.8889 (8/9)",
+      "0.9500",
+      "1.0000"
+    ],
+    "correctIndex": 2,
+    "explanation": "A·B = 1(2) + 2(1) + 2(2) = 8. ||A|| = √(1+4+4) = 3, ||B|| = 3. Cosine = 8 / (3×3) = 8/9 ≈ 0.8889."
+  },
+  {
+    "id": "m4-q36",
+    "marks": 2,
+    "section": "Sec B (2M) • Data Viz Sturges' Rule",
+    "prompt": "Using Sturges' Rule `k = 1 + 3.322 × log10(N)` for `N = 256` observations (given `log10(256) ≈ 2.408`), how many Histogram bins should be used?",
+    "options": [
+      "5 bins",
+      "7 bins",
+      "9 bins",
+      "12 bins",
+      "16 bins"
+    ],
+    "correctIndex": 2,
+    "explanation": "k = 1 + 3.322 × 2.408 ≈ 1 + 8.0 = 9 bins."
+  },
+  {
+    "id": "m4-q37",
+    "marks": 2,
+    "section": "Sec B (2M) • Statistics (Chebyshev)",
+    "prompt": "By Chebyshev's Inequality, for ANY probability distribution with finite mean and variance, AT LEAST what percentage of values fall within `k = 3` standard deviations of the mean?",
+    "options": [
+      "75.00%",
+      "88.89% (8/9)",
+      "95.00%",
+      "99.70%",
+      "50.00%"
+    ],
+    "correctIndex": 1,
+    "explanation": "P(|X − μ| < 3σ) >= 1 − 1/3² = 1 − 1/9 = 8/9 ≈ 88.89%."
+  },
+  {
+    "id": "m4-q38",
+    "marks": 2,
+    "section": "Sec B (2M) • Statistics (Z-Score)",
+    "prompt": "Test scores follow `N(μ = 80, σ = 8)`. What is the standardized Z-score for a student scoring `X = 64`?",
+    "options": [
+      "+2.0",
+      "−2.0",
+      "−1.5",
+      "−16.0",
+      "+0.8"
+    ],
+    "correctIndex": 1,
+    "explanation": "Z = (64 − 80) / 8 = −16 / 8 = −2.0."
+  },
+  {
+    "id": "m4-q39",
+    "marks": 2,
+    "section": "Sec B (2M) • Networking (DNS & ARP)",
+    "prompt": "In a freshly booted laptop on a LAN, a user types `https://www.sidbi.in` in the browser. Which protocol resolves `www.sidbi.in` to its server IPv4 address, and which protocol resolves the local default gateway's IPv4 address to its Ethernet MAC address?",
+    "options": [
+      "ARP resolves domain names; DNS resolves MAC addresses",
+      "DNS resolves domain names to IP; ARP resolves local gateway IP to MAC address",
+      "DHCP resolves domain names; ICMP resolves MAC addresses",
+      "HTTP resolves MAC addresses; FTP resolves IP addresses",
+      "SNMP performs both resolutions"
+    ],
+    "correctIndex": 1,
+    "explanation": "DNS maps hostnames -> IPs; ARP maps local subnet IPs -> Layer-2 MAC addresses."
+  },
+  {
+    "id": "m4-q40",
+    "marks": 2,
+    "section": "Sec B (2M) • IPv4 Subnetting",
+    "prompt": "A `/25` IPv4 subnet (subnet mask `255.255.255.128`) provides how many USABLE host IP addresses?",
+    "options": [
+      "62",
+      "126",
+      "128",
+      "254",
+      "30"
+    ],
+    "correctIndex": 1,
+    "explanation": "Host bits = 32 − 25 = 7. Usable hosts = 2^7 − 2 = 128 − 2 = 126."
+  },
+  {
+    "id": "m4-q41",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 1: Microservices & DevOps",
+    "prompt": "[PASSAGE 1 — Cloud-Native Microservices, Kafka & DevOps Rollout]\nAn NBFC platform runs Spring Boot microservices in Docker containers on Linux, communicating asynchronously via Apache Kafka and persisting high-volume ledger events in a sharded PostgreSQL/Cassandra backend. Releases use Blue-Green CI/CD pipelines with OpenTelemetry observability.\n\nQ41. Why did the architects adopt Microservices over a monolithic service, even though both expose REST APIs?",
+    "options": [
+      "Microservices allow independent deployment, fault isolation, polyglot tech stacks, and per-service horizontal scaling without redeploying the entire application",
+      "Microservices eliminate all network calls",
+      "Monoliths cannot connect to SQL databases",
+      "Microservices require zero DevOps automation",
+      "Microservices force all services to share one single memory heap"
+    ],
+    "correctIndex": 0,
+    "explanation": "Microservices decouple blast radius, team velocity, and independent autoscaling per business domain."
+  },
+  {
+    "id": "m4-q42",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 1: Microservices & DevOps",
+    "prompt": "[PASSAGE 1 — Cloud-Native Microservices, Kafka & DevOps Rollout]\nQ42. The `loan-events` Kafka Topic is configured with `6` Partitions. If the Notification Microservice deploys a single Consumer Group with `8` active consumer instances, how many consumers will actively process partitions and how many will sit idle?",
+    "options": [
+      "All 8 read all 6 partitions simultaneously",
+      "6 consumers active (1 per partition) and 2 consumers idle (standby)",
+      "Only 1 consumer active and 7 idle",
+      "4 consumers active and 4 idle",
+      "Kafka rejects the 8th instance with an error"
+    ],
+    "correctIndex": 1,
+    "explanation": "Within a single Consumer Group, each Kafka partition is consumed by AT MOST ONE consumer instance at a time."
+  },
+  {
+    "id": "m4-q43",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 1: Microservices & DevOps",
+    "prompt": "[PASSAGE 1 — Cloud-Native Microservices, Kafka & DevOps Rollout]\nQ43. During a major release, the DevOps team deploys the new `v2.0` environment alongside the live `v1.0` environment and flips the load balancer instantaneously — keeping `v1.0` warm for instant 1-second rollback if anomalies appear. Which deployment strategy is this?",
+    "options": [
+      "Big-Bang Recreate",
+      "Blue-Green Deployment",
+      "Shadow Paging",
+      "Cold-Site Recovery",
+      "Waterfall Plunge"
+    ],
+    "correctIndex": 1,
+    "explanation": "Blue-Green keeps two identical production environments for instant traffic switch and instant rollback."
+  },
+  {
+    "id": "m4-q44",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 1: Microservices & DevOps",
+    "prompt": "[PASSAGE 1 — Cloud-Native Microservices, Kafka & DevOps Rollout]\nQ44. What are the 'Three Pillars of Observability' (implemented with ELK, Prometheus/Grafana, and OpenTelemetry) needed to trace a single failing loan request across 7 microservices?",
+    "options": [
+      "HTML, CSS, and JavaScript",
+      "Logs, Metrics, and Distributed Traces",
+      "IaaS, PaaS, and SaaS",
+      "TCP, UDP, and ICMP",
+      "Atomicity, Isolation, and Durability"
+    ],
+    "correctIndex": 1,
+    "explanation": "Structured Logs, time-series Metrics, and end-to-end Distributed Traces (with correlation IDs) form the Three Pillars of Observability."
+  },
+  {
+    "id": "m4-q45",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 1: Microservices & DevOps",
+    "prompt": "[PASSAGE 1 — Cloud-Native Microservices, Kafka & DevOps Rollout]\nQ45. When horizontally sharding the database across `N` nodes, why is Consistent Hashing preferred over naive `hash(key) % N`?",
+    "options": [
+      "Adding or removing a node with `hash(key) % N` remaps nearly ALL keys across the cluster, whereas Consistent Hashing moves only ~`1/N` of the keys",
+      "Consistent Hashing eliminates SQL queries",
+      "Modulo hashing cannot hash strings",
+      "Consistent Hashing disables backups",
+      "Consistent Hashing requires only 1 server"
+    ],
+    "correctIndex": 0,
+    "explanation": "Consistent Hashing minimizes key-movement storms during cluster elasticity."
+  },
+  {
+    "id": "m4-q46",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 2: Stats, Bayes & Viz",
+    "prompt": "[PASSAGE 2 — Credit Risk Analytics, Bayes & Data Visualization]\nA quantitative risk team analyzes 10,000 MSME borrowers using R (`dplyr`, `ggplot2`) and Python (`scipy.stats`, `matplotlib`). They test whether a new scoring model lowers default rates (`α = 0.05`) and build executive risk dashboards.\n\nQ46. An A/B test comparing the new vs legacy credit-scoring model returns a p-value of `p = 0.008` at significance level `α = 0.05`. What is the correct statistical conclusion?",
+    "options": [
+      "Fail to reject H0",
+      "Reject H0 — the observed difference is statistically significant (`0.008 < 0.05`)",
+      "H0 is 100% proven true",
+      "Data must be deleted",
+      "Confidence level drops to 0%"
+    ],
+    "correctIndex": 1,
+    "explanation": "Since `p = 0.008 < α = 0.05`, we reject the Null Hypothesis H0."
+  },
+  {
+    "id": "m4-q47",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 2: Stats, Bayes & Viz",
+    "prompt": "[PASSAGE 2 — Credit Risk Analytics, Bayes & Data Visualization]\nQ47. Before fitting a linear regression model, the team finds two candidate predictors (`Annual_Revenue` and `Tax_Paid`) have a Variance Inflation Factor (`VIF`) of `18.5`. What statistical issue does `VIF > 10` diagnose?",
+    "options": [
+      "Severe Multicollinearity (destabilizing regression coefficient estimates and inflating standard errors)",
+      "Missing Completely At Random (MCAR)",
+      "Zero Variance",
+      "Poisson Overdispersion",
+      "Simpson's Paradox"
+    ],
+    "correctIndex": 0,
+    "explanation": "VIF > 10 signals strong multicollinearity; fix by dropping one correlated predictor, using PCA, or applying Ridge (L2) regularization."
+  },
+  {
+    "id": "m4-q48",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 2: Stats, Bayes & Viz",
+    "prompt": "[PASSAGE 2 — Credit Risk Analytics, Bayes & Data Visualization]\nQ48. In R, the analyst wants to inspect built-in sample datasets, transform columns with `mutate()`/`filter()`, and visualize distributions using the Grammar of Graphics. Which R package trio matches these three tasks?",
+    "options": [
+      "`datasets`, `dplyr`, and `ggplot2`",
+      "`tools`, `Flask`, and `NLTK`",
+      "`scikit-learn`, `Keras`, and `JDBC`",
+      "`HBase`, `Pig`, and `Sqoop`",
+      "`React`, `Angular`, and `Node`"
+    ],
+    "correctIndex": 0,
+    "explanation": "In R: `datasets` = built-in sample data, `dplyr` = data manipulation verbs, `ggplot2` = Grammar of Graphics visualization."
+  },
+  {
+    "id": "m4-q49",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 2: Stats, Bayes & Viz",
+    "prompt": "[PASSAGE 2 — Credit Risk Analytics, Bayes & Data Visualization]\nQ49. On the executive heatmap showing regional risk correlations ranging from `-1.0` (strong negative) through `0.0` (neutral) to `+1.0` (strong positive), which color palette type is MOST appropriate?",
+    "options": [
+      "Qualitative Palette",
+      "Diverging Palette (two contrasting hues anchored around a neutral `0.0` midpoint)",
+      "Rainbow `Jet` Palette",
+      "Single monochrome black",
+      "Random neon hues"
+    ],
+    "correctIndex": 1,
+    "explanation": "Diverging palettes visually emphasize deviations in both directions around a meaningful zero/target midpoint."
+  },
+  {
+    "id": "m4-q50",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 2: Stats, Bayes & Viz",
+    "prompt": "[PASSAGE 2 — Credit Risk Analytics, Bayes & Data Visualization]\nQ50. Why did the team replace a legacy Bar Chart whose Y-axis started at `92%` (making `96%` look twice as tall as `94%`) with a zero-baseline Bar Chart?",
+    "options": [
+      "Truncating the Y-axis on a Bar Chart creates a high Tufte Lie Factor (`> 1.05`), violating proportionality because bar lengths must start from 0",
+      "Browsers forbid Y-axes starting above 0 on any chart",
+      "Zero-baseline charts delete outliers",
+      "It turns the Bar Chart into a Histogram",
+      "It reduces sample size n"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bar lengths encode quantitative ratios from zero; truncating a Bar Chart's Y-axis exaggerates differences and inflates the Lie Factor."
+  }
+]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

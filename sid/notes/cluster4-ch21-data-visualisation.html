@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch 21: Data Visualisation (Histogram/Bins, Charts, Tufte, Matplotlib/ggplot2/BI + 55 PYQs) — SIDBI IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .prose p { line-height: 1.75; margin-bottom: 0.9rem; font-size: 0.98rem; }
+    .prose h3 { margin-top: 1.35rem; margin-bottom: 0.45rem; font-size: 1.14rem; color: var(--primary, #1d4ed8); }
+    .exam-box { background: #fffbeb; border: 1px solid #fcd34d; border-left: 5px solid #d97706; border-radius: 8px; padding: 0.95rem 1.15rem; margin: 1rem 0; color: #1e293b; }
+    .exam-box strong { color: #92400e; }
+    .formula-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 0.85rem 1.1rem; margin: 0.85rem 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.55rem; }
+    .svg-wrap { background: #ffffff; border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 1rem; margin: 1rem 0; overflow-x: auto; }
+    .svg-caption { font-size: 0.84rem; color: var(--text-muted, #475569); margin-top: 0.5rem; text-align: center; }
+    [data-theme="dark"] .formula-box { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+    [data-theme="dark"] .exam-box { background: #451a03; border-color: #b45309; color: #fef3c7; }
+    [data-theme="dark"] .exam-box strong { color: #fcd34d; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#syllabus-tracker" class="active">25 IT Topics</a></li>
+          <li><a href="../index.html#phase1-hub">Phase I &amp; Paper II</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+          <li><a href="../index.html#mocks-hub">Mock Engine</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-grid">
+      <aside class="sidebar" aria-label="Chapter Table of Contents">
+        <p class="sidebar-title">Topic 21 &bull; Cluster 4</p>
+        <ul class="toc-list">
+          <li><a href="#sec-21-1" class="active">21.1 Histogram (Bins) &amp; Chart Selection (SVG)</a></li>
+          <li><a href="#sec-21-2">21.2 Tufte, Gestalt, Color &amp; Visual Traps (SVG)</a></li>
+          <li><a href="#sec-21-3">21.3 Matplotlib, Seaborn, ggplot2 &amp; D3.js</a></li>
+          <li><a href="#sec-21-4">21.4 Enterprise BI: Tableau &amp; Power BI</a></li>
+          <li><a href="#sec-21-5">21.5 55 Real Govt-Exam &amp; SIDBI PYQs</a></li>
+        </ul>
+        <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:0.5rem;">
+          <button type="button" class="btn btn-primary btn-sm" data-chapter-complete="it-21">Mark Chapter Complete</button>
+          <a class="btn btn-secondary btn-sm" href="cluster4-ch20-data-modelling.html">&larr; Prev: Ch 20 Data Modelling</a>
+          <a class="btn btn-secondary btn-sm" href="cluster4-ch22-data-warehousing.html">Next: Ch 22 Data Warehousing &rarr;</a>
+        </div>
+      </aside>
+
+      <main class="main-content prose" id="top">
+        <section class="card">
+          <div class="pill-row">
+            <span class="badge badge-info">Cluster 4: Data, AI/ML &amp; Emerging Tech</span>
+            <span class="badge badge-warn">Topic 21 of 25 &bull; Complete Data Viz + BI Edition</span>
+            <span class="badge badge-live">55 Real Govt-Exam &amp; SIDBI PYQs</span>
+          </div>
+          <h1 style="margin:0 0 0.5rem;font-size:1.85rem;">Chapter 21: Data Visualisation &amp; Business Intelligence</h1>
+          <p style="margin:0;color:var(--text-muted);">
+            <strong>100% Pure Govt-Exam Syllabus + SIDBI Grade B IT Calibration:</strong> Embeds SIDBI IT's tested concepts — <strong>Histogram &amp; Bins vs Bar Chart</strong>, <strong>Python <code>matplotlib</code></strong>, and <strong>Pivot Tables</strong> — alongside complete chart selection (Box/Violin, Scatter/Bubble, Waterfall, Bullet, Treemap, Sankey, Heatmap, Choropleth/Cartogram, Pareto, Q-Q, Control Charts), Visual Perception (Cleveland-McGill, Pre-attentive Attributes, Gestalt, Edward Tufte's Data-Ink Ratio/Chartjunk/Lie Factor/Sparklines/Small Multiples, Anscombe's Quartet, Colorblind-safe Viridis), Programmatic tools (<code>matplotlib</code>, <code>seaborn</code>, <code>ggplot2</code> Grammar of Graphics, <code>D3.js</code>, Plotly), and Enterprise BI (<strong>Tableau</strong> Blue/Green pills &amp; LODs; <strong>Power BI</strong> Power Query/M, DAX, RLS, Import vs DirectQuery) + <strong>55 Interactive PYQs</strong>.
+          </p>
+        </section>
+
+        <!-- SECTION 21.1 -->
+        <section class="card" id="sec-21-1">
+          <h2>21.1 Histogram (Bins) vs Bar Chart &amp; Complete Chart Selection Matrix</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Analytical Goal</th>
+                  <th>Best Chart(s)</th>
+                  <th>Key Rule / Exam Pointer</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Continuous Distribution</strong></td><td><strong>Histogram (Bins)</strong>, Box Plot, Violin Plot, Q-Q Plot</td><td><strong>SIDBI PYQ:</strong> Adjacent touching <strong>Bins</strong> (no gaps); Sturges' Rule <code>k = 1 + 3.322 log<sub>10</sub>(N)</code></td></tr>
+                <tr><td><strong>Categorical Comparison</strong></td><td><strong>Bar Chart</strong>, Pareto Chart, Bullet Chart</td><td>Gaps between bars; <strong>Y-axis MUST start at 0</strong>; Pareto = descending bars + 80/20 cumulative %</td></tr>
+                <tr><td><strong>Time-Series Trends</strong></td><td>Line Chart, Sparkline, Control Chart (<code>&mu; &plusmn; 3&sigma;</code>)</td><td>Connects continuous time; use <strong>Log Scale</strong> for orders-of-magnitude/compound growth</td></tr>
+                <tr><td><strong>Relationships (2D/3D)</strong></td><td>Scatter Plot, Bubble Chart, Heatmap</td><td>Bubble size MUST scale by <strong>Area</strong> (not radius!); solve Overplotting with Hexbin/Alpha</td></tr>
+                <tr><td><strong>Part-to-Whole / Flow</strong></td><td>100% Stacked Bar, Treemap, Waterfall, Sankey</td><td>Waterfall = financial bridge; Treemap = nested hierarchy; avoid Pie Charts &gt; 5 slices</td></tr>
+                <tr><td><strong>Geospatial</strong></td><td>Choropleth Map, Cartogram</td><td>Always map normalized <strong>rates/per-capita</strong> on Choropleths (not raw population totals)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 195" width="100%" height="auto" role="img" aria-label="Histogram vs Bar Chart Side by Side">
+              <rect x="0" y="0" width="820" height="195" fill="#f8fafc" rx="8"/>
+              <!-- Left: Histogram (Touching Bins) -->
+              <text x="200" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Histogram: Continuous Bins (NO Gaps!)</text>
+              <line x1="45" y1="155" x2="365" y2="155" stroke="#334155" stroke-width="1.8"/>
+              <line x1="45" y1="40" x2="45" y2="155" stroke="#334155" stroke-width="1.8"/>
+              <rect x="65" y="120" width="52" height="35" fill="#3b82f6" stroke="#1e3a8a" stroke-width="1.2"/>
+              <rect x="117" y="80" width="52" height="75" fill="#3b82f6" stroke="#1e3a8a" stroke-width="1.2"/>
+              <rect x="169" y="52" width="52" height="103" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2"/>
+              <rect x="221" y="92" width="52" height="63" fill="#3b82f6" stroke="#1e3a8a" stroke-width="1.2"/>
+              <rect x="273" y="132" width="52" height="23" fill="#3b82f6" stroke="#1e3a8a" stroke-width="1.2"/>
+              <text x="91" y="170" text-anchor="middle" font-size="9.5" fill="#334155">0&ndash;20</text>
+              <text x="143" y="170" text-anchor="middle" font-size="9.5" fill="#334155">20&ndash;40</text>
+              <text x="195" y="170" text-anchor="middle" font-size="9.5" fill="#334155">40&ndash;60</text>
+              <text x="247" y="170" text-anchor="middle" font-size="9.5" fill="#334155">60&ndash;80</text>
+              <text x="299" y="170" text-anchor="middle" font-size="9.5" fill="#334155">80&ndash;100</text>
+              <text x="200" y="187" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1d4ed8">Numeric range cannot be reordered</text>
+
+              <!-- Divider -->
+              <line x1="410" y1="15" x2="410" y2="185" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+              <!-- Right: Bar Chart (Discrete Categories with Gaps) -->
+              <text x="615" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">Bar Chart: Discrete Categories (WITH Gaps)</text>
+              <line x1="455" y1="155" x2="775" y2="155" stroke="#334155" stroke-width="1.8"/>
+              <line x1="455" y1="40" x2="455" y2="155" stroke="#334155" stroke-width="1.8"/>
+              <rect x="475" y="55" width="52" height="100" fill="#16a34a" stroke="#14532d" stroke-width="1.2"/>
+              <rect x="550" y="82" width="52" height="73" fill="#22c55e" stroke="#14532d" stroke-width="1.2"/>
+              <rect x="625" y="105" width="52" height="50" fill="#4ade80" stroke="#14532d" stroke-width="1.2"/>
+              <rect x="700" y="125" width="52" height="30" fill="#86efac" stroke="#14532d" stroke-width="1.2"/>
+              <text x="501" y="170" text-anchor="middle" font-size="9.5" fill="#334155">West</text>
+              <text x="576" y="170" text-anchor="middle" font-size="9.5" fill="#334155">South</text>
+              <text x="651" y="170" text-anchor="middle" font-size="9.5" fill="#334155">North</text>
+              <text x="726" y="170" text-anchor="middle" font-size="9.5" fill="#334155">East</text>
+              <text x="615" y="187" text-anchor="middle" font-size="9.5" font-weight="600" fill="#15803d">Y-axis starts at 0 &bull; Categories sortable</text>
+            </svg>
+            <p class="svg-caption">Figure 21.1: Visual Distinction Between a Continuous Histogram (Bins, No Gaps) and a Categorical Bar Chart (Gaps, Zero Baseline).</p>
+          </div>
+        </section>
+
+        <!-- SECTION 21.2 -->
+        <section class="card" id="sec-21-2">
+          <h2>21.2 Perception Theory, Tufte Principles, Color Palettes &amp; Visual Pitfalls</h2>
+          <ul>
+            <li><strong>Cleveland &amp; McGill Hierarchy (Highest &rarr; Lowest Accuracy):</strong> <code>Position on common scale &gt; Length &gt; Angle/Slope &gt; Area &gt; Volume &gt; Color Hue</code>.</li>
+            <li><strong>Pre-attentive Attributes &amp; Gestalt:</strong> Highlight 1 focal series in accent color against muted gray to cut cognitive load; group cards via <strong>Proximity &amp; Enclosure</strong>.</li>
+            <li><strong>Edward Tufte's Core Rules:</strong> Maximize <strong>Data-Ink Ratio</strong>, kill <strong>Chartjunk</strong>, keep <strong>Lie Factor</strong> <code>(% graphic change / % data change)</code> near <strong>1.0</strong>, use <strong>Sparklines</strong> (inline KPI trends) and <strong>Small Multiples</strong> (avoid spaghetti plots). <strong>Anscombe's Quartet</strong> proves why you must ALWAYS plot data before modelling!</li>
+            <li><strong>Color Theory:</strong> <strong>Sequential</strong> (0 &rarr; max magnitude), <strong>Diverging</strong> (&minus;1 to +1 centered at 0), <strong>Qualitative</strong> (nominal categories). Use perceptually uniform colorblind-safe <strong>Viridis</strong> — avoid <code>Jet</code> rainbow!</li>
+          </ul>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 155" width="100%" height="auto" role="img" aria-label="Color Palette Types and Shneiderman Mantra">
+              <rect x="0" y="0" width="820" height="155" fill="#f8fafc" rx="8"/>
+              <text x="410" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">3 Data-Viz Color Palettes &amp; Shneiderman's Interactive Dashboard Mantra</text>
+
+              <!-- Sequential -->
+              <text x="145" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Sequential (Ordered 0 &rarr; High)</text>
+              <rect x="45" y="56" width="40" height="24" fill="#dbeafe"/>
+              <rect x="85" y="56" width="40" height="24" fill="#93c5fd"/>
+              <rect x="125" y="56" width="40" height="24" fill="#3b82f6"/>
+              <rect x="165" y="56" width="40" height="24" fill="#1d4ed8"/>
+              <rect x="205" y="56" width="40" height="24" fill="#1e3a8a"/>
+
+              <!-- Diverging -->
+              <text x="410" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Diverging (&minus;1 &larr; 0 &rarr; +1)</text>
+              <rect x="310" y="56" width="40" height="24" fill="#b91c1c"/>
+              <rect x="350" y="56" width="40" height="24" fill="#fca5a5"/>
+              <rect x="390" y="56" width="40" height="24" fill="#f1f5f9" stroke="#cbd5e1"/>
+              <rect x="430" y="56" width="40" height="24" fill="#93c5fd"/>
+              <rect x="470" y="56" width="40" height="24" fill="#1d4ed8"/>
+
+              <!-- Qualitative -->
+              <text x="675" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">Qualitative (Nominal Groups)</text>
+              <rect x="575" y="56" width="40" height="24" fill="#2563eb"/>
+              <rect x="615" y="56" width="40" height="24" fill="#d97706"/>
+              <rect x="655" y="56" width="40" height="24" fill="#16a34a"/>
+              <rect x="695" y="56" width="40" height="24" fill="#7c3aed"/>
+              <rect x="735" y="56" width="40" height="24" fill="#db2777"/>
+
+              <!-- Bottom Mantra Bar -->
+              <rect x="45" y="100" width="730" height="38" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+              <text x="410" y="123" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Shneiderman's Mantra: "Overview First &rarr; Zoom &amp; Filter &rarr; Details-on-Demand"</text>
+            </svg>
+            <p class="svg-caption">Figure 21.2: Matching Color Palettes to Variable Semantics &amp; Interactive Dashboard Design Flow.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 21.3 -->
+        <section class="card" id="sec-21-3">
+          <h2>21.3 Programmatic Visualization Stack (Python, R &amp; Web)</h2>
+          <ul>
+            <li><strong>Python:</strong> <strong><code>matplotlib</code> (<em>SIDBI 1M PYQ!</em>)</strong> — <code>Figure</code> (canvas) + <code>Axes</code> (subplot), <code>plt.hist(x, bins=20)</code>; <strong><code>seaborn</code></strong> (statistical wrappers: <code>sns.pairplot()</code>, <code>sns.heatmap()</code>, violin/box plots); <strong><code>plotly</code> / <code>altair</code></strong> (interactive HTML charts).</li>
+            <li><strong>R Language:</strong> <strong><code>ggplot2</code></strong> implements Leland Wilkinson's <strong>Grammar of Graphics</strong>: <code>Data + aes() + geom_*() + facet_wrap() + theme()</code>.</li>
+            <li><strong>Web Graphics:</strong> <strong>D3.js</strong> binds data to crisp zoomable <strong>SVG</strong>/DOM nodes (switch to HTML5 Canvas/WebGL for 500k+ scatter points).</li>
+          </ul>
+        </section>
+
+        <!-- SECTION 21.4 -->
+        <section class="card" id="sec-21-4">
+          <h2>21.4 Enterprise BI Platforms: Tableau &amp; Power BI</h2>
+          <ul>
+            <li><strong>Tableau:</strong> <strong>Blue Pills = Discrete</strong> (headers/categories); <strong>Green Pills = Continuous</strong> (axes/gradients). <strong>LOD Expressions:</strong> <code>FIXED</code>, <code>INCLUDE</code>, <code>EXCLUDE</code> for multi-grain calculations.</li>
+            <li><strong>Microsoft Power BI:</strong> <strong>Power Query (M)</strong> handles ETL ingestion/shaping; <strong>DAX</strong> writes dynamic <strong>Measures</strong> (preferred over Calculated Columns for RAM efficiency); <strong>Row-Level Security (RLS)</strong> restricts rows per user; <strong>Import Mode</strong> (fast in-memory VertiPaq) vs <strong>DirectQuery</strong> (live real-time DB queries); <strong>Cross-Filtering</strong> links interactive visuals.</li>
+          </ul>
+        </section>
+
+        <!-- SECTION 21.5: 55 REAL PYQs -->
+        <section class="card" id="sec-21-5">
+          <h2>21.5 55 Real Govt-Exam &amp; SIDBI-Calibrated PYQs (Interactive CBT Practice)</h2>
+          <p>All <strong>55 questions</strong> below cover <strong>Histogram/Bins vs Bar Chart, Sturges' Rule, Box/Violin/Scatter/Bubble/Waterfall/Bullet/Treemap/Sankey/Heatmap/Choropleth/Pareto/Q-Q charts, Tufte's Data-Ink Ratio &amp; Lie Factor, Gestalt/Cleveland-McGill/Anscombe's Quartet, Color Palettes, Matplotlib/Seaborn/ggplot2/D3.js, and Tableau/Power BI</strong>. Options locked in original order (<code>shuffleOptions: false</code>).</p>
+          <div id="ch21-mcq-root"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.SIDBIPortal && window.SIDBIPortal.initMCQEngine) {
+        window.SIDBIPortal.initMCQEngine({
+          mountId: 'ch21-mcq-root',
+          quizId: 'sidbi-it-2026-t21-dataviz-55pyq',
+          title: 'Topic 21: Data Visualisation — 55 Real Govt-Exam & SIDBI PYQs',
+          shuffleOptions: false,
+          questions: [
+  {
+    "id": "t21-pyq-01",
+    "marks": 1,
+    "section": "SIDBI Grade B IT Memory-Based (1M)",
+    "prompt": "[SIDBI Grade B IT Memory-Based] Which chart type groups continuous numerical data into contiguous non-overlapping intervals called 'Bins' (drawn with NO gaps between adjacent bars) to display a frequency distribution?",
+    "options": [
+      "Bar Chart",
+      "Histogram",
+      "Pie Chart",
+      "Scatter Plot"
+    ],
+    "correctIndex": 1,
+    "explanation": "A Histogram plots the frequency distribution of a continuous variable across adjacent 'Bins' (touching bars). A Bar Chart compares discrete categorical variables and leaves gaps between bars."
+  },
+  {
+    "id": "t21-pyq-02",
+    "marks": 1,
+    "section": "SIDBI Grade B IT Memory-Based (1M)",
+    "prompt": "[SIDBI Grade B IT Memory-Based] Which Python library is the foundational 2D plotting library for creating histograms, line charts, scatter plots, and subplots (as opposed to `scikit-learn` which is for ML)?",
+    "options": [
+      "matplotlib",
+      "scikit-learn",
+      "nltk",
+      "flask"
+    ],
+    "correctIndex": 0,
+    "explanation": "`matplotlib` (`matplotlib.pyplot as plt`) is Python's foundational plotting library; `seaborn` is built on top of `matplotlib` for high-level statistical graphics."
+  },
+  {
+    "id": "t21-pyq-03",
+    "marks": 1,
+    "section": "Data Visualisation / Statistics PYQ",
+    "prompt": "[Data Visualisation] What is the key structural difference between a Bar Chart and a Histogram?",
+    "options": [
+      "Bar Charts compare discrete categories (gaps between bars; bar order can be re-sorted by value); Histograms show continuous numeric distributions (adjacent touching bins; X-axis order is strictly numeric)",
+      "Histograms can only display percentages summing to 100%",
+      "Bar Charts require continuous bins with no gaps",
+      "Both are completely interchangeable"
+    ],
+    "correctIndex": 0,
+    "explanation": "Reordering bars in a categorical Bar Chart (e.g., Pareto descending order) is valid; reordering bins in a Histogram destroys the continuous numeric scale."
+  },
+  {
+    "id": "t21-pyq-04",
+    "marks": 2,
+    "section": "Data Visualisation / Statistics Numerical",
+    "prompt": "[Statistics / Data Viz] Using Sturges' Rule `k = 1 + 3.322 × log10(N)` to choose the number of Histogram bins for a dataset of N = 1,000 observations, approximately how many bins are recommended?",
+    "options": [
+      "5 bins",
+      "11 bins",
+      "50 bins",
+      "100 bins"
+    ],
+    "correctIndex": 1,
+    "explanation": "k = 1 + 3.322 × log10(1000) = 1 + 3.322 × 3 = 10.966 ≈ 11 bins. Too few bins hide multimodality; too many bins create noisy jagged spikes."
+  },
+  {
+    "id": "t21-pyq-05",
+    "marks": 1,
+    "section": "Data Visualisation / Distributions PYQ",
+    "prompt": "[Data Visualisation] Which chart displays the 'Five-Number Summary' (Minimum whisker, Q1, Median, Q3, Maximum whisker) AND explicitly plots individual outlier points beyond `1.5 × IQR`?",
+    "options": [
+      "Pie Chart",
+      "Box Plot (Box-and-Whisker Plot)",
+      "Stacked Area Chart",
+      "Radar Chart"
+    ],
+    "correctIndex": 1,
+    "explanation": "John Tukey's Box Plot compactly compares medians, spread (IQR), skewness, and outliers across multiple groups side-by-side."
+  },
+  {
+    "id": "t21-pyq-06",
+    "marks": 1,
+    "section": "Data Visualisation / Distributions PYQ",
+    "prompt": "[Data Visualisation] How does a Violin Plot improve upon a standard Box Plot?",
+    "options": [
+      "It overlays a mirrored Kernel Density Estimate (KDE) on both sides of the box plot, revealing multimodal (two-humped) distributions that a Box Plot hides",
+      "It replaces numbers with musical notes",
+      "It removes the median completely",
+      "It works only for time-series data"
+    ],
+    "correctIndex": 0,
+    "explanation": "Two datasets can have identical Q1/Median/Q3 box plots even when one is unimodal and the other is bimodal; a Violin Plot immediately exposes the full density shape."
+  },
+  {
+    "id": "t21-pyq-07",
+    "marks": 1,
+    "section": "Data Visualisation / Relationships PYQ",
+    "prompt": "[Data Visualisation] To examine the correlation, clustering, or non-linear relationship between TWO continuous numeric variables (e.g., Borrower Income vs Loan Amount), which chart is the gold standard?",
+    "options": [
+      "Scatter Plot",
+      "Pie Chart",
+      "Donut Chart",
+      "Waterfall Chart"
+    ],
+    "correctIndex": 0,
+    "explanation": "A Scatter Plot maps X and Y to orthogonal position (highest perceptual accuracy), immediately revealing positive/negative correlation, clusters, and bivariate outliers."
+  },
+  {
+    "id": "t21-pyq-08",
+    "marks": 1,
+    "section": "Data Visualisation / Bubble Chart Trap",
+    "prompt": "[Data Visualisation] In a Bubble Chart (a 3-variable Scatter Plot where X, Y, and bubble size encode three numeric measures), the 3rd numerical value MUST be scaled proportionally to each circle's ________, NOT its ________.",
+    "options": [
+      "Radius; Area",
+      "Area; Radius (doubling radius quadruples perceived area, distorting magnitude 4×!)",
+      "Border thickness; Color",
+      "Transparency; Diameter"
+    ],
+    "correctIndex": 1,
+    "explanation": "Human eyes perceive 2D circle size by AREA (πr²). Scaling radius linearly by value causes a 2× value to look 4× larger — a classic data-viz distortion!"
+  },
+  {
+    "id": "t21-pyq-09",
+    "marks": 1,
+    "section": "Data Visualisation / Financial BI PYQ",
+    "prompt": "[Financial BI / Data Viz] Which chart type is specifically designed to show how an initial financial balance (e.g., Opening Revenue) is cumulatively increased by positive inflows and decreased by operating costs/taxes to arrive at Net Profit?",
+    "options": [
+      "Waterfall Chart (Bridge Chart)",
+      "Scatter Plot",
+      "Histogram",
+      "Choropleth Map"
+    ],
+    "correctIndex": 0,
+    "explanation": "Waterfall (Bridge) charts visualize running cumulative positive/negative contributions from a starting value to a final total — ubiquitous in banking & CFO decks."
+  },
+  {
+    "id": "t21-pyq-10",
+    "marks": 1,
+    "section": "Data Visualisation / Executive Dashboards PYQ",
+    "prompt": "[Dashboard Design] Which compact chart — invented by Stephen Few — replaces space-wasting speedometer/gauge widgets by showing a single KPI bar overlaid against qualitative performance bands (Poor/Satisfactory/Good) and a perpendicular Target marker?",
+    "options": [
+      "Bullet Graph (Bullet Chart)",
+      "3D Exploded Pie Chart",
+      "Sankey Diagram",
+      "Dendrogram"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bullet Charts deliver rich actual-vs-target KPI context in a fraction of the screen space of radial gauges, with much higher perceptual accuracy."
+  },
+  {
+    "id": "t21-pyq-11",
+    "marks": 1,
+    "section": "Data Visualisation / Hierarchies PYQ",
+    "prompt": "[Data Visualisation] Which space-filling visualization displays hierarchical part-to-whole data (such as Total Loan Portfolio -> Sector -> Sub-Sector) as nested rectangles whose areas are proportional to each category's value?",
+    "options": [
+      "Treemap",
+      "Line Chart",
+      "Box Plot",
+      "Pareto Chart"
+    ],
+    "correctIndex": 0,
+    "explanation": "Treemaps (invented by Ben Shneiderman) pack hierarchical part-to-whole data cleanly into nested rectangles; Sunburst charts show the same hierarchy in concentric rings."
+  },
+  {
+    "id": "t21-pyq-12",
+    "marks": 1,
+    "section": "Data Visualisation / Flows PYQ",
+    "prompt": "[Data Visualisation] Which diagram visualizes multi-stage flows (such as Customer Funnel drop-offs or Budget allocation from Revenue Sources -> Departments -> Expenses) using curved bands whose width is proportional to flow quantity?",
+    "options": [
+      "Sankey Diagram",
+      "Histogram",
+      "Violin Plot",
+      "Q-Q Plot"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sankey Diagrams clearly convey conservation of flow and major bottlenecks across stages."
+  },
+  {
+    "id": "t21-pyq-13",
+    "marks": 1,
+    "section": "Data Visualisation / Matrix & Correlation PYQ",
+    "prompt": "[Data Visualisation / ML] Which chart uses a 2D grid of color-encoded cells to visualize pairwise correlation matrices (between ML features) or Confusion Matrices?",
+    "options": [
+      "Heatmap",
+      "Pie Chart",
+      "Waterfall Chart",
+      "Line Chart"
+    ],
+    "correctIndex": 0,
+    "explanation": "Heatmaps (`sns.heatmap(df.corr(), annot=True, cmap='coolwarm')`) highlight strong positive/negative correlations immediately via a diverging color scale."
+  },
+  {
+    "id": "t21-pyq-14",
+    "marks": 1,
+    "section": "Data Visualisation / Geospatial PYQ",
+    "prompt": "[Data Visualisation] A thematic geographic map that shades states or districts in varying color intensities proportional to a normalized rate (e.g., MSME credit per capita across Indian states) is called a:",
+    "options": [
+      "Choropleth Map",
+      "Gantt Chart",
+      "Control Chart",
+      "Stem-and-Leaf Plot"
+    ],
+    "correctIndex": 0,
+    "explanation": "Choropleth Maps shade administrative polygons by rate/density (best practice: always map RATES/per-capita ratios, not raw totals, so large geographic areas don't visually dominate!)."
+  },
+  {
+    "id": "t21-pyq-15",
+    "marks": 1,
+    "section": "Data Visualisation / Quality Control PYQ",
+    "prompt": "[Data Visualisation / Quality] A combo chart that sorts defect categories in descending bar order alongside a cumulative percentage line (highlighting the '80/20 Rule' — 80% of problems come from 20% of causes) is called a:",
+    "options": [
+      "Pareto Chart",
+      "Radar Chart",
+      "Scatter Matrix",
+      "Bullet Chart"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pareto Charts combine descending frequency bars + cumulative % line to focus engineering/business effort on the 'vital few' causes."
+  },
+  {
+    "id": "t21-pyq-16",
+    "marks": 1,
+    "section": "Data Visualisation / Time Series PYQ",
+    "prompt": "[Data Visualisation] Which chart is best suited for showing continuous time-series trends across months or years (e.g., daily closing stock prices or monthly UPI transaction volume)?",
+    "options": [
+      "Line Chart",
+      "Pie Chart",
+      "Treemap",
+      "Venn Diagram"
+    ],
+    "correctIndex": 0,
+    "explanation": "Line Charts connect ordered temporal points to emphasize slope, acceleration, trends, and seasonality."
+  },
+  {
+    "id": "t21-pyq-17",
+    "marks": 1,
+    "section": "Data Visualisation / Diagnostics PYQ",
+    "prompt": "[Statistics / Data Viz] Which specialized plot compares the quantiles of a sample dataset against the theoretical quantiles of a Normal distribution (points hugging the 45° diagonal confirm normality)?",
+    "options": [
+      "Q-Q Plot (Quantile-Quantile Plot)",
+      "Pie Chart",
+      "Sankey Diagram",
+      "Gantt Chart"
+    ],
+    "correctIndex": 0,
+    "explanation": "Q-Q Plots visually check normality assumptions before running parametric tests or linear regression."
+  },
+  {
+    "id": "t21-pyq-18",
+    "marks": 1,
+    "section": "Data Visualisation / Best Practices PYQ",
+    "prompt": "[Data Visualisation] Why do data visualization experts (Tufte, Few, Cleveland) advise AVOIDING Pie Charts when comparing more than 4–5 categories or closely valued slices?",
+    "options": [
+      "Human visual perception judges angles and 2D areas far less accurately than aligned bar lengths along a common baseline",
+      "Pie charts cannot display percentages",
+      "Browsers cannot render circles",
+      "Pie charts require SQL joins"
+    ],
+    "correctIndex": 0,
+    "explanation": "Per Cleveland & McGill's hierarchy, Position along a common scale (Dot/Bar plot) beats Length, which beats Angle/Area (Pie chart) — use a sorted horizontal Bar Chart instead!"
+  },
+  {
+    "id": "t21-pyq-19",
+    "marks": 1,
+    "section": "Data Visualisation / Tufte Principles PYQ",
+    "prompt": "[Data Visualisation] Edward Tufte's 'Data-Ink Ratio' principle recommends maximizing the proportion of a graphic's ink devoted to displaying non-redundant data by removing decorative clutter (heavy gridlines, 3D shadows, glossy gradients) known as:",
+    "options": [
+      "Chartjunk",
+      "Metadata",
+      "Facets",
+      "Tooltips"
+    ],
+    "correctIndex": 0,
+    "explanation": "Data-Ink Ratio = (Data-ink) / (Total ink used to print the graphic). Stripping Chartjunk sharpens reader focus on actual patterns."
+  },
+  {
+    "id": "t21-pyq-20",
+    "marks": 2,
+    "section": "Data Visualisation / Tufte Lie Factor Numerical",
+    "prompt": "[Data Visualisation] Edward Tufte defines the 'Lie Factor' as `(% change shown in graphic) / (% change in actual data)`. If real revenue rose by 50%, but a truncated bar chart makes the bar look 150% taller, what is the Lie Factor (ideal = 1.0)?",
+    "options": [
+      "0.33",
+      "1.00",
+      "3.00 (severe visual distortion!)",
+      "50.00"
+    ],
+    "correctIndex": 2,
+    "explanation": "Lie Factor = 150% / 50% = 3.0. Tufte specifies that an honest chart should maintain a Lie Factor between 0.95 and 1.05."
+  },
+  {
+    "id": "t21-pyq-21",
+    "marks": 1,
+    "section": "Data Visualisation / Tufte Concepts PYQ",
+    "prompt": "[Data Visualisation] Tiny, word-sized, axis-free inline trend graphics embedded directly inside tables or executive KPI cards (invented by Edward Tufte) are called:",
+    "options": [
+      "Sparklines",
+      "Dendrograms",
+      "Choropleths",
+      "Sankeys"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sparklines ('intense, simple, word-sized graphics') show historical trend context right beside a headline KPI figure."
+  },
+  {
+    "id": "t21-pyq-22",
+    "marks": 1,
+    "section": "Data Visualisation / Faceting PYQ",
+    "prompt": "[Data Visualisation] Instead of cramming 12 tangled colored lines onto a single unreadable 'spaghetti chart', rendering 12 small aligned charts sharing the exact same X and Y axes (one per region) is called:",
+    "options": [
+      "Small Multiples (Trellis / Facet Grid)",
+      "Dual-Axis Overlay",
+      "3D Pie Explosion",
+      "Overplotting"
+    ],
+    "correctIndex": 0,
+    "explanation": "Small Multiples (`facet_wrap` in ggplot2, `FacetGrid` in Seaborn) enable effortless visual comparison across subgroups without clutter."
+  },
+  {
+    "id": "t21-pyq-23",
+    "marks": 1,
+    "section": "Visual Perception / Cleveland-McGill PYQ",
+    "prompt": "[Visual Perception] According to Cleveland & McGill's landmark perceptual accuracy ranking, which visual encoding channel allows humans to compare quantitative values MOST accurately?",
+    "options": [
+      "Color Hue",
+      "2D Area / Volume",
+      "Position along a common aligned scale (e.g., Scatter Plot / Bar Chart)",
+      "3D Perspective Depth"
+    ],
+    "correctIndex": 2,
+    "explanation": "Accuracy hierarchy (highest -> lowest): Position on common scale > Length > Angle/Slope > Area > Volume > Color Saturation/Hue."
+  },
+  {
+    "id": "t21-pyq-24",
+    "marks": 1,
+    "section": "Visual Perception / Pre-attentive PYQ",
+    "prompt": "[Visual Perception] Visual features that the human brain detects unconsciously in under 200 milliseconds BEFORE conscious reading (such as one bright red bar among gray bars) are called:",
+    "options": [
+      "Pre-attentive Attributes",
+      "Post-hoc Filters",
+      "SQL Joins",
+      "Hyperparameters"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pre-attentive attributes (color hue/intensity, length, spatial position, size, orientation) guide audience attention instantly to the key insight."
+  },
+  {
+    "id": "t21-pyq-25",
+    "marks": 1,
+    "section": "Visual Design / Gestalt Principles PYQ",
+    "prompt": "[Visual Design] In Gestalt psychology applied to dashboard layout, placing KPI cards close together inside a subtle shaded container so users perceive them as one logical group uses which two Gestalt principles?",
+    "options": [
+      "Proximity and Enclosure (Common Region)",
+      "Truncation and Distortion",
+      "Recursion and Backtracking",
+      "Normalization and Sharding"
+    ],
+    "correctIndex": 0,
+    "explanation": "Gestalt Principles (Proximity, Similarity, Enclosure, Continuity, Closure, Connection) organize dashboards cleanly without heavy borders."
+  },
+  {
+    "id": "t21-pyq-26",
+    "marks": 1,
+    "section": "Data Visualisation / Color Palettes PYQ",
+    "prompt": "[Data Visualisation] Match the three color-palette types with their correct data variable type:\n(A) Sequential (light -> dark single hue)   (B) Diverging (two contrasting hues around a neutral midpoint)   (C) Qualitative / Categorical (distinct hues)\n(I) Nominal categories like Region (North/South/East/West)   (II) Profit/Loss or Correlation (-1 to +1 centered at 0)   (III) Ordered positive magnitude (e.g., Population Density 0 to 1000)",
+    "options": [
+      "A-III, B-II, C-I",
+      "A-I, B-II, C-III",
+      "A-II, B-III, C-I",
+      "A-III, B-I, C-II"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sequential = ordered magnitude (III); Diverging = meaningful midpoint like 0 or target (II); Qualitative = unordered categories (I)."
+  },
+  {
+    "id": "t21-pyq-27",
+    "marks": 1,
+    "section": "Data Visualisation / Accessibility PYQ",
+    "prompt": "[Data Visualisation] Why are perceptually uniform colormaps like `Viridis` or `Cividis` strongly preferred over the legacy `Jet` (Rainbow) colormap?",
+    "options": [
+      "`Jet` creates artificial visual banding, is unreadable in grayscale, and fails red-green colorblind (deuteranopia) users (~8% of men), whereas `Viridis` is perceptually uniform and colorblind-safe",
+      "`Viridis` uses only black and white",
+      "`Jet` cannot be plotted in Python",
+      "Colorblindness does not affect red-green charts"
+    ],
+    "correctIndex": 0,
+    "explanation": "Never rely solely on red-vs-green palettes without luminance/shape/label redundancy; Viridis/Okabe-Ito palettes preserve clarity for all viewers."
+  },
+  {
+    "id": "t21-pyq-28",
+    "marks": 1,
+    "section": "Data Visualisation / Pitfalls PYQ",
+    "prompt": "[Data Visualisation] Truncating the Y-axis so it starts at 95 instead of 0 is a major ethical/visual error on a ________ Chart, whereas a non-zero baseline CAN be acceptable (when clearly labeled) on a ________ Chart tracking tiny stock/temperature fluctuations.",
+    "options": [
+      "Bar; Line",
+      "Line; Bar",
+      "Scatter; Pie",
+      "Histogram; Treemap"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bar charts encode value by total bar length from zero — truncating Y-axis destroys proportionality! Line charts encode value by position/slope, so zooming in (clearly labeled) is valid when tracking narrow ranges like 98.2°F–99.6°F."
+  },
+  {
+    "id": "t21-pyq-29",
+    "marks": 1,
+    "section": "Data Visualisation / Overplotting PYQ",
+    "prompt": "[Data Visualisation] When plotting 500,000 points on a Scatter Plot, overlapping dots merge into an unreadable solid blob ('Overplotting'). Which techniques cleanly solve Overplotting?",
+    "options": [
+      "Alpha transparency, Hexbin / 2D Density heatmaps, jittering (for discrete values), or stratified subsampling",
+      "Switching to a 3D Pie Chart",
+      "Increasing dot size 10×",
+      "Removing both axes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hexbin plots (`plt.hexbin`), 2D KDE contours, and low alpha (`alpha=0.05`) reveal dense clusters inside massive scatter datasets."
+  },
+  {
+    "id": "t21-pyq-30",
+    "marks": 1,
+    "section": "Data Visualisation / Anscombe's Quartet PYQ",
+    "prompt": "[Statistics & Data Viz] What famous lesson does 'Anscombe's Quartet' (four datasets with identical Mean, Variance, Correlation r = 0.816, and Regression line) demonstrate?",
+    "options": [
+      "Summary statistics alone can be dangerously misleading — ALWAYS visualize data graphically before modelling!",
+      "Linear regression always fits every dataset perfectly",
+      "Mean and Variance uniquely determine every distribution",
+      "Visualizations are unnecessary once R² is computed"
+    ],
+    "correctIndex": 0,
+    "explanation": "Despite identical numerical summaries, Anscombe's 4 datasets plot as: a clean linear trend, a curved parabola, a tight line + 1 outlier, and a vertical stack + 1 high-leverage outlier!"
+  },
+  {
+    "id": "t21-pyq-31",
+    "marks": 1,
+    "section": "Data Visualisation / Dual Axis PYQ",
+    "prompt": "[Data Visualisation] Why are Dual Y-Axis charts (two independent vertical scales on the same plot) generally discouraged in analytical reporting?",
+    "options": [
+      "Arbitrarily stretching or shifting either Y-axis can fabricate fake intersections or illusory correlations between unrelated metrics",
+      "Browsers cannot draw two vertical lines",
+      "They always crash Power BI",
+      "They only work with categorical text"
+    ],
+    "correctIndex": 0,
+    "explanation": "Instead of dual axes, prefer stacked vertically aligned Small Multiples sharing the same X-axis, or plot indexed % growth from a common base = 100."
+  },
+  {
+    "id": "t21-pyq-32",
+    "marks": 1,
+    "section": "Data Visualisation / Log Scale PYQ",
+    "prompt": "[Data Visualisation] When visualizing heavily right-skewed financial data spanning several orders of magnitude (e.g., MSME loans from ₹10,000 to ₹10 Crore) or exponential compound growth rates, which axis transformation makes multiplicative changes visually linear?",
+    "options": [
+      "Logarithmic Scale (Log-10 / Semi-Log plot)",
+      "Truncated Linear Scale",
+      "Nominal Category Axis",
+      "Reverse Alphabetical Scale"
+    ],
+    "correctIndex": 0,
+    "explanation": "Equal vertical steps on a log scale represent equal multiplicative ratios (10×), exposing percentage growth rates and lower-end detail clearly."
+  },
+  {
+    "id": "t21-pyq-33",
+    "marks": 1,
+    "section": "Python Visualization / Matplotlib PYQ",
+    "prompt": "[Python Data Viz] In Matplotlib's Object-Oriented API (`fig, ax = plt.subplots()`), what is the difference between a `Figure` and an `Axes` object?",
+    "options": [
+      "`Figure` is the entire top-level canvas/window; `Axes` is an individual plot area inside the Figure containing the X/Y Axis, title, ticks, and plotted data",
+      "`Axes` is the whole window; `Figure` is a single bar",
+      "Both mean only the X-axis tick labels",
+      "Matplotlib has no Figure object"
+    ],
+    "correctIndex": 0,
+    "explanation": "One `Figure` can hold multiple `Axes` (subplots), each having its own `XAxis` and `YAxis`."
+  },
+  {
+    "id": "t21-pyq-34",
+    "marks": 1,
+    "section": "Python Visualization / Seaborn PYQ",
+    "prompt": "[Python Data Viz] Which Seaborn function automatically generates a grid of pairwise Scatter Plots for all numeric columns in a Pandas DataFrame plus Histograms/KDEs along the diagonal?",
+    "options": [
+      "`sns.pairplot(df)`",
+      "`sns.pie(df)`",
+      "`sns.sql(df)`",
+      "`sns.merge(df)`"
+    ],
+    "correctIndex": 0,
+    "explanation": "`sns.pairplot(df, hue='target')` is one of the fastest 1-line EDA tools in Python for spotting multivariate feature separation."
+  },
+  {
+    "id": "t21-pyq-35",
+    "marks": 1,
+    "section": "R Language / Grammar of Graphics PYQ",
+    "prompt": "[R Data Viz] The popular R visualization package `ggplot2` (by Hadley Wickham) implements Leland Wilkinson's 'Grammar of Graphics', composing plots by layering:",
+    "options": [
+      "Data + Aesthetic mappings (`aes()`) + Geometric objects (`geom_point()`, `geom_histogram()`) + Facets + Scales + Themes",
+      "SQL SELECT + WHERE + GROUP BY",
+      "HTML + CSS + PHP",
+      "Map + Shuffle + Reduce"
+    ],
+    "correctIndex": 0,
+    "explanation": "The Grammar of Graphics cleanly separates data mapping (`aes(x, y, color)`) from visual geometry (`geom_*`) and coordinate/facet layers using `+`."
+  },
+  {
+    "id": "t21-pyq-36",
+    "marks": 1,
+    "section": "Web Visualization / D3.js & Plotly PYQ",
+    "prompt": "[Web Data Viz] Which JavaScript library binds arbitrary datasets directly to browser DOM/SVG elements for fully bespoke, interactive web visualizations?",
+    "options": [
+      "D3.js (Data-Driven Documents)",
+      "NumPy",
+      "Hibernate",
+      "Apache Sqoop"
+    ],
+    "correctIndex": 0,
+    "explanation": "D3.js gives pixel-level SVG/Canvas control on the web; Plotly and Vega-Lite/Altair provide higher-level declarative interactive HTML charts from Python/R."
+  },
+  {
+    "id": "t21-pyq-37",
+    "marks": 1,
+    "section": "BI Tools / Tableau PYQ",
+    "prompt": "[Tableau / BI] In Tableau, what do BLUE pills vs GREEN pills on the Rows/Columns shelves signify?",
+    "options": [
+      "Blue = Discrete (individually distinct headers/categories); Green = Continuous (unbroken numeric/date axis)",
+      "Blue = Error; Green = Valid",
+      "Blue = SQL; Green = NoSQL",
+      "Blue = 3D; Green = 2D"
+    ],
+    "correctIndex": 0,
+    "explanation": "Classic Tableau distinction: Discrete (Blue -> creates headers/distinct colors) vs Continuous (Green -> creates quantitative axes/color gradients). Note: Dimensions are usually Blue and Measures Green, but either can be toggled!"
+  },
+  {
+    "id": "t21-pyq-38",
+    "marks": 1,
+    "section": "BI Tools / Tableau LOD PYQ",
+    "prompt": "[Tableau / BI] What are Tableau's three Level of Detail (LOD) expressions used to compute aggregations at a granularity different from the current chart view?",
+    "options": [
+      "`FIXED`, `INCLUDE`, and `EXCLUDE`",
+      "`SELECT`, `FROM`, and `WHERE`",
+      "`MAP`, `FILTER`, and `REDUCE`",
+      "`PUSH`, `POP`, and `PEEK`"
+    ],
+    "correctIndex": 0,
+    "explanation": "LOD expressions (`{FIXED [Customer]: MIN([Order Date])}`) enable cohort analysis, customer-level ratios, and percent-of-total calculations cleanly."
+  },
+  {
+    "id": "t21-pyq-39",
+    "marks": 1,
+    "section": "BI Tools / Power BI PYQ",
+    "prompt": "[Power BI / BI] In Microsoft Power BI, what are the roles of Power Query (M language) vs DAX (Data Analysis Expressions)?",
+    "options": [
+      "Power Query (M) performs ETL data ingestion, cleaning, and shaping BEFORE loading into the model; DAX writes dynamic analytical Measures and Calculated Columns inside the VertiPaq data model",
+      "DAX replaces Windows OS; Power Query draws pie charts",
+      "Both are Python ML libraries",
+      "Power BI cannot connect to SQL Server"
+    ],
+    "correctIndex": 0,
+    "explanation": "Power Query (M) = ETL prep; DAX = analytical formulas (`CALCULATE`, `SUMX`, `TOTALYTD`). In Power BI, prefer dynamic DAX Measures over Calculated Columns to save RAM!"
+  },
+  {
+    "id": "t21-pyq-40",
+    "marks": 1,
+    "section": "BI Tools / Power BI Security PYQ",
+    "prompt": "[Power BI / Enterprise BI] Which Power BI feature restricts what rows of data a logged-in branch manager can view on a shared national dashboard (e.g., Mumbai manager sees only Mumbai branch rows)?",
+    "options": [
+      "Row-Level Security (RLS)",
+      "Truncated Y-Axis",
+      "Colorblind Mode",
+      "Chartjunk Filtering"
+    ],
+    "correctIndex": 0,
+    "explanation": "RLS applies DAX user-identity filters (`USERPRINCIPALNAME()`) dynamically at query time so one single dashboard safely serves hundreds of regional users."
+  },
+  {
+    "id": "t21-pyq-41",
+    "marks": 1,
+    "section": "BI Dashboards / Interactivity PYQ",
+    "prompt": "[BI Dashboard Design] Clicking on 'West Zone' in a regional Bar Chart on a Power BI / Tableau dashboard and watching all other charts on the page dynamically filter to West Zone is called:",
+    "options": [
+      "Cross-Filtering / Cross-Highlighting",
+      "Normalization",
+      "Overplotting",
+      "Snowflaking"
+    ],
+    "correctIndex": 0,
+    "explanation": "Interactive dashboards follow Ben Shneiderman's Visual Information-Seeking Mantra: 'Overview first, zoom and filter, then details-on-demand'."
+  },
+  {
+    "id": "t21-pyq-42",
+    "marks": 1,
+    "section": "Data Visualisation / Shneiderman Mantra PYQ",
+    "prompt": "[Data Visualisation Theory] Ben Shneiderman's famous 'Visual Information-Seeking Mantra' for designing interactive dashboards and analytical UIs is:",
+    "options": [
+      "Overview first, zoom and filter, then details-on-demand",
+      "Details first, hide overview, disable filters",
+      "3D effects first, data last",
+      "Print to PDF, never interact"
+    ],
+    "correctIndex": 0,
+    "explanation": "Start executives with high-level KPIs/Overview, allow interactive Zoom/Filter/Slice, and reveal granular row Details-on-Demand via tooltips or drill-through."
+  },
+  {
+    "id": "t21-pyq-43",
+    "marks": 1,
+    "section": "Data Visualisation / Dashboard Types PYQ",
+    "prompt": "[BI Dashboards] How do Operational Dashboards differ from Strategic (Executive) Dashboards?",
+    "options": [
+      "Operational dashboards display real-time / near-real-time granular alerts (e.g., server latency, ATM uptime) for immediate action; Strategic dashboards display high-level monthly/quarterly KPIs vs targets for CXOs",
+      "Strategic dashboards refresh every 1 millisecond",
+      "Operational dashboards only show 5-year forecasts",
+      "There is no difference"
+    ],
+    "correctIndex": 0,
+    "explanation": "3 Dashboard archetypes: Strategic (CXO long-term KPIs), Analytical (analysts slicing historical trends), Operational (real-time live monitoring)."
+  },
+  {
+    "id": "t21-pyq-44",
+    "marks": 1,
+    "section": "Data Visualisation / Charts PYQ",
+    "prompt": "[Data Visualisation] Which chart plots horizontal task bars across a calendar timeline showing start dates, durations, milestones, and dependencies in project management?",
+    "options": [
+      "Gantt Chart",
+      "Scatter Plot",
+      "Violin Plot",
+      "Choropleth Map"
+    ],
+    "correctIndex": 0,
+    "explanation": "Gantt Charts visualize project schedules and task overlaps across time."
+  },
+  {
+    "id": "t21-pyq-45",
+    "marks": 1,
+    "section": "Data Visualisation / Charts PYQ",
+    "prompt": "[Data Visualisation] A 100% Stacked Bar Chart is best used to compare:",
+    "options": [
+      "Relative part-to-whole percentage compositions across multiple groups/time periods (each bar totals 100%)",
+      "Exact correlation between two continuous variables",
+      "Geographic latitude and longitude",
+      "Single-variable outlier quartiles"
+    ],
+    "correctIndex": 0,
+    "explanation": "100% Stacked Bars show shifting market/portfolio share cleanly across categories or years."
+  },
+  {
+    "id": "t21-pyq-46",
+    "marks": 1,
+    "section": "Data Visualisation / Statistics PYQ",
+    "prompt": "[Data Visualisation] In a right-skewed (positively skewed) income distribution histogram with a long right tail of billionaires, what is the typical relative ordering of Mean, Median, and Mode?",
+    "options": [
+      "Mean < Median < Mode",
+      "Mode < Median < Mean (the mean is pulled farthest toward the long right tail)",
+      "Mean = Median = Mode always",
+      "Median > Mean > Mode"
+    ],
+    "correctIndex": 1,
+    "explanation": "Extreme high values pull the Mean to the right: Right-skewed => Mode < Median < Mean; Left-skewed => Mean < Median < Mode; Symmetric => Mean = Median = Mode."
+  },
+  {
+    "id": "t21-pyq-47",
+    "marks": 1,
+    "section": "Data Visualisation / Word Cloud PYQ",
+    "prompt": "[NLP & Data Viz] A Word Cloud encodes term frequency (or TF-IDF importance) in a text corpus using font size, but its main analytical drawback is:",
+    "options": [
+      "Long words visually look larger than short words of equal frequency, and precise rank comparison is much harder than in a simple sorted horizontal Bar Chart",
+      "Word clouds cannot display English letters",
+      "They require a 3D GPU",
+      "They always sort words alphabetically"
+    ],
+    "correctIndex": 0,
+    "explanation": "Word clouds work for decorative quick summaries, but a sorted horizontal bar chart of top-20 terms gives far more accurate quantitative comparison."
+  },
+  {
+    "id": "t21-pyq-48",
+    "marks": 1,
+    "section": "Python Data Viz / Matplotlib PYQ",
+    "prompt": "[Python Data Viz] Which `matplotlib.pyplot` call draws a Histogram of array `x` divided into 20 bins?",
+    "options": [
+      "`plt.hist(x, bins=20)`",
+      "`plt.bar(x, bins=20)`",
+      "`plt.scatter(x, bins=20)`",
+      "`plt.pie(x, bins=20)`"
+    ],
+    "correctIndex": 0,
+    "explanation": "`plt.hist(x, bins=20)` computes bin counts and renders contiguous histogram bars."
+  },
+  {
+    "id": "t21-pyq-49",
+    "marks": 1,
+    "section": "Data Visualisation / BI Architecture PYQ",
+    "prompt": "[Power BI / Tableau] When connecting a BI tool to a massive 500-million-row cloud Data Warehouse, what is the trade-off between 'Import (Extract) Mode' vs 'DirectQuery (Live Connection)'?",
+    "options": [
+      "Import Mode caches compressed data in-memory for ultra-fast interactive visuals (but needs scheduled refreshes); DirectQuery queries the live database directly for real-time freshness (but depends on DB query speed)",
+      "DirectQuery copies 500 million rows into browser localStorage",
+      "Import Mode requires zero memory",
+      "Both behave identically"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hybrid/Composite models combine fast in-memory Import for summary aggregations with DirectQuery for real-time drill-through."
+  },
+  {
+    "id": "t21-pyq-50",
+    "marks": 1,
+    "section": "Data Visualisation / Storytelling PYQ",
+    "prompt": "[Data Storytelling] Cole Nussbaumer Knaflic ('Storytelling with Data') recommends highlighting ONE focal series in an accent color while pushing all background comparison series into muted gray. This technique reduces:",
+    "options": [
+      "Cognitive Load (visual clutter) by establishing clear visual hierarchy",
+      "Sample size",
+      "Database disk storage",
+      "Statistical variance"
+    ],
+    "correctIndex": 0,
+    "explanation": "Strategic use of gray + 1 accent color leverages pre-attentive processing so executives grasp the headline takeaway in 3 seconds."
+  },
+  {
+    "id": "t21-pyq-51",
+    "marks": 1,
+    "section": "Data Visualisation / Charts PYQ",
+    "prompt": "[Data Visualisation] Which chart uses radial spokes extending from a center point to compare 5–7 multivariate attributes across 2–3 profiles (e.g., comparing Candidate A vs Candidate B across 6 skill scores)?",
+    "options": [
+      "Radar Chart (Spider / Web Chart)",
+      "Histogram",
+      "Waterfall Chart",
+      "Box Plot"
+    ],
+    "correctIndex": 0,
+    "explanation": "Radar/Spider charts compare compact multivariate profiles, though Parallel Coordinates or grouped bar charts scale better when comparing >3 entities."
+  },
+  {
+    "id": "t21-pyq-52",
+    "marks": 1,
+    "section": "Data Visualisation / Maps PYQ",
+    "prompt": "[Data Visualisation] How does a Cartogram differ from a standard Choropleth Map?",
+    "options": [
+      "A Cartogram intentionally distorts the geographic area of each region proportionally to a quantitative variable (like Population or GDP), solving the visual dominance of large sparsely populated regions",
+      "A Cartogram uses zero geography",
+      "A Choropleth deletes state boundaries",
+      "Both keep exact geographic land area unchanged"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cartograms prevent huge low-population regions (e.g., Rajasthan/Alaska) from visually overpowering tiny high-population hubs (e.g., Mumbai/Delhi)."
+  },
+  {
+    "id": "t21-pyq-53",
+    "marks": 1,
+    "section": "Data Visualisation / Pivot Tables PYQ",
+    "prompt": "[SIDBI IT / BI Analytics] In Excel, Power BI, and Pandas (`df.pivot_table()`), a Pivot Table is primarily used to:",
+    "options": [
+      "Dynamically rotate/cross-tabulate row and column categories while computing summary aggregations (`SUM`, `COUNT`, `AVG`) interactively",
+      "Train deep neural networks",
+      "Encrypt network sockets",
+      "Compile C++ binaries"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pivot Tables provide instant multidimensional cross-tabulation (directly mirroring OLAP Pivot operations)."
+  },
+  {
+    "id": "t21-pyq-54",
+    "marks": 1,
+    "section": "Data Visualisation / Statistical Control PYQ",
+    "prompt": "[Quality & Ops Analytics] Which time-series chart plots a process metric alongside a Center Line (Mean) and Upper/Lower Control Limits (`μ ± 3σ`) to distinguish normal random variation from out-of-control anomalies?",
+    "options": [
+      "Control Chart (Shewhart SPC Chart)",
+      "Pie Chart",
+      "Treemap",
+      "Bubble Chart"
+    ],
+    "correctIndex": 0,
+    "explanation": "Statistical Process Control (SPC) charts are core to Six Sigma DMAIC (Control phase) and SLA latency monitoring."
+  },
+  {
+    "id": "t21-pyq-55",
+    "marks": 1,
+    "section": "Data Visualisation / Vector vs Raster PYQ",
+    "prompt": "[Web & Print Data Viz] When exporting analytical charts for crisp zoomable web dashboards or high-DPI executive PDFs without pixelation, which graphics format is preferred over raster PNG/JPEG?",
+    "options": [
+      "SVG (Scalable Vector Graphics) or Vector PDF",
+      "Uncompressed BMP",
+      "Low-res GIF",
+      "MP3"
+    ],
+    "correctIndex": 0,
+    "explanation": "SVG stores mathematical paths/shapes in XML so text and lines stay razor-sharp at any zoom level (though for 500k scatter points, Canvas/WebGL rasterization renders faster!)."
+  }
+]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

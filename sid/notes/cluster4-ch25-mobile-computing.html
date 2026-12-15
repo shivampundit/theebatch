@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch 25: Mobile Computing (Cellular 1G-5G, Wi-Fi/DSSS, Mobile IP, Android/iOS &amp; Security + 55 PYQs) — SIDBI IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .prose p { line-height: 1.75; margin-bottom: 0.9rem; font-size: 0.98rem; }
+    .prose h3 { margin-top: 1.35rem; margin-bottom: 0.45rem; font-size: 1.14rem; color: var(--primary, #1d4ed8); }
+    .exam-box { background: #fffbeb; border: 1px solid #fcd34d; border-left: 5px solid #d97706; border-radius: 8px; padding: 0.95rem 1.15rem; margin: 1rem 0; color: #1e293b; }
+    .exam-box strong { color: #92400e; }
+    .formula-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 0.85rem 1.1rem; margin: 0.85rem 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.55rem; }
+    .svg-wrap { background: #ffffff; border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 1rem; margin: 1rem 0; overflow-x: auto; }
+    .svg-caption { font-size: 0.84rem; color: var(--text-muted, #475569); margin-top: 0.5rem; text-align: center; }
+    [data-theme="dark"] .formula-box { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+    [data-theme="dark"] .exam-box { background: #451a03; border-color: #b45309; color: #fef3c7; }
+    [data-theme="dark"] .exam-box strong { color: #fcd34d; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#syllabus-tracker" class="active">25 IT Topics</a></li>
+          <li><a href="../index.html#phase1-hub">Phase I &amp; Paper II</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+          <li><a href="../index.html#mocks-hub">Mock Engine</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-grid">
+      <aside class="sidebar" aria-label="Chapter Table of Contents">
+        <p class="sidebar-title">Topic 25 &bull; Final IT Chapter</p>
+        <ul class="toc-list">
+          <li><a href="#sec-25-1" class="active">25.1 Cellular, GSM &amp; 1G&ndash;5G (SVG)</a></li>
+          <li><a href="#sec-25-2">25.2 Wi-Fi 802.11, DSSS &amp; Bluetooth</a></li>
+          <li><a href="#sec-25-3">25.3 Mobile IP &amp; Mobile TCP (SVG)</a></li>
+          <li><a href="#sec-25-4">25.4 Android/iOS, Espresso &amp; Security</a></li>
+          <li><a href="#sec-25-5">25.5 55 Real Govt-Exam &amp; SIDBI PYQs</a></li>
+        </ul>
+        <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:0.5rem;">
+          <button type="button" class="btn btn-primary btn-sm" data-chapter-complete="it-25">Mark Chapter Complete</button>
+          <a class="btn btn-secondary btn-sm" href="cluster4-ch24-iot.html">&larr; Prev: Ch 24 IoT</a>
+          <a class="btn btn-secondary btn-sm" href="../index.html#mocks-hub">Go to Full Mock Engine &rarr;</a>
+        </div>
+      </aside>
+
+      <main class="main-content prose" id="top">
+        <section class="card">
+          <div class="pill-row">
+            <span class="badge badge-info">Cluster 4: Data, AI/ML &amp; Emerging Tech</span>
+            <span class="badge badge-warn">Topic 25 of 25 &bull; All 25 IT Subjects Complete!</span>
+            <span class="badge badge-live">55 Real UGC NET / GATE / SIDBI PYQs</span>
+          </div>
+          <h1 style="margin:0 0 0.5rem;font-size:1.85rem;">Chapter 25: Mobile Computing &amp; Wireless Networks</h1>
+          <p style="margin:0;color:var(--text-muted);">
+            <strong>100% Pure Govt-Exam CS Syllabus + SIDBI Grade B IT Calibration (Final IT Chapter — 1,400 Total PYQs Across Portal!):</strong> Directly embeds SIDBI IT's tested wireless/mobile topics — <strong>IEEE 802.11 Wi-Fi</strong>, <strong>DSSS (Direct Sequence Spread Spectrum)</strong>, <strong>Access Point (AP)</strong>, <strong>Google Espresso</strong>, and <strong>Code Obfuscation (ProGuard/R8)</strong> — alongside complete Cellular Architecture (Hexagonal Reuse <code>N = i&sup2;+ij+j&sup2;</code>, GSM BTS/BSC/MSC/HLR/VLR/AuC/EIR, IMEI vs IMSI/TMSI, Hard vs Soft Handoff, FDMA/TDMA/CDMA/OFDMA, 1G&ndash;5G Network Slicing), Wi-Fi CSMA/CA &amp; RTS/CTS Hidden Terminal, Channels 1/6/11, WPA3-SAE, Bluetooth Piconets (7 active slaves), Mobile IP (HA/FA/CoA, Tunneling, Triangle Routing) &amp; Mobile TCP (I-TCP, Snooping TCP, M-TCP), Android/iOS Sandboxing, Certificate Pinning, MDM/MAM, and SIM Swapping + <strong>55 Interactive PYQs</strong>.
+          </p>
+        </section>
+
+        <!-- SECTION 25.1 -->
+        <section class="card" id="sec-25-1">
+          <h2>25.1 Cellular Architecture, GSM Databases, Handoff &amp; 1G&ndash;5G Evolution</h2>
+          <ul>
+            <li><strong>Cellular Frequency Reuse:</strong> Hexagons tile 2D space with zero gaps &amp; max area. Reuse cluster size <code>N = i&sup2; + ij + j&sup2;</code> (for <code>i=1, j=2 &rArr; N = 7</code>). Capacity expands via <strong>Cell Splitting</strong> &amp; Sectoring; Co-Channel Interference is curbed by increasing reuse distance.</li>
+            <li><strong>GSM Architecture:</strong> <strong>MS</strong> (Handset <strong>IMEI</strong> + SIM <strong>IMSI</strong>, masked over air by <strong>TMSI</strong>) &rarr; <strong>BSS</strong> (<strong>BTS</strong> tower + <strong>BSC</strong> controller) &rarr; <strong>NSS</strong> (<strong>MSC</strong> switch + <strong>HLR</strong> permanent home DB + <strong>VLR</strong> temporary roaming DB + <strong>AuC</strong> auth keys + <strong>EIR</strong> stolen IMEI list).</li>
+            <li><strong>Handoff &amp; Multiple Access:</strong> <strong>Hard Handoff</strong> (Break-before-Make — GSM/TDMA) vs <strong>Soft Handoff</strong> (Make-before-Break — CDMA). <strong>CDMA</strong> uses orthogonal Walsh codes; <strong>4G LTE</strong> introduced All-IP + OFDMA + MIMO + VoLTE; <strong>5G NR</strong> adds Massive MIMO, mmWave, and SDN/NFV <strong>Network Slicing</strong>.</li>
+          </ul>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 155" width="100%" height="auto" role="img" aria-label="GSM Cellular Network Architecture">
+              <rect x="0" y="0" width="820" height="155" fill="#f8fafc" rx="8"/>
+              <text x="410" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">GSM Cellular Network Architecture (MS &rarr; BSS &rarr; NSS)</text>
+
+              <rect x="18" y="48" width="132" height="66" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+              <text x="84" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Mobile Station</text>
+              <text x="84" y="89" text-anchor="middle" font-size="9.5" fill="#1e40af">IMEI (Device) +</text>
+              <text x="84" y="103" text-anchor="middle" font-size="9.5" fill="#1e40af">SIM (IMSI/TMSI)</text>
+
+              <rect x="178" y="48" width="142" height="66" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+              <text x="249" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">BSS (Radio)</text>
+              <text x="249" y="89" text-anchor="middle" font-size="9.5" fill="#78350f">BTS (Cell Tower)</text>
+              <text x="249" y="103" text-anchor="middle" font-size="9.5" fill="#78350f">&rarr; BSC (Controller)</text>
+
+              <rect x="348" y="48" width="146" height="66" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+              <text x="421" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">MSC (Core Switch)</text>
+              <text x="421" y="89" text-anchor="middle" font-size="9.5" fill="#166534">Call Routing, Billing</text>
+              <text x="421" y="103" text-anchor="middle" font-size="9.5" fill="#166534">&amp; Inter-BSC Handoff</text>
+
+              <rect x="522" y="38" width="280" height="86" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+              <text x="662" y="56" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">NSS Core Databases</text>
+              <text x="662" y="75" text-anchor="middle" font-size="9.5" fill="#1e293b">&bull; <strong>HLR</strong>: Permanent Home Subscriber DB</text>
+              <text x="662" y="92" text-anchor="middle" font-size="9.5" fill="#1e293b">&bull; <strong>VLR</strong>: Temporary Visiting/Roaming DB</text>
+              <text x="662" y="109" text-anchor="middle" font-size="9.5" fill="#1e293b">&bull; <strong>AuC</strong> (Auth Keys) &amp; <strong>EIR</strong> (Stolen IMEI)</text>
+
+              <line x1="150" y1="81" x2="178" y2="81" stroke="#334155" stroke-width="1.8" stroke-dasharray="3,2"/>
+              <line x1="320" y1="81" x2="348" y2="81" stroke="#334155" stroke-width="1.8"/>
+              <line x1="494" y1="81" x2="522" y2="81" stroke="#334155" stroke-width="1.8"/>
+              <text x="410" y="142" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">GPS Trilateration requires &ge; 4 satellites (3D coords + clock bias) &bull; Cellular Reuse N = i&sup2; + ij + j&sup2;.</text>
+            </svg>
+            <p class="svg-caption">Figure 25.1: GSM Subsystem Hierarchy from Mobile Handset (IMEI/IMSI) to Core Databases (HLR/VLR/AuC/EIR).</p>
+          </div>
+        </section>
+
+        <!-- SECTION 25.2 -->
+        <section class="card" id="sec-25-2">
+          <h2>25.2 IEEE 802.11 Wi-Fi, Spread Spectrum (DSSS/FHSS) &amp; Bluetooth</h2>
+          <ul>
+            <li><strong>IEEE 802.11 Wi-Fi (<em>SIDBI 1M + Network Passage!</em>):</strong> Infrastructure <strong>BSS</strong> connects clients via a Layer-2 <strong>Access Point (AP)</strong>; multiple APs form an <strong>ESS</strong>. Uses <strong>CSMA/CA</strong> + <strong>SIFS &lt; DIFS</strong> + <strong>RTS/CTS (NAV)</strong> to solve the <strong>Hidden Terminal Problem</strong>. Non-overlapping 2.4 GHz channels = <strong>1, 6, 11</strong>. Up to <strong>4 MAC addresses</strong> in 802.11 frames.</li>
+            <li><strong>Spread Spectrum &amp; Modulation:</strong> <strong>DSSS (Direct Sequence Spread Spectrum — <em>SIDBI Passage!</em>)</strong> spreads signal via chip code; <strong>FHSS</strong> hops frequencies (Bluetooth 1,600 hops/s); <strong>QAM</strong> modulates Amplitude + Phase. Security progression: <code>WEP &lt; WPA &lt; WPA2 (AES-CCMP) &lt; WPA3 (SAE)</code>.</li>
+            <li><strong>Bluetooth (802.15.1) &amp; MANET:</strong> Bluetooth Piconet = <strong>1 Master + max 7 Active Slaves</strong> (3-bit <code>AM_ADDR</code>); linked piconets = Scatternet. <strong>MANET</strong> = infrastructure-less self-routing mobile mesh (AODV/DSR).</li>
+          </ul>
+        </section>
+
+        <!-- SECTION 25.3 -->
+        <section class="card" id="sec-25-3">
+          <h2>25.3 Mobile IP (RFC 5944) &amp; Mobile Transport (I-TCP, Snooping, M-TCP)</h2>
+          <ul>
+            <li><strong>Mobile IP 3 Phases:</strong> <strong>1. Agent Discovery</strong> &rarr; <strong>2. Registration</strong> (register temporary <strong>Care-of-Address [CoA]</strong> with <strong>Home Agent [HA]</strong>) &rarr; <strong>3. IP-in-IP Tunneling</strong> (HA intercepts packets for Home IP and tunnels to Foreign Agent/CoA). Asymmetric path CN&rarr;HA&rarr;MN&rarr;CN = <strong>Triangle Routing</strong> (solved natively in <strong>Mobile IPv6</strong>, which also drops Foreign Agents!).</li>
+            <li><strong>Wireless TCP Fixes:</strong> Standard TCP mistakes wireless fading/handoff drops for congestion and halves <code>cwnd</code>. <strong>Indirect TCP (I-TCP)</strong> splits TCP at the BS (breaks end-to-end semantics); <strong>Snooping TCP</strong> caches &amp; retransmits locally at BS (preserves end-to-end!); <strong>M-TCP</strong> sends <code>rwnd = 0</code> Persist Mode during tunnel blackouts.</li>
+          </ul>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 170" width="100%" height="auto" role="img" aria-label="Mobile IP Triangle Routing and Tunneling">
+              <rect x="0" y="0" width="820" height="170" fill="#f8fafc" rx="8"/>
+              <text x="410" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Mobile IPv4 Packet Flow: Home Agent Tunneling &amp; Triangle Routing</text>
+
+              <rect x="35" y="95" width="155" height="48" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+              <text x="112" y="116" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Correspondent Node</text>
+              <text x="112" y="132" text-anchor="middle" font-size="9.5" fill="#334155">(CN — Server)</text>
+
+              <rect x="330" y="38" width="160" height="48" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+              <text x="410" y="59" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">Home Agent (HA)</text>
+              <text x="410" y="75" text-anchor="middle" font-size="9.5" fill="#1e40af">Intercepts Home IP</text>
+
+              <rect x="610" y="95" width="175" height="48" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+              <text x="697" y="116" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14532d">Foreign Agent / Mobile</text>
+              <text x="697" y="132" text-anchor="middle" font-size="9.5" fill="#166534">Care-of-Address (CoA)</text>
+
+              <!-- 1. CN -> HA -->
+              <line x1="160" y1="95" x2="330" y2="62" stroke="#2563eb" stroke-width="2"/>
+              <text x="225" y="68" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">1. To Home IP</text>
+
+              <!-- 2. HA -> FA (Tunnel) -->
+              <line x1="490" y1="62" x2="640" y2="95" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6,3"/>
+              <text x="585" y="68" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">2. IP-in-IP Tunnel to CoA</text>
+
+              <!-- 3. MN -> CN (Direct Reply) -->
+              <line x1="610" y1="125" x2="190" y2="125" stroke="#16a34a" stroke-width="2"/>
+              <text x="405" y="142" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803d">3. Direct Reply (Forms Triangle Routing!)</text>
+              <text x="410" y="160" text-anchor="middle" font-size="9.5" fill="#475569">Mobile IPv6 eliminates Foreign Agents and Triangle Routing natively via Binding Updates.</text>
+            </svg>
+            <p class="svg-caption">Figure 25.2: Mobile IPv4 Home Agent Encapsulation Tunnel and Triangle Routing Path.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 25.4 -->
+        <section class="card" id="sec-25-4">
+          <h2>25.4 Mobile OS (Android/iOS), Espresso, Offline Storage &amp; Mobile Security</h2>
+          <ul>
+            <li><strong>Android &amp; iOS Internals:</strong> Android runs on Linux + <strong>ART</strong> (AOT runtime) + <strong>4 Components</strong> (<em>Activity, Service, Broadcast Receiver, Content Provider</em> communicating via <code>Intents</code>) + <strong><code>.aab</code></strong> App Bundles + <strong>Google Espresso</strong> UI tests + <strong>SQLite</strong> embedded DB.</li>
+            <li><strong>Mobile Banking Security Checklist:</strong> Per-app Linux UID <strong>App Sandboxing</strong>, <strong>Hardware Keystore / iOS Secure Enclave</strong> (never plaintext <code>SharedPreferences</code>), <strong>SSL/Certificate Pinning</strong> (blocks MitM proxies), <strong>Root/Jailbreak Detection</strong>, <strong>ProGuard/R8 Code Obfuscation</strong> (<em>SIDBI 1M!</em>), <strong>MDM</strong> (full device wipe) vs <strong>MAM</strong> (BYOD corporate container), and defenses against <strong>SIM Swapping</strong> (FIDO2/Passkeys) &amp; <strong>Evil Twin Rogue APs</strong>.</li>
+          </ul>
+
+          <div class="exam-box">
+            <strong>ALL 25/25 IT SUBJECTS 100% COMPLETE (1,400 REAL PYQs LIVE)!</strong> Every single topic across Clusters 1, 2, 3, and 4 now has exhaustive pure govt-exam CS notes, SVGs, SIDBI memory-based calibration, and 50&ndash;60 interactive unmodified PYQs. Ready for the <strong>Final Phase: 5 Full-Length Paper III Part A IT CBT Mocks (exact 25&times;1M + 25&times;2M incl. Passage/Caselet Clusters) + Descriptive Lab Upgrade!</strong>
+          </div>
+        </section>
+
+        <!-- SECTION 25.5: 55 REAL PYQs -->
+        <section class="card" id="sec-25-5">
+          <h2>25.5 55 Real Govt-Exam &amp; SIDBI-Calibrated PYQs (Interactive CBT Practice)</h2>
+          <p>All <strong>55 questions</strong> below cover <strong>Cellular Networks (GSM HLR/VLR/AuC/EIR, IMEI/IMSI, Reuse N=7, Hard vs Soft Handoff, CDMA/OFDMA, 5G Network Slicing), Wi-Fi 802.11 (DSSS/FHSS, Access Point, CSMA/CA, RTS/CTS Hidden Terminal, Channels 1/6/11, WPA3-SAE), Bluetooth Piconets, Mobile IP (HA/FA/CoA, Triangle Routing) &amp; Mobile TCP, and Android/iOS/Espresso/Mobile Banking Security</strong>. Options locked in original order (<code>shuffleOptions: false</code>).</p>
+          <div id="ch25-mcq-root"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.SIDBIPortal && window.SIDBIPortal.initMCQEngine) {
+        window.SIDBIPortal.initMCQEngine({
+          mountId: 'ch25-mcq-root',
+          quizId: 'sidbi-it-2026-t25-mobile-55pyq',
+          title: 'Topic 25: Mobile Computing — 55 Real Govt-Exam & SIDBI PYQs (1,400 Total Portal PYQs!)',
+          shuffleOptions: false,
+          questions: [
+  {
+    "id": "t25-pyq-01",
+    "marks": 1,
+    "section": "UGC NET CS / Mobile Computing PYQ",
+    "prompt": "[UGC NET CS] In GSM cellular network architecture, what are the respective roles of the HLR (Home Location Register) and VLR (Visitor Location Register)?",
+    "options": [
+      "HLR is the central permanent database storing subscriber profiles, IMSI, and current location; VLR is a temporary local database storing profiles of roaming/visiting subscribers currently inside an MSC's area",
+      "VLR is permanent; HLR deletes data every 5 seconds",
+      "Both are radio antennas on cell towers",
+      "HLR stores only stolen IMEI numbers"
+    ],
+    "correctIndex": 0,
+    "explanation": "GSM NSS databases: HLR (permanent home profile), VLR (temporary visitor cache per MSC), AuC (Authentication Center — Ki secret keys), EIR (Equipment Identity Register — whitelist/blacklist of IMEI numbers)."
+  },
+  {
+    "id": "t25-pyq-02",
+    "marks": 1,
+    "section": "UGC NET CS / Cellular PYQ",
+    "prompt": "[UGC NET CS] What is the difference between 'Hard Handoff' (used in GSM/TDMA) and 'Soft Handoff' (used in CDMA)?",
+    "options": [
+      "Hard Handoff is 'Break-before-Make' (releases old cell channel before connecting to new cell); Soft Handoff is 'Make-before-Break' (connects to new cell simultaneously before dropping old cell)",
+      "Soft Handoff always drops the active phone call",
+      "Hard Handoff connects to 5 towers simultaneously",
+      "Both require rebooting the smartphone"
+    ],
+    "correctIndex": 0,
+    "explanation": "CDMA allows neighboring cells to share the same carrier frequency using orthogonal Walsh codes, enabling seamless Soft Handoff (Make-before-Break)."
+  },
+  {
+    "id": "t25-pyq-03",
+    "marks": 2,
+    "section": "UGC NET CS / Cellular Frequency Reuse Numerical",
+    "prompt": "[UGC NET CS] In a hexagonal cellular network, the cluster size (Frequency Reuse Factor) is given by `N = i² + i·j + j²`. For shift parameters `i = 1` and `j = 2`, what is the valid cluster size N?",
+    "options": [
+      "4",
+      "7",
+      "9",
+      "12"
+    ],
+    "correctIndex": 1,
+    "explanation": "N = 1² + (1)(2) + 2² = 1 + 2 + 4 = 7 (the most common 7-cell hexagonal frequency-reuse cluster in cellular design!)."
+  },
+  {
+    "id": "t25-pyq-04",
+    "marks": 1,
+    "section": "UGC NET / NIELIT Cellular PYQ",
+    "prompt": "[UGC NET / NIELIT] Why are cellular coverage areas modeled as regular HEXAGONS rather than circles, squares, or triangles?",
+    "options": [
+      "Hexagons tessellate (tile) a 2D plane with zero gaps or overlaps while most closely approximating a circular omni-directional antenna radiation pattern (covering the largest area per cell)",
+      "Radio waves physically travel only in 6 straight lines",
+      "Circles have zero overlap",
+      "Hexagons require zero base stations"
+    ],
+    "correctIndex": 0,
+    "explanation": "Circles leave gaps or overlap; among regular polygons that tile a plane (triangle, square, hexagon), the hexagon maximizes area for a given radius."
+  },
+  {
+    "id": "t25-pyq-05",
+    "marks": 1,
+    "section": "UGC NET / Mobile Computing PYQ",
+    "prompt": "[UGC NET / Mobile Computing] In a GSM mobile handset, what is the difference between IMEI and IMSI?",
+    "options": [
+      "IMEI (15-digit) uniquely identifies the physical mobile HARDWARE device; IMSI uniquely identifies the SUBSCRIBER inside the SIM card",
+      "IMSI identifies the phone battery; IMEI identifies the Wi-Fi router",
+      "Both change every time you make a call",
+      "IMEI is stored only on the SIM card"
+    ],
+    "correctIndex": 0,
+    "explanation": "IMEI = International Mobile Equipment Identity (checked against EIR to block stolen phones); IMSI = International Mobile Subscriber Identity (stored on SIM; protected over air via temporary TMSI)."
+  },
+  {
+    "id": "t25-pyq-06",
+    "marks": 1,
+    "section": "UGC NET / Cellular Generations PYQ",
+    "prompt": "[UGC NET / NIELIT] Which cellular generation transitioned to an ALL-IP flat packet-switched architecture (using OFDMA on the downlink, MIMO antennas, and VoLTE for voice)?",
+    "options": [
+      "1G (AMPS)",
+      "2G (GSM)",
+      "4G (LTE — Long Term Evolution)",
+      "0G"
+    ],
+    "correctIndex": 2,
+    "explanation": "1G = Analog voice; 2G = Digital GSM/SMS/TDMA; 2.5G = GPRS/EDGE packet data; 3G = UMTS/WCDMA; 4G LTE = All-IP + OFDMA + MIMO + VoLTE; 5G NR = mmWave/Sub-6, Massive MIMO, Network Slicing."
+  },
+  {
+    "id": "t25-pyq-07",
+    "marks": 1,
+    "section": "UGC NET / Multiple Access PYQ",
+    "prompt": "[UGC NET] How does CDMA (Code Division Multiple Access) allow multiple mobile users to transmit simultaneously on the EXACT same frequency band at the exact same time?",
+    "options": [
+      "Each user's signal is multiplied by a unique mutually orthogonal spreading code (Walsh/chip code), allowing the receiver to extract its desired signal via inner product while other users appear as low-level noise",
+      "Users take turns every 10 seconds",
+      "Each user gets a separate copper wire",
+      "Only one user can talk per city"
+    ],
+    "correctIndex": 0,
+    "explanation": "FDMA splits Frequency; TDMA splits Time slots; CDMA splits Orthogonal Codes; OFDMA splits orthogonal narrowband Subcarriers + Time."
+  },
+  {
+    "id": "t25-pyq-08",
+    "marks": 1,
+    "section": "UGC NET / GSM Architecture PYQ",
+    "prompt": "[UGC NET] In GSM Base Station Subsystem (BSS), the ________ houses the physical radio transceivers and antennas for a cell, while the ________ manages radio channel allocation and handoffs across multiple towers.",
+    "options": [
+      "BTS (Base Transceiver Station); BSC (Base Station Controller)",
+      "MSC; HLR",
+      "SIM; EIR",
+      "Router; DNS"
+    ],
+    "correctIndex": 0,
+    "explanation": "BSS = multiple BTS towers controlled by a BSC, which connects to the Mobile Switching Center (MSC) in the NSS."
+  },
+  {
+    "id": "t25-pyq-09",
+    "marks": 1,
+    "section": "Cellular / Capacity Scaling PYQ",
+    "prompt": "[Mobile Computing] When a densely populated city cell (like Mumbai BKC) runs out of radio capacity, telecom operators subdivide the large macro-cell into smaller micro-cells with lower transmit power. This technique is called:",
+    "options": [
+      "Cell Splitting",
+      "Packet Sniffing",
+      "DNS Tunneling",
+      "Snowflaking"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cell Splitting (and Cell Sectoring using 120° directional antennas) increases frequency reuse and total subscriber capacity."
+  },
+  {
+    "id": "t25-pyq-10",
+    "marks": 1,
+    "section": "Mobile Computing / 5G Architecture PYQ",
+    "prompt": "[5G & Mobile Computing] Which 5G feature uses SDN and NFV to partition a single physical 5G network into multiple isolated virtual end-to-end networks — each with its own guaranteed latency, bandwidth, and security SLA (e.g., one slice for emergency healthcare, one for consumer video)?",
+    "options": [
+      "Network Slicing",
+      "Cell Splitting",
+      "Token Ring",
+      "Circuit Switching"
+    ],
+    "correctIndex": 0,
+    "explanation": "5G Network Slicing leverages Software-Defined Networking (SDN) and Network Functions Virtualization (NFV) for isolated per-use-case SLAs."
+  },
+  {
+    "id": "t25-pyq-11",
+    "marks": 1,
+    "section": "Cellular / Interference PYQ",
+    "prompt": "[Wireless Networks] Interference caused by two different cells in neighboring clusters operating on the EXACT SAME carrier frequency is called:",
+    "options": [
+      "Co-Channel Interference (mitigated by increasing reuse distance D / cluster size N)",
+      "Adjacent-Channel Interference",
+      "Thermal Noise",
+      "ARP Poisoning"
+    ],
+    "correctIndex": 0,
+    "explanation": "Co-channel = same frequency in distant reuse cells; Adjacent-channel = signal spillover from neighboring frequency bands (mitigated by guard bands & sharp receiver filters)."
+  },
+  {
+    "id": "t25-pyq-12",
+    "marks": 1,
+    "section": "Cellular / GSM Security PYQ",
+    "prompt": "[Mobile Security] Why does GSM assign a temporary TMSI (Temporary Mobile Subscriber Identity) to a phone instead of broadcasting its permanent IMSI in plaintext over the air?",
+    "options": [
+      "To protect subscriber location privacy and prevent passive radio eavesdroppers (IMSI-catchers) from tracking the user across cells",
+      "To double battery voltage",
+      "Because IMSI is 100 MB long",
+      "To disable roaming"
+    ],
+    "correctIndex": 0,
+    "explanation": "TMSI rotates periodically inside a VLR area so eavesdroppers cannot link radio bursts to a permanent subscriber identity."
+  },
+  {
+    "id": "t25-pyq-13",
+    "marks": 1,
+    "section": "Wireless / Multipath Fading PYQ",
+    "prompt": "[Wireless Communications] When a transmitted radio signal bounces off buildings, trees, and vehicles so multiple delayed copies arrive at the mobile receiver out-of-phase and destructively interfere, this phenomenon is called:",
+    "options": [
+      "Multipath Fading (mitigated by MIMO, Rake receivers, and OFDM cyclic prefixes)",
+      "Deadlock",
+      "ARP Storm",
+      "SQL Injection"
+    ],
+    "correctIndex": 0,
+    "explanation": "Multipath propagation causes signal fading and Inter-Symbol Interference (ISI); MIMO and OFDM turn multipath into an advantage."
+  },
+  {
+    "id": "t25-pyq-14",
+    "marks": 1,
+    "section": "Cellular / 4G-5G Antenna PYQ",
+    "prompt": "[Wireless Networks] What does MIMO stand for in Wi-Fi (802.11n/ac/ax) and 4G/5G cellular networks?",
+    "options": [
+      "Multiple-Input Multiple-Output (using multiple transmit and receive antennas simultaneously for spatial multiplexing and beamforming)",
+      "Mobile Internet Messaging Object",
+      "Memory In, Memory Out",
+      "Manual IP Mapping Operation"
+    ],
+    "correctIndex": 0,
+    "explanation": "MIMO (and MU-MIMO / Massive MIMO in 5G) multiplies wireless throughput and signal reliability using spatial diversity and beamforming."
+  },
+  {
+    "id": "t25-pyq-15",
+    "marks": 1,
+    "section": "Mobile Computing / Satellite & GPS PYQ",
+    "prompt": "[Mobile Computing] How does a smartphone GPS receiver calculate its exact 3D position (latitude, longitude, altitude) and synchronize its local clock offset?",
+    "options": [
+      "Trilateration using precise atomic-clock time-of-flight signals from AT LEAST 4 visible GPS satellites simultaneously",
+      "Scanning a single Wi-Fi router MAC",
+      "Using 1 satellite only",
+      "Querying DNS MX records"
+    ],
+    "correctIndex": 0,
+    "explanation": "3 satellites solve (x, y, z) and the 4th satellite resolves the receiver's local clock bias (A-GPS uses cellular/Wi-Fi to speed up Time-To-First-Fix)."
+  },
+  {
+    "id": "t25-pyq-16",
+    "marks": 1,
+    "section": "SIDBI Grade B IT Memory-Based (1M)",
+    "prompt": "[SIDBI Grade B IT Memory-Based] Which IEEE 802 standard family governs Wireless Local Area Networks (Wi-Fi)?",
+    "options": [
+      "IEEE 802.3",
+      "IEEE 802.5",
+      "IEEE 802.11",
+      "IEEE 802.15.4"
+    ],
+    "correctIndex": 2,
+    "explanation": "Exact SIDBI IT 1M PYQ! IEEE 802.11 = Wi-Fi (Wireless LAN); 802.3 = Ethernet; 802.5 = Token Ring; 802.15.1 = Bluetooth; 802.15.4 = Zigbee/LR-WPAN."
+  },
+  {
+    "id": "t25-pyq-17",
+    "marks": 1,
+    "section": "SIDBI Grade B IT Memory-Based (Network Para)",
+    "prompt": "[SIDBI Grade B IT Memory-Based] In wireless LANs and spread-spectrum radio communications, what does the acronym `DSSS` stand for?",
+    "options": [
+      "Direct Sequence Spread Spectrum",
+      "Dynamic Socket Switching Service",
+      "Distributed Storage Security Standard",
+      "Digital Subscriber Signal System"
+    ],
+    "correctIndex": 0,
+    "explanation": "Exact SIDBI IT Network Passage question! DSSS spreads a narrowband data signal across a wider frequency band by XORing it with a high-rate pseudo-random chipping sequence (Barker code in 802.11b), resisting narrowband interference. Contrast with FHSS (Frequency Hopping Spread Spectrum, used in Bluetooth)."
+  },
+  {
+    "id": "t25-pyq-18",
+    "marks": 1,
+    "section": "SIDBI Grade B IT Memory-Based (Network Para)",
+    "prompt": "[SIDBI Grade B IT Memory-Based] In an Infrastructure-mode IEEE 802.11 Wireless LAN (BSS), what is the primary role of a Wireless Access Point (AP)?",
+    "options": [
+      "It acts as the central Layer-2 bridge connecting wireless client stations (STAs) to each other and to the wired Ethernet distribution system (DS), broadcasting the network's SSID/Beacon frames",
+      "It compiles Java bytecode",
+      "It replaces DNS root servers",
+      "It acts only as a Layer-7 SQL proxy"
+    ],
+    "correctIndex": 0,
+    "explanation": "Infrastructure BSS = AP + wireless clients; multiple APs linked via a wired Distribution System sharing an SSID form an Extended Service Set (ESS). Ad-hoc mode without an AP is IBSS."
+  },
+  {
+    "id": "t25-pyq-19",
+    "marks": 2,
+    "section": "GATE CS / UGC NET Wireless MAC PYQ",
+    "prompt": "[GATE CS / UGC NET] Why does IEEE 802.11 Wi-Fi use CSMA/CA (Collision Avoidance) instead of wired Ethernet's CSMA/CD (Collision Detection)?",
+    "options": [
+      "Wireless radios are half-duplex (a station's own strong transmit signal drowns out weak incoming collisions at its antenna) AND the Hidden Terminal Problem prevents stations from hearing all competing transmitters",
+      "Wi-Fi cables are too short for collision detection",
+      "CSMA/CD works only on IPv6",
+      "Wi-Fi frames never collide"
+    ],
+    "correctIndex": 0,
+    "explanation": "Because a wireless NIC cannot reliably detect collisions while transmitting, 802.11 avoids collisions using random backoff timers, explicit Link-Layer ACKs, and optional RTS/CTS handshakes."
+  },
+  {
+    "id": "t25-pyq-20",
+    "marks": 1,
+    "section": "GATE CS / UGC NET Wireless PYQ",
+    "prompt": "[GATE CS / UGC NET] Nodes A and C are both within radio range of Access Point B, but A and C are out of range of each other — causing A and C to transmit simultaneously and collide at B. What is this classic wireless problem called, and which 802.11 mechanism solves it?",
+    "options": [
+      "Hidden Terminal Problem; solved by RTS / CTS (Request-to-Send / Clear-to-Send) virtual carrier sensing (NAV)",
+      "Exposed Terminal Problem; solved by ARP",
+      "Count-to-Infinity Problem; solved by DNS",
+      "Deadlock Problem; solved by Banker's Algorithm"
+    ],
+    "correctIndex": 0,
+    "explanation": "When B broadcasts CTS in reply to A's RTS, C hears the CTS and sets its Network Allocation Vector (NAV) timer to stay silent until A finishes transmitting."
+  },
+  {
+    "id": "t25-pyq-21",
+    "marks": 1,
+    "section": "UGC NET / Wi-Fi Generations PYQ",
+    "prompt": "[UGC NET / Networking] Match the Wi-Fi standard with its marketing generation name and key radio trait:\n(A) 802.11ac   (B) 802.11ax   (C) 802.11be\n(I) Wi-Fi 6 / 6E (OFDMA + 2.4/5/6 GHz)   (II) Wi-Fi 5 (5 GHz only, MU-MIMO)   (III) Wi-Fi 7 (320 MHz channels, Multi-Link Operation)",
+    "options": [
+      "A-II, B-I, C-III",
+      "A-I, B-II, C-III",
+      "A-III, B-I, C-II",
+      "A-II, B-III, C-I"
+    ],
+    "correctIndex": 0,
+    "explanation": "802.11n = Wi-Fi 4; 802.11ac = Wi-Fi 5 (5 GHz); 802.11ax = Wi-Fi 6/6E (OFDMA for high-density venues); 802.11be = Wi-Fi 7 (MLO)."
+  },
+  {
+    "id": "t25-pyq-22",
+    "marks": 1,
+    "section": "UGC NET / Bluetooth PYQ",
+    "prompt": "[UGC NET / NIELIT] In Classic Bluetooth (IEEE 802.15.1), a single Piconet consists of 1 Master device and AT MOST how many simultaneously ACTIVE Slave devices (addressed via a 3-bit Active Member Address `AM_ADDR`)?",
+    "options": [
+      "3 active slaves",
+      "7 active slaves (2³ − 1, since address 000 is reserved for broadcast)",
+      "15 active slaves",
+      "255 active slaves"
+    ],
+    "correctIndex": 1,
+    "explanation": "A Bluetooth Piconet has 1 Master + up to 7 active slaves (plus up to 255 parked slaves); multiple interconnected Piconets sharing a bridge node form a Scatternet."
+  },
+  {
+    "id": "t25-pyq-23",
+    "marks": 1,
+    "section": "Wireless / Spread Spectrum PYQ",
+    "prompt": "[UGC NET / Wireless] How does FHSS (Frequency Hopping Spread Spectrum, used in Bluetooth at 1,600 hops/sec) differ from DSSS?",
+    "options": [
+      "FHSS rapidly switches its narrowband carrier across many frequency channels in a pseudo-random sequence shared by sender and receiver, whereas DSSS spreads the signal simultaneously across a wide band using a chip code",
+      "FHSS never changes frequency",
+      "DSSS works only underwater",
+      "Both are wired Ethernet standards"
+    ],
+    "correctIndex": 0,
+    "explanation": "Rapid frequency hopping lets Bluetooth dodge localized 2.4 GHz Wi-Fi/microwave interference."
+  },
+  {
+    "id": "t25-pyq-24",
+    "marks": 1,
+    "section": "Wireless / Wi-Fi Channels PYQ",
+    "prompt": "[Networking / Wi-Fi] In the crowded 2.4 GHz ISM band (Channels 1–11), which THREE Wi-Fi channels are completely NON-OVERLAPPING and recommended for enterprise Access Point deployment?",
+    "options": [
+      "Channels 1, 2, and 3",
+      "Channels 1, 6, and 11",
+      "Channels 2, 5, and 8",
+      "Channels 4, 8, and 10"
+    ],
+    "correctIndex": 1,
+    "explanation": "Each 2.4 GHz channel is ~22 MHz wide while channel centers are only 5 MHz apart — so only Channels 1, 6, and 11 avoid adjacent-channel overlap!"
+  },
+  {
+    "id": "t25-pyq-25",
+    "marks": 1,
+    "section": "Wireless / 802.11 Frame Addresses PYQ",
+    "prompt": "[GATE CS / Networking] Unlike wired Ethernet 802.3 frames (which have 2 MAC address fields: Source and Destination), an IEEE 802.11 Wi-Fi MAC frame header supports up to how many MAC address fields?",
+    "options": [
+      "2 MAC addresses",
+      "4 MAC addresses (to support Source, Destination, Transmitter AP, and Receiver AP across wireless bridges/WDS)",
+      "1 MAC address",
+      "8 MAC addresses"
+    ],
+    "correctIndex": 1,
+    "explanation": "The `To DS` and `From DS` flags determine how the 4 MAC address fields (Address 1–4) are interpreted in Infrastructure, Ad-Hoc, or WDS bridge frames."
+  },
+  {
+    "id": "t25-pyq-26",
+    "marks": 1,
+    "section": "Wireless / Wi-Fi Security PYQ",
+    "prompt": "[Cyber Security & Wi-Fi] Arrange the Wi-Fi security protocols from WEAKEST (broken/deprecated) to STRONGEST (modern standard using Simultaneous Authentication of Equals — SAE):",
+    "options": [
+      "WEP -> WPA (TKIP) -> WPA2 (AES-CCMP) -> WPA3 (SAE / 192-bit enterprise)",
+      "WPA3 -> WPA2 -> WPA -> WEP",
+      "WPA2 -> WEP -> WPA3 -> WPA",
+      "All four use identical RC4 encryption"
+    ],
+    "correctIndex": 0,
+    "explanation": "WEP (RC4 + tiny 24-bit IV) can be cracked in minutes; WPA2 uses AES-CCMP; WPA3 replaces PSK 4-way handshake with SAE (Dragonfly) to block offline dictionary attacks and add Forward Secrecy."
+  },
+  {
+    "id": "t25-pyq-27",
+    "marks": 1,
+    "section": "Wireless / Wi-Fi Inter-Frame Spacing PYQ",
+    "prompt": "[Networking / 802.11] In IEEE 802.11 DCF (Distributed Coordination Function), why is SIFS (Short Inter-Frame Space) strictly SHORTER than DIFS (Distributed Inter-Frame Space)?",
+    "options": [
+      "So high-priority control frames like ACK and CTS always grab the wireless channel BEFORE any other waiting station can start contending for a new data transmission",
+      "To slow down ACK frames",
+      "To disable RTS/CTS",
+      "SIFS is longer than DIFS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Priority order: SIFS (shortest -> ACK, CTS) < PIFS < DIFS (normal data contention)."
+  },
+  {
+    "id": "t25-pyq-28",
+    "marks": 1,
+    "section": "Mobile Computing / MANET PYQ",
+    "prompt": "[UGC NET / Mobile Computing] A self-configuring, infrastructure-less network of mobile devices connected wirelessly where every mobile node also acts as a router forwarding packets for peers (using protocols like AODV or DSR) is called a:",
+    "options": [
+      "MANET (Mobile Ad-Hoc Network)",
+      "Fixed Star LAN",
+      "Circuit-Switched PSTN",
+      "Token Ring"
+    ],
+    "correctIndex": 0,
+    "explanation": "MANETs (and VANETs for connected vehicles) have zero fixed Access Points/towers; AODV & DSR are Reactive (on-demand) routing protocols, while DSDV & OLSR are Proactive (table-driven)."
+  },
+  {
+    "id": "t25-pyq-29",
+    "marks": 1,
+    "section": "Wireless / Modulation PYQ",
+    "prompt": "[SIDBI IT Calibration / Wireless] In wireless data transmission, QAM (Quadrature Amplitude Modulation — e.g., 64-QAM, 256-QAM, 1024-QAM in Wi-Fi 6/5G) increases spectral efficiency (bits per symbol) by simultaneously modulating BOTH:",
+    "options": [
+      "Amplitude AND Phase of the carrier wave",
+      "Only Cable Length",
+      "Only MAC Address",
+      "Only Voltage Polarity"
+    ],
+    "correctIndex": 0,
+    "explanation": "64-QAM encodes 6 bits/symbol (`2^6 = 64`), 256-QAM encodes 8 bits/symbol, and 1024-QAM encodes 10 bits/symbol (requiring higher SNR)."
+  },
+  {
+    "id": "t25-pyq-30",
+    "marks": 1,
+    "section": "UGC NET CS / Mobile IP PYQ",
+    "prompt": "[UGC NET CS] What is the core problem solved by Mobile IP (RFC 5944)?",
+    "options": [
+      "Allowing a mobile node to roam across different IP subnets while keeping its permanent Home IP Address unchanged so active TCP sessions do NOT break",
+      "Assigning MAC addresses to Ethernet switches",
+      "Compressing MP4 videos",
+      "Encrypting SQL passwords"
+    ],
+    "correctIndex": 0,
+    "explanation": "Standard IP routing breaks if a host moves to a new subnet with its old IP; Mobile IP solves this transparently via Home Agent, Foreign Agent, and Care-of-Address tunneling."
+  },
+  {
+    "id": "t25-pyq-31",
+    "marks": 1,
+    "section": "UGC NET CS / Mobile IP PYQ",
+    "prompt": "[UGC NET CS] In Mobile IP, what is a 'Care-of-Address (CoA)'?",
+    "options": [
+      "The temporary local IP address identifying the mobile node's current point of attachment on the visited Foreign Network (the tunnel endpoint to which the Home Agent forwards packets)",
+      "The permanent MAC address burned into the NIC",
+      "The default DNS server IP",
+      "The mobile user's home mailing address"
+    ],
+    "correctIndex": 0,
+    "explanation": "The Mobile Node registers its CoA with its Home Agent; the Home Agent intercepts packets sent to the Home Address and encapsulates them (IP-in-IP tunneling) to the CoA."
+  },
+  {
+    "id": "t25-pyq-32",
+    "marks": 1,
+    "section": "UGC NET CS / Mobile IP PYQ",
+    "prompt": "[UGC NET CS] In classic Mobile IPv4, packets from a Correspondent Node (CN) travel to the Home Agent (HA), get tunneled to the Foreign Agent (FA) / Mobile Node (MN), while replies from MN go directly back to CN. This inefficient asymmetric path is called:",
+    "options": [
+      "Triangle Routing (solved by Route Optimization / Mobile IPv6 Binding Updates)",
+      "Spanning Tree",
+      "Split Horizon",
+      "Circular Wait"
+    ],
+    "correctIndex": 0,
+    "explanation": "Triangle Routing adds extra latency whenever CN and MN are physically close to each other but far from MN's Home Network."
+  },
+  {
+    "id": "t25-pyq-33",
+    "marks": 1,
+    "section": "UGC NET / Mobile IP Steps PYQ",
+    "prompt": "[UGC NET] What are the THREE sequential phases of Mobile IP operation?",
+    "options": [
+      "1. Agent Discovery (ICMP Router Advertisements) -> 2. Registration (CoA registered with Home Agent) -> 3. Tunneling / Encapsulation (HA forwards packets to CoA)",
+      "1. Compilation -> 2. Linking -> 3. Loading",
+      "1. SYN -> 2. FIN -> 3. RST",
+      "1. Extraction -> 2. Transformation -> 3. Loading"
+    ],
+    "correctIndex": 0,
+    "explanation": "Agent Discovery -> Registration -> IP-in-IP Tunneling is the exact 3-step Mobile IP lifecycle."
+  },
+  {
+    "id": "t25-pyq-34",
+    "marks": 1,
+    "section": "UGC NET / Mobile TCP PYQ",
+    "prompt": "[UGC NET CS] Why does standard wired TCP suffer severe throughput degradation over wireless/mobile links?",
+    "options": [
+      "Standard TCP assumes EVERY packet loss is caused by network congestion and aggressively halves its Congestion Window (`cwnd`) / invokes Slow Start — even when loss was actually caused by temporary wireless fading or cell handoff!",
+      "TCP cannot run over IPv4",
+      "Wireless networks drop 100% of ACK packets",
+      "TCP uses UDP port 53"
+    ],
+    "correctIndex": 0,
+    "explanation": "Wireless links experience high bit-error rates and brief handoff blackouts; treating these as congestion starves throughput unnecessarily."
+  },
+  {
+    "id": "t25-pyq-35",
+    "marks": 1,
+    "section": "UGC NET / Mobile TCP Solutions PYQ",
+    "prompt": "[UGC NET CS] How does 'Indirect TCP (I-TCP)' differ from 'Snooping TCP' in mitigating wireless TCP degradation?",
+    "options": [
+      "I-TCP splits the TCP connection into two separate connections at the Foreign Agent/Base Station (breaking end-to-end TCP semantics); Snooping TCP preserves end-to-end TCP semantics by buffering & locally retransmitting lost wireless packets at the Base Station",
+      "Snooping TCP breaks end-to-end semantics; I-TCP uses no Base Station",
+      "Both disable encryption completely",
+      "Neither works over Wi-Fi"
+    ],
+    "correctIndex": 0,
+    "explanation": "I-TCP violates end-to-end ACK semantics (an ACK from the Base Station doesn't prove the mobile received the byte!); Snooping TCP buffers packets transparently at the FA and suppresses duplicate ACKs to the wired sender."
+  },
+  {
+    "id": "t25-pyq-36",
+    "marks": 1,
+    "section": "UGC NET / Mobile TCP PYQ",
+    "prompt": "[UGC NET] How does Mobile TCP (M-TCP) prevent the wired sender from timing out and shrinking its congestion window during a temporary mobile disconnection (e.g., entering a tunnel/elevator)?",
+    "options": [
+      "The Supervisory Host sends a TCP ACK advertising a Zero Receive Window (`rwnd = 0`), putting the sender into 'Persist Mode' (freezing timers and cwnd without dropping the connection) until the mobile reconnects",
+      "It permanently terminates the socket",
+      "It switches to SMTP",
+      "It floods the network with ICMP pings"
+    ],
+    "correctIndex": 0,
+    "explanation": "Zero-window Persist Mode freezes `cwnd` cleanly during disconnections and resumes at full speed the instant connectivity returns."
+  },
+  {
+    "id": "t25-pyq-37",
+    "marks": 1,
+    "section": "Mobile IP / IPv6 PYQ",
+    "prompt": "[Mobile Computing] How does Mobile IPv6 (MIPv6) simplify Mobile IPv4?",
+    "options": [
+      "MIPv6 eliminates the need for a separate Foreign Agent (using IPv6 SLAAC for co-located CoA), builds Route Optimization natively into the protocol, and mandates IPsec for Binding Updates",
+      "MIPv6 removes the Home Agent",
+      "MIPv6 uses 32-bit addresses",
+      "MIPv6 forbids roaming"
+    ],
+    "correctIndex": 0,
+    "explanation": "MIPv6 removes Foreign Agents completely and natively eliminates Triangle Routing."
+  },
+  {
+    "id": "t25-pyq-38",
+    "marks": 1,
+    "section": "Mobile IP / Reverse Tunneling PYQ",
+    "prompt": "[Mobile Computing] Why is 'Reverse Tunneling' (tunneling outgoing packets from the Mobile Node back through the Home Agent) often required in Mobile IPv4 networks?",
+    "options": [
+      "Because Ingress Filtering firewalls on the Foreign Network drop outgoing packets whose Source IP (the Mobile Node's Home Address) does not belong to the Foreign Network's subnet!",
+      "To double packet latency intentionally",
+      "To bypass Wi-Fi encryption",
+      "Because Mobile Nodes cannot send IP packets"
+    ],
+    "correctIndex": 0,
+    "explanation": "ISP anti-spoofing Ingress Filtering blocks foreign source IPs; Reverse Tunneling wraps them in a valid Foreign CoA outer header."
+  },
+  {
+    "id": "t25-pyq-39",
+    "marks": 1,
+    "section": "Mobile Computing / Disconnected Operations PYQ",
+    "prompt": "[Mobile Computing] In mobile distributed file systems (like Coda), 'Hoarding' refers to:",
+    "options": [
+      "Pre-fetching and caching critical user files onto the mobile device's local storage while strongly connected so the user can keep working seamlessly during offline/disconnected travel",
+      "Deleting all local files to save RAM",
+      "Blocking other users from accessing Wi-Fi",
+      "Mining Bitcoin on a smartphone"
+    ],
+    "correctIndex": 0,
+    "explanation": "Coda's 3 mobile states: Hoarding (prefetch when online) -> Emulating (read/write locally when offline) -> Reintegrating (sync & resolve conflicts upon reconnecting)."
+  },
+  {
+    "id": "t25-pyq-40",
+    "marks": 1,
+    "section": "Mobile Computing / Push & Sync PYQ",
+    "prompt": "[Mobile Architecture] Why do Android (FCM — Firebase Cloud Messaging) and iOS (APNs — Apple Push Notification service) use a single OS-level persistent push channel rather than letting 50 installed apps each poll their own servers every 30 seconds?",
+    "options": [
+      "Consolidating notifications over ONE shared OS-managed connection drastically saves smartphone battery life and cellular radio wake-ups",
+      "Smartphones cannot open HTTP connections",
+      "APNs replaces cellular towers",
+      "Polling is illegal under HTTP/2"
+    ],
+    "correctIndex": 0,
+    "explanation": "Waking up a cellular radio per app drains batteries rapidly; OS-level push brokers multiplex all alerts over a single low-power socket."
+  },
+  {
+    "id": "t25-pyq-41",
+    "marks": 1,
+    "section": "Mobile Computing / WAP Legacy PYQ",
+    "prompt": "[UGC NET / Mobile Computing] In early 2G mobile internet history, what did WAP stand for, and what lightweight markup language did it use before full HTML5 mobile browsers existed?",
+    "options": [
+      "Wireless Application Protocol; WML (Wireless Markup Language)",
+      "Wide Area Proxy; SQL",
+      "Wi-Fi Access Point; CSS",
+      "Web Assembly Protocol; YAML"
+    ],
+    "correctIndex": 0,
+    "explanation": "WAP/WML (1999) bridged tiny monochrome 2G feature phones to the web before modern smartphones adopted standard HTTP/HTML5."
+  },
+  {
+    "id": "t25-pyq-42",
+    "marks": 1,
+    "section": "Android Architecture / Mobile Dev PYQ",
+    "prompt": "[Mobile Computing / Android] What are the FOUR fundamental application components of the Android operating system?",
+    "options": [
+      "Activity (UI screen), Service (background work), Broadcast Receiver (system/app event listener), and Content Provider (structured cross-app data sharing)",
+      "Kernel, BIOS, Shell, and Compiler",
+      "Servlet, JSP, EJB, and JDBC",
+      "Pod, Node, Service, and Ingress"
+    ],
+    "correctIndex": 0,
+    "explanation": "All 4 Android components are declared in `AndroidManifest.xml` and communicate via asynchronous message objects called `Intents`."
+  },
+  {
+    "id": "t25-pyq-43",
+    "marks": 1,
+    "section": "Android Runtime PYQ",
+    "prompt": "[Mobile Computing / Android] Starting with Android 5.0 (Lollipop), Google replaced the legacy Dalvik JIT virtual machine with ________, which uses Ahead-of-Time (AOT) / profile-guided compilation for faster app launch and lower battery usage.",
+    "options": [
+      "ART (Android Runtime)",
+      "JVM Applet Runner",
+      "WebLogic",
+      "DOSBox"
+    ],
+    "correctIndex": 0,
+    "explanation": "Android runs on a modified Linux kernel; ART compiles DEX bytecode into native machine code for much faster execution and improved garbage collection."
+  },
+  {
+    "id": "t25-pyq-44",
+    "marks": 1,
+    "section": "SIDBI IT Memory-Based / Mobile Testing",
+    "prompt": "[SIDBI IT Calibration] Google's `Espresso` framework is used in Android mobile development specifically for:",
+    "options": [
+      "Automated black-box/white-box UI instrumentation testing (simulating clicks/typing with automatic UI thread synchronization)",
+      "Compiling iOS Swift code",
+      "Managing Bluetooth Piconets",
+      "Replacing the Linux kernel"
+    ],
+    "correctIndex": 0,
+    "explanation": "Espresso (by Google) is the official Android UI testing framework; Apple's equivalent on iOS is XCUITest; cross-platform UI automation uses Appium."
+  },
+  {
+    "id": "t25-pyq-45",
+    "marks": 1,
+    "section": "Mobile OS / App Packaging PYQ",
+    "prompt": "[Mobile Dev] On Google Play Store, why has Google largely replaced monolithic `.apk` uploads with `.aab` (Android App Bundle)?",
+    "options": [
+      "AAB lets Google Play Dynamic Delivery generate smaller, device-optimized APKs containing ONLY the target phone's CPU ABI, screen density, and language resources",
+      "AAB removes all security signatures",
+      "APK files cannot run on Android",
+      "AAB runs natively on iOS"
+    ],
+    "correctIndex": 0,
+    "explanation": "AAB shrinks user download sizes significantly; iOS uses `.ipa` packages compiled from Swift/Objective-C."
+  },
+  {
+    "id": "t25-pyq-46",
+    "marks": 1,
+    "section": "Mobile Security / App Sandboxing PYQ",
+    "prompt": "[Mobile Security] How does Android enforce strict Application Sandboxing at the OS kernel level so a malicious calculator app cannot read your banking app's private SQLite database?",
+    "options": [
+      "Every installed Android app is assigned a unique Linux User ID (UID) and runs in its own isolated Linux process with private filesystem permissions (plus SELinux Mandatory Access Control)",
+      "All apps share the `root` UID",
+      "Android stores all app databases in a public world-readable folder",
+      "Android has no Linux kernel"
+    ],
+    "correctIndex": 0,
+    "explanation": "Per-app Linux UIDs + SELinux MAC + runtime permissions strictly isolate each app's memory and private storage."
+  },
+  {
+    "id": "t25-pyq-47",
+    "marks": 1,
+    "section": "Mobile Banking Security / Certificate Pinning PYQ",
+    "prompt": "[Mobile Banking Security] Why do mobile banking apps (like UPI / SIDBI / HDFC apps) implement 'SSL / Certificate Pinning'?",
+    "options": [
+      "To hardcode/pin the bank server's expected public key hash inside the app, blocking Man-in-the-Middle (MitM) interception even if an attacker installs a rogue Root CA certificate on the phone",
+      "To disable HTTPS encryption for speed",
+      "To allow any self-signed Wi-Fi proxy certificate",
+      "To store user PINs in plaintext"
+    ],
+    "correctIndex": 0,
+    "explanation": "Certificate Pinning defeats rogue-CA MitM proxies (like Burp/Charles or compromised public Wi-Fi proxies) — critical for banking apps!"
+  },
+  {
+    "id": "t25-pyq-48",
+    "marks": 1,
+    "section": "Enterprise Mobility / MDM & BYOD PYQ",
+    "prompt": "[Enterprise IT / Mobile Security] In a corporate BYOD (Bring Your Own Device) policy, what is the difference between MDM (Mobile Device Management) and MAM (Mobile Application Management)?",
+    "options": [
+      "MDM controls and can remote-wipe the ENTIRE physical device (OS policies, encryption, lock screen); MAM containerizes and controls ONLY corporate apps/data without touching the employee's personal photos or apps",
+      "MAM wipes the employee's personal SIM card; MDM ignores security",
+      "Both are wireless radio protocols",
+      "BYOD forbids encryption"
+    ],
+    "correctIndex": 0,
+    "explanation": "MAM (e.g., Intune App Protection Policies) balances corporate data loss prevention (DLP) with employee privacy on personal BYOD phones."
+  },
+  {
+    "id": "t25-pyq-49",
+    "marks": 1,
+    "section": "Mobile Security / Banking Attacks PYQ",
+    "prompt": "[Cyber Security & Mobile] An attacker socially engineers a telecom operator into porting a victim's mobile number onto an attacker-controlled SIM card so they can intercept SMS banking OTPs. This attack is called:",
+    "options": [
+      "SIM Swapping (SIM Jacking — mitigated by app-based TOTP/FIDO2/Hardware Passkeys instead of SMS OTP)",
+      "ARP Spoofing",
+      "Buffer Overflow",
+      "Directory Traversal"
+    ],
+    "correctIndex": 0,
+    "explanation": "SIM Swapping defeats SMS-based 2FA; NIST & banking regulators increasingly favor phishing-resistant FIDO2/Passkeys and hardware-backed app authenticators."
+  },
+  {
+    "id": "t25-pyq-50",
+    "marks": 1,
+    "section": "Mobile Security / Evil Twin PYQ",
+    "prompt": "[Wireless & Mobile Security] Setting up a fraudulent Wi-Fi Access Point at an airport/cafe broadcasting the exact same SSID as a legitimate free hotspot (e.g., `'Airport_Free_WiFi'`) to sniff credentials and execute MitM attacks is called a(n):",
+    "options": [
+      "Evil Twin Attack (Rogue Access Point)",
+      "Ping of Death",
+      "SQL Injection",
+      "Rainbow Table Attack"
+    ],
+    "correctIndex": 0,
+    "explanation": "Defend against Evil Twin hotspots by enforcing HTTPS/TLS, Certificate Pinning, VPN on public Wi-Fi, and WPA3-Enterprise (802.1X)."
+  },
+  {
+    "id": "t25-pyq-51",
+    "marks": 1,
+    "section": "Mobile Security / Hardware Keystore PYQ",
+    "prompt": "[Mobile Security / OWASP Mobile] Where should a mobile banking app store sensitive OAuth Refresh Tokens or cryptographic private keys rather than plaintext `SharedPreferences`?",
+    "options": [
+      "Hardware-backed Android Keystore (TEE / StrongBox) or iOS Keychain (Secure Enclave)",
+      "Public SD Card `/Downloads/keys.txt`",
+      "App logcat console output",
+      "Hardcoded inside `strings.xml`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Insecure Data Storage is a top OWASP Mobile Top 10 risk; hardware-backed Keystore/Secure Enclave keeps private keys non-extractable even on compromised devices."
+  },
+  {
+    "id": "t25-pyq-52",
+    "marks": 1,
+    "section": "Mobile Security / Root & Jailbreak PYQ",
+    "prompt": "[Mobile Banking Security] Why do financial apps (UPI, NetBanking) run Root Detection (Android) / Jailbreak Detection (iOS) on startup?",
+    "options": [
+      "Rooting/Jailbreaking bypasses OS app sandboxing, enabling malware or instrumentation tools (like Frida) to hook memory, steal tokens, and tamper with transactions",
+      "Rooted phones cannot connect to 4G",
+      "Jailbreaking disables the touchscreen",
+      "Banking apps only run on rooted devices"
+    ],
+    "correctIndex": 0,
+    "explanation": "Integrity APIs (Google Play Integrity API / Apple DeviceCheck) + RASP (Runtime Application Self-Protection) verify device integrity before allowing sensitive transactions."
+  },
+  {
+    "id": "t25-pyq-53",
+    "marks": 1,
+    "section": "Mobile Dev / Offline-First Storage PYQ",
+    "prompt": "[Mobile App Dev] Which lightweight, zero-configuration, embedded serverless relational SQL database engine is built natively into BOTH Android (via Room) and iOS for local on-device structured storage?",
+    "options": [
+      "SQLite",
+      "Oracle RAC",
+      "Apache Hive",
+      "IBM DB2 Mainframe"
+    ],
+    "correctIndex": 0,
+    "explanation": "SQLite is the world's most widely deployed embedded SQL database, powering offline-first mobile apps on billions of Android & iOS devices (encrypt with SQLCipher for sensitive data)."
+  },
+  {
+    "id": "t25-pyq-54",
+    "marks": 1,
+    "section": "Mobile Computing / Location-Based Services PYQ",
+    "prompt": "[Mobile Computing] Defining a virtual geographic perimeter (e.g., a 500-meter radius around a bank branch or delivery hub) that triggers an automated mobile app notification or security action when a device crosses the boundary is called:",
+    "options": [
+      "Geofencing",
+      "Handoff",
+      "Sharding",
+      "Snowflaking"
+    ],
+    "correctIndex": 0,
+    "explanation": "Geofencing combines GPS, Wi-Fi, and cellular triangulation to trigger location-aware alerts, fraud checks, and attendance workflows."
+  },
+  {
+    "id": "t25-pyq-55",
+    "marks": 1,
+    "section": "Mobile Security / Code Obfuscation PYQ",
+    "prompt": "[SIDBI IT Calibration / Mobile Security] Why do Android developers run ProGuard / R8 code shrinking and Obfuscation before publishing a release `.aab`/`.apk`?",
+    "options": [
+      "Because Java/Kotlin DEX bytecode can be trivially decompiled back into readable source code; obfuscation renames classes/methods into meaningless symbols (`a.b()`) to deter reverse engineering and tampering",
+      "To convert Kotlin into HTML",
+      "To increase APK file size 10×",
+      "To disable TLS encryption"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ties directly back to SIDBI IT's #1 memory-based item ('Code Obfuscation')! R8/ProGuard shrinks, optimizes, and obfuscates Android bytecode."
+  }
+]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

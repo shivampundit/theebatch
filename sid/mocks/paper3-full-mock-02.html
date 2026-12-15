@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paper III (Part A) — Full-Length IT CBT Mock 02 (50 Qs | 75 Marks | 60 Min) — SIDBI IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.55rem; }
+    .mock-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; margin-top: 0.85rem; }
+    .mock-stat { background: var(--surface-alt, #f8fafc); border: 1px solid var(--border, #e2e8f0); border-radius: 8px; padding: 0.75rem 0.9rem; }
+    .mock-stat strong { display: block; font-size: 1.05rem; color: var(--primary, #1d4ed8); }
+    .mock-stat span { font-size: 0.82rem; color: var(--text-muted, #475569); }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#syllabus-tracker">25 IT Topics</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+          <li><a href="../index.html#mocks-hub" class="active">Mock Engine</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container" style="max-width: 1080px; padding-top: 1.25rem; padding-bottom: 2.5rem;">
+    <section class="card" style="margin-bottom: 1.25rem;">
+      <div class="pill-row">
+        <span class="badge badge-info">Phase II &bull; Paper III (Part A — IT Objective)</span>
+        <span class="badge badge-warn">Full-Length CBT Mock 02 of 05</span>
+        <span class="badge badge-live">Exact SIDBI Blueprint: 25&times;1M + 25&times;2M</span>
+      </div>
+      <h1 style="margin:0 0 0.45rem;font-size:1.75rem;">SIDBI Grade A/B IT 2026 — Full-Length Objective Mock 02</h1>
+      <p style="margin:0;color:var(--text-muted);font-size:0.95rem;">
+        100% fresh second full-length paper calibrated to SIDBI Grade B IT: <strong>25 standalone 1-Mark MCQs (Q1&ndash;Q25)</strong> + <strong>15 standalone 2-Mark Java/Python/SQL/TCP/IPv4/BVA/HDFS/ML numericals (Q26&ndash;Q40)</strong> + <strong>2 realistic 5-question Passages (LAN/Token Ring/STP/DSSS/IAM &amp; Java Streams/Recursion/SCD2/Cassandra) (Q41&ndash;Q50)</strong>.
+      </p>
+      <div class="mock-meta-grid">
+        <div class="mock-stat"><strong>50 Questions</strong><span>5 Options (A&ndash;E) Shuffled</span></div>
+        <div class="mock-stat"><strong>75 Marks Total</strong><span>25&times;1M + 25&times;2M Mix</span></div>
+        <div class="mock-stat"><strong>60 Minutes</strong><span>Auto-Submit CBT Timer</span></div>
+        <div class="mock-stat"><strong>&minus;0.25 Penalty</strong><span>Per Wrong Answer</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div id="mock-02-root"></div>
+    </section>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.SIDBIPortal && window.SIDBIPortal.initMCQEngine) {
+        window.SIDBIPortal.initMCQEngine({
+          mountId: 'mock-02-root',
+          quizId: 'sidbi-it-2026-paper3-mock-02',
+          title: 'Paper III (Part A) — Full-Length IT Objective Mock 02 (75 Marks)',
+          durationMinutes: 60,
+          negativeMark: 0.25,
+          shuffleOptions: true,
+          questions: [
+  {
+    "id": "m2-q01",
+    "marks": 1,
+    "section": "Sec A (1M) • Java & Programming",
+    "prompt": "When the Java compiler (`javac`) compiles a `.java` source file, it produces platform-independent intermediate code executed by the JVM. What is this intermediate code called?",
+    "options": [
+      "Native x86 Machine Code",
+      "Java Bytecode (`.class`)",
+      "Assembly Macro",
+      "Dynamic Link Library (`.dll`)",
+      "SQL Stored Procedure"
+    ],
+    "correctIndex": 1,
+    "explanation": "`javac` compiles Java source into `.class` Bytecode, enabling 'Write Once, Run Anywhere' across any OS hosting a JVM."
+  },
+  {
+    "id": "m2-q02",
+    "marks": 1,
+    "section": "Sec A (1M) • Python File Handling",
+    "prompt": "In Python, which keyword defines a user function, and what does opening an existing file in `'r+'` mode do?",
+    "options": [
+      "`func`; opens for write-only and truncates the file",
+      "`def`; opens the file for BOTH reading and writing with the file pointer positioned at the very beginning (first character) without truncating",
+      "`function`; opens for append-only at end of file",
+      "`lambda`; opens in binary read-only mode",
+      "`define`; deletes the file immediately"
+    ],
+    "correctIndex": 1,
+    "explanation": "`def` defines Python functions; `'r+'` opens an existing file for both reading and writing starting at offset 0."
+  },
+  {
+    "id": "m2-q03",
+    "marks": 1,
+    "section": "Sec A (1M) • SQL",
+    "prompt": "Which SQL clause is used to sort the final query result set in ascending (`ASC`) or descending (`DESC`) order based on one or more columns?",
+    "options": [
+      "GROUP BY",
+      "ORDER BY",
+      "HAVING",
+      "DISTINCT",
+      "PARTITION BY"
+    ],
+    "correctIndex": 1,
+    "explanation": "`ORDER BY` sorts the output rows (ascending by default); `GROUP BY` aggregates rows into summary groups."
+  },
+  {
+    "id": "m2-q04",
+    "marks": 1,
+    "section": "Sec A (1M) • DBMS Keys",
+    "prompt": "What is the primary purpose of a Primary Key constraint in a relational database table?",
+    "options": [
+      "To allow duplicate NULL rows",
+      "To uniquely identify every entity instance (tuple) in the table with strictly NOT NULL, unique values",
+      "To encrypt text columns with AES-256",
+      "To compress table storage",
+      "To sort columns alphabetically"
+    ],
+    "correctIndex": 1,
+    "explanation": "A Primary Key enforces Entity Integrity (unique + NOT NULL) so every row is unambiguously addressable."
+  },
+  {
+    "id": "m2-q05",
+    "marks": 1,
+    "section": "Sec A (1M) • DBMS ACID",
+    "prompt": "In ACID database transactions, 'Atomicity' (the 'all-or-nothing' rule) guarantees that:",
+    "options": [
+      "Either ALL operations of a transaction execute completely and commit, or NONE take effect (rolled back entirely on failure)",
+      "Multiple transactions can read uncommitted dirty data",
+      "Data is stored in atomic physics chips",
+      "Only one user can log into the server per day",
+      "Tables never require indexes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Atomicity prevents partial updates (e.g., debiting Account A without crediting Account B during a crash)."
+  },
+  {
+    "id": "m2-q06",
+    "marks": 1,
+    "section": "Sec A (1M) • Computer Networks",
+    "prompt": "Which OSI layer is responsible for establishing, managing, synchronizing (via checkpoints), and terminating dialogues/sessions between two communicating applications?",
+    "options": [
+      "Physical Layer",
+      "Data Link Layer",
+      "Network Layer",
+      "Session Layer",
+      "Presentation Layer"
+    ],
+    "correctIndex": 3,
+    "explanation": "Layer 5 (Session Layer) manages dialogue control (half/full-duplex) and synchronization checkpoints; Layer 6 (Presentation) handles encryption/compression/encoding."
+  },
+  {
+    "id": "m2-q07",
+    "marks": 1,
+    "section": "Sec A (1M) • Computer Networks",
+    "prompt": "Which transport protocol is connectionless, unreliable, provides NO delivery acknowledgment or retransmission, and is ideal for real-time VoIP/DNS/streaming?",
+    "options": [
+      "TCP",
+      "UDP",
+      "SCTP",
+      "FTP",
+      "HTTPS"
+    ],
+    "correctIndex": 1,
+    "explanation": "UDP (8-byte minimal header) avoids 3-way handshake and retransmission delays, making it fast for DNS, DHCP, VoIP, and gaming."
+  },
+  {
+    "id": "m2-q08",
+    "marks": 1,
+    "section": "Sec A (1M) • Computer Networks",
+    "prompt": "Which email retrieval protocol allows users to read, organize, and synchronize emails directly on the remote mail server across multiple devices (without deleting them from the server by default)?",
+    "options": [
+      "SMTP",
+      "IMAP (Internet Message Access Protocol — Port 143 / IMAPS 993)",
+      "SNMP",
+      "TFTP",
+      "ARP"
+    ],
+    "correctIndex": 1,
+    "explanation": "IMAP synchronizes mail folders on the server across devices; POP3 traditionally downloads and removes messages; SMTP sends/relays outgoing mail."
+  },
+  {
+    "id": "m2-q09",
+    "marks": 1,
+    "section": "Sec A (1M) • Computer Networks",
+    "prompt": "Which network device operates at Layer 3 (Network Layer) and forwards IP packets between DIFFERENT networks/subnets using a routing table?",
+    "options": [
+      "Repeater",
+      "Passive Hub",
+      "Layer-2 Switch",
+      "Router",
+      "Network Interface Card (NIC)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Routers inspect Layer-3 destination IP addresses and route packets across distinct subnets/networks."
+  },
+  {
+    "id": "m2-q10",
+    "marks": 1,
+    "section": "Sec A (1M) • Cyber Security",
+    "prompt": "Unauthorized modification of a financial wire-transfer amount in transit violates which pillar of the CIA Triad?",
+    "options": [
+      "Confidentiality",
+      "Integrity",
+      "Availability",
+      "Scalability",
+      "Portability"
+    ],
+    "correctIndex": 1,
+    "explanation": "Integrity ensures data is accurate and unaltered in transit or at rest (protected via cryptographic hashes, HMACs, and digital signatures)."
+  },
+  {
+    "id": "m2-q11",
+    "marks": 1,
+    "section": "Sec A (1M) • Cyber Security",
+    "prompt": "In Public-Key (Asymmetric) Cryptography used for achieving CONFIDENTIALITY when Alice sends a secret message to Bob, which keys are used for encryption and decryption?",
+    "options": [
+      "Encrypted with Bob's Public Key; Decrypted with Bob's Private Key",
+      "Encrypted with Alice's Private Key; Decrypted with Bob's Public Key",
+      "Encrypted with Bob's Private Key; Decrypted with Alice's Public Key",
+      "Both encrypted and decrypted with the same shared MD5 hash",
+      "Encrypted with Alice's Public Key; Decrypted with Bob's Private Key"
+    ],
+    "correctIndex": 0,
+    "explanation": "For Confidentiality: Encrypt with Recipient's Public Key -> Decrypt with Recipient's Private Key. (For Digital Signatures: Sign with Sender's Private Key -> Verify with Sender's Public Key.)"
+  },
+  {
+    "id": "m2-q12",
+    "marks": 1,
+    "section": "Sec A (1M) • Cyber Security",
+    "prompt": "Prompting a user to answer a pre-registered personal 'Security Question' (such as 'What was the name of your first school?') is an example of:",
+    "options": [
+      "Biometric Authentication",
+      "Knowledge-Based Authentication (KBA)",
+      "Hardware Token Authentication",
+      "Mutual TLS",
+      "Single Sign-On"
+    ],
+    "correctIndex": 1,
+    "explanation": "KBA ('something you know') relies on passwords, PINs, or static/dynamic security questions."
+  },
+  {
+    "id": "m2-q13",
+    "marks": 1,
+    "section": "Sec A (1M) • Cyber Security",
+    "prompt": "Intercepting and capturing unencrypted network frames traversing a LAN segment using tools like Wireshark or tcpdump is known as:",
+    "options": [
+      "Packet Sniffing (Eavesdropping)",
+      "Code Obfuscation",
+      "Disk Degaussing",
+      "SQL Normalization",
+      "Load Balancing"
+    ],
+    "correctIndex": 0,
+    "explanation": "Packet sniffing passively captures traffic on a network interface in promiscuous mode — mitigated by end-to-end TLS/IPsec encryption."
+  },
+  {
+    "id": "m2-q14",
+    "marks": 1,
+    "section": "Sec A (1M) • Software Engineering",
+    "prompt": "In Software Configuration Management (SCM), what is a formally reviewed, approved, and frozen milestone work product that can only be modified through formal Change Control (CCB)?",
+    "options": [
+      "Stub",
+      "Driver",
+      "Baseline",
+      "Sprint",
+      "Prototype"
+    ],
+    "correctIndex": 2,
+    "explanation": "An IEEE Baseline freezes an approved SCI (SRS, design, release build) behind formal Change Control."
+  },
+  {
+    "id": "m2-q15",
+    "marks": 1,
+    "section": "Sec A (1M) • MIS",
+    "prompt": "According to Nobel laureate Herbert A. Simon, what is the exact sequential order of the four phases of organizational decision-making?",
+    "options": [
+      "Design -> Intelligence -> Choice -> Implementation",
+      "Intelligence -> Design -> Choice -> Implementation",
+      "Choice -> Design -> Intelligence -> Implementation",
+      "Implementation -> Intelligence -> Choice -> Design",
+      "Intelligence -> Choice -> Implementation -> Design"
+    ],
+    "correctIndex": 1,
+    "explanation": "Herbert Simon's 4 phases: Intelligence (detect problem) -> Design (develop alternatives) -> Choice (select satisficing option) -> Implementation."
+  },
+  {
+    "id": "m2-q16",
+    "marks": 1,
+    "section": "Sec A (1M) • API Usage",
+    "prompt": "Which API architectural style exposes a single strongly-typed endpoint allowing clients to request the EXACT nested fields they need, solving REST's Over-fetching and Under-fetching problems?",
+    "options": [
+      "SOAP WSDL",
+      "GraphQL",
+      "SMTP",
+      "FTP",
+      "SNMP"
+    ],
+    "correctIndex": 1,
+    "explanation": "GraphQL supports Queries, Mutations, and Subscriptions over a single typed schema endpoint."
+  },
+  {
+    "id": "m2-q17",
+    "marks": 1,
+    "section": "Sec A (1M) • Cloud Computing",
+    "prompt": "Which of the following is a Type 2 (Hosted) Hypervisor running atop a conventional host OS rather than directly on bare-metal server hardware?",
+    "options": [
+      "VMware ESXi",
+      "Linux KVM",
+      "Oracle VirtualBox",
+      "Microsoft Hyper-V",
+      "Xen"
+    ],
+    "correctIndex": 2,
+    "explanation": "ESXi, KVM, Hyper-V, and Xen are Type 1 (Bare-Metal); Oracle VirtualBox and VMware Workstation are Type 2 (Hosted)."
+  },
+  {
+    "id": "m2-q18",
+    "marks": 1,
+    "section": "Sec A (1M) • AI & Machine Learning",
+    "prompt": "Which statement is TRUE about Logistic Regression?",
+    "options": [
+      "It is strictly an unsupervised clustering method",
+      "It can be used for BOTH binary classification (Sigmoid) and multi-class classification (Softmax / One-vs-Rest)",
+      "It predicts unbounded continuous stock prices",
+      "It cannot output probabilities",
+      "It requires a Graph Database"
+    ],
+    "correctIndex": 1,
+    "explanation": "Logistic Regression is a Discriminative classifier supporting both binary and multi-class classification."
+  },
+  {
+    "id": "m2-q19",
+    "marks": 1,
+    "section": "Sec A (1M) • AI & Machine Learning",
+    "prompt": "In AI Informed Search, Best-First Search combined with cumulative path cost `g(n)` plus admissible heuristic `h(n)` (`f(n) = g(n) + h(n)`) is famously known as:",
+    "options": [
+      "Depth-First Search",
+      "A* Search Algorithm",
+      "Kruskal's Algorithm",
+      "Bubble Sort",
+      "Apriori Algorithm"
+    ],
+    "correctIndex": 1,
+    "explanation": "A* (`f(n) = g(n) + h(n)`) is optimal when `h(n)` is admissible (never overestimates true cost to goal)."
+  },
+  {
+    "id": "m2-q20",
+    "marks": 1,
+    "section": "Sec A (1M) • Big Data",
+    "prompt": "Which built-in library inside Apache Spark provides distributed Machine Learning algorithms (classification, regression, clustering, collaborative filtering)?",
+    "options": [
+      "Spark MLlib",
+      "Apache Flume",
+      "Apache Sqoop",
+      "HiveQL",
+      "ZooKeeper"
+    ],
+    "correctIndex": 0,
+    "explanation": "Spark's 4 core libraries: Spark SQL, Spark Streaming, MLlib (Machine Learning), and GraphX."
+  },
+  {
+    "id": "m2-q21",
+    "marks": 1,
+    "section": "Sec A (1M) • Data Visualisation",
+    "prompt": "Which chart type is specifically designed to show how an opening financial figure (e.g., Gross Revenue) is cumulatively increased and decreased by intermediate inflows/expenses to reach Net Profit?",
+    "options": [
+      "Pie Chart",
+      "Waterfall (Bridge) Chart",
+      "Scatter Plot",
+      "Histogram",
+      "Dendrogram"
+    ],
+    "correctIndex": 1,
+    "explanation": "Waterfall charts visualize cumulative positive/negative step contributions cleanly in CFO/banking reports."
+  },
+  {
+    "id": "m2-q22",
+    "marks": 1,
+    "section": "Sec A (1M) • Data Warehousing",
+    "prompt": "OLAP analytical systems operate primarily on which data modelling structure rather than a hierarchical or network database model?",
+    "options": [
+      "Dimensional Model (Fact & Dimension tables / Cubes)",
+      "Hierarchical Tree Model",
+      "Flat Text Model",
+      "Linked List Model",
+      "Stack Model"
+    ],
+    "correctIndex": 0,
+    "explanation": "OLAP relies on Dimensional Modelling (Star/Snowflake schemas and Multidimensional Cubes)."
+  },
+  {
+    "id": "m2-q23",
+    "marks": 1,
+    "section": "Sec A (1M) • Statistical Computing",
+    "prompt": "Which discrete probability distribution models the count of rare independent events occurring in a fixed time interval and has Mean EQUAL to Variance (`E[X] = Var(X) = λ`)?",
+    "options": [
+      "Binomial Distribution",
+      "Poisson Distribution",
+      "Uniform Distribution",
+      "Student's t-Distribution",
+      "Normal Distribution"
+    ],
+    "correctIndex": 1,
+    "explanation": "Poisson(λ) has Mean = λ and Variance = λ (and P(X=0) = e^−λ)."
+  },
+  {
+    "id": "m2-q24",
+    "marks": 1,
+    "section": "Sec A (1M) • IoT & Blockchain",
+    "prompt": "Which pioneering cryptocurrency network relies on the 'Proof of Work' (PoW) consensus algorithm using SHA-256 hash mining?",
+    "options": [
+      "Bitcoin",
+      "Hyperledger Fabric",
+      "UPI",
+      "SWIFT",
+      "MQTT"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bitcoin uses Proof of Work (SHA-256); Ethereum migrated to Proof of Stake (PoS) in 2022."
+  },
+  {
+    "id": "m2-q25",
+    "marks": 1,
+    "section": "Sec A (1M) • Mobile & Testing",
+    "prompt": "Which company developed the open-source `Espresso` UI testing framework widely used for automated Android application testing?",
+    "options": [
+      "IBM",
+      "Google",
+      "Oracle",
+      "Microsoft",
+      "Meta"
+    ],
+    "correctIndex": 1,
+    "explanation": "Espresso is Google's Android UI instrumentation testing framework."
+  },
+  {
+    "id": "m2-q26",
+    "marks": 2,
+    "section": "Sec B (2M) • Java Exception Trace",
+    "prompt": "What happens when the following Java code executes?\n```java\nString s = null;\nSystem.out.println(s.length());\n```",
+    "options": [
+      "Prints `0`",
+      "Prints `null`",
+      "Throws `NullPointerException` at runtime",
+      "Fails to compile with a syntax error",
+      "Prints `-1`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Dereferencing a `null` object reference by calling `.length()` compiles cleanly but throws a runtime `java.lang.NullPointerException`."
+  },
+  {
+    "id": "m2-q27",
+    "marks": 2,
+    "section": "Sec B (2M) • Java Precedence Trace",
+    "prompt": "What is the exact console output of the following Java snippet?\n```java\nint x = 5, y = 10;\nSystem.out.println(x + y * 10);\n```",
+    "options": [
+      "150",
+      "105",
+      "510",
+      "60",
+      "Compilation Error"
+    ],
+    "correctIndex": 1,
+    "explanation": "Multiplication `*` has higher precedence than addition `+`: `y * 10 = 100`, then `5 + 100 = 105`."
+  },
+  {
+    "id": "m2-q28",
+    "marks": 2,
+    "section": "Sec B (2M) • Python Comprehension Trace",
+    "prompt": "What list is produced by the Python 3 expression `[x*x for x in range(1, 6) if x % 2 == 1]`?",
+    "options": [
+      "[1, 4, 9, 16, 25]",
+      "[1, 9, 25]",
+      "[4, 16]",
+      "[1, 3, 5]",
+      "[1, 9, 25, 49]"
+    ],
+    "correctIndex": 1,
+    "explanation": "`range(1, 6)` produces `1, 2, 3, 4, 5`; filtering odd numbers (`x % 2 == 1`) keeps `1, 3, 5`; squaring gives `[1, 9, 25]`."
+  },
+  {
+    "id": "m2-q29",
+    "marks": 2,
+    "section": "Sec B (2M) • SQL LIMIT & Sorting",
+    "prompt": "Table `Loans(loan_id, amt)` has 5 rows with amounts `{100, 450, 250, 800, 600}`. Which amounts are returned by:\n`SELECT amt FROM Loans ORDER BY amt DESC LIMIT 3;`",
+    "options": [
+      "100, 250, 450",
+      "800, 600, 450",
+      "800, 600",
+      "450, 250, 100",
+      "100, 450, 250"
+    ],
+    "correctIndex": 1,
+    "explanation": "`ORDER BY amt DESC` sorts `800, 600, 450, 250, 100`; `LIMIT 3` returns the top 3: `800, 600, 450`."
+  },
+  {
+    "id": "m2-q30",
+    "marks": 2,
+    "section": "Sec B (2M) • IPv4 Classful Network ID",
+    "prompt": "In classful IPv4 addressing, what class does the IP address `12.11.1.4` belong to, and what is its Network ID?",
+    "options": [
+      "Class A; Network ID = `12.0.0.0` (first octet `12`)",
+      "Class B; Network ID = `12.11.0.0`",
+      "Class C; Network ID = `12.11.1.0`",
+      "Class D Multicast; no Network ID",
+      "Class A; Network ID = `12.11.1.4`"
+    ],
+    "correctIndex": 0,
+    "explanation": "First octet `12` lies in `1–126` => Class A (`/8` default mask `255.0.0.0`), so the Network ID is `12.0.0.0` (network byte `12`)."
+  },
+  {
+    "id": "m2-q31",
+    "marks": 2,
+    "section": "Sec B (2M) • TCP Sequence Calculation",
+    "prompt": "A server begins transmitting a large file over TCP with initial data Sequence Number `1000`. It transmits three consecutive segments of `100 bytes` each, and all three arrive intact at the client. What cumulative Acknowledgment Number (`ACK`) does the client send back?",
+    "options": [
+      "1003",
+      "1100",
+      "1299",
+      "1300",
+      "1301"
+    ],
+    "correctIndex": 3,
+    "explanation": "Segments carry bytes 1000–1099, 1100–1199, and 1200–1299 (300 bytes total). TCP ACK specifies the NEXT expected byte = `1000 + 300 = 1300`."
+  },
+  {
+    "id": "m2-q32",
+    "marks": 2,
+    "section": "Sec B (2M) • OS Deadlock",
+    "prompt": "Which of the following is NOT one of Coffman's FOUR necessary conditions for an Operating System Deadlock to occur?",
+    "options": [
+      "Mutual Exclusion",
+      "Hold and Wait",
+      "No Preemption",
+      "Circular Wait",
+      "Preemptive Priority Scheduling"
+    ],
+    "correctIndex": 4,
+    "explanation": "Coffman's 4 conditions are Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait — breaking ANY one prevents deadlock."
+  },
+  {
+    "id": "m2-q33",
+    "marks": 2,
+    "section": "Sec B (2M) • DSA Complexity",
+    "prompt": "Compare the worst-case time complexity of Merge Sort vs Quick Sort (with naive first-element pivot on an already-sorted array of size n):",
+    "options": [
+      "Merge Sort: O(n log n); Quick Sort: O(n²)",
+      "Merge Sort: O(n²); Quick Sort: O(n log n)",
+      "Both are strictly O(n)",
+      "Both are strictly O(n²)",
+      "Merge Sort: O(log n); Quick Sort: O(n)"
+    ],
+    "correctIndex": 0,
+    "explanation": "Merge Sort guarantees O(n log n) in best, average, and worst cases (O(n) auxiliary space); naive Quick Sort degrades to O(n²) on sorted input."
+  },
+  {
+    "id": "m2-q34",
+    "marks": 2,
+    "section": "Sec B (2M) • Software Testing (BVA)",
+    "prompt": "A banking EMI calculator accepts `n = 5` independent numeric inputs. Using Standard (Single-Fault) Boundary Value Analysis (`4n + 1`), how many test cases are generated?",
+    "options": [
+      "11",
+      "20",
+      "21",
+      "31",
+      "625"
+    ],
+    "correctIndex": 2,
+    "explanation": "Standard BVA generates `4n + 1 = 4(5) + 1 = 21` test cases (Robust BVA `6n + 1 = 31`)."
+  },
+  {
+    "id": "m2-q35",
+    "marks": 2,
+    "section": "Sec B (2M) • ML Decision Trees",
+    "prompt": "For a binary classification Decision Tree node containing 50% Positive and 50% Negative samples, what are its Shannon Entropy and Gini Impurity respectively?",
+    "options": [
+      "Entropy = 0.0, Gini = 0.0",
+      "Entropy = 1.0, Gini = 0.5",
+      "Entropy = 0.5, Gini = 1.0",
+      "Entropy = 1.0, Gini = 1.0",
+      "Entropy = 0.5, Gini = 0.25"
+    ],
+    "correctIndex": 1,
+    "explanation": "Maximum binary impurity occurs at 50/50 split: Entropy = −(0.5 log2 0.5 + 0.5 log2 0.5) = 1.0; Gini = 1 − (0.5² + 0.5²) = 0.5."
+  },
+  {
+    "id": "m2-q36",
+    "marks": 2,
+    "section": "Sec B (2M) • NLP TF-IDF Numerical",
+    "prompt": "In a corpus of `N = 1,000` policy circulars, the term `'MSME'` appears in `df = 100` circulars. In Circular C5, `'MSME'` appears `TF = 4` times. Using `IDF = log10(N / df)`, what is its `TF-IDF` score in C5?",
+    "options": [
+      "1.0",
+      "2.0",
+      "4.0",
+      "8.0",
+      "40.0"
+    ],
+    "correctIndex": 2,
+    "explanation": "IDF = log10(1000 / 100) = log10(10) = 1.0. TF-IDF = 4 × 1.0 = 4.0."
+  },
+  {
+    "id": "m2-q37",
+    "marks": 2,
+    "section": "Sec B (2M) • Big Data (HDFS Math)",
+    "prompt": "A 300 MB log file is uploaded to Hadoop HDFS with default 128 MB block size and default replication factor 3. How many logical blocks and how many total physical block replicas are stored?",
+    "options": [
+      "2 blocks; 6 replicas",
+      "3 blocks; 9 replicas",
+      "3 blocks; 3 replicas",
+      "4 blocks; 12 replicas",
+      "5 blocks; 15 replicas"
+    ],
+    "correctIndex": 1,
+    "explanation": "ceil(300 / 128) = 3 logical blocks (128 + 128 + 44 MB). With replication factor 3, total physical replicas = 3 × 3 = 9."
+  },
+  {
+    "id": "m2-q38",
+    "marks": 2,
+    "section": "Sec B (2M) • Data Analytics (IQR Outlier)",
+    "prompt": "In Exploratory Data Analysis, a sample of processing times has First Quartile `Q1 = 30` ms and Third Quartile `Q3 = 50` ms. Using Tukey's Boxplot rule (`Q3 + 1.5 × IQR`), above what Upper Fence value is an observation flagged as an outlier?",
+    "options": [
+      "60 ms",
+      "70 ms",
+      "80 ms",
+      "90 ms",
+      "100 ms"
+    ],
+    "correctIndex": 2,
+    "explanation": "IQR = 50 − 30 = 20. Upper Fence = 50 + 1.5(20) = 50 + 30 = 80 ms."
+  },
+  {
+    "id": "m2-q39",
+    "marks": 2,
+    "section": "Sec B (2M) • Probability (Binomial)",
+    "prompt": "A Binomial random variable `X ~ Binomial(n = 50, p = 0.2)` models defaults across 50 independent micro-loans. What are its Mean `E[X]` and Variance `Var(X)`?",
+    "options": [
+      "Mean = 10, Variance = 10",
+      "Mean = 10, Variance = 8",
+      "Mean = 25, Variance = 12.5",
+      "Mean = 10, Variance = 2",
+      "Mean = 40, Variance = 8"
+    ],
+    "correctIndex": 1,
+    "explanation": "Mean = np = 50 × 0.2 = 10; Variance = np(1 − p) = 10 × 0.8 = 8."
+  },
+  {
+    "id": "m2-q40",
+    "marks": 2,
+    "section": "Sec B (2M) • Deep Learning (CNN Math)",
+    "prompt": "A 2D Convolutional layer receives a `28 × 28` grayscale image and applies a `3 × 3` filter with Stride `S = 1` and Padding `P = 0`. What is the output feature map size?",
+    "options": [
+      "28 × 28",
+      "26 × 26",
+      "25 × 25",
+      "14 × 14",
+      "30 × 30"
+    ],
+    "correctIndex": 1,
+    "explanation": "Output = floor((28 − 3 + 2×0) / 1) + 1 = 26 => `26 × 26`."
+  },
+  {
+    "id": "m2-q41",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 1: LAN, Wireless & IAM",
+    "prompt": "[PASSAGE 1 — Enterprise Campus Network & Identity Audit]\nA financial regulator is upgrading its regional office network combining legacy IEEE 802.5 Token Ring segments, redundant Layer-2 Ethernet Switches running Spanning Tree Protocol (STP), IEEE 802.11 Wireless Access Points using DSSS, and a Single Sign-On (SSO) portal enforcing strict Identification, Authentication, and Authorization controls.\n\nQ41. On the redundant Ethernet Switches, what is the primary purpose of Spanning Tree Protocol (STP — IEEE 802.1D / MSTP)?",
+    "options": [
+      "To prevent Layer-2 broadcast storms and switching loops by logically blocking redundant switch paths into a loop-free tree topology",
+      "To assign DHCP IP addresses to laptops",
+      "To encrypt HTTP web traffic",
+      "To compress SQL tables",
+      "To operate strictly on dumb Layer-1 Hubs"
+    ],
+    "correctIndex": 0,
+    "explanation": "STP/MSTP runs on Layer-2 Switches (not Hubs!) to eliminate Layer-2 loops while keeping backup links ready for failover."
+  },
+  {
+    "id": "m2-q42",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 1: LAN, Wireless & IAM",
+    "prompt": "[PASSAGE 1 — Enterprise Campus Network & Identity Audit]\nQ42. On the legacy IEEE 802.5 Token Ring LAN, if the circulating Token is lost due to a station crash or corrupted frame, which designated station detects the timeout and introduces a fresh Token onto the ring?",
+    "options": [
+      "Active Monitor Station",
+      "DNS Root Server",
+      "DHCP Relay",
+      "Passive Hub",
+      "SMTP Gateway"
+    ],
+    "correctIndex": 0,
+    "explanation": "In IEEE 802.5 Token Ring, the Active Monitor maintains ring timing, removes orphaned endlessly circulating frames, and regenerates a lost token."
+  },
+  {
+    "id": "m2-q43",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 1: LAN, Wireless & IAM",
+    "prompt": "[PASSAGE 1 — Enterprise Campus Network & Identity Audit]\nQ43. On the office wireless LAN, what does the spread-spectrum acronym `DSSS` stand for, and what device bridges wireless clients to the wired corporate LAN?",
+    "options": [
+      "Direct Sequence Spread Spectrum; Wireless Access Point (AP)",
+      "Dynamic Switching Socket Standard; Modem",
+      "Distributed Security Session Service; Hub",
+      "Digital Signal Sorting System; Repeater",
+      "Direct Subnet Switching Service; Bridge-less Cable"
+    ],
+    "correctIndex": 0,
+    "explanation": "DSSS = Direct Sequence Spread Spectrum; the Wireless Access Point (AP) connects wireless STAs to the wired Distribution System."
+  },
+  {
+    "id": "m2-q44",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 1: LAN, Wireless & IAM",
+    "prompt": "[PASSAGE 1 — Enterprise Campus Network & Identity Audit]\nQ44. On the Single Sign-On (SSO) portal, an officer enters employee ID `EMP402`, proves identity with a FIDO2 hardware key, and is then granted read-only access to the Audit Module (but denied Admin Delete). Which sequence of IAM concepts occurred?",
+    "options": [
+      "Authorization -> Identification -> Authentication",
+      "Identification (`EMP402`) -> Authentication (FIDO2 proof) -> Authorization (RBAC permissions)",
+      "Authentication -> Encryption -> De-duplication",
+      "Accounting -> Authorization -> Identification",
+      "Single Sign-On skips Authentication completely"
+    ],
+    "correctIndex": 1,
+    "explanation": "IAM sequence: Identification (claiming who you are) -> Authentication (proving it) -> Authorization (what permissions you hold) -> Accounting (audit logging)."
+  },
+  {
+    "id": "m2-q45",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 1: LAN, Wireless & IAM",
+    "prompt": "[PASSAGE 1 — Enterprise Campus Network & Identity Audit]\nQ45. During the annual Network Audit, the security team scans routers and firewalls to identify weak Access Control Lists (ACLs), open unused ports, and unpatched firmware without exploiting them. This systematic review is called:",
+    "options": [
+      "Vulnerability Assessment",
+      "DDoS Attack",
+      "Code Obfuscation",
+      "Disk Degaussing",
+      "Data Imputation"
+    ],
+    "correctIndex": 0,
+    "explanation": "Vulnerability Assessment systematically identifies and ranks security gaps (like weak ACLs or missing patches); Penetration Testing goes a step further to actively attempt exploitation."
+  },
+  {
+    "id": "m2-q46",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 2: Java, Recursion & Data",
+    "prompt": "[PASSAGE 2 — Core Application & Data Warehouse Modernization]\nAn IT team is refactoring a Java 17 financial reporting service using the Java Streams API and recursive tree-traversal algorithms, while migrating historical customer address tracking into a Star-Schema Data Warehouse alongside an Apache Cassandra real-time audit store.\n\nQ46. Which standard Java package contains the `Stream`, `Collectors`, and `IntStream` interfaces introduced in Java 8 for functional declarative collection processing?",
+    "options": [
+      "`java.io.stream`",
+      "`java.util.stream`",
+      "`java.net.stream`",
+      "`java.sql.stream`",
+      "`java.awt.stream`"
+    ],
+    "correctIndex": 1,
+    "explanation": "`java.util.stream` provides lazy intermediate operations (`filter`, `map`, `sorted`) and eager terminal operations (`collect`, `reduce`, `count`)."
+  },
+  {
+    "id": "m2-q47",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 2: Java, Recursion & Data",
+    "prompt": "[PASSAGE 2 — Core Application & Data Warehouse Modernization]\nQ47. When implementing hierarchical org-chart traversal using Recursion, what is the primary benefit of recursion, and what runtime error occurs if the developer forgets a valid Base Case?",
+    "options": [
+      "Cleaner, concise code for naturally self-similar tree/divide-and-conquer problems; missing a Base Case causes infinite call-stack growth resulting in `StackOverflowError`",
+      "Recursion uses zero stack memory; missing a Base Case throws `NullPointerException`",
+      "Recursion always runs faster than iteration with O(1) space; throws `ArithmeticException`",
+      "Java forbids recursive methods",
+      "Missing a Base Case automatically terminates after 10 calls"
+    ],
+    "correctIndex": 0,
+    "explanation": "Every recursive call pushes an activation frame onto the JVM Call Stack; without a reachable Base Case, the stack overflows (`StackOverflowError`)."
+  },
+  {
+    "id": "m2-q48",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 2: Java, Recursion & Data",
+    "prompt": "[PASSAGE 2 — Core Application & Data Warehouse Modernization]\nQ48. In the Star-Schema Data Warehouse, when a corporate borrower relocates their registered headquarters from Delhi to Bengaluru, which Slowly Changing Dimension (SCD) method preserves FULL historical accuracy for prior-year regional audit reports?",
+    "options": [
+      "SCD Type 1 (overwrite in place)",
+      "SCD Type 2 (expire old row with end date and insert a new versioned row with a fresh Surrogate Key)",
+      "Deleting the customer from `Dim_Customer`",
+      "Using a Degenerate Dimension",
+      "Dropping the Fact Table"
+    ],
+    "correctIndex": 1,
+    "explanation": "SCD Type 2 preserves complete multi-version history so historical Fact rows remain linked to Delhi while new Fact rows link to Bengaluru."
+  },
+  {
+    "id": "m2-q49",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 2: Java, Recursion & Data",
+    "prompt": "[PASSAGE 2 — Core Application & Data Warehouse Modernization]\nQ49. To accelerate read-heavy warehouse queries filtering on low-cardinality columns (`Loan_Status` having 4 values and `Zone` having 5 values), which index type is MOST effective in the Data Warehouse?",
+    "options": [
+      "Bitmap Index (enables fast bitwise AND/OR filtering)",
+      "Unindexed Heap Scan",
+      "Hash Index on NULLs only",
+      "Doubly Linked List",
+      "Stack Pointer"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bitmap Indexes excel on low-cardinality, read-heavy Data Warehouse columns."
+  },
+  {
+    "id": "m2-q50",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 2: Java, Recursion & Data",
+    "prompt": "[PASSAGE 2 — Core Application & Data Warehouse Modernization]\nQ50. In the accompanying Apache Cassandra cluster (Replication Factor `N = 3`), which Read Quorum (`R`) and Write Quorum (`W`) combination guarantees Strong Consistency (`R + W > N`)?",
+    "options": [
+      "R = 1, W = 1",
+      "R = 1, W = 2",
+      "R = 2, W = 2 (sum = 4 > 3)",
+      "R = 0, W = 1",
+      "R = 1, W = 0"
+    ],
+    "correctIndex": 2,
+    "explanation": "Strong consistency requires `R + W > N` strictly; with `N = 3`, `R = 2, W = 2` ensures every read overlaps at least one up-to-date write replica."
+  }
+]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

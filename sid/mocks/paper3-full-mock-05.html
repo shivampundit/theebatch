@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paper III (Part A) — Full-Length IT CBT Mock 05 (50 Qs | 75 Marks | 60 Min) — SIDBI IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.55rem; }
+    .mock-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; margin-top: 0.85rem; }
+    .mock-stat { background: var(--surface-alt, #f8fafc); border: 1px solid var(--border, #e2e8f0); border-radius: 8px; padding: 0.75rem 0.9rem; }
+    .mock-stat strong { display: block; font-size: 1.05rem; color: var(--primary, #1d4ed8); }
+    .mock-stat span { font-size: 0.82rem; color: var(--text-muted, #475569); }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#syllabus-tracker">25 IT Topics</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+          <li><a href="../index.html#mocks-hub" class="active">Mock Engine</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container" style="max-width: 1080px; padding-top: 1.25rem; padding-bottom: 2.5rem;">
+    <section class="card" style="margin-bottom: 1.25rem;">
+      <div class="pill-row">
+        <span class="badge badge-info">Phase II &bull; Paper III (Part A — IT Objective)</span>
+        <span class="badge badge-warn">Full-Length CBT Mock 05 of 05 (Final Set)</span>
+        <span class="badge badge-live">Exact SIDBI Blueprint: 25&times;1M + 25&times;2M</span>
+      </div>
+      <h1 style="margin:0 0 0.45rem;font-size:1.75rem;">SIDBI Grade A/B IT 2026 — Full-Length Objective Mock 05</h1>
+      <p style="margin:0;color:var(--text-muted);font-size:0.95rem;">
+        Final fifth full-length CBT mock completing the 5-Mock Paper III Part A Suite (250 calibrated questions total): <strong>25 standalone 1-Mark MCQs (Q1&ndash;Q25)</strong> + <strong>15 standalone 2-Mark Python/Java/Binary-Search/Deadlock/3NF/Subnetting/COCOMO/FPA/F1/Bayes/HDFS/CUBE/VM numericals (Q26&ndash;Q40)</strong> + <strong>2 realistic 5-question Passages (Linux/K8s/Redis/Elasticsearch/Spring Boot &amp; ACID Core Banking/RTO-RPO/Mobile Security/Edge AI/Inmon DW) (Q41&ndash;Q50)</strong>.
+      </p>
+      <div class="mock-meta-grid">
+        <div class="mock-stat"><strong>50 Questions</strong><span>5 Options (A&ndash;E) Shuffled</span></div>
+        <div class="mock-stat"><strong>75 Marks Total</strong><span>25&times;1M + 25&times;2M Mix</span></div>
+        <div class="mock-stat"><strong>60 Minutes</strong><span>Auto-Submit CBT Timer</span></div>
+        <div class="mock-stat"><strong>&minus;0.25 Penalty</strong><span>Per Wrong Answer</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div id="mock-05-root"></div>
+    </section>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.SIDBIPortal && window.SIDBIPortal.initMCQEngine) {
+        window.SIDBIPortal.initMCQEngine({
+          mountId: 'mock-05-root',
+          quizId: 'sidbi-it-2026-paper3-mock-05',
+          title: 'Paper III (Part A) — Full-Length IT Objective Mock 05 (75 Marks)',
+          durationMinutes: 60,
+          negativeMark: 0.25,
+          shuffleOptions: true,
+          questions: [
+  {
+    "id": "m5-q01",
+    "marks": 1,
+    "section": "Sec A (1M) • DSA",
+    "prompt": "Which sorting algorithm is IN-PLACE (`O(1)` extra space), UNSTABLE in its standard implementation, and has worst-case time complexity `O(n log n)`?",
+    "options": [
+      "Merge Sort",
+      "Heap Sort",
+      "Bubble Sort",
+      "Insertion Sort",
+      "Counting Sort"
+    ],
+    "correctIndex": 1,
+    "explanation": "Heap Sort achieves guaranteed O(n log n) time in-place with O(1) auxiliary space (unlike Merge Sort's O(n) extra array), though it is unstable."
+  },
+  {
+    "id": "m5-q02",
+    "marks": 1,
+    "section": "Sec A (1M) • Data Structures",
+    "prompt": "Which data structure is used to detect cycles in an undirected graph efficiently in nearly `O(α(V))` amortized time per edge (and forms the core of Kruskal's MST algorithm)?",
+    "options": [
+      "Disjoint-Set Union (Union-Find with Path Compression & Union by Rank)",
+      "FIFO Queue",
+      "Singly Linked List",
+      "Min-Stack",
+      "Bloom Filter"
+    ],
+    "correctIndex": 0,
+    "explanation": "Disjoint-Set Union (DSU) with Path Compression + Union by Rank runs in inverse-Ackermann `O(α(V))` amortized time per operation."
+  },
+  {
+    "id": "m5-q03",
+    "marks": 1,
+    "section": "Sec A (1M) • Programming",
+    "prompt": "In Java, which collection class stores unique keys mapped to values, allows one `null` key, and provides `O(1)` average-case `get()` and `put()` performance?",
+    "options": [
+      "`ArrayList`",
+      "`HashMap`",
+      "`TreeSet`",
+      "`LinkedList`",
+      "`Vector`"
+    ],
+    "correctIndex": 1,
+    "explanation": "`HashMap` uses hashing (`O(1)` average; balanced red-black tree buckets in Java 8+ for `O(log n)` worst-case collisions); `TreeMap` maintains sorted keys in `O(log n)`."
+  },
+  {
+    "id": "m5-q04",
+    "marks": 1,
+    "section": "Sec A (1M) • Operating Systems",
+    "prompt": "In OS CPU scheduling, which algorithm minimizes the average waiting time across ALL processes (provably optimal) when burst lengths are known in advance?",
+    "options": [
+      "FCFS",
+      "Shortest Job First / Shortest Remaining Time First (SJF / SRTF)",
+      "Round Robin",
+      "Random Scheduling",
+      "LIFO Scheduling"
+    ],
+    "correctIndex": 1,
+    "explanation": "SJF (non-preemptive) and SRTF (preemptive) are provably optimal for minimizing average waiting time (though long jobs risk Starvation without Aging)."
+  },
+  {
+    "id": "m5-q05",
+    "marks": 1,
+    "section": "Sec A (1M) • Operating Systems",
+    "prompt": "In Linux/Unix, which command searches recursively for lines matching a regex pattern inside log files (e.g., finding `ERROR` entries)?",
+    "options": [
+      "`chmod`",
+      "`grep`",
+      "`mkdir`",
+      "`df`",
+      "`chown`"
+    ],
+    "correctIndex": 1,
+    "explanation": "`grep` (Global Regular Expression Print) searches text patterns; `chmod` changes permissions; `df` checks disk space."
+  },
+  {
+    "id": "m5-q06",
+    "marks": 1,
+    "section": "Sec A (1M) • DBMS",
+    "prompt": "Which property of a relational decomposition ensures that joining the decomposed sub-relations back together (`R1 ⋈ R2`) produces the EXACT original relation `R` with ZERO spurious extra tuples?",
+    "options": [
+      "Lossless-Join Property",
+      "Transitive Closure",
+      "Cartesian Explosion",
+      "Referential Cascading",
+      "Index Fragmentation"
+    ],
+    "correctIndex": 0,
+    "explanation": "A binary decomposition `(R1, R2)` is Lossless iff `(R1 ∩ R2)` is a Superkey of either `R1` or `R2`."
+  },
+  {
+    "id": "m5-q07",
+    "marks": 1,
+    "section": "Sec A (1M) • DBMS & SQL",
+    "prompt": "In SQL, which command permanently saves all changes made by the current transaction to the database, versus undoing uncommitted changes back to the last savepoint?",
+    "options": [
+      "`SAVEPOINT`; `GRANT`",
+      "`COMMIT`; `ROLLBACK`",
+      "`TRUNCATE`; `DROP`",
+      "`ALTER`; `REVOKE`",
+      "`MERGE`; `DELETE`"
+    ],
+    "correctIndex": 1,
+    "explanation": "`COMMIT` persists all transaction modifications durably; `ROLLBACK` aborts and reverts uncommitted changes."
+  },
+  {
+    "id": "m5-q08",
+    "marks": 1,
+    "section": "Sec A (1M) • Computer Architecture",
+    "prompt": "Which cache write policy updates Main Memory ONLY when a modified ('dirty') cache block is evicted from the cache, reducing memory bus traffic?",
+    "options": [
+      "Write-Through",
+      "Write-Back",
+      "Write-Around",
+      "Direct Polling",
+      "Cycle Stealing"
+    ],
+    "correctIndex": 1,
+    "explanation": "Write-Back marks modified cache lines with a Dirty Bit and writes back to RAM only on eviction (faster writes, requires cache coherence protocols like MESI in multi-core CPUs)."
+  },
+  {
+    "id": "m5-q09",
+    "marks": 1,
+    "section": "Sec A (1M) • Computer Networks",
+    "prompt": "In TCP connection establishment, what is the exact packet flag sequence of the Three-Way Handshake that guarantees a reliable full-duplex connection?",
+    "options": [
+      "`ACK -> SYN -> FIN`",
+      "`SYN -> SYN-ACK -> ACK`",
+      "`RST -> SYN -> ACK`",
+      "`FIN -> ACK -> FIN`",
+      "`GET -> POST -> OK`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Client sends `SYN`, Server replies `SYN-ACK`, Client confirms `ACK` — synchronizing initial sequence numbers in both directions."
+  },
+  {
+    "id": "m5-q10",
+    "marks": 1,
+    "section": "Sec A (1M) • Computer Networks",
+    "prompt": "Which OSI layer handles data compression, character encoding conversion (ASCII/UTF-8), and TLS/SSL encryption/decryption formatting?",
+    "options": [
+      "Session Layer (Layer 5)",
+      "Presentation Layer (Layer 6)",
+      "Network Layer (Layer 3)",
+      "Data Link Layer (Layer 2)",
+      "Physical Layer (Layer 1)"
+    ],
+    "correctIndex": 1,
+    "explanation": "Presentation Layer (Layer 6) acts as the syntax/format translator (encryption, compression, serialization)."
+  },
+  {
+    "id": "m5-q11",
+    "marks": 1,
+    "section": "Sec A (1M) • Cyber Security",
+    "prompt": "What is the primary goal of 'Code Obfuscation' in software and mobile app distribution?",
+    "options": [
+      "To speed up SQL joins",
+      "To transform readable source/bytecode into functionally equivalent yet deliberately convoluted code so attackers struggle to reverse-engineer proprietary logic or embedded secrets",
+      "To compress JPEG images",
+      "To replace HTTPS with HTTP",
+      "To erase hard drives magnetically"
+    ],
+    "correctIndex": 1,
+    "explanation": "Code Obfuscation (e.g., ProGuard/R8 for Android, JS uglifiers) deters static reverse engineering (complementing, never replacing, server-side security)."
+  },
+  {
+    "id": "m5-q12",
+    "marks": 1,
+    "section": "Sec A (1M) • Cyber Security",
+    "prompt": "What is the difference between OAuth 2.0 and OpenID Connect (OIDC)?",
+    "options": [
+      "OAuth 2.0 is an Authorization delegation framework (Access Tokens); OIDC is an Authentication identity layer built atop OAuth 2.0 (ID Tokens)",
+      "OAuth 2.0 encrypts hard disks; OIDC routes BGP packets",
+      "OIDC replaces TLS",
+      "OAuth 2.0 is strictly for SQL databases",
+      "Both are identical Layer-2 switch protocols"
+    ],
+    "correctIndex": 0,
+    "explanation": "OAuth 2.0 grants delegated API access; OIDC verifies user identity via signed JWT ID Tokens."
+  },
+  {
+    "id": "m5-q13",
+    "marks": 1,
+    "section": "Sec A (1M) • Software Engineering",
+    "prompt": "In Barry Boehm's Spiral Model, the four quadrants of each spiral cycle are Objectives/Alternatives, Risk Analysis/Prototyping, Engineering/Verification, and:",
+    "options": [
+      "Code Obfuscation",
+      "Customer Evaluation & Planning the Next Cycle",
+      "Disk Degaussing",
+      "Waterfall Freezing",
+      "Database Sharding"
+    ],
+    "correctIndex": 1,
+    "explanation": "Quadrant 4 performs Customer Evaluation and commits anchor-point milestones (LCO/LCA/IOC) for the next spiral."
+  },
+  {
+    "id": "m5-q14",
+    "marks": 1,
+    "section": "Sec A (1M) • MIS & Governance",
+    "prompt": "Which IT Governance framework published by ISACA aligns enterprise IT strategy, risk management, and compliance controls with business objectives?",
+    "options": [
+      "COBIT",
+      "HTTP/2",
+      "ARP",
+      "CUDA",
+      "JSX"
+    ],
+    "correctIndex": 0,
+    "explanation": "COBIT (Control Objectives for Information and Related Technologies) is the premier IT Governance framework."
+  },
+  {
+    "id": "m5-q15",
+    "marks": 1,
+    "section": "Sec A (1M) • API Usage",
+    "prompt": "Which HTTP method is BOTH 'Safe' (read-only) and 'Idempotent', versus an HTTP method that is NEITHER Safe nor Idempotent?",
+    "options": [
+      "POST (Safe & Idempotent); GET (Neither)",
+      "GET (Safe & Idempotent); POST (Neither Safe nor Idempotent)",
+      "DELETE (Safe & Idempotent); HEAD (Neither)",
+      "PUT (Safe); GET (Not Idempotent)",
+      "PATCH (Safe & Idempotent); OPTIONS (Neither)"
+    ],
+    "correctIndex": 1,
+    "explanation": "GET is Safe and Idempotent; POST is neither (repeating POST creates duplicate resources unless guarded by an `Idempotency-Key`)."
+  },
+  {
+    "id": "m5-q16",
+    "marks": 1,
+    "section": "Sec A (1M) • Cloud Computing",
+    "prompt": "In a Multi-Tenant SaaS application sharing one database schema via a `tenant_id` column on every table, what enforcement layer prevents a developer from accidentally leaking Customer A's rows to Customer B?",
+    "options": [
+      "Database Row-Level Security (RLS) / mandatory ORM tenant-filter middleware",
+      "Increasing monitor brightness",
+      "Disabling HTTPS",
+      "Using a Pie Chart",
+      "Removing Primary Keys"
+    ],
+    "correctIndex": 0,
+    "explanation": "Enforcing `tenant_id` scoping at the ORM or DB Row-Level Security (RLS) layer prevents catastrophic cross-tenant data leaks."
+  },
+  {
+    "id": "m5-q17",
+    "marks": 1,
+    "section": "Sec A (1M) • AI & Machine Learning",
+    "prompt": "What is the critical purpose of 'Missing Value Imputation' (mean/median/KNN/MICE) in an ML preprocessing pipeline, and where MUST the imputer be `.fit()`?",
+    "options": [
+      "Fills missing feature values cleanly; MUST be `.fit()` ONLY on the Training split (never the full dataset) to prevent Data Leakage",
+      "Deletes 100% of columns; `.fit()` on Test set only",
+      "Encrypts passwords; `.fit()` on HTML",
+      "Increases class imbalance",
+      "Replaces PCA with SQL"
+    ],
+    "correctIndex": 0,
+    "explanation": "Fitting imputers/scalers before train-test splitting leaks test distribution statistics into training."
+  },
+  {
+    "id": "m5-q18",
+    "marks": 1,
+    "section": "Sec A (1M) • AI & Deep Learning",
+    "prompt": "Which Deep Learning model type (e.g., Diffusion models, GANs) specifically synthesizes brand-new realistic images directly from a natural-language text prompt?",
+    "options": [
+      "Generative Neural Network (Generative AI)",
+      "Decision Tree Classifier",
+      "Apriori Association Rule Miner",
+      "k-Means Clustering",
+      "Naive Bayes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Text-to-image Diffusion models and GANs are Generative Neural Networks."
+  },
+  {
+    "id": "m5-q19",
+    "marks": 1,
+    "section": "Sec A (1M) • NLP",
+    "prompt": "In Hidden Markov Model (HMM) Part-of-Speech tagging, which dynamic programming algorithm finds the SINGLE most probable sequence of POS tags for a given sentence?",
+    "options": [
+      "Viterbi Algorithm",
+      "Floyd-Warshall Algorithm",
+      "Kruskal's Algorithm",
+      "Prim's Algorithm",
+      "Porter Stemmer"
+    ],
+    "correctIndex": 0,
+    "explanation": "Viterbi decodes optimal hidden state sequences in `O(N · T²)` time."
+  },
+  {
+    "id": "m5-q20",
+    "marks": 1,
+    "section": "Sec A (1M) • Big Data",
+    "prompt": "In Eric Brewer's CAP Theorem, when a Network Partition (`P`) occurs in a distributed database cluster, the system must trade off between:",
+    "options": [
+      "Consistency (`C`) and Availability (`A`)",
+      "Atomicity and Durability",
+      "Encryption and Compression",
+      "CPU and RAM",
+      "HTML and CSS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Distributed databases under partition choose CP (HBase/MongoDB/ZooKeeper) or AP (Cassandra/CouchDB/DynamoDB)."
+  },
+  {
+    "id": "m5-q21",
+    "marks": 1,
+    "section": "Sec A (1M) • Data Visualisation",
+    "prompt": "In Python, which plotting library is built atop `matplotlib` and excels at one-line statistical graphics like `pairplot()`, `violinplot()`, and annotated correlation `heatmap()`?",
+    "options": [
+      "Seaborn",
+      "NLTK",
+      "Flask",
+      "BeautifulSoup",
+      "SQLite"
+    ],
+    "correctIndex": 0,
+    "explanation": "`seaborn` provides high-level statistical data visualization built directly on `matplotlib`."
+  },
+  {
+    "id": "m5-q22",
+    "marks": 1,
+    "section": "Sec A (1M) • Data Warehousing",
+    "prompt": "What does Change Data Capture (CDC — e.g., Debezium reading DB write-ahead logs) achieve in modern Data Warehouse pipelines?",
+    "options": [
+      "Incrementally streams ONLY newly inserted/updated/deleted rows in near-real time with minimal load on live OLTP databases",
+      "Deletes all historical Dimension tables nightly",
+      "Converts Star Schemas into 5NF",
+      "Disables BI dashboards",
+      "Forces full 10-TB table reloads every hour"
+    ],
+    "correctIndex": 0,
+    "explanation": "Log-based CDC captures incremental OLTP changes continuously without heavy full-table extraction queries."
+  },
+  {
+    "id": "m5-q23",
+    "marks": 1,
+    "section": "Sec A (1M) • Statistical Computing",
+    "prompt": "Which TWO probability distributions (one discrete, one continuous) are the ONLY standard distributions possessing the 'Memoryless Property' `P(X > s + t | X > s) = P(X > t)`?",
+    "options": [
+      "Binomial and Normal",
+      "Geometric (discrete) and Exponential (continuous)",
+      "Poisson and Chi-Square",
+      "Uniform and Student's t",
+      "Bernoulli and Log-Normal"
+    ],
+    "correctIndex": 1,
+    "explanation": "Geometric and Exponential are uniquely memoryless."
+  },
+  {
+    "id": "m5-q24",
+    "marks": 1,
+    "section": "Sec A (1M) • IoT Protocols",
+    "prompt": "How does CoAP (Constrained Application Protocol) differ from MQTT in IoT deployments?",
+    "options": [
+      "CoAP uses lightweight RESTful Request/Response over UDP (port 5683, secured with DTLS); MQTT uses Publish/Subscribe over TCP (port 1883, secured with TLS)",
+      "CoAP runs strictly over SMTP",
+      "MQTT runs strictly over ICMP",
+      "CoAP cannot transmit sensor readings",
+      "Both require 16 GB RAM"
+    ],
+    "correctIndex": 0,
+    "explanation": "CoAP = UDP RESTful (DTLS); MQTT = TCP Pub/Sub Broker (TLS)."
+  },
+  {
+    "id": "m5-q25",
+    "marks": 1,
+    "section": "Sec A (1M) • Mobile Computing",
+    "prompt": "Why does IEEE 802.11 Wi-Fi use CSMA/CA (Collision Avoidance) + RTS/CTS instead of wired Ethernet's CSMA/CD?",
+    "options": [
+      "Half-duplex wireless radios cannot reliably detect collisions while transmitting, AND Hidden Terminals prevent stations from hearing all competing senders",
+      "Wi-Fi cables are immune to interference",
+      "CSMA/CD requires 5G antennas",
+      "Wi-Fi frames never collide",
+      "Ethernet does not use MAC addresses"
+    ],
+    "correctIndex": 0,
+    "explanation": "CSMA/CA + ACK + RTS/CTS mitigates Hidden Terminal collisions over half-duplex RF channels."
+  },
+  {
+    "id": "m5-q26",
+    "marks": 2,
+    "section": "Sec B (2M) • Python Code Trace",
+    "prompt": "What integer is printed by the following Python 3 code?\n```python\nd = {'a': 2, 'b': 3}\ntotal = 0\nfor k in ['a', 'b', 'c']:\n    total += d.get(k, 5)\nprint(total)\n```",
+    "options": [
+      "5",
+      "7",
+      "10",
+      "15",
+      "KeyError"
+    ],
+    "correctIndex": 2,
+    "explanation": "`d.get('a', 5)` = 2, `d.get('b', 5)` = 3, `d.get('c', 5)` returns default `5` (instead of raising `KeyError`). `2 + 3 + 5 = 10`."
+  },
+  {
+    "id": "m5-q27",
+    "marks": 2,
+    "section": "Sec B (2M) • Python List Trace",
+    "prompt": "What is the exact output of this Python 3 snippet?\n```python\nnums = [10, 20, 30]\nnums.extend([40, 50])\nprint(nums[1:4])\n```",
+    "options": [
+      "[10, 20, 30]",
+      "[20, 30, 40]",
+      "[20, 30, 40, 50]",
+      "[10, 20, 30, [40, 50]]",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "`.extend([40, 50])` flattens items into `nums = [10, 20, 30, 40, 50]`. Slice `[1:4]` returns indices 1, 2, 3 => `[20, 30, 40]`."
+  },
+  {
+    "id": "m5-q28",
+    "marks": 2,
+    "section": "Sec B (2M) • Java StringBuilder Trace",
+    "prompt": "What is printed by this Java code snippet?\n```java\nStringBuilder sb = new StringBuilder(\"SID\");\nsb.append(\"BI\").reverse();\nSystem.out.println(sb.toString());\n```",
+    "options": [
+      "SIDBI",
+      "IBDIS",
+      "DISIB",
+      "IBSID",
+      "Compilation Error"
+    ],
+    "correctIndex": 1,
+    "explanation": "`sb.append(\"BI\")` yields `\"SIDBI\"`; `.reverse()` mutates in-place to `\"IBDIS\"`."
+  },
+  {
+    "id": "m5-q29",
+    "marks": 2,
+    "section": "Sec B (2M) • DSA Binary Search",
+    "prompt": "In the worst case (key not found), what is the MAXIMUM number of key comparisons required by Binary Search on a sorted array of `1,024` elements?",
+    "options": [
+      "9",
+      "10",
+      "11",
+      "512",
+      "1024"
+    ],
+    "correctIndex": 2,
+    "explanation": "Worst-case comparisons = `floor(log2(1024)) + 1 = 10 + 1 = 11` (halving 1024 -> 512 -> ... -> 1 -> empty)."
+  },
+  {
+    "id": "m5-q30",
+    "marks": 2,
+    "section": "Sec B (2M) • OS Deadlock Prevention",
+    "prompt": "A system has `3` concurrent processes, and EACH process requires a maximum of `4` identical units of Resource `R` to complete. What is the MINIMUM total number of units of `R` required to guarantee the system is 100% DEADLOCK-FREE?",
+    "options": [
+      "9 units",
+      "10 units",
+      "11 units",
+      "12 units",
+      "4 units"
+    ],
+    "correctIndex": 1,
+    "explanation": "Worst-case deadlock holds `3 × (4 − 1) = 9` units without finishing. Adding 1 more unit guarantees at least one process finishes and releases its units: `9 + 1 = 10` units!"
+  },
+  {
+    "id": "m5-q31",
+    "marks": 2,
+    "section": "Sec B (2M) • DBMS & SQL Normalization",
+    "prompt": "A relation `R(A, B, C, D)` has Candidate Key `A` and functional dependencies `A -> B`, `B -> C`, `C -> D`. What is the HIGHEST normal form `R` currently satisfies?",
+    "options": [
+      "1NF only",
+      "2NF (satisfies 2NF since A is a single-attribute key so no partial dependencies exist, but violates 3NF due to transitive dependencies A -> B -> C -> D)",
+      "3NF",
+      "BCNF",
+      "4NF"
+    ],
+    "correctIndex": 1,
+    "explanation": "Single-attribute key eliminates partial dependencies (so 2NF holds), while `A -> B -> C` is a transitive dependency violating 3NF."
+  },
+  {
+    "id": "m5-q32",
+    "marks": 2,
+    "section": "Sec B (2M) • IPv4 Subnetting",
+    "prompt": "A branch LAN is assigned `10.20.30.0/28`. How many USABLE host IPv4 addresses are available in this subnet?",
+    "options": [
+      "6",
+      "14",
+      "16",
+      "30",
+      "62"
+    ],
+    "correctIndex": 1,
+    "explanation": "Host bits = 32 − 28 = 4. Usable hosts = `2^4 − 2 = 16 − 2 = 14`."
+  },
+  {
+    "id": "m5-q33",
+    "marks": 2,
+    "section": "Sec B (2M) • Software Engineering (COCOMO)",
+    "prompt": "Using Basic COCOMO Semi-Detached mode `E = 3.0 × (KLOC)^1.12`, what is the estimated effort (Person-Months) for a `10 KLOC` project (given `10^1.12 ≈ 13.1825`)?",
+    "options": [
+      "24.00 PM",
+      "30.00 PM",
+      "39.55 PM",
+      "43.20 PM",
+      "50.00 PM"
+    ],
+    "correctIndex": 2,
+    "explanation": "E = 3.0 × 13.1825 = 39.5475 ≈ 39.55 Person-Months."
+  },
+  {
+    "id": "m5-q34",
+    "marks": 2,
+    "section": "Sec B (2M) • Function Point Analysis",
+    "prompt": "A software app has average counts: `EI = 20 (wt 4)`, `EO = 30 (wt 5)`, `EQ = 10 (wt 4)`, `ILF = 4 (wt 10)`, `EIF = 2 (wt 7)`, with `ΣFi = 35` (`VAF = 0.65 + 0.01 × 35 = 1.00`). Calculate total Function Points (`FP`):",
+    "options": [
+      "280.0",
+      "310.0",
+      "324.0",
+      "340.0",
+      "410.0"
+    ],
+    "correctIndex": 2,
+    "explanation": "UFP = 20(4) + 30(5) + 10(4) + 4(10) + 2(7) = 80 + 150 + 40 + 40 + 14 = 324. FP = 324 × 1.00 = 324.0."
+  },
+  {
+    "id": "m5-q35",
+    "marks": 2,
+    "section": "Sec B (2M) • Software Reliability",
+    "prompt": "A core banking node has `MTTF = 950 hours` and `MTTR = 50 hours`. What are its `MTBF` and Steady-State Availability?",
+    "options": [
+      "MTBF = 900 h, Availability = 90%",
+      "MTBF = 1000 h, Availability = 95%",
+      "MTBF = 1000 h, Availability = 99%",
+      "MTBF = 950 h, Availability = 95%",
+      "MTBF = 1050 h, Availability = 90%"
+    ],
+    "correctIndex": 1,
+    "explanation": "MTBF = 950 + 50 = 1000 h. Availability = 950 / 1000 = 95%."
+  },
+  {
+    "id": "m5-q36",
+    "marks": 2,
+    "section": "Sec B (2M) • ML Evaluation Metrics",
+    "prompt": "An imbalanced fraud model records `TP = 30, FP = 20, FN = 10, TN = 940`. Calculate its Precision, Recall, and F1-Score:",
+    "options": [
+      "Precision = 0.60, Recall = 0.75, F1 = 0.6667",
+      "Precision = 0.75, Recall = 0.60, F1 = 0.6667",
+      "Precision = 0.97, Recall = 0.75, F1 = 0.846",
+      "Precision = 0.60, Recall = 0.60, F1 = 0.6000",
+      "Precision = 0.50, Recall = 0.80, F1 = 0.6154"
+    ],
+    "correctIndex": 0,
+    "explanation": "Precision = 30/(30+20) = 0.60; Recall = 30/(30+10) = 0.75; F1 = 2(0.60×0.75)/(0.60+0.75) = 0.90/1.35 = 0.6667."
+  },
+  {
+    "id": "m5-q37",
+    "marks": 2,
+    "section": "Sec B (2M) • Probability (Bayes' Theorem)",
+    "prompt": "20% of incoming emails are Spam (`P(S) = 0.2`). The word `'FREE'` appears in 80% of Spam (`P(F|S) = 0.8`) and 10% of legitimate Ham (`P(F|~S) = 0.1`). Given an email contains `'FREE'`, what is `P(Spam | FREE)`?",
+    "options": [
+      "20.00%",
+      "50.00%",
+      "66.67% (2/3)",
+      "80.00%",
+      "90.00%"
+    ],
+    "correctIndex": 2,
+    "explanation": "P(S|F) = (0.2 × 0.8) / (0.2 × 0.8 + 0.8 × 0.1) = 0.16 / (0.16 + 0.08) = 0.16 / 0.24 = 2/3 ≈ 66.67%."
+  },
+  {
+    "id": "m5-q38",
+    "marks": 2,
+    "section": "Sec B (2M) • Big Data (HDFS Blocks)",
+    "prompt": "A `640 MB` dataset is uploaded to HDFS (128 MB block size, replication factor 3). How many logical blocks and total physical replicas are created?",
+    "options": [
+      "4 blocks; 12 replicas",
+      "5 blocks; 15 replicas",
+      "5 blocks; 5 replicas",
+      "6 blocks; 18 replicas",
+      "3 blocks; 9 replicas"
+    ],
+    "correctIndex": 1,
+    "explanation": "640 / 128 = exact 5 blocks. With replication factor 3 => 5 × 3 = 15 physical block replicas."
+  },
+  {
+    "id": "m5-q39",
+    "marks": 2,
+    "section": "Sec B (2M) • Data Warehousing (SQL OLAP)",
+    "prompt": "For a 3-dimensional table with columns `(Zone, Product, Year)` (no hierarchies), how many grouping sets (cuboids) are generated by `GROUP BY CUBE(Zone, Product, Year)` vs `GROUP BY ROLLUP(Zone, Product, Year)`?",
+    "options": [
+      "CUBE: 8; ROLLUP: 4",
+      "CUBE: 4; ROLLUP: 8",
+      "CUBE: 9; ROLLUP: 3",
+      "CUBE: 6; ROLLUP: 6",
+      "CUBE: 16; ROLLUP: 5"
+    ],
+    "correctIndex": 0,
+    "explanation": "CUBE generates `2^3 = 8` cuboids; ROLLUP generates `3 + 1 = 4` hierarchical groupings."
+  },
+  {
+    "id": "m5-q40",
+    "marks": 2,
+    "section": "Sec B (2M) • OS Virtual Memory",
+    "prompt": "A 32-bit virtual memory system uses an `8 KB` (`2^13` bytes) page size. How many bits represent the Virtual Page Number (VPN)?",
+    "options": [
+      "13 bits",
+      "19 bits",
+      "20 bits",
+      "24 bits",
+      "16 bits"
+    ],
+    "correctIndex": 1,
+    "explanation": "Offset = 13 bits -> VPN = 32 − 13 = 19 bits (supporting `2^19` virtual pages)."
+  },
+  {
+    "id": "m5-q41",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 1: System Design & Scaling",
+    "prompt": "[PASSAGE 1 — High-Scale Banking Portal Architecture]\nA development bank redesigns its MSME portal using Java Spring Boot microservices on Linux Kubernetes clusters, backed by PostgreSQL (with HikariCP), Redis in-memory caching, and an Elasticsearch (ELK) search/logging cluster.\n\nQ41. Why did the architects choose Linux over Windows or macOS as the underlying host OS for scaling their Kubernetes worker nodes?",
+    "options": [
+      "Linux is open-source (zero per-core OS licensing cost at scale), headless/lightweight, natively provides kernel cgroups & namespaces for containers, and offers superior DevOps automation",
+      "Linux cannot run Java",
+      "macOS is open-source GPL software",
+      "Windows cannot execute TCP sockets",
+      "Linux eliminates the need for RAM"
+    ],
+    "correctIndex": 0,
+    "explanation": "Zero OS licensing at scale, tiny footprint, native container kernel primitives (namespaces + cgroups), and DevOps maturity make Linux dominant for cloud scaling."
+  },
+  {
+    "id": "m5-q42",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 1: System Design & Scaling",
+    "prompt": "[PASSAGE 1 — High-Scale Banking Portal Architecture]\nQ42. Why do the Spring Boot services place Redis in front of PostgreSQL for read-heavy MSME scheme metadata queries?",
+    "options": [
+      "Redis serves hot reads from RAM in sub-millisecond latency (Cache-Aside pattern), shielding PostgreSQL from repetitive disk queries",
+      "Redis enforces ACID multi-table foreign keys better than PostgreSQL",
+      "PostgreSQL cannot execute `SELECT` queries",
+      "Redis compiles `.java` files",
+      "Redis replaces HTTPS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cache-Aside with Redis drastically slashes read latency and protects primary relational DB CPU/IOPS."
+  },
+  {
+    "id": "m5-q43",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 1: System Design & Scaling",
+    "prompt": "[PASSAGE 1 — High-Scale Banking Portal Architecture]\nQ43. Why is Elasticsearch used for full-text search across 10 million MSME scheme applications and centralized microservice logs instead of SQL `LIKE '%keyword%'` queries?",
+    "options": [
+      "Elasticsearch uses a distributed Apache Lucene inverted index for sub-second full-text search, fuzzy matching, and real-time aggregations, whereas leading-wildcard SQL `LIKE '%...'` forces slow full-table scans",
+      "SQL databases cannot store text strings",
+      "Elasticsearch replaces primary ACID banking ledgers",
+      "SQL `LIKE` deletes rows",
+      "Elasticsearch runs strictly offline on floppy disks"
+    ],
+    "correctIndex": 0,
+    "explanation": "Distributed inverted indexes make Elasticsearch orders of magnitude faster for full-text search and log analytics (ELK)."
+  },
+  {
+    "id": "m5-q44",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 1: System Design & Scaling",
+    "prompt": "[PASSAGE 1 — High-Scale Banking Portal Architecture]\nQ44. Inside Spring Boot, which three annotations are bundled by `@SpringBootApplication`, and which endpoint module exposes `/actuator/health` for Kubernetes Readiness/Liveness probes?",
+    "options": [
+      "`@Configuration`, `@EnableAutoConfiguration`, `@ComponentScan`; Spring Boot Actuator",
+      "`@Entity`, `@Table`, `@Id`; Java Applet",
+      "`@Get`, `@Post`, `@Delete`; Swing",
+      "`@Bean`, `@SQL`, `@XML`; JSP",
+      "`@Override`, `@Final`, `@Static`; JDBC"
+    ],
+    "correctIndex": 0,
+    "explanation": "`@SpringBootApplication` combines configuration, auto-wiring, and component scanning; Actuator provides production `/health` & `/metrics` probes."
+  },
+  {
+    "id": "m5-q45",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 1: System Design & Scaling",
+    "prompt": "[PASSAGE 1 — High-Scale Banking Portal Architecture]\nQ45. On the Kubernetes cluster, how does a `Readiness Probe` differ from a `Liveness Probe`?",
+    "options": [
+      "A failing Readiness Probe temporarily removes the Pod from Service load-balancer endpoints without restarting it; a failing Liveness Probe restarts the deadlocked container",
+      "Readiness Probe deletes the entire cluster",
+      "Liveness Probe routes external DNS",
+      "Both always shut down the worker VM",
+      "Neither checks HTTP endpoints"
+    ],
+    "correctIndex": 0,
+    "explanation": "Readiness gates traffic during warm-up/overload; Liveness recovers stuck containers automatically."
+  },
+  {
+    "id": "m5-q46",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 2: DBMS, Warehousing & Mobile",
+    "prompt": "[PASSAGE 2 — Unified Core Banking, Mobile App & Analytics Stack]\nA bank operates an OLTP Core Banking RDBMS, a nightly Data Warehouse + Data Lakehouse, an Android mobile banking app tested with Google Espresso, and biometric smart-branch IoT kiosks running local Edge AI.\n\nQ46. Why must the Core Banking ledger run on an ACID RDBMS (3NF/BCNF) rather than a BASE eventual-consistency NoSQL store?",
+    "options": [
+      "Core financial transfers require immediate strict ACID Atomicity, Consistency, Isolation, and Durability across multi-row debit/credit entries — eventual consistency risks double-spending or stale balances",
+      "RDBMS cannot use indexes",
+      "NoSQL cannot store numbers",
+      "RDBMS never requires backups",
+      "ACID allows dirty uncommitted reads"
+    ],
+    "correctIndex": 0,
+    "explanation": "ACID guarantees exact financial balance invariants across concurrent banking transactions."
+  },
+  {
+    "id": "m5-q47",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 2: DBMS, Warehousing & Mobile",
+    "prompt": "[PASSAGE 2 — Unified Core Banking, Mobile App & Analytics Stack]\nQ47. On the Core Banking database, why is keeping Recovery Time Objective (RTO) and Recovery Point Objective (RPO) as close to ZERO as possible mandatory via a synchronized Hot Site?",
+    "options": [
+      "Near-zero RTO minimizes service downtime during an outage, and near-zero RPO prevents losing recent committed customer financial transactions",
+      "Near-zero RTO maximizes downtime to 7 days",
+      "High RPO deletes 24 hours of transactions intentionally",
+      "Hot Sites have no pre-installed hardware",
+      "Cold Sites provide 1-second failover"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hot Sites with synchronous replication minimize both RTO (downtime) and RPO (data loss)."
+  },
+  {
+    "id": "m5-q48",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 2: DBMS, Warehousing & Mobile",
+    "prompt": "[PASSAGE 2 — Unified Core Banking, Mobile App & Analytics Stack]\nQ48. In the Android mobile banking app, before publishing the release `.aab` to Google Play, the team runs ProGuard/R8 and stores OAuth Refresh Tokens in Android Keystore. Why?",
+    "options": [
+      "ProGuard/R8 obfuscates DEX bytecode to hinder reverse engineering, while hardware-backed Android Keystore prevents plaintext token extraction even on compromised devices",
+      "ProGuard increases APK size and disables HTTPS",
+      "Android Keystore prints tokens to public logs",
+      "Obfuscation replaces TLS",
+      "AAB files run strictly on iOS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Obfuscation + hardware-backed Keystore + Certificate Pinning + Root Detection form the core OWASP Mobile Banking defense."
+  },
+  {
+    "id": "m5-q49",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 2: DBMS, Warehousing & Mobile",
+    "prompt": "[PASSAGE 2 — Unified Core Banking, Mobile App & Analytics Stack]\nQ49. At the smart-branch kiosks, facial-liveness verification runs locally on an Edge AI chip (rather than uploading raw 1080p video streams to the cloud for every frame). Which benefit does this provide?",
+    "options": [
+      "Millisecond verification response, massive WAN bandwidth reduction, offline branch continuity, and biometric privacy compliance (DPDP Act)",
+      "Slower 5-second verification lag",
+      "Increased cloud egress bills",
+      "No local CPU usage",
+      "Sending unencrypted video over public Wi-Fi"
+    ],
+    "correctIndex": 0,
+    "explanation": "Edge AI keeps biometric data local, delivers real-time latency, and works even when WAN links drop."
+  },
+  {
+    "id": "m5-q50",
+    "marks": 2,
+    "section": "Sec C (2M) • Passage 2: DBMS, Warehousing & Mobile",
+    "prompt": "[PASSAGE 2 — Unified Core Banking, Mobile App & Analytics Stack]\nQ50. When nightly ETL loads Core Banking loan tables into the Star Schema Data Warehouse, what are the FOUR defining characteristics of the resulting Data Warehouse according to Bill Inmon?",
+    "options": [
+      "Subject-Oriented, Integrated, Time-Variant, and Non-Volatile",
+      "Volatile, Siloed, Ephemeral, and Application-Oriented",
+      "Stateless, Connectionless, Unreliable, and Unindexed",
+      "Encrypted, Sharded, Tokenized, and Ephemeral",
+      "Relational, 5NF, Transactional, and Volatile"
+    ],
+    "correctIndex": 0,
+    "explanation": "Inmon's 4 pillars: Subject-Oriented, Integrated, Time-Variant, and Non-Volatile."
+  }
+]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

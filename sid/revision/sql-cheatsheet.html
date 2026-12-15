@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL & RDBMS Rapid Cheat-Sheet — SIDBI Grade A/B IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .trap-box { background:#fffbeb; border:1px solid #fcd34d; border-left:5px solid #d97706; border-radius:8px; padding:0.85rem 1.05rem; margin:0.9rem 0; color:#1e293b; }
+    .trap-box strong { color:#92400e; }
+    .formula-box { background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #2563eb; border-radius:8px; padding:0.85rem 1.05rem; margin:0.85rem 0; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.89rem; color:#0f172a; overflow-x:auto; }
+    [data-theme="dark"] .formula-box { background:#0f172a; border-color:#334155; color:#e2e8f0; }
+    [data-theme="dark"] .trap-box { background:#451a03; border-color:#b45309; color:#fef3c7; }
+    [data-theme="dark"] .trap-box strong { color:#fcd34d; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html"><span class="brand-badge">IT</span><span>SIDBI Grade A/B IT 2026</span></a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#notes-hub">Study Notes</a></li>
+          <li><a href="../mocks/index.html">Mock Exam Center</a></li>
+          <li><a href="master-revision-hub.html" class="active">Revision Hub</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+  <div class="container" style="max-width:1040px;padding-top:1.25rem;padding-bottom:2.5rem;">
+    <section class="card" style="margin-bottom:1.1rem;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.65rem;margin-bottom:0.5rem;">
+        <div><span class="badge badge-live">Rapid Revision Sheet</span> <span class="badge badge-info">Joins, Window Functions, Normalization (1NF–BCNF), ACID & Isolation</span></div>
+        <div style="display:flex;gap:0.5rem;">
+          <a class="btn btn-secondary btn-sm" href="master-revision-hub.html">&larr; 25-Subject Tabbed Hub</a>
+          <a class="btn btn-primary btn-sm" href="../mocks/index.html">Practice Mocks &rarr;</a>
+        </div>
+      </div>
+      <h1 style="margin:0.2rem 0 0.4rem;font-size:1.7rem;">SQL & RDBMS Rapid Cheat-Sheet</h1>
+      <p style="margin:0;color:var(--text-muted);font-size:0.94rem;">Last-7-days high-yield SQL & RDBMS formula and syntax reference calibrated directly to SIDBI IT, GATE CS/DA, and IBPS SO.</p>
+    </section>
+    
+    <section class="card" style="margin-bottom:1rem;">
+      <h2>1. SQL Execution Order &amp; Command Categories</h2>
+      <div class="formula-box"><strong>Logical SQL Execution Order:</strong> FROM / JOIN &rarr; WHERE (row filter) &rarr; GROUP BY &rarr; HAVING (group filter) &rarr; SELECT &rarr; DISTINCT &rarr; ORDER BY &rarr; LIMIT / OFFSET</div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Category</th><th>Commands</th><th>Auto-Commit / Rollback</th></tr></thead>
+        <tbody>
+          <tr><td><strong>DDL</strong></td><td><code>CREATE, ALTER, DROP, TRUNCATE, RENAME</code></td><td>Auto-commits; <code>TRUNCATE</code> clears rows keeping schema; <code>DROP</code> deletes table</td></tr>
+          <tr><td><strong>DML</strong></td><td><code>SELECT, INSERT, UPDATE, DELETE, MERGE</code></td><td>Logged; can be rolled back before <code>COMMIT</code></td></tr>
+          <tr><td><strong>TCL</strong></td><td><code>COMMIT, ROLLBACK, SAVEPOINT</code></td><td><code>COMMIT</code> persists durably; <code>ROLLBACK</code> undoes uncommitted changes</td></tr>
+          <tr><td><strong>DCL</strong></td><td><code>GRANT, REVOKE</code></td><td>Controls user privileges &amp; RBAC</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section class="card" style="margin-bottom:1rem;">
+      <h2>2. Joins, Window Functions &amp; Normalization (1NF &rarr; 5NF)</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Concept</th><th>Exact Rule / SQL Pattern</th></tr></thead>
+        <tbody>
+          <tr><td><strong>INNER / LEFT / RIGHT / FULL OUTER</strong></td><td><code>FULL OUTER JOIN</code> preserves all matched + unmatched rows from BOTH tables (padded with <code>NULL</code>)</td></tr>
+          <tr><td><strong>2nd Highest Salary (Universal)</strong></td><td><code>SELECT MAX(salary) FROM Emp WHERE salary &lt; (SELECT MAX(salary) FROM Emp);</code></td></tr>
+          <tr><td><strong>RANK vs DENSE_RANK vs ROW_NUMBER</strong></td><td>For <code>[100, 90, 90, 80]</code>: <code>ROW_NUMBER</code>=1,2,3,4 | <code>RANK</code>=1,2,2,4 (gap) | <code>DENSE_RANK</code>=1,2,2,3 (no gap)</td></tr>
+          <tr><td><strong>1NF &rarr; 2NF &rarr; 3NF &rarr; BCNF (3.5NF)</strong></td><td>1NF: atomic | 2NF: no partial dep | 3NF: no transitive dep (<code>PK&rarr;B&rarr;C</code>) | <strong>BCNF</strong>: every non-trivial determinant <code>X</code> is a Superkey</td></tr>
+          <tr><td><strong>Relational Algebra Division (&divide;)</strong></td><td>Returns tuples from A associated with <em>EVERY</em> tuple in B ("for all" queries)</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section class="card">
+      <h2>3. ACID Properties &amp; ANSI SQL Isolation Levels</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Isolation Level</th><th>Dirty Read</th><th>Non-Repeatable Read</th><th>Phantom Read</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Read Uncommitted</strong></td><td>Possible</td><td>Possible</td><td>Possible</td></tr>
+          <tr><td><strong>Read Committed</strong> (Postgres/Oracle default)</td><td>Prevented</td><td>Possible</td><td>Possible</td></tr>
+          <tr><td><strong>Repeatable Read</strong> (MySQL InnoDB default)</td><td>Prevented</td><td>Prevented</td><td>Possible (standard)</td></tr>
+          <tr><td><strong>Serializable</strong></td><td>Prevented</td><td>Prevented</td><td><strong>Prevented</strong></td></tr>
+        </tbody>
+      </table></div>
+      <div class="trap-box"><strong>SIDBI Exam Traps:</strong> Strict 2PL guarantees Conflict-Serializability + Cascadelessness; B+ Trees keep data pointers only in linked leaves for fast range scans; <code>COUNT(*)</code> counts NULLs, <code>COUNT(col)</code> skips NULLs.</div>
+    </section>
+    
+  </div>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch 22: Data Warehousing (DW vs Data Lake, OLAP vs OLTP, Cubes, ETL/CDC + 55 PYQs) — SIDBI IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .prose p { line-height: 1.75; margin-bottom: 0.9rem; font-size: 0.98rem; }
+    .prose h3 { margin-top: 1.35rem; margin-bottom: 0.45rem; font-size: 1.14rem; color: var(--primary, #1d4ed8); }
+    .exam-box { background: #fffbeb; border: 1px solid #fcd34d; border-left: 5px solid #d97706; border-radius: 8px; padding: 0.95rem 1.15rem; margin: 1rem 0; color: #1e293b; }
+    .exam-box strong { color: #92400e; }
+    .formula-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 0.85rem 1.1rem; margin: 0.85rem 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.55rem; }
+    .svg-wrap { background: #ffffff; border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 1rem; margin: 1rem 0; overflow-x: auto; }
+    .svg-caption { font-size: 0.84rem; color: var(--text-muted, #475569); margin-top: 0.5rem; text-align: center; }
+    [data-theme="dark"] .formula-box { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+    [data-theme="dark"] .exam-box { background: #451a03; border-color: #b45309; color: #fef3c7; }
+    [data-theme="dark"] .exam-box strong { color: #fcd34d; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#syllabus-tracker" class="active">25 IT Topics</a></li>
+          <li><a href="../index.html#phase1-hub">Phase I &amp; Paper II</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+          <li><a href="../index.html#mocks-hub">Mock Engine</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-grid">
+      <aside class="sidebar" aria-label="Chapter Table of Contents">
+        <p class="sidebar-title">Topic 22 &bull; Cluster 4</p>
+        <ul class="toc-list">
+          <li><a href="#sec-22-1" class="active">22.1 Inmon 4 Pillars, 3-Tier DW &amp; Marts</a></li>
+          <li><a href="#sec-22-2">22.2 DW vs Data Lake &amp; OLAP vs OLTP (SVG)</a></li>
+          <li><a href="#sec-22-3">22.3 OLAP Cubes, 5 Ops &amp; CUBE/ROLLUP (SVG)</a></li>
+          <li><a href="#sec-22-4">22.4 ETL/CDC, Bitmaps &amp; Mat. Views</a></li>
+          <li><a href="#sec-22-5">22.5 55 Real Govt-Exam &amp; SIDBI PYQs</a></li>
+        </ul>
+        <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:0.5rem;">
+          <button type="button" class="btn btn-primary btn-sm" data-chapter-complete="it-22">Mark Chapter Complete</button>
+          <a class="btn btn-secondary btn-sm" href="cluster4-ch21-data-visualisation.html">&larr; Prev: Ch 21 Data Visualisation</a>
+          <a class="btn btn-secondary btn-sm" href="cluster4-ch23-statistical-computing.html">Next: Ch 23 Statistical Computing &rarr;</a>
+        </div>
+      </aside>
+
+      <main class="main-content prose" id="top">
+        <section class="card">
+          <div class="pill-row">
+            <span class="badge badge-info">Cluster 4: Data, AI/ML &amp; Emerging Tech</span>
+            <span class="badge badge-warn">Topic 22 of 25 &bull; High-Weight SIDBI IT Topic</span>
+            <span class="badge badge-live">55 Real GATE DA / UGC NET / SIDBI PYQs</span>
+          </div>
+          <h1 style="margin:0 0 0.5rem;font-size:1.85rem;">Chapter 22: Data Warehousing &amp; OLAP Systems</h1>
+          <p style="margin:0;color:var(--text-muted);">
+            <strong>100% Pure Govt-Exam CS/DA Syllabus + Complete SIDBI Grade B IT Calibration:</strong> Directly embeds SIDBI IT's exact tested topics — <strong>Data Warehouse vs Data Lake &amp; OLAP vs OLTP (15-Mark Descriptive!)</strong>, <strong>Data Mart</strong>, <strong>OLAP Dimensional Model</strong>, <strong>Roll-up</strong>, and <strong>Pivot</strong> — alongside Bill Inmon's 4 Pillars, 3-Tier DW Architecture, ODS, Medallion Lakehouse, MPP &amp; Decoupled Cloud Storage/Compute, ROLAP/MOLAP/HOLAP, SQL <code>CUBE</code> (<code>2<sup>n</sup></code>) vs <code>ROLLUP</code> (<code>n+1</code>) &amp; Window Functions (<code>RANK/DENSE_RANK</code>), Distributive/Algebraic/Holistic Measures, CDC, Bitmap Indexes, Materialized Views, Partition Pruning, and Zone Maps + <strong>55 Interactive PYQs</strong>.
+          </p>
+        </section>
+
+        <!-- SECTION 22.1 -->
+        <section class="card" id="sec-22-1">
+          <h2>22.1 Bill Inmon's 4 Pillars, 3-Tier Architecture, Data Marts &amp; ODS</h2>
+          <ul>
+            <li><strong>Bill Inmon's 4 Pillars of a Data Warehouse:</strong> <strong>1. Subject-Oriented</strong> (Customer/Loan/Product, not apps), <strong>2. Integrated</strong> (unified naming, encodings, currency), <strong>3. Time-Variant</strong> (5&ndash;10 yr historical snapshots), <strong>4. Non-Volatile</strong> (read-only appends; no live transactional overwrites).</li>
+            <li><strong>3-Tier DW Architecture:</strong> <strong>Tier 1 (Bottom):</strong> Operational sources + Staging + ETL + Warehouse DB Server; <strong>Tier 2 (Middle):</strong> OLAP Engine (ROLAP/MOLAP/HOLAP); <strong>Tier 3 (Top):</strong> BI Dashboards, Reporting &amp; Data Mining clients.</li>
+            <li><strong>Data Mart (<em>SIDBI 1M PYQ!</em>) &amp; ODS:</strong> A <strong>Data Mart</strong> serves one specific business area (Dependent = fed from central EDW; Independent = fed directly from OLTP). An <strong>ODS (Operational Data Store)</strong> holds volatile, current integrated data for near-real-time tactical reporting.</li>
+          </ul>
+        </section>
+
+        <!-- SECTION 22.2 -->
+        <section class="card" id="sec-22-2">
+          <h2>22.2 Data Warehouse vs Data Lake &amp; OLAP vs OLTP (SIDBI 15M Blueprint)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dimension</th>
+                  <th>Data Warehouse (OLAP)</th>
+                  <th>Data Lake</th>
+                  <th>Operational DB (OLTP)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Data Type</strong></td><td>Curated, Structured</td><td>Raw Structured + Semi + Unstructured</td><td>Current Structured Transactions</td></tr>
+                <tr><td><strong>Schema</strong></td><td><strong>Schema-on-Write</strong> (Star/Snowflake)</td><td><strong>Schema-on-Read</strong> (Parquet/JSON/Raw)</td><td><strong>Schema-on-Write</strong> (3NF / BCNF)</td></tr>
+                <tr><td><strong>Workload</strong></td><td>Complex Read Aggregations (BI)</td><td>Big Data Spark, ML / Deep Learning</td><td>High-Concurrency Short ACID Writes</td></tr>
+                <tr><td><strong>Storage &amp; Cost</strong></td><td>Columnar MPP (Medium/High)</td><td>Cloud Object Storage S3/ADLS (Low)</td><td>Row-Oriented SSD (High IOPS)</td></tr>
+                <tr><td><strong>Primary Users</strong></td><td>Executives, BI Analysts</td><td>Data Scientists, ML Engineers</td><td>Clerks, Customers, Mobile Apps</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Evolution to Data Lakehouse (Medallion Architecture):</strong> Adds ACID transactions &amp; SQL governance (Delta Lake / Apache Iceberg) onto low-cost Data Lakes across <strong>Bronze (Raw) &rarr; Silver (Cleaned/Conformed) &rarr; Gold (Curated Star/BI)</strong> layers — preventing a <em>Data Swamp</em>.</p>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 155" width="100%" height="auto" role="img" aria-label="Three-Tier Data Warehouse and Medallion Flow">
+              <rect x="0" y="0" width="820" height="155" fill="#f8fafc" rx="8"/>
+              <text x="410" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">End-to-End 3-Tier Data Warehouse &amp; Lakehouse Pipeline</text>
+
+              <rect x="16" y="46" width="126" height="68" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+              <text x="79" y="72" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">OLTP / ERP /</text>
+              <text x="79" y="88" text-anchor="middle" font-size="10" fill="#334155">CRM / Logs</text>
+              <text x="79" y="103" text-anchor="middle" font-size="9" fill="#475569">(Raw Sources)</text>
+
+              <rect x="168" y="46" width="136" height="68" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+              <text x="236" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Staging &amp; ETL/CDC</text>
+              <text x="236" y="87" text-anchor="middle" font-size="9.5" fill="#78350f">Clean, Conform,</text>
+              <text x="236" y="102" text-anchor="middle" font-size="9.5" fill="#78350f">Surrogate Keys</text>
+
+              <rect x="330" y="46" width="150" height="68" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+              <text x="405" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">Enterprise DW</text>
+              <text x="405" y="87" text-anchor="middle" font-size="9.5" fill="#1e40af">Star / Data Marts</text>
+              <text x="405" y="102" text-anchor="middle" font-size="9" fill="#1d4ed8">(Non-Volatile)</text>
+
+              <rect x="506" y="46" width="136" height="68" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+              <text x="574" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">OLAP Server</text>
+              <text x="574" y="87" text-anchor="middle" font-size="9.5" fill="#6d28d9">ROLAP / MOLAP</text>
+              <text x="574" y="102" text-anchor="middle" font-size="9" fill="#5b21b6">/ HOLAP Cubes</text>
+
+              <rect x="668" y="46" width="136" height="68" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+              <text x="736" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14532d">BI &amp; ML Clients</text>
+              <text x="736" y="87" text-anchor="middle" font-size="9.5" fill="#166534">Power BI / Tableau</text>
+              <text x="736" y="102" text-anchor="middle" font-size="9" fill="#15803d">/ Data Mining</text>
+
+              <line x1="142" y1="80" x2="168" y2="80" stroke="#334155" stroke-width="1.8"/>
+              <line x1="304" y1="80" x2="330" y2="80" stroke="#334155" stroke-width="1.8"/>
+              <line x1="480" y1="80" x2="506" y2="80" stroke="#334155" stroke-width="1.8"/>
+              <line x1="642" y1="80" x2="668" y2="80" stroke="#334155" stroke-width="1.8"/>
+              <text x="410" y="138" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">Metadata Repository + Governance/Lineage span all tiers; Medallion: Bronze (Raw) &rarr; Silver (Clean) &rarr; Gold (BI).</text>
+            </svg>
+            <p class="svg-caption">Figure 22.1: Three-Tier Data Warehouse Architecture from Operational Sources to BI &amp; Mining.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 22.3 -->
+        <section class="card" id="sec-22-3">
+          <h2>22.3 OLAP Servers, 5 Cube Operations &amp; SQL CUBE / ROLLUP</h2>
+          <ul>
+            <li><strong>3 OLAP Engines:</strong> <strong>ROLAP</strong> (relational SQL Star/Snowflake — highest scale), <strong>MOLAP</strong> (pre-computed multidimensional array cubes — fastest, sparsity risk), <strong>HOLAP</strong> (Hybrid — detail in ROLAP, aggregates in MOLAP). Query language for MOLAP = <strong>MDX</strong>.</li>
+            <li><strong>5 Core OLAP Cube Operations (<em>SIDBI 1M PYQs!</em>):</strong> <strong>Roll-up</strong> (aggregate up hierarchy / dimension reduction), <strong>Drill-down</strong> (finer granularity), <strong>Slice</strong> (fix 1 dimension), <strong>Dice</strong> (sub-cube on &ge;2 dimensions), <strong>Pivot</strong> (rotate row/column axes).</li>
+          </ul>
+          <div class="formula-box">
+            <strong>GATE DA / UGC NET Cuboid &amp; SQL OLAP Formulas:</strong><br>
+            &bull; <code>GROUP BY CUBE(d1..dn)</code> (no hierarchies) &rArr; <strong>2<sup>n</sup></strong> cuboids (0-D Apex to n-D Base)<br>
+            &bull; <code>GROUP BY ROLLUP(d1..dn)</code> &rArr; <strong>n + 1</strong> hierarchical prefix groupings<br>
+            &bull; With hierarchy levels L<sub>1</sub>..L<sub>n</sub> &rArr; Total Cuboids <strong>T = &Pi; (L<sub>i</sub> + 1)</strong><br>
+            &bull; <strong>Measures:</strong> Distributive (<code>SUM, COUNT, MIN, MAX</code>) | Algebraic (<code>AVG</code>) | Holistic (<code>MEDIAN, MODE</code>)
+          </div>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 820 175" width="100%" height="auto" role="img" aria-label="Five OLAP Cube Operations Visual Summary">
+              <rect x="0" y="0" width="820" height="175" fill="#f8fafc" rx="8"/>
+              <text x="410" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">The 5 Fundamental OLAP Multidimensional Cube Operations</text>
+
+              <rect x="16" y="44" width="146" height="106" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+              <text x="89" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">1. Roll-Up</text>
+              <text x="89" y="88" text-anchor="middle" font-size="9.5" fill="#1e40af">City &rarr; State &rarr; Country</text>
+              <text x="89" y="106" text-anchor="middle" font-size="9.5" fill="#0f172a">Dimension reduction</text>
+              <text x="89" y="132" text-anchor="middle" font-size="9" font-weight="700" fill="#1d4ed8">(SIDBI 1M PYQ!)</text>
+
+              <rect x="176" y="44" width="146" height="106" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+              <text x="249" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">2. Drill-Down</text>
+              <text x="249" y="88" text-anchor="middle" font-size="9.5" fill="#166534">Year &rarr; Qtr &rarr; Month</text>
+              <text x="249" y="106" text-anchor="middle" font-size="9.5" fill="#0f172a">Finer granularity</text>
+              <text x="249" y="132" text-anchor="middle" font-size="9" fill="#15803d">Inverse of Roll-up</text>
+
+              <rect x="336" y="44" width="146" height="106" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+              <text x="409" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">3. Slice</text>
+              <text x="409" y="88" text-anchor="middle" font-size="9.5" fill="#78350f">Fix 1 dimension</text>
+              <text x="409" y="106" text-anchor="middle" font-size="9.5" fill="#0f172a">(e.g., Year = 2026)</text>
+              <text x="409" y="132" text-anchor="middle" font-size="9" fill="#b45309">Dims drop by 1</text>
+
+              <rect x="496" y="44" width="146" height="106" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+              <text x="569" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5b21b6">4. Dice</text>
+              <text x="569" y="88" text-anchor="middle" font-size="9.5" fill="#6d28d9">Filter &ge; 2 dimensions</text>
+              <text x="569" y="106" text-anchor="middle" font-size="9.5" fill="#0f172a">(Q1&ndash;Q2 &amp; West)</text>
+              <text x="569" y="132" text-anchor="middle" font-size="9" fill="#5b21b6">Creates Sub-Cube</text>
+
+              <rect x="656" y="44" width="146" height="106" rx="7" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/>
+              <text x="729" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9d174d">5. Pivot (Rotate)</text>
+              <text x="729" y="88" text-anchor="middle" font-size="9.5" fill="#831843">Swap Rows &harr; Cols</text>
+              <text x="729" y="106" text-anchor="middle" font-size="9.5" fill="#0f172a">Alternate view</text>
+              <text x="729" y="132" text-anchor="middle" font-size="9" font-weight="700" fill="#be185d">(SIDBI 1M PYQ!)</text>
+            </svg>
+            <p class="svg-caption">Figure 22.2: Summary of All 5 OLAP Operations Frequently Tested in SIDBI IT, UGC NET, and GATE DA.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 22.4 -->
+        <section class="card" id="sec-22-4">
+          <h2>22.4 ETL/CDC, Indexing (Bitmap/Join), Materialized Views &amp; Tuning</h2>
+          <ul>
+            <li><strong>Incremental Loading &amp; CDC:</strong> Log-based <strong>CDC (Change Data Capture)</strong> streams only deltas from OLTP binlogs with zero source load. Design every ETL job to be <strong>Idempotent</strong> (safe retries, zero duplicates) and handle Late-Arriving Dimensions via <em>Inferred Member</em> stubs.</li>
+            <li><strong>Warehouse Tuning Arsenal:</strong> <strong>Bitmap Indexes</strong> (ultra-fast CPU bitwise AND/OR on low-cardinality columns), <strong>Bitmap Join Indexes</strong>, <strong>Materialized Views</strong> (pre-computed disk summaries), <strong>Partition Pruning</strong> (skip irrelevant date partitions), and <strong>Zone Maps</strong> (min/max block skipping in Snowflake/BigQuery/Parquet).</li>
+            <li><strong>Governance &amp; Activation:</strong> <strong>MDM / Entity Resolution</strong> (Golden Record), <strong>Dynamic Data Masking / Tokenization</strong> (PII compliance), <strong>Control Total Audits</strong> (rupee-to-rupee reconciliation), and <strong>Reverse ETL</strong> (syncing ML scores back to CRM).</li>
+          </ul>
+
+          <div class="exam-box">
+            <strong>SIDBI IT 15-Mark Descriptive Blueprint — "Data Warehouse vs Data Lake (and OLAP vs OLTP)":</strong> (1) Define all 4 terms concisely (cite Bill Inmon's 4 pillars for DW), (2) Draw the 3-Tier Architecture + Lakehouse Medallion flow (Fig 22.1), (3) Present the 7-row comparison table (Data Type, Schema-on-Write vs Read, Workload, Storage Cost, Users, ACID, Governance), (4) Explain how modern banking combines them via a <strong>Data Lakehouse</strong> (e.g., Core Banking OLTP &rarr; Bronze Lake &rarr; Gold Warehouse/BI + ML Fraud Models).
+          </div>
+        </section>
+
+        <!-- SECTION 22.5: 55 REAL PYQs -->
+        <section class="card" id="sec-22-5">
+          <h2>22.5 55 Real Govt-Exam &amp; SIDBI-Calibrated PYQs (Interactive CBT Practice)</h2>
+          <p>All <strong>55 questions</strong> below cover <strong>Inmon's 4 Pillars, Data Marts, ODS, OLTP vs OLAP, Data Warehouse vs Data Lake vs Lakehouse (Medallion), ROLAP/MOLAP/HOLAP, 5 OLAP Operations (Roll-up/Drill-down/Slice/Dice/Pivot), Cuboid Math (`2^n`, `n+1`, `Π(L_i+1)`), Window Functions (`RANK`/`DENSE_RANK`), CDC, Bitmap Indexes, Materialized Views, and Partition Pruning</strong>. Options locked in original order (<code>shuffleOptions: false</code>).</p>
+          <div id="ch22-mcq-root"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.SIDBIPortal && window.SIDBIPortal.initMCQEngine) {
+        window.SIDBIPortal.initMCQEngine({
+          mountId: 'ch22-mcq-root',
+          quizId: 'sidbi-it-2026-t22-dw-55pyq',
+          title: 'Topic 22: Data Warehousing — 55 Real Govt-Exam & SIDBI PYQs',
+          shuffleOptions: false,
+          questions: [
+  {
+    "id": "t22-pyq-01",
+    "marks": 1,
+    "section": "UGC NET / GATE DA / IBPS SO PYQ",
+    "prompt": "[UGC NET / GATE DA] According to Bill Inmon ('Father of Data Warehousing'), what are the FOUR defining characteristics of a Data Warehouse?",
+    "options": [
+      "Subject-Oriented, Integrated, Time-Variant, and Non-Volatile",
+      "Volatile, Application-Oriented, Unstructured, and Real-Time Only",
+      "Normalized, Ephemeral, Transactional, and Siloed",
+      "Encrypted, Distributed, Stateless, and Lossy"
+    ],
+    "correctIndex": 0,
+    "explanation": "Inmon's classic 4 pillars: Subject-Oriented (organized around Customer/Loan/Product, not apps), Integrated (consistent naming/units across sources), Time-Variant (5-10 years historical snapshots), and Non-Volatile (read-only historical record; no in-place transactional updates/deletes)."
+  },
+  {
+    "id": "t22-pyq-02",
+    "marks": 1,
+    "section": "UGC NET / Data Warehousing PYQ",
+    "prompt": "[UGC NET] Which characteristic of a Data Warehouse means that once historical data is loaded into the warehouse, it is NOT overwritten or deleted by routine day-to-day operational updates (only periodic appends/reads occur)?",
+    "options": [
+      "Subject-Oriented",
+      "Integrated",
+      "Time-Variant",
+      "Non-Volatile"
+    ],
+    "correctIndex": 3,
+    "explanation": "Non-Volatility guarantees stable historical reporting and eliminates the need for heavy OLTP row-locking / rollback concurrency overhead."
+  },
+  {
+    "id": "t22-pyq-03",
+    "marks": 1,
+    "section": "SIDBI Grade B IT Memory-Based (1M)",
+    "prompt": "[SIDBI Grade B IT Memory-Based] A focused, subject-oriented subset of an enterprise Data Warehouse tailored to serve a single department or specific business area (such as Credit Risk, Treasury, or Marketing) is called a:",
+    "options": [
+      "Data Lake",
+      "Data Mart",
+      "Operational Log",
+      "Staging Buffer"
+    ],
+    "correctIndex": 1,
+    "explanation": "A Data Mart scopes storage and queries to a specific business line, yielding faster deployment and query response than querying the entire Enterprise Data Warehouse."
+  },
+  {
+    "id": "t22-pyq-04",
+    "marks": 1,
+    "section": "Data Warehousing / Data Marts PYQ",
+    "prompt": "[Data Warehousing] What is the difference between a 'Dependent Data Mart' and an 'Independent Data Mart'?",
+    "options": [
+      "A Dependent Data Mart draws its data downward from a centralized Enterprise Data Warehouse (Inmon Top-Down); an Independent Data Mart is built directly from operational OLTP sources without a central EDW",
+      "An Independent Data Mart cannot store numbers",
+      "A Dependent Data Mart requires zero ETL",
+      "Both pull directly from raw web browsers"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dependent Data Marts guarantee enterprise-wide metric consistency; Independent Data Marts are quick to build but risk creating 'data silos' unless conformed."
+  },
+  {
+    "id": "t22-pyq-05",
+    "marks": 1,
+    "section": "Data Warehousing / Architecture PYQ",
+    "prompt": "[UGC NET / Data Warehousing] In the standard Three-Tier Data Warehouse Architecture, what sits in the Bottom, Middle, and Top tiers respectively?",
+    "options": [
+      "Bottom: Warehouse Database Server (+ ETL/Sources); Middle: OLAP Server (ROLAP/MOLAP); Top: Front-end BI Query, Reporting, Analysis & Data Mining Client Tools",
+      "Bottom: Dashboards; Middle: Routers; Top: Hard Disks",
+      "Bottom: CSV; Middle: HTML; Top: SQL",
+      "Bottom: Browsers; Middle: Printers; Top: Databases"
+    ],
+    "correctIndex": 0,
+    "explanation": "3-Tier DW cleanly decouples storage/ETL (Tier 1), analytical cube/query engine (Tier 2), and executive visualization/mining clients (Tier 3)."
+  },
+  {
+    "id": "t22-pyq-06",
+    "marks": 1,
+    "section": "Data Warehousing / ODS PYQ",
+    "prompt": "[Data Warehousing] What is the role of an Operational Data Store (ODS) positioned between OLTP systems and the Enterprise Data Warehouse?",
+    "options": [
+      "It provides an integrated, near-real-time, volatile view of CURRENT operational data across multiple source systems for tactical day-to-day reporting (before historical archiving into the DW)",
+      "It replaces long-term 10-year historical archives",
+      "It renders 3D scatter plots",
+      "It compresses PDF documents"
+    ],
+    "correctIndex": 0,
+    "explanation": "Unlike a Non-Volatile 10-year DW, an ODS is volatile (updated frequently) and holds current/recent integrated operational records (days/weeks)."
+  },
+  {
+    "id": "t22-pyq-07",
+    "marks": 1,
+    "section": "Data Warehousing / Characteristics PYQ",
+    "prompt": "[UGC NET] Resolving inconsistent source encodings — such as Source A storing Gender as `'M'/'F'`, Source B as `'1'/'0'`, and Source C as `'Male'/'Female'` into ONE uniform standard inside the Data Warehouse — fulfills which Inmon characteristic?",
+    "options": [
+      "Integrated",
+      "Volatile",
+      "Fragmented",
+      "Normalized"
+    ],
+    "correctIndex": 0,
+    "explanation": "Integration ensures consistent naming conventions, encoding formats, measurement units (e.g., INR vs USD), and attribute definitions across heterogeneous sources."
+  },
+  {
+    "id": "t22-pyq-08",
+    "marks": 1,
+    "section": "Data Warehousing / Characteristics PYQ",
+    "prompt": "[UGC NET] Every key structure in a Data Warehouse explicitly or implicitly includes a time element (e.g., `Date_Key` / `Effective_Timestamp`) to support historical trend analysis over 5–10 years. This illustrates:",
+    "options": [
+      "Time-Variance",
+      "Atomicity",
+      "Virtualization",
+      "Serialization"
+    ],
+    "correctIndex": 0,
+    "explanation": "OLTP stores current snapshot values (30-90 days); a Data Warehouse is Time-Variant, preserving historical series across years."
+  },
+  {
+    "id": "t22-pyq-09",
+    "marks": 1,
+    "section": "Data Warehousing / Metadata PYQ",
+    "prompt": "[Data Warehousing] In a Data Warehouse, the Metadata Repository is essential because it stores:",
+    "options": [
+      "Business definitions/KPIs, source-to-target ETL mapping rules, schema versions, refresh schedules, and data lineage",
+      "Only raw transaction dollar amounts",
+      "User browser cookies",
+      "CPU clock speeds"
+    ],
+    "correctIndex": 0,
+    "explanation": "Metadata acts as the 'road map' for both ETL engineers (technical/operational metadata) and business analysts (business metadata)."
+  },
+  {
+    "id": "t22-pyq-10",
+    "marks": 1,
+    "section": "Data Warehousing / Staging Area PYQ",
+    "prompt": "[Data Warehousing] Why is a dedicated Staging Area used between operational source databases and the target Data Warehouse?",
+    "options": [
+      "To land extracted raw data temporarily so heavy cleansing, deduplication, and transformations run without slowing down live production OLTP servers",
+      "To expose raw uncleaned data directly to CEOs",
+      "To delete all historical tables permanently",
+      "To replace network firewalls"
+    ],
+    "correctIndex": 0,
+    "explanation": "Staging isolates production OLTP databases from heavy analytical ETL transformations and provides a restartable landing zone if an ETL job fails."
+  },
+  {
+    "id": "t22-pyq-11",
+    "marks": 1,
+    "section": "Data Warehousing / Virtual DW PYQ",
+    "prompt": "[UGC NET / Data Warehousing] A 'Virtual Data Warehouse' differs from a physical Enterprise Data Warehouse because it:",
+    "options": [
+      "Is a logical set of federated views directly over live operational databases without physically copying data into a separate analytical store (cheap to build, but risks slowing live OLTP queries)",
+      "Uses 3D VR headsets",
+      "Stores data only on magnetic tape",
+      "Requires zero network connectivity"
+    ],
+    "correctIndex": 0,
+    "explanation": "Virtual DWs avoid ETL storage duplication via federated queries, but cannot easily maintain 10-year history or insulate OLTP performance."
+  },
+  {
+    "id": "t22-pyq-12",
+    "marks": 1,
+    "section": "Data Warehousing / Data Granularity PYQ",
+    "prompt": "[Data Warehousing] Why does Ralph Kimball recommend storing data at the LOWEST atomic granularity (e.g., individual transaction line items rather than only monthly branch totals) inside the Data Warehouse?",
+    "options": [
+      "Atomic data can always be rolled up dynamically to answer ANY unforeseen future ad-hoc question, whereas pre-aggregated summaries can never be drilled down into lost detail",
+      "Atomic data takes zero bytes of disk space",
+      "Monthly totals cannot be summed in SQL",
+      "Atomic data eliminates the need for Date dimensions"
+    ],
+    "correctIndex": 0,
+    "explanation": "You can always aggregate up from atomic grain, never disaggregate down from coarse summaries."
+  },
+  {
+    "id": "t22-pyq-13",
+    "marks": 1,
+    "section": "Data Warehousing / Bus Matrix PYQ",
+    "prompt": "[Data Warehousing / Kimball] In Kimball's Enterprise Data Warehouse Bus Matrix, the rows represent ________ and the columns represent ________.",
+    "options": [
+      "Business Processes (Fact Tables / Data Marts); Conformed Dimensions",
+      "SQL Servers; Web Browsers",
+      "Primary Keys; Foreign Keys",
+      "Employees; Salaries"
+    ],
+    "correctIndex": 0,
+    "explanation": "The Bus Matrix visually maps which Conformed Dimensions (Date, Customer, Product, Branch) are shared across which Business Process Fact Tables."
+  },
+  {
+    "id": "t22-pyq-14",
+    "marks": 1,
+    "section": "Data Warehousing / Archiving PYQ",
+    "prompt": "[Data Warehousing] Moving infrequently accessed 7-year-old regulatory records from expensive hot SSD tables into low-cost cloud object cold storage (e.g., S3 Glacier / Azure Archive) is called:",
+    "options": [
+      "Data Tiering / Archiving (Information Lifecycle Management)",
+      "Data Sharding",
+      "Normalization",
+      "Pivot Rotation"
+    ],
+    "correctIndex": 0,
+    "explanation": "ILM / Data Tiering balances regulatory retention mandates (e.g., 8–10 years in Indian banking) with storage cost optimization."
+  },
+  {
+    "id": "t22-pyq-15",
+    "marks": 2,
+    "section": "SIDBI IT 15M Calibration / UGC NET",
+    "prompt": "[SIDBI IT 15M Calibration / UGC NET] Which comparison accurately distinguishes OLTP (Online Transaction Processing) from OLAP (Online Analytical Processing)?",
+    "options": [
+      "OLTP handles high-concurrency short ACID read/write transactions on current normalized (3NF) data; OLAP handles complex read-heavy multi-dimensional aggregations over years of historical denormalized (Star/Snowflake) data",
+      "OLAP handles ATM cash withdrawals; OLTP handles 10-year CEO forecasting",
+      "OLTP is read-only and non-volatile; OLAP updates millions of rows per second",
+      "Both use identical 5NF schemas"
+    ],
+    "correctIndex": 0,
+    "explanation": "OLTP = Run the business (clerks/customers, current data, 3NF, short fast ACID writes). OLAP = Analyze the business (executives/analysts, historical data, Dimensional Star/Snowflake, complex read aggregations)."
+  },
+  {
+    "id": "t22-pyq-16",
+    "marks": 2,
+    "section": "SIDBI IT 15M Calibration / Modern Data",
+    "prompt": "[SIDBI IT 15M Calibration] Which statement BEST contrasts a Data Warehouse with a Data Lake?",
+    "options": [
+      "A Data Warehouse stores cleaned, structured data using Schema-on-Write (ideal for BI/SQL reporting); a Data Lake stores raw structured, semi-structured, and unstructured data in native formats using Schema-on-Read (ideal for Big Data & ML/DL)",
+      "A Data Lake stores only strictly normalized SQL tables",
+      "A Data Warehouse stores raw unlabelled MP4 videos natively",
+      "Data Lakes are always more expensive per terabyte than enterprise Data Warehouses"
+    ],
+    "correctIndex": 0,
+    "explanation": "Data Warehouse = curated, structured, Schema-on-Write, BI analysts. Data Lake = raw, all varieties (structured + JSON + images/audio), Schema-on-Read, low-cost object storage, Data Scientists/ML engineers."
+  },
+  {
+    "id": "t22-pyq-17",
+    "marks": 1,
+    "section": "Modern Data Warehousing PYQ",
+    "prompt": "[Modern Data Architecture] What problem turns an unmanaged Data Lake into a 'Data Swamp'?",
+    "options": [
+      "Dumping raw files into object storage without a metadata catalog, data quality checks, schema governance, lineage, or access controls — making data undiscoverable and untrustworthy",
+      "Using Apache Parquet compression",
+      "Enabling RBAC encryption",
+      "Running SQL SELECT queries"
+    ],
+    "correctIndex": 0,
+    "explanation": "Data Lakes require active Data Governance, Data Catalogs (Glue/Purview/Unity Catalog), and Medallion zones (Bronze -> Silver -> Gold) to avoid becoming a Data Swamp."
+  },
+  {
+    "id": "t22-pyq-18",
+    "marks": 1,
+    "section": "Modern Data Warehousing / Medallion PYQ",
+    "prompt": "[Modern Data Engineering] In the 'Medallion Architecture' used in modern Data Lakehouses (Databricks / Synapse / Fabric), what do the Bronze, Silver, and Gold layers represent?",
+    "options": [
+      "Bronze = Raw ingested data as-is; Silver = Cleaned, deduplicated, conformed/joined data; Gold = Curated business-level aggregates & Star Schema tables ready for BI/ML",
+      "Bronze = Deleted logs; Silver = Passwords; Gold = HTML pages",
+      "Bronze = Final CEO charts; Gold = Uncleaned raw JSON",
+      "They refer to physical server metal grades"
+    ],
+    "correctIndex": 0,
+    "explanation": "Medallion (Bronze -> Silver -> Gold) progressively refines raw lake data into high-trust, analytics-ready tables with full auditability."
+  },
+  {
+    "id": "t22-pyq-19",
+    "marks": 1,
+    "section": "Cloud Data Warehousing PYQ",
+    "prompt": "[Cloud Data Warehousing] What key architectural innovation allows modern Cloud Data Warehouses (Snowflake, Google BigQuery, Azure Synapse) to scale far more economically than legacy on-premises appliances?",
+    "options": [
+      "Separation (Decoupling) of Storage and Compute — allowing compute clusters to scale up/out or auto-suspend independently of petabytes stored in cheap cloud object storage",
+      "Running everything on one single CPU core",
+      "Storing all data in browser cookies",
+      "Eliminating SQL support"
+    ],
+    "correctIndex": 0,
+    "explanation": "Decoupled Storage & Compute eliminates paying for idle 24×7 compute while holding massive historical archives."
+  },
+  {
+    "id": "t22-pyq-20",
+    "marks": 1,
+    "section": "Data Warehousing / MPP PYQ",
+    "prompt": "[Data Warehousing] Enterprise cloud/on-prem Data Warehouses like Amazon Redshift, Teradata, and Greenplum achieve fast scans over billions of rows using MPP. What does MPP stand for?",
+    "options": [
+      "Massively Parallel Processing (distributing storage and query execution simultaneously across many shared-nothing compute nodes)",
+      "Manual Packet Processing",
+      "Multi-Protocol Proxy",
+      "Memory Page Partitioning"
+    ],
+    "correctIndex": 0,
+    "explanation": "MPP shared-nothing nodes scan their local columnar partitions in parallel and merge intermediate aggregates."
+  },
+  {
+    "id": "t22-pyq-21",
+    "marks": 1,
+    "section": "OLTP vs OLAP / Performance Metric PYQ",
+    "prompt": "[UGC NET / Data Warehousing] What is the primary performance metric optimized in OLTP systems vs OLAP systems?",
+    "options": [
+      "OLTP optimizes Transaction Throughput (TPS — Transactions Per Second) & millisecond latency; OLAP optimizes complex Query Response Time over massive aggregations",
+      "OLAP optimizes single-row INSERT speed; OLTP optimizes 10-year GROUP BY scans",
+      "Both optimize graphics frame rate (FPS)",
+      "Neither uses indexes"
+    ],
+    "correctIndex": 0,
+    "explanation": "OLTP measures TPS & low write latency; OLAP measures multi-million-row analytical query throughput & response time."
+  },
+  {
+    "id": "t22-pyq-22",
+    "marks": 1,
+    "section": "Data Warehousing / Lakehouse PYQ",
+    "prompt": "[Modern Data Architecture] A 'Data Lakehouse' combines the strengths of a Data Lake and a Data Warehouse by:",
+    "options": [
+      "Bringing Data Warehouse ACID transactions, indexing, SQL BI performance, and governance directly onto low-cost open cloud Data Lake storage (via Delta Lake / Iceberg / Hudi)",
+      "Replacing all cloud storage with floppy disks",
+      "Forbidding unstructured data completely",
+      "Removing SQL support"
+    ],
+    "correctIndex": 0,
+    "explanation": "Lakehouse eliminates dual-copy ETL pipelines between a separate Data Lake and a separate Data Warehouse."
+  },
+  {
+    "id": "t22-pyq-23",
+    "marks": 1,
+    "section": "Data Warehousing / Data Mesh PYQ",
+    "prompt": "[Modern Data Architecture] What is the core principle of 'Data Mesh' (coined by Zhamak Dehghani)?",
+    "options": [
+      "Decentralized domain-oriented data ownership treating 'Data as a Product', backed by self-serve data infrastructure and federated computational governance",
+      "Putting every company file into one monolithic DBA-owned folder",
+      "A wireless Wi-Fi mesh router",
+      "A 3D graphics polygon mesh"
+    ],
+    "correctIndex": 0,
+    "explanation": "Data Mesh solves central data-team bottlenecks in large enterprises by giving domain teams end-to-end ownership of their curated data products."
+  },
+  {
+    "id": "t22-pyq-24",
+    "marks": 1,
+    "section": "OLTP vs OLAP / Storage Orientation PYQ",
+    "prompt": "[Data Warehousing] Why do OLTP databases (PostgreSQL, Oracle, MySQL) store rows contiguously (Row-Oriented), whereas OLAP Data Warehouses (Redshift, BigQuery, Snowflake, ClickHouse) store columns contiguously (Column-Oriented)?",
+    "options": [
+      "Row-oriented storage makes inserting/updating a full transaction record fast (1 disk seek); Column-oriented storage reads only the 3 columns needed by an analytical query and compresses homogeneous column data 5×–10× better",
+      "Column-oriented databases cannot run `SELECT`",
+      "Row-oriented databases cannot store strings",
+      "Both have identical disk layout"
+    ],
+    "correctIndex": 0,
+    "explanation": "Row stores excel at point reads/writes (`INSERT/UPDATE` entire row); Column stores dominate aggregate scans (`SUM(loan_amt)` across 50M rows)."
+  },
+  {
+    "id": "t22-pyq-25",
+    "marks": 1,
+    "section": "Data Warehousing / HTAP PYQ",
+    "prompt": "[Modern Databases] What does HTAP (Hybrid Transactional/Analytical Processing — e.g., TiDB, SingleStore, AlloyDB) enable?",
+    "options": [
+      "Running real-time OLAP analytical queries directly on fresh OLTP transactional data within a unified platform without waiting for overnight batch ETL",
+      "Converting HTTP into FTP",
+      "Disabling ACID transactions",
+      "Offline tape backup only"
+    ],
+    "correctIndex": 0,
+    "explanation": "HTAP narrows the analytical latency gap between transaction occurrence and real-time insight."
+  },
+  {
+    "id": "t22-pyq-26",
+    "marks": 1,
+    "section": "Data Warehousing / Backup & Recovery PYQ",
+    "prompt": "[OLTP vs OLAP] Why is continuous sub-second ACID write-ahead recovery critical for an OLTP Core Banking DB, whereas a Data Warehouse can often recover by reloading from staging/source archives?",
+    "options": [
+      "OLTP is the live system-of-record capturing brand-new customer financial events that cannot be lost; the Data Warehouse is a derived analytical copy populated via repeatable ETL pipelines",
+      "Data Warehouses never need backups",
+      "OLTP databases have zero writes",
+      "Data Warehouses cannot be restored"
+    ],
+    "correctIndex": 0,
+    "explanation": "While enterprise DWs still take snapshots for fast RTO, OLTP holds the irreplaceable real-time system-of-record transactions."
+  },
+  {
+    "id": "t22-pyq-27",
+    "marks": 1,
+    "section": "SIDBI Grade B IT Memory-Based (1M)",
+    "prompt": "[SIDBI Grade B IT Memory-Based] In OLAP multidimensional cube analysis, which operation performs aggregation by climbing up a concept hierarchy (e.g., Day -> Month -> Quarter -> Year) OR by dimension reduction (dropping a dimension)?",
+    "options": [
+      "Roll-up (Consolidation / Drill-up)",
+      "Drill-down",
+      "Slice",
+      "Dice"
+    ],
+    "correctIndex": 0,
+    "explanation": "Roll-up summarizes data upward (coarser granularity / dimension reduction). Its inverse, Drill-down, navigates downward to finer detail (Year -> Quarter -> Month -> Day)."
+  },
+  {
+    "id": "t22-pyq-28",
+    "marks": 1,
+    "section": "SIDBI Grade B IT Memory-Based (1M)",
+    "prompt": "[SIDBI Grade B IT Memory-Based] Which OLAP operation rotates the data axes of a cube (e.g., swapping Row headers with Column headers — just like Excel Pivot Tables) to provide an alternative presentation perspective?",
+    "options": [
+      "Roll-up",
+      "Pivot (Rotate)",
+      "Slice",
+      "Drill-down"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pivot rotates the dimensional axes of a 2D report or 3D cube without changing underlying numeric values."
+  },
+  {
+    "id": "t22-pyq-29",
+    "marks": 1,
+    "section": "UGC NET / GATE DA OLAP PYQ",
+    "prompt": "[UGC NET / GATE DA] What is the exact difference between the OLAP 'Slice' operation and the 'Dice' operation?",
+    "options": [
+      "Slice selects a single fixed value on ONE dimension (reducing dimensionality by 1, e.g., `Year = 2026`); Dice selects ranges/subsets across TWO OR MORE dimensions to create a smaller sub-cube",
+      "Dice fixes only 1 dimension; Slice rotates axes",
+      "Slice deletes rows from disk; Dice inserts rows",
+      "Both are identical to Roll-up"
+    ],
+    "correctIndex": 0,
+    "explanation": "Slice = 1 equality filter (cuts a flat slice out of a 3D cube). Dice = multi-dimensional range filter (`Location IN ('Mumbai','Delhi') AND Quarter IN ('Q1','Q2')`)."
+  },
+  {
+    "id": "t22-pyq-30",
+    "marks": 1,
+    "section": "UGC NET / GATE DA OLAP PYQ",
+    "prompt": "[UGC NET / GATE DA] Compare the three OLAP server architectures: ROLAP, MOLAP, and HOLAP:",
+    "options": [
+      "ROLAP stores data in relational Star/Snowflake tables (highest scalability); MOLAP stores pre-aggregated multidimensional array cubes (fastest queries, sparsity risk); HOLAP stores detailed data in relational tables and high-level aggregates in MOLAP cubes",
+      "MOLAP uses only flat CSV; ROLAP uses only 3D arrays",
+      "HOLAP forbids SQL completely",
+      "ROLAP cannot scale beyond 10 MB"
+    ],
+    "correctIndex": 0,
+    "explanation": "ROLAP = Relational (scalable, slower complex joins); MOLAP = Multidimensional array (blazing fast, suffers data sparsity/cube explosion); HOLAP = Hybrid best-of-both."
+  },
+  {
+    "id": "t22-pyq-31",
+    "marks": 2,
+    "section": "GATE DA / UGC NET Cuboid Numerical",
+    "prompt": "[GATE DA / UGC NET] A Data Cube has n = 4 independent dimensions (with NO concept hierarchies). How many total Cuboids (distinct `GROUP BY` aggregation combinations, including the base cuboid and the 0-D apex cuboid) are generated by `GROUP BY CUBE(d1, d2, d3, d4)`?",
+    "options": [
+      "4",
+      "5",
+      "16",
+      "24"
+    ],
+    "correctIndex": 2,
+    "explanation": "Without hierarchies, `CUBE` over n dimensions produces 2^n cuboids: 2^4 = 16 cuboids (1 apex 0-D + 4 1-D + 6 2-D + 4 3-D + 1 base 4-D)."
+  },
+  {
+    "id": "t22-pyq-32",
+    "marks": 2,
+    "section": "GATE DA / SQL OLAP Numerical",
+    "prompt": "[GATE DA / SQL] For the same 4 dimensions `(Region, State, City, Branch)`, how many grouping sets (cuboids) does `GROUP BY ROLLUP(Region, State, City, Branch)` generate?",
+    "options": [
+      "4",
+      "5",
+      "16",
+      "8"
+    ],
+    "correctIndex": 1,
+    "explanation": "`ROLLUP(d1, d2, ..., dn)` generates strictly (n + 1) hierarchical prefix groupings: `(d1,d2,d3,d4)`, `(d1,d2,d3)`, `(d1,d2)`, `(d1)`, and `()` grand total => 4 + 1 = 5!"
+  },
+  {
+    "id": "t22-pyq-33",
+    "marks": 2,
+    "section": "UGC NET / Han & Kamber Formula Numerical",
+    "prompt": "[UGC NET / Data Mining] A 3-dimensional Data Cube has concept hierarchies with L1 = 3 levels (Time), L2 = 2 levels (Location), and L3 = 4 levels (Product) (excluding the 'All' apex level). Using `T = Π (L_i + 1)`, what is the TOTAL number of cuboids in the full lattice?",
+    "options": [
+      "9",
+      "24",
+      "60",
+      "8"
+    ],
+    "correctIndex": 2,
+    "explanation": "Total cuboids T = (L1 + 1) × (L2 + 1) × (L3 + 1) = (3 + 1) × (2 + 1) × (4 + 1) = 4 × 3 × 5 = 60 cuboids."
+  },
+  {
+    "id": "t22-pyq-34",
+    "marks": 1,
+    "section": "Data Warehousing / Lattice of Cuboids PYQ",
+    "prompt": "[UGC NET / Data Warehousing] In the Lattice of Cuboids for a Data Cube, the 0-D cuboid that aggregates ALL dimensions into a single grand total is called the ________ cuboid, while the n-D most detailed cuboid is called the ________ cuboid.",
+    "options": [
+      "Apex; Base",
+      "Base; Apex",
+      "Root; Leafless",
+      "Pivot; Slice"
+    ],
+    "correctIndex": 0,
+    "explanation": "Apex cuboid = 0-D highest summary (Grand Total); Base cuboid = n-D lowest finest granularity."
+  },
+  {
+    "id": "t22-pyq-35",
+    "marks": 1,
+    "section": "OLAP / Drill-Across & Drill-Through PYQ",
+    "prompt": "[OLAP Operations] What is the difference between 'Drill-Across' and 'Drill-Through' in OLAP reporting?",
+    "options": [
+      "Drill-Across executes queries spanning MORE THAN ONE Fact Table sharing Conformed Dimensions; Drill-Through jumps from a summarized OLAP cube cell down to the underlying detailed relational rows",
+      "Both mean deleting the Data Cube",
+      "Drill-Through rotates rows and columns",
+      "Drill-Across works only on a single Excel sheet"
+    ],
+    "correctIndex": 0,
+    "explanation": "Drill-Across = cross-Fact-table comparison (e.g., Loan Disbursals vs Loan Repayments by Branch); Drill-Through = jump from aggregate KPI cell to raw transaction rows."
+  },
+  {
+    "id": "t22-pyq-36",
+    "marks": 1,
+    "section": "OLAP / MOLAP Sparsity PYQ",
+    "prompt": "[Data Warehousing] Why do high-dimensional MOLAP cubes (e.g., 12 dimensions) suffer from 'Data Sparsity' and 'Cube Explosion'?",
+    "options": [
+      "The Cartesian product of all dimension members creates trillions of multidimensional array cells, most of which are empty (zero sales for most product-store-day combinations)",
+      "MOLAP cannot store integers",
+      "SQL joins run too fast",
+      "Hard disks refuse to store zeros"
+    ],
+    "correctIndex": 0,
+    "explanation": "Partial materialization (materializing only frequently queried cuboids) and sparse-array compression/HOLAP mitigate cube explosion."
+  },
+  {
+    "id": "t22-pyq-37",
+    "marks": 1,
+    "section": "SQL OLAP / Window Functions PYQ",
+    "prompt": "[SQL / Analytical Queries] Unlike `GROUP BY` (which collapses multiple rows into one summary row per group), SQL Window Functions (`SUM(amt) OVER (PARTITION BY branch ORDER BY txn_date)`) allow analysts to:",
+    "options": [
+      "Compute running totals, moving averages, and `RANK()/DENSE_RANK()` across related rows WHILE preserving every individual detail row",
+      "Delete duplicate rows automatically",
+      "Drop foreign keys",
+      "Replace `SELECT` clauses"
+    ],
+    "correctIndex": 0,
+    "explanation": "Window Functions (`ROW_NUMBER`, `RANK`, `DENSE_RANK`, `LAG`, `LEAD`, running `SUM/AVG`) are indispensable in modern SQL Data Warehousing."
+  },
+  {
+    "id": "t22-pyq-38",
+    "marks": 1,
+    "section": "SQL OLAP / RANK vs DENSE_RANK PYQ",
+    "prompt": "[SQL / Analytics] For scores `[100, 90, 90, 80]` ordered descending, what rankings do `RANK()` vs `DENSE_RANK()` assign respectively?",
+    "options": [
+      "`RANK()`: 1, 2, 2, 4 (skips 3); `DENSE_RANK()`: 1, 2, 2, 3 (no gaps)",
+      "`RANK()`: 1, 2, 3, 4; `DENSE_RANK()`: 1, 2, 2, 4",
+      "Both assign 1, 2, 2, 3",
+      "Both assign 1, 2, 3, 4"
+    ],
+    "correctIndex": 0,
+    "explanation": "`ROW_NUMBER()` gives 1,2,3,4; `RANK()` leaves gaps after ties (1,2,2,4); `DENSE_RANK()` leaves NO gaps (1,2,2,3)."
+  },
+  {
+    "id": "t22-pyq-39",
+    "marks": 1,
+    "section": "OLAP / Measures Classification PYQ",
+    "prompt": "[UGC NET / Data Mining] In Data Cube computation (Han & Kamber), measures like `COUNT()` and `SUM()` are ________ measures, `AVG()` is an ________ measure (computable from `SUM/COUNT`), and `MEDIAN()` is a ________ measure.",
+    "options": [
+      "Distributive; Algebraic; Holistic",
+      "Holistic; Distributive; Algebraic",
+      "Algebraic; Holistic; Distributive",
+      "All three are Holistic"
+    ],
+    "correctIndex": 0,
+    "explanation": "Distributive (`SUM, COUNT, MIN, MAX`) can be computed by partitioning & combining sub-results; Algebraic (`AVG, STDDEV`) combines bounded distributive stats; Holistic (`MEDIAN, MODE, RANK`) requires scanning the full raw dataset (hardest to parallelize!)."
+  },
+  {
+    "id": "t22-pyq-40",
+    "marks": 1,
+    "section": "OLAP / Query Languages PYQ",
+    "prompt": "[BI / OLAP] Which specialized query language (created by Microsoft for SSAS / Power BI / Essbase) is designed specifically to query Multidimensional OLAP Cubes?",
+    "options": [
+      "MDX (MultiDimensional Expressions)",
+      "HTML5",
+      "CSS",
+      "Regex"
+    ],
+    "correctIndex": 0,
+    "explanation": "MDX queries multidimensional OLAP cubes natively (whereas SQL queries relational ROLAP tables and DAX queries Tabular models)."
+  },
+  {
+    "id": "t22-pyq-41",
+    "marks": 1,
+    "section": "OLAP / Iceberg Cube PYQ",
+    "prompt": "[UGC NET / Data Mining] What is an 'Iceberg Cube' in Data Warehousing?",
+    "options": [
+      "A Data Cube that computes and materializes ONLY those cuboid cells whose aggregate measure satisfies a minimum threshold (e.g., `HAVING COUNT(*) >= 50`), avoiding storing millions of tiny trivial cells",
+      "A Data Cube stored in Antarctica",
+      "A cube with zero dimensions",
+      "A relational table with no indexes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Only the 'tip of the iceberg' (significant high-volume cells meeting the `HAVING` threshold) is materialized, saving massive disk/RAM."
+  },
+  {
+    "id": "t22-pyq-42",
+    "marks": 1,
+    "section": "Data Warehousing / Concept Hierarchy PYQ",
+    "prompt": "[Data Warehousing] A mapping that organizes attribute values from low-level concepts to higher-level general concepts — such as `Street < City < State < Country` — enabling Roll-up and Drill-down is called a:",
+    "options": [
+      "Concept Hierarchy (Schema Hierarchy)",
+      "Foreign Key Constraint",
+      "Hash Bucket",
+      "Deadlock Graph"
+    ],
+    "correctIndex": 0,
+    "explanation": "Concept hierarchies can be schema-based (City -> State -> Country) or set-grouping (Age: 0–18 -> Youth, 19–60 -> Adult, 60+ -> Senior)."
+  },
+  {
+    "id": "t22-pyq-43",
+    "marks": 1,
+    "section": "Data Warehousing / ETL & CDC PYQ",
+    "prompt": "[Data Warehousing / ETL] What is Change Data Capture (CDC — e.g., Debezium reading database transaction logs) used for in modern Data Warehouse pipelines?",
+    "options": [
+      "Capturing ONLY newly inserted, updated, or deleted rows incrementally from source OLTP databases in near-real time instead of performing costly full-table reloads every night",
+      "Deleting all historical rows in the Data Warehouse",
+      "Drawing scatter plots",
+      "Encrypting Wi-Fi frames"
+    ],
+    "correctIndex": 0,
+    "explanation": "Log-based CDC reads the source DB's Write-Ahead Log / Binlog with near-zero impact on OLTP performance, streaming incremental changes cleanly into the DW."
+  },
+  {
+    "id": "t22-pyq-44",
+    "marks": 1,
+    "section": "GATE CS / Data Warehousing Indexing PYQ",
+    "prompt": "[GATE / Data Warehousing] Why are 'Bitmap Indexes' dramatically faster and more compact than B+ Tree indexes for low-cardinality columns in a Data Warehouse (such as `Gender`, `Loan_Status`, or `Zone`)?",
+    "options": [
+      "A Bitmap Index stores compact bit vectors (1 bit per row per distinct value), allowing complex multi-column `WHERE` filters (`Zone='West' AND Status='Active'`) to execute via ultra-fast CPU bitwise `AND` / `OR` operations",
+      "Bitmap Indexes work best on unique primary keys with 100 million distinct values",
+      "Bitmap Indexes speed up high-concurrency OLTP single-row updates",
+      "B+ Trees cannot index integers"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bitmap indexes shine on read-heavy, low-cardinality DW columns (avoid them in high-write OLTP because bit-vector locking hurts concurrent updates!)."
+  },
+  {
+    "id": "t22-pyq-45",
+    "marks": 1,
+    "section": "UGC NET / Data Warehousing PYQ",
+    "prompt": "[UGC NET / DBMS & DW] How does a Materialized View differ from a standard logical SQL View in a Data Warehouse?",
+    "options": [
+      "A standard View is only a stored SQL query re-executed on every call; a Materialized View physically stores the pre-computed query result on disk for instant analytical reads (refreshed periodically or on commit)",
+      "A Materialized View cannot be queried with `SELECT`",
+      "A standard View occupies gigabytes of disk space",
+      "Materialized Views forbid `GROUP BY`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Materialized Views trade disk space and refresh overhead for millisecond dashboard performance via automatic Query Rewrite."
+  },
+  {
+    "id": "t22-pyq-46",
+    "marks": 1,
+    "section": "Data Warehousing / Indexing PYQ",
+    "prompt": "[Data Warehousing] A specialized warehouse index that pre-maps Dimension attribute values (e.g., `Dim_Branch.Region = 'West'`) directly to matching row IDs in the central Fact table — eliminating expensive runtime joins — is called a:",
+    "options": [
+      "Bitmap Join Index",
+      "Clustered Heap",
+      "Linked List",
+      "Bloom Filter only"
+    ],
+    "correctIndex": 0,
+    "explanation": "Join Indexes (and Bitmap Join Indexes) materialize join links between Fact and Dimension tables to accelerate Star Schema queries."
+  },
+  {
+    "id": "t22-pyq-47",
+    "marks": 1,
+    "section": "Data Warehousing / Partition Pruning PYQ",
+    "prompt": "[Data Warehousing Tuning] When a 10-year `Fact_Transactions` table is partitioned by `Transaction_Month`, running a query `WHERE Transaction_Month = '2026-11'` reads ONLY 1 partition instead of scanning all 120 months. This optimization is called:",
+    "options": [
+      "Partition Pruning (Partition Elimination)",
+      "Data Shuffling",
+      "Full Table Scan",
+      "Deadlock Detection"
+    ],
+    "correctIndex": 0,
+    "explanation": "Partition Pruning slashes disk I/O and cloud scan costs by orders of magnitude."
+  },
+  {
+    "id": "t22-pyq-48",
+    "marks": 1,
+    "section": "Data Warehousing / ETL Idempotency PYQ",
+    "prompt": "[Data Engineering] Why MUST every production ETL/ELT pipeline job be designed to be 'Idempotent'?",
+    "options": [
+      "So that if a nightly batch fails halfway and is re-run for the same date, it produces the EXACT same final table state without inserting duplicate rows",
+      "So that it runs only once in human history",
+      "So that it skips all data validation",
+      "So that it doubles revenue figures on every retry"
+    ],
+    "correctIndex": 0,
+    "explanation": "Idempotent ETL (e.g., `MERGE`/Upsert or Delete-then-Insert target date partition) guarantees safe, duplicate-free retries."
+  },
+  {
+    "id": "t22-pyq-49",
+    "marks": 1,
+    "section": "Data Warehousing / ETL Errors PYQ",
+    "prompt": "[Data Warehousing] During ETL loading into a Fact Table, if a transaction arrives referencing a brand-new `Customer_ID` that has NOT yet arrived in `Dim_Customer`, how does Kimball's 'Late-Arriving Dimension' pattern handle it cleanly?",
+    "options": [
+      "Insert a placeholder 'Inferred Member' stub row into `Dim_Customer` (obtaining a valid Surrogate Key so the Fact row loads without breaking referential integrity) and backfill its attributes later when the full customer record arrives",
+      "Silently discard the financial transaction forever",
+      "Crash the entire Data Warehouse",
+      "Disable all Primary Keys"
+    ],
+    "correctIndex": 0,
+    "explanation": "Inferred Member stub rows preserve 100% financial reconciliation and Referential Integrity without losing transactions."
+  },
+  {
+    "id": "t22-pyq-50",
+    "marks": 1,
+    "section": "Data Warehousing / Data Cleaning PYQ",
+    "prompt": "[Data Warehousing] Identifying and merging duplicate customer records across different source systems (e.g., `'S. Tiwari'` in Core Banking and `'Shivam Tiwari'` in CRM referring to the same individual) is called:",
+    "options": [
+      "Entity Resolution / Master Data Management (MDM — Golden Record)",
+      "Partition Pruning",
+      "Horizontal Sharding",
+      "Syntax Parsing"
+    ],
+    "correctIndex": 0,
+    "explanation": "MDM & Entity Resolution create a single trusted 'Golden Record' for core entities (Customer, Product, Branch) across the enterprise."
+  },
+  {
+    "id": "t22-pyq-51",
+    "marks": 1,
+    "section": "Data Warehousing / Data Mining Link PYQ",
+    "prompt": "[UGC NET / Data Warehousing] In the KDD (Knowledge Discovery in Databases) process, where does a Data Warehouse fit relative to Data Mining?",
+    "options": [
+      "The Data Warehouse provides the cleaned, integrated, historical data foundation from which Data Mining algorithms extract hidden predictive patterns and associations",
+      "Data Mining replaces the need for storage",
+      "Data Warehousing happens strictly after model deployment",
+      "They are unrelated fields"
+    ],
+    "correctIndex": 0,
+    "explanation": "KDD steps: Selection -> Preprocessing/Cleaning -> Integration (Data Warehouse) -> Transformation -> Data Mining -> Pattern Evaluation -> Knowledge Presentation."
+  },
+  {
+    "id": "t22-pyq-52",
+    "marks": 1,
+    "section": "Data Warehousing / Cloud Governance PYQ",
+    "prompt": "[Data Warehousing Security] Replacing sensitive Aadhaar/PAN numbers inside a Data Warehouse with consistent format-preserving dummy tokens so analysts can still run `COUNT(DISTINCT customer)` without seeing raw PII is called:",
+    "options": [
+      "Dynamic Data Masking / Tokenization (Pseudonymization)",
+      "Plaintext Logging",
+      "Snowflake Schema",
+      "Roll-up"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tokenization and Dynamic Data Masking satisfy RBI/DPDP Act privacy compliance while preserving analytical joinability."
+  },
+  {
+    "id": "t22-pyq-53",
+    "marks": 1,
+    "section": "Data Warehousing / Query Optimization PYQ",
+    "prompt": "[Cloud Data Warehousing] Modern columnar cloud warehouses (Snowflake, BigQuery, Parquet) store min/max values for every micro-partition/row-group so the query engine can skip reading 99% of blocks that cannot match a `WHERE` filter. This metadata structure is called a:",
+    "options": [
+      "Zone Map (Min-Max Metadata / Data Skipping Index)",
+      "Foreign Key Trigger",
+      "Linked List",
+      "TCP Window"
+    ],
+    "correctIndex": 0,
+    "explanation": "Zone Maps (Clustering Keys in Snowflake / Partitioning & Clustering in BigQuery) enable massive data skipping without maintaining heavyweight B+ Tree indexes."
+  },
+  {
+    "id": "t22-pyq-54",
+    "marks": 1,
+    "section": "Data Warehousing / Reverse ETL PYQ",
+    "prompt": "[Modern Analytics] Syncing enriched customer churn scores or RFM segments OUT of the Data Warehouse back into operational SaaS tools (like Salesforce CRM or marketing automation) is called:",
+    "options": [
+      "Reverse ETL (Operational Analytics)",
+      "Cold Archiving",
+      "Normalization",
+      "Snowflaking"
+    ],
+    "correctIndex": 0,
+    "explanation": "Reverse ETL closes the analytics loop by activating curated warehouse models inside frontline operational systems."
+  },
+  {
+    "id": "t22-pyq-55",
+    "marks": 1,
+    "section": "Data Warehousing / Data Quality PYQ",
+    "prompt": "[Data Warehousing] Running automated post-load reconciliation checks verifying that `SUM(loan_amount)` in the Data Warehouse Fact Table matches `SUM(loan_amount)` in the source Core Banking system to the exact rupee is called:",
+    "options": [
+      "Control Total / Balance & Reconciliation Audit",
+      "Pivot Rotation",
+      "Data Sparsity",
+      "Cube Explosion"
+    ],
+    "correctIndex": 0,
+    "explanation": "Automated row-count and monetary control-total audits ensure zero silent data drops during nightly ETL loads."
+  }
+]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

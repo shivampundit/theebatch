@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paper III — Cluster 3 Sectional CBT Mock (Enterprise Engineering & APIs) — SIDBI Grade A/B IT 2026</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .mock-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: #ffffff; border-radius: 14px; padding: 1.35rem 1.6rem; margin-bottom: 1.15rem;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+    }
+    .mock-banner .pill-badge {
+      display: inline-block; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+      color: #e0f2fe; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em;
+      text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 999px; margin-bottom: 0.55rem;
+    }
+    .mock-banner h1 { margin: 0 0 0.35rem; font-size: 1.55rem; color: #fff; line-height: 1.25; }
+    .mock-banner p { margin: 0; color: #dbeafe; font-size: 0.93rem; }
+    .mock-meta-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.65rem; margin-top: 0.95rem;
+    }
+    .mock-stat {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 9px; padding: 0.6rem 0.85rem;
+    }
+    .mock-stat strong { display: block; font-size: 1.02rem; color: #fff; }
+    .mock-stat span { font-size: 0.78rem; color: #cbd5e1; }
+    .mock-breadcrumb {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+      margin-bottom: 0.85rem; font-size: 0.86rem;
+    }
+    .mock-breadcrumb a { color: var(--primary, #1d4ed8); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">IT</span>
+        <span>SIDBI Grade A/B IT 2026</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="../index.html#notes-hub">Study Notes</a></li>
+          <li><a href="./index.html" class="active">Mock Exam Center</a></li>
+          <li><a href="../revision/master-revision-hub.html">Revision Hub</a></li>
+          <li><a href="../descriptive/practice-lab.html">Descriptive Lab</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle Dark Mode">🌓</button>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="max-width: 1320px; padding-top: 1.1rem; padding-bottom: 2.5rem;">
+    <div class="mock-breadcrumb">
+      <div><a href="../index.html">← Dashboard</a> &nbsp;/&nbsp; <a href="./index.html">Mock Exam Center</a> &nbsp;/&nbsp; <span>Cluster 3 Sectional • Ch 12–16</span></div>
+      <div><a href="../revision/master-revision-hub.html">⚡ Rapid Revision Hub</a></div>
+    </div>
+
+    <section class="mock-banner">
+      <span class="pill-badge">Cluster 3 Sectional • Ch 12–16</span>
+      <h1>Paper III — Cluster 3 Sectional CBT Mock (Enterprise Engineering & APIs)</h1>
+      <p>30 Calibrated 5-Option MCQs covering Ch 12–16: SAD, Software Engineering & Testing, MIS, REST/GraphQL/JWT API Usage & Modern App Development.</p>
+      <div class="mock-meta-grid">
+          <div class="mock-stat"><strong>30 MCQs (5 Sections)</strong><span>Questions</span></div>
+          <div class="mock-stat"><strong>30 Marks (+1 / −0.25)</strong><span>Max Marks</span></div>
+          <div class="mock-stat"><strong>30 Minutes Live Timer</strong><span>Duration</span></div>
+          <div class="mock-stat"><strong>Ch 12 – Ch 16</strong><span>Coverage</span></div>
+      </div>
+    </section>
+
+    <div id="mcq-engine-root"></div>
+  </main>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.SIDBIPortal && typeof window.SIDBIPortal.initMCQEngine === 'function') {
+        window.SIDBIPortal.initMCQEngine({
+  "mountId": "mcq-engine-root",
+  "title": "Paper III — Cluster 3 Sectional CBT Mock (Enterprise Engineering & APIs)",
+  "durationMinutes": 30,
+  "negativeMark": 0.25,
+  "questions": [
+    {
+      "id": "c3-01",
+      "marks": 1,
+      "section": "SAD • Diagrams",
+      "prompt": "In Structured Systems Analysis & Design (SAD), which diagram depicts the entire system as a SINGLE process bubble interacting with external entities?",
+      "options": [
+        "Context Diagram (Level-0 DFD)",
+        "Level-2 DFD",
+        "Entity-Relationship Diagram",
+        "Gantt Chart",
+        "Sequence Diagram"
+      ],
+      "correctIndex": 0,
+      "explanation": "A Context Diagram (Level-0 DFD) shows the system boundary as Process 0 and all external sources/sinks."
+    },
+    {
+      "id": "c3-02",
+      "marks": 1,
+      "section": "SAD • Feasibility",
+      "prompt": "Evaluating whether an organization's staff will adopt a new core-banking ERP system and whether it aligns with daily workflows is termed:",
+      "options": [
+        "Operational Feasibility",
+        "Technical Feasibility",
+        "Economic Feasibility",
+        "Schedule Feasibility",
+        "Legal Feasibility"
+      ],
+      "correctIndex": 0,
+      "explanation": "TELOS feasibility: Technical, Economic, Legal, Operational, Schedule. Operational checks human/workflow adoption."
+    },
+    {
+      "id": "c3-03",
+      "marks": 1,
+      "section": "SAD • Data Dictionary",
+      "prompt": "In a Data Flow Diagram (DFD), which of the following data flows is ILLEGAL according to strict structured analysis rules?",
+      "options": [
+        "Direct data flow from one Data Store to another Data Store without an intervening Process",
+        "External Entity to Process",
+        "Process to Data Store",
+        "Data Store to Process",
+        "Process to External Entity"
+      ],
+      "correctIndex": 0,
+      "explanation": "Data cannot move directly between two data stores, two external entities, or external entity ↔ data store without a Process."
+    },
+    {
+      "id": "c3-04",
+      "marks": 1,
+      "section": "SAD • Fact Finding",
+      "prompt": "Which requirements-elicitation technique brings business stakeholders, IT analysts, and end-users into a structured, facilitated workshop to rapidly finalize specifications?",
+      "options": [
+        "JAD (Joint Application Development)",
+        "Reverse Engineering",
+        "Unit Testing",
+        "Load Balancing",
+        "Code Obfuscation"
+      ],
+      "correctIndex": 0,
+      "explanation": "JAD workshops accelerate consensus on business requirements and reduce late rework."
+    },
+    {
+      "id": "c3-05",
+      "marks": 1,
+      "section": "SAD • Decision Tools",
+      "prompt": "When business rules involve numerous combinations of conditions leading to distinct actions (e.g., MSME loan eligibility matrix), which SAD tool ensures completeness and detects contradictory rules?",
+      "options": [
+        "Decision Table",
+        "Pert Network",
+        "Class Diagram",
+        "Fishbone Diagram",
+        "Deployment Diagram"
+      ],
+      "correctIndex": 0,
+      "explanation": "Decision tables systematically enumerate condition stubs, condition entries, and action rules to expose gaps or contradictions."
+    },
+    {
+      "id": "c3-06",
+      "marks": 1,
+      "section": "Software Engineering • SDLC",
+      "prompt": "Which SDLC model explicitly incorporates iterative Risk Analysis as one of its four core quadrants in every cycle?",
+      "options": [
+        "Spiral Model (Boehm)",
+        "Waterfall Model",
+        "Big Bang Model",
+        "V-Model",
+        "Code-and-Fix"
+      ],
+      "correctIndex": 0,
+      "explanation": "Barry Boehm's Spiral Model combines iterative prototyping with explicit Risk Analysis in every loop."
+    },
+    {
+      "id": "c3-07",
+      "marks": 1,
+      "section": "Software Engineering • Design Quality",
+      "prompt": "Good modular software architecture aims for which combination of Cohesion and Coupling?",
+      "options": [
+        "High Cohesion (ideally Functional) and Low Coupling (ideally Data Coupling)",
+        "Low Cohesion and High Coupling",
+        "High Cohesion and Content Coupling",
+        "Coincidental Cohesion and Common Coupling",
+        "Zero Cohesion and Zero Coupling"
+      ],
+      "correctIndex": 0,
+      "explanation": "Functional cohesion (highest) + Data coupling (lowest) maximizes maintainability and testability."
+    },
+    {
+      "id": "c3-08",
+      "marks": 1,
+      "section": "Software Engineering • Metrics",
+      "prompt": "For a control-flow graph with E = 14 edges, N = 10 nodes, and P = 1 connected component, what is McCabe's Cyclomatic Complexity V(G)?",
+      "options": [
+        "6",
+        "4",
+        "5",
+        "7",
+        "8"
+      ],
+      "correctIndex": 0,
+      "explanation": "V(G) = E − N + 2P = 14 − 10 + 2(1) = 6 (minimum basis paths for white-box branch testing)."
+    },
+    {
+      "id": "c3-09",
+      "marks": 1,
+      "section": "Software Engineering • Testing",
+      "prompt": "Equivalence Partitioning and Boundary Value Analysis (BVA) belong to which category of software testing?",
+      "options": [
+        "Black-Box (Specification-Based) Testing",
+        "White-Box (Structural) Testing",
+        "Mutation Testing",
+        "Static Code Analysis",
+        "Stress Testing"
+      ],
+      "correctIndex": 0,
+      "explanation": "Both derive test cases purely from input/output specifications without inspecting internal source code."
+    },
+    {
+      "id": "c3-10",
+      "marks": 1,
+      "section": "Software Engineering • Testing",
+      "prompt": "Re-running existing test suites after a bug fix or feature enhancement to verify that previously working functionality has NOT broken is called:",
+      "options": [
+        "Regression Testing",
+        "Alpha Testing",
+        "Smoke Testing",
+        "Exploratory Testing",
+        "Usability Testing"
+      ],
+      "correctIndex": 0,
+      "explanation": "Regression testing catches unintended side effects introduced by code changes."
+    },
+    {
+      "id": "c3-11",
+      "marks": 1,
+      "section": "Software Engineering • Estimation",
+      "prompt": "In COCOMO (Constructive Cost Model), which project mode applies to small, experienced teams developing familiar in-house business software with flexible requirements?",
+      "options": [
+        "Organic Mode",
+        "Embedded Mode",
+        "Semi-Detached Mode",
+        "Real-Time Critical Mode",
+        "Hybrid Mode"
+      ],
+      "correctIndex": 0,
+      "explanation": "COCOMO modes: Organic (small/familiar), Semi-detached (medium/mixed), Embedded (tight hardware/real-time constraints)."
+    },
+    {
+      "id": "c3-12",
+      "marks": 1,
+      "section": "Software Engineering • Agile",
+      "prompt": "In Scrum, who is solely accountable for maximizing product value and ordering/prioritizing the Product Backlog?",
+      "options": [
+        "Product Owner",
+        "Scrum Master",
+        "QA Lead",
+        "Database Administrator",
+        "Release Manager"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Product Owner owns the Product Backlog; the Scrum Master facilitates Scrum practices and removes impediments."
+    },
+    {
+      "id": "c3-13",
+      "marks": 1,
+      "section": "Software Engineering • Maintenance",
+      "prompt": "Modifying a deployed banking application to comply with a newly released RBI circular or GST tax rate change is an example of:",
+      "options": [
+        "Adaptive Maintenance",
+        "Corrective Maintenance",
+        "Perfective Maintenance",
+        "Preventive Maintenance",
+        "Emergency Patching"
+      ],
+      "correctIndex": 0,
+      "explanation": "Adaptive = environment/regulatory change; Corrective = bug fixes; Perfective = new features/performance; Preventive = refactoring."
+    },
+    {
+      "id": "c3-14",
+      "marks": 1,
+      "section": "MIS • Information Systems",
+      "prompt": "Which category of enterprise information system processes high-volume, routine daily operational events (like ATM withdrawals, NEFT postings, or invoice entries) with strict ACID guarantees?",
+      "options": [
+        "TPS (Transaction Processing System)",
+        "EIS (Executive Information System)",
+        "DSS (Decision Support System)",
+        "Expert System",
+        "KMS (Knowledge Management System)"
+      ],
+      "correctIndex": 0,
+      "explanation": "TPS handles operational-level structured transactions; MIS serves middle management; DSS/EIS serve tactical & strategic levels."
+    },
+    {
+      "id": "c3-15",
+      "marks": 1,
+      "section": "MIS • Decision Types",
+      "prompt": "A 'what-if' sensitivity analysis model helping a bank's Risk Committee evaluate how a +100 bps interest rate hike impacts MSME NPAs is a classic example of:",
+      "options": [
+        "DSS (Decision Support System) for Semi-Structured Decisions",
+        "TPS for Structured Decisions",
+        "OAS (Office Automation System)",
+        "Payroll Batch System",
+        "DNS Resolver"
+      ],
+      "correctIndex": 0,
+      "explanation": "DSS supports semi-structured analytical decisions using interactive models and what-if simulations."
+    },
+    {
+      "id": "c3-16",
+      "marks": 1,
+      "section": "MIS • ERP & CRM",
+      "prompt": "What is the primary architectural advantage of an Enterprise Resource Planning (ERP) system over siloed departmental software?",
+      "options": [
+        "A unified shared database providing real-time cross-functional integration across Finance, HR, Procurement, and Operations",
+        "Eliminating the need for user authentication",
+        "Running exclusively on client browsers without servers",
+        "Replacing cybersecurity firewalls",
+        "Avoiding all software licensing costs"
+      ],
+      "correctIndex": 0,
+      "explanation": "ERP integrates core business processes onto a single source of truth database."
+    },
+    {
+      "id": "c3-17",
+      "marks": 1,
+      "section": "MIS • BI & KPIs",
+      "prompt": "In Robert Kaplan & David Norton's Balanced Scorecard framework for MIS performance tracking, which four perspectives are balanced?",
+      "options": [
+        "Financial, Customer, Internal Business Processes, and Learning & Growth",
+        "Hardware, Software, Network, and People",
+        "Cost, Time, Scope, and Risk",
+        "Capital, Liquidity, NPA, and Profit",
+        "Input, Process, Output, and Feedback"
+      ],
+      "correctIndex": 0,
+      "explanation": "Balanced Scorecard aligns Financial, Customer, Internal Process, and Learning & Growth KPIs."
+    },
+    {
+      "id": "c3-18",
+      "marks": 1,
+      "section": "API Usage • REST",
+      "prompt": "Which REST architectural constraint mandates that each client request to the server must contain ALL context/credentials needed to understand it, without relying on stored server-side session state?",
+      "options": [
+        "Statelessness",
+        "Cacheability",
+        "Layered System",
+        "Code on Demand",
+        "HATEOAS"
+      ],
+      "correctIndex": 0,
+      "explanation": "Statelessness enables horizontal scaling across load-balanced API servers."
+    },
+    {
+      "id": "c3-19",
+      "marks": 1,
+      "section": "API Usage • HTTP Methods",
+      "prompt": "Which set of HTTP methods are strictly IDEMPOTENT (repeating the exact same request multiple times produces the same server state as executing it once)?",
+      "options": [
+        "GET, PUT, DELETE",
+        "POST, PATCH, CONNECT",
+        "GET, POST, PUT",
+        "POST, DELETE, OPTIONS",
+        "Only GET"
+      ],
+      "correctIndex": 0,
+      "explanation": "GET, HEAD, PUT, and DELETE are idempotent; POST is NOT idempotent (creating duplicate resources on retries)."
+    },
+    {
+      "id": "c3-20",
+      "marks": 1,
+      "section": "API Usage • HTTP Status",
+      "prompt": "When a REST API enforces rate limiting and a client exceeds its quota of requests per minute, which HTTP status code should the API Gateway return?",
+      "options": [
+        "429 Too Many Requests",
+        "401 Unauthorized",
+        "403 Forbidden",
+        "404 Not Found",
+        "502 Bad Gateway"
+      ],
+      "correctIndex": 0,
+      "explanation": "429 signals rate-limit throttling (usually accompanied by a `Retry-After` header)."
+    },
+    {
+      "id": "c3-21",
+      "marks": 1,
+      "section": "API Usage • Auth",
+      "prompt": "What is the difference between HTTP `401 Unauthorized` and `403 Forbidden` in API security?",
+      "options": [
+        "401 means missing/invalid authentication credentials; 403 means the client is authenticated but lacks authorization/permission for the resource",
+        "401 means server crash; 403 means bad JSON syntax",
+        "403 means token expired; 401 means rate limit exceeded",
+        "Both codes have identical semantics",
+        "401 is for GET only; 403 is for POST only"
+      ],
+      "correctIndex": 0,
+      "explanation": "401 = Unauthenticated (who are you?); 403 = Unauthorized/Forbidden (I know who you are, but you can't access this)."
+    },
+    {
+      "id": "c3-22",
+      "marks": 1,
+      "section": "API Usage • OAuth & JWT",
+      "prompt": "A JSON Web Token (JWT) consists of three Base64URL-encoded parts separated by dots (`header.payload.signature`). Which statement about a standard JWS (signed JWT) is TRUE?",
+      "options": [
+        "Its payload is Base64URL-encoded (readable by anyone) and cryptographically signed to prevent tampering, NOT encrypted",
+        "Its payload is AES-256 encrypted by default",
+        "It requires a database lookup on every request to read claims",
+        "It cannot include an expiration (`exp`) timestamp",
+        "It replaces HTTPS transport security"
+      ],
+      "correctIndex": 0,
+      "explanation": "Standard signed JWTs provide integrity/authenticity via signature, not confidentiality (use JWE for encryption; never put secrets in JWT payload)."
+    },
+    {
+      "id": "c3-23",
+      "marks": 1,
+      "section": "API Usage • GraphQL & gRPC",
+      "prompt": "What core API inefficiency does GraphQL solve compared to rigid REST endpoints?",
+      "options": [
+        "Over-fetching and under-fetching by allowing clients to specify the exact fields they need in a single query",
+        "Eliminating HTTP completely",
+        "Replacing relational databases",
+        "Encrypting TCP headers",
+        "Guaranteeing zero latency"
+      ],
+      "correctIndex": 0,
+      "explanation": "GraphQL lets clients declare exact response shapes, eliminating over-fetching and multiple round trips."
+    },
+    {
+      "id": "c3-24",
+      "marks": 1,
+      "section": "API Usage • Resilience",
+      "prompt": "In microservices architecture, which design pattern stops cascading failures by temporarily halting calls to a repeatedly failing downstream service and returning a fallback response?",
+      "options": [
+        "Circuit Breaker Pattern",
+        "Singleton Pattern",
+        "Factory Method",
+        "Observer Pattern",
+        "Adapter Pattern"
+      ],
+      "correctIndex": 0,
+      "explanation": "Circuit Breaker transitions Closed → Open → Half-Open to protect the system from cascading timeouts."
+    },
+    {
+      "id": "c3-25",
+      "marks": 1,
+      "section": "App Development • Architecture",
+      "prompt": "In the MVC (Model-View-Controller) web application pattern, which component encapsulates business logic, data validation, and database interaction?",
+      "options": [
+        "Model",
+        "View",
+        "Controller",
+        "Router",
+        "Template Engine"
+      ],
+      "correctIndex": 0,
+      "explanation": "Model = data & business logic; View = UI rendering; Controller = request handling & orchestration."
+    },
+    {
+      "id": "c3-26",
+      "marks": 1,
+      "section": "App Development • Containers",
+      "prompt": "What is the primary difference between a Docker Container and a traditional Virtual Machine (VM)?",
+      "options": [
+        "Containers share the host OS kernel via namespaces/cgroups (lightweight, millisecond startup), whereas each VM runs a full guest OS on a hypervisor",
+        "Containers require a Type-1 hypervisor",
+        "VMs cannot run Linux",
+        "Containers cannot be networked",
+        "VMs always use less RAM than containers"
+      ],
+      "correctIndex": 0,
+      "explanation": "OS-level virtualization (Linux namespaces + cgroups) makes containers far lighter and faster than full-OS VMs."
+    },
+    {
+      "id": "c3-27",
+      "marks": 1,
+      "section": "App Development • DevOps",
+      "prompt": "Which deployment strategy routes production traffic from an existing stable environment to an identical parallel environment containing the new release, enabling instant rollback?",
+      "options": [
+        "Blue-Green Deployment",
+        "Big Bang Overwrite",
+        "Manual FTP Upload",
+        "Waterfall Cutover",
+        "Shadow Logging Only"
+      ],
+      "correctIndex": 0,
+      "explanation": "Blue-Green maintains two identical production environments so traffic switches instantaneously with zero-downtime rollback."
+    },
+    {
+      "id": "c3-28",
+      "marks": 1,
+      "section": "App Development • Git",
+      "prompt": "In Git version control, which command integrates commits from a feature branch onto the tip of `main` by replaying commits linearly (producing a clean linear history without a merge commit)?",
+      "options": [
+        "git rebase",
+        "git stash",
+        "git cherry-drop",
+        "git init",
+        "git bisect"
+      ],
+      "correctIndex": 0,
+      "explanation": "`git rebase` replays feature commits atop the target branch for a linear history (never rebase shared public branches)."
+    },
+    {
+      "id": "c3-29",
+      "marks": 1,
+      "section": "App Development • Web Security",
+      "prompt": "In modern web apps, which HTTP response header restricts which origins (domains) are permitted to load scripts, preventing Cross-Site Scripting (XSS) execution?",
+      "options": [
+        "Content-Security-Policy (CSP)",
+        "Accept-Language",
+        "Cache-Control",
+        "ETag",
+        "Content-Length"
+      ],
+      "correctIndex": 0,
+      "explanation": "CSP whitelists trusted script/style/connect sources, mitigating XSS impact."
+    },
+    {
+      "id": "c3-30",
+      "marks": 1,
+      "section": "App Development • Design Patterns",
+      "prompt": "Which Gang-of-Four (GoF) Creational design pattern ensures that a class (such as a Database Connection Pool Manager) has only ONE instance globally and provides a single access point?",
+      "options": [
+        "Singleton Pattern",
+        "Strategy Pattern",
+        "Decorator Pattern",
+        "Facade Pattern",
+        "Proxy Pattern"
+      ],
+      "correctIndex": 0,
+      "explanation": "Singleton restricts instantiation to a single shared instance."
+    }
+  ]
+});
+      }
+    });
+  </script>
+</body>
+</html>
